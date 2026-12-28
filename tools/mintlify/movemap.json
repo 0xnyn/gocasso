@@ -1,0 +1,860 @@
+{
+ "pages": {
+  "ai-annotations": [
+   "docs/workflows/ai/suggestions.md",
+   "project/internals/ai-suggestions.md",
+   "docs/workflows/ai/privacy.md"
+  ],
+  "ai-assistants": [
+   "docs/workflows/ai/assistants.md",
+   "docs/workflows/ai/skill.md"
+  ],
+  "annotations": [
+   "docs/guide/shape/annotations.md",
+   "docs/reference/configuration.md",
+   "docs/reference/annotation-format.md",
+   "project/internals/corrections.md"
+  ],
+  "cicd-integration": [
+   "docs/workflows/ci/index.md",
+   "docs/workflows/ci/github-actions.md",
+   "docs/workflows/ci/keep-current.md",
+   "docs/workflows/ci/runners.md"
+  ],
+  "decisions/KW-03": [
+   "project/decisions/KW-03.md"
+  ],
+  "decisions/KW-05": [
+   "project/decisions/KW-05.md"
+  ],
+  "decisions/KW-06": [
+   "project/decisions/KW-06.md"
+  ],
+  "decisions/KW-07": [
+   "project/decisions/KW-07.md"
+  ],
+  "decisions/index": [
+   "project/decisions/README.md"
+  ],
+  "decisions/overall": [
+   "project/decisions/overall.md"
+  ],
+  "drawio": [
+   "docs/workflows/drawio/editing.md",
+   "docs/workflows/drawio/limits.md"
+  ],
+  "examples": [
+   "docs/examples.md",
+   "docs/examples/01-quickstart-graph-file.md",
+   "docs/examples/02-terraform-aws.md",
+   "docs/examples/03-terraform-gcp.md",
+   "docs/examples/04-terraform-azure.md",
+   "docs/examples/05-plan-file-ci.md",
+   "docs/examples/06-annotations.md",
+   "docs/examples/07-modules-count-foreach.md",
+   "docs/examples/08-interactive-html-overlays.md",
+   "docs/examples/09-drawio-roundtrip.md",
+   "docs/examples/10-corrections-and-compat.md",
+   "docs/examples/11-mcp-assistant.md",
+   "docs/examples/12-ci-github-actions.md",
+   "docs/examples/13-terragrunt.md",
+   "docs/examples/14-opentofu.md",
+   "docs/examples/15-large-diagrams.md",
+   "docs/examples/16-multi-unit-stack.md"
+  ],
+  "explain": [
+   "docs/guide/shape/explain.md",
+   "project/internals/explain.md"
+  ],
+  "faq": [
+   "docs/guide/overlays/secrets.md",
+   "docs/guide/help/faq.md",
+   "docs/guide/help/terravision.md",
+   "project/internals/corrections.md"
+  ],
+  "graph-format": [
+   "docs/guide/inputs/graph-file.md",
+   "docs/guide/help/terravision.md",
+   "docs/reference/graph-format.md",
+   "project/internals/source.md"
+  ],
+  "index": [
+   "docs/guide/start/first-diagram.md",
+   "docs/guide/help/terravision.md",
+   "docs/index.md"
+  ],
+  "installation": [
+   "docs/guide/start/install.md"
+  ],
+  "mcp-server": [
+   "docs/workflows/ai/mcp-server.md",
+   "project/internals/mcp-server.md",
+   "docs/workflows/ai/tools.md",
+   "docs/workflows/ai/view.md",
+   "docs/workflows/ai/privacy.md"
+  ],
+  "planning/01-how-terravision-works": [
+   "project/planning/01-how-terravision-works.md"
+  ],
+  "planning/02-audit-what-is-wrong": [
+   "project/planning/02-audit-what-is-wrong.md"
+  ],
+  "planning/03-rewrite-strategy": [
+   "project/planning/03-rewrite-strategy.md"
+  ],
+  "planning/04-architecture": [
+   "project/planning/04-architecture.md"
+  ],
+  "planning/05-monorepo-and-tooling": [
+   "project/planning/05-monorepo-and-tooling.md"
+  ],
+  "planning/06-release-and-distribution": [
+   "project/planning/06-release-and-distribution.md"
+  ],
+  "planning/07-parity-testing": [
+   "project/planning/07-parity-testing.md"
+  ],
+  "planning/08-upstream-issues-and-direction": [
+   "project/planning/08-upstream-issues-and-direction.md"
+  ],
+  "planning/09-known-wrong-behaviour": [
+   "project/planning/09-known-wrong-behaviour.md"
+  ],
+  "planning/10-roadmap": [
+   "project/planning/10-roadmap.md"
+  ],
+  "planning/11-risks-and-open-questions": [
+   "project/planning/11-risks-and-open-questions.md"
+  ],
+  "planning/12-terragrunt-multi-unit-design": [
+   "project/planning/12-terragrunt-multi-unit-design.md"
+  ],
+  "planning/13-implementation-decisions": [
+   "project/planning/13-implementation-decisions.md"
+  ],
+  "planning/appendix/A-audit-ingestion": [
+   "project/planning/appendix/A-audit-ingestion.md"
+  ],
+  "planning/appendix/B-audit-graph-enrichment": [
+   "project/planning/appendix/B-audit-graph-enrichment.md"
+  ],
+  "planning/appendix/C-audit-rendering": [
+   "project/planning/appendix/C-audit-rendering.md"
+  ],
+  "planning/appendix/D-audit-mcp-ai-annotations": [
+   "project/planning/appendix/D-audit-mcp-ai-annotations.md"
+  ],
+  "planning/appendix/E-audit-tests-ci-release": [
+   "project/planning/appendix/E-audit-tests-ci-release.md"
+  ],
+  "planning/appendix/F-research-go-ecosystem": [
+   "project/planning/appendix/F-research-go-ecosystem.md"
+  ],
+  "planning/appendix/G-research-prior-art": [
+   "project/planning/appendix/G-research-prior-art.md"
+  ],
+  "planning/index": [
+   "project/planning/README.md"
+  ],
+  "qa/ACCEPTANCE": [
+   "project/qa/ACCEPTANCE.md"
+  ],
+  "qa/ACCEPTANCE-2": [
+   "project/qa/ACCEPTANCE-2.md"
+  ],
+  "reference/cli/gocasso": [
+   "docs/reference/cli/gocasso.md"
+  ],
+  "reference/cli/gocasso_completion": [
+   "docs/reference/cli/gocasso_completion.md"
+  ],
+  "reference/cli/gocasso_completion_bash": [
+   "docs/reference/cli/gocasso_completion_bash.md"
+  ],
+  "reference/cli/gocasso_completion_fish": [
+   "docs/reference/cli/gocasso_completion_fish.md"
+  ],
+  "reference/cli/gocasso_completion_powershell": [
+   "docs/reference/cli/gocasso_completion_powershell.md"
+  ],
+  "reference/cli/gocasso_completion_zsh": [
+   "docs/reference/cli/gocasso_completion_zsh.md"
+  ],
+  "reference/cli/gocasso_corrections": [
+   "docs/reference/cli/gocasso_corrections.md"
+  ],
+  "reference/cli/gocasso_doctor": [
+   "docs/reference/cli/gocasso_doctor.md"
+  ],
+  "reference/cli/gocasso_draw": [
+   "docs/reference/cli/gocasso_draw.md"
+  ],
+  "reference/cli/gocasso_explain": [
+   "docs/reference/cli/gocasso_explain.md"
+  ],
+  "reference/cli/gocasso_graph": [
+   "docs/reference/cli/gocasso_graph.md"
+  ],
+  "reference/cli/gocasso_html": [
+   "docs/reference/cli/gocasso_html.md"
+  ],
+  "reference/cli/gocasso_icons": [
+   "docs/reference/cli/gocasso_icons.md"
+  ],
+  "reference/cli/gocasso_icons_licenses": [
+   "docs/reference/cli/gocasso_icons_licenses.md"
+  ],
+  "reference/cli/gocasso_mcp": [
+   "docs/reference/cli/gocasso_mcp.md"
+  ],
+  "reference/cli/gocasso_validate": [
+   "docs/reference/cli/gocasso_validate.md"
+  ],
+  "reference/cli/gocasso_version": [
+   "docs/reference/cli/gocasso_version.md"
+  ],
+  "reference/corrections": [
+   "docs/guide/shape/corrections.md",
+   "docs/guide/help/terravision.md",
+   "project/internals/corrections.md",
+   "docs/reference/corrections.md"
+  ],
+  "reference/icons": [
+   "docs/reference/icons.md"
+  ],
+  "reference/ingest": [
+   "docs/guide/start/how-it-works.md",
+   "docs/guide/inputs/index.md",
+   "docs/guide/inputs/terragrunt.md",
+   "docs/guide/inputs/plan-file.md",
+   "docs/guide/inputs/mockcreds.md",
+   "docs/guide/inputs/variables.md",
+   "docs/guide/overlays/secrets.md",
+   "docs/guide/help/terravision.md",
+   "docs/reference/environment.md",
+   "project/internals/ingest.md"
+  ],
+  "reference/overlays": [
+   "docs/guide/overlays/plan-changes.md",
+   "docs/guide/overlays/drift.md",
+   "docs/guide/overlays/costs.md",
+   "docs/guide/overlays/security.md",
+   "docs/guide/overlays/marks.md",
+   "docs/guide/overlays/secrets.md",
+   "project/internals/overlays.md"
+  ],
+  "reference/parity": [
+   "project/parity.md"
+  ],
+  "reference/performance": [
+   "project/performance.md"
+  ],
+  "reference/rendering": [
+   "docs/guide/shape/detail.md",
+   "docs/guide/shape/labels.md",
+   "docs/guide/shape/layout.md",
+   "docs/guide/overlays/marks.md",
+   "docs/guide/output/pictures.md",
+   "docs/guide/output/graph-json.md",
+   "docs/guide/help/terravision.md",
+   "docs/workflows/drawio/file.md",
+   "project/internals/rendering.md"
+  ],
+  "reference/rules": [
+   "docs/reference/rules.md"
+  ],
+  "reference/source": [
+   "docs/guide/inputs/terraform-folder.md",
+   "docs/guide/help/troubleshooting.md",
+   "docs/reference/configuration.md",
+   "docs/reference/annotation-format.md",
+   "project/internals/source.md"
+  ],
+  "reference/type-coverage": [
+   "project/type-coverage.md"
+  ],
+  "releasing": [
+   "project/releasing.md"
+  ],
+  "spikes/S1-layout": [
+   "project/spikes/S1-layout.md"
+  ],
+  "spikes/S10-azure-mock-signin": [
+   "project/spikes/S10-azure-mock-signin.md"
+  ],
+  "spikes/S2-raster": [
+   "project/spikes/S2-raster.md"
+  ],
+  "spikes/S3-plan-edges": [
+   "project/spikes/S3-plan-edges.md"
+  ],
+  "spikes/S4-overlay-workdir": [
+   "project/spikes/S4-overlay-workdir.md"
+  ],
+  "spikes/S5-tfexec-tofu": [
+   "project/spikes/S5-tfexec-tofu.md"
+  ],
+  "spikes/S6-reaudit-0.60": [
+   "project/spikes/S6-reaudit-0.60.md"
+  ],
+  "spikes/S9-mcp-view": [
+   "project/spikes/S9-mcp-view.md"
+  ],
+  "spikes/index": [
+   "project/spikes/README.md"
+  ],
+  "stacks": [
+   "docs/guide/inputs/stacks.md",
+   "docs/guide/help/terravision.md",
+   "project/internals/stacks.md"
+  ],
+  "troubleshooting": [
+   "docs/guide/help/troubleshooting.md"
+  ],
+  "tutorials/annotating-diagrams": [
+   "docs/tutorials/annotating-diagrams.md"
+  ],
+  "tutorials/editing-in-drawio": [
+   "docs/tutorials/editing-in-drawio.md"
+  ],
+  "tutorials/first-diagram": [
+   "docs/tutorials/first-diagram.md"
+  ],
+  "tutorials/from-terraform-to-pr-comment": [
+   "docs/tutorials/from-terraform-to-pr-comment.md"
+  ],
+  "tutorials/migrating-from-terravision": [
+   "docs/guide/help/terravision.md"
+  ],
+  "tutorials/reviewing-changes": [
+   "docs/tutorials/reviewing-changes.md"
+  ],
+  "tutorials/working-with-assistants": [
+   "docs/tutorials/working-with-assistants.md"
+  ],
+  "usage": [
+   "docs/guide/start/install.md",
+   "docs/guide/start/how-it-works.md",
+   "docs/guide/inputs/index.md",
+   "docs/guide/inputs/git.md",
+   "docs/guide/inputs/plan-file.md",
+   "docs/guide/inputs/stacks.md",
+   "docs/guide/inputs/variables.md",
+   "docs/guide/shape/detail.md",
+   "docs/guide/shape/labels.md",
+   "docs/guide/shape/annotations.md",
+   "docs/guide/shape/corrections.md",
+   "docs/guide/shape/explain.md",
+   "docs/guide/shape/layout.md",
+   "docs/guide/overlays/marks.md",
+   "docs/guide/output/pictures.md",
+   "docs/guide/output/html.md",
+   "docs/guide/output/graph-json.md",
+   "docs/guide/help/troubleshooting.md",
+   "docs/guide/help/terravision.md",
+   "docs/reference/environment.md",
+   "docs/reference/exit-codes.md",
+   "docs/workflows/drawio/editing.md",
+   "docs/workflows/ai/suggestions.md",
+   "project/internals/ingest.md",
+   "project/internals/corrections.md"
+  ]
+ },
+ "dropped": [
+  {"page": "ai-annotations", "kind": "code blocks", "text": "aa1fff4a234f8ace9d556998540bda6a1268403371ea399aad14817b11ed17d8", "reason": "the same commands, now with a marker that keeps examples/run.py from asking a model"},
+  {"page": "mcp-server", "kind": "sentences", "text": "The tools have the names, parameters and results of TerraVision's server, so prompts and skills written for that work here too.", "reason": "TerraVision is named only in Coming from TerraVision; project/internals/mcp-server.md has the differences"},
+  {"page": "mcp-server", "kind": "sentences", "text": "It should print one line, \"serving MCP on stdio\", and wait; end it with Ctrl-C.", "reason": "untrue of the program, which logs several lines; reworded"},
+  {
+   "page": "examples",
+   "kind": "sentences",
+   "text": "Example 16, how it works",
+   "reason": "Reworded: the page of example 16 links the guide page on stacks by its title under Next."
+  },
+  {
+   "page": "drawio",
+   "kind": "code blocks",
+   "text": "adf0246e5dab3b030fdd001933fe2c1d132ba263ce2d98abb7f954bb70c6cc88",
+   "reason": "Kept on guide page workflows/drawio/editing with a mark that examples/run.py skips it, as infra is a placeholder."
+  },
+  {
+   "page": "annotations",
+   "kind": "sentences",
+   "text": "The format is TerraVision's.",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "annotations",
+   "kind": "sentences",
+   "text": "With --compat terravision it is as in TerraVision: only the link from the key to the name goes, at an early step, so that the arrow can turn round or come back.",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "drawio",
+   "kind": "sentences",
+   "text": "Rendering has the details.",
+   "reason": "Reworded: the link names the page that now has the content."
+  },
+  {
+   "page": "explain",
+   "kind": "headings",
+   "text": "Why is this in the diagram?",
+   "reason": "The page was split or renamed as the site map says; its content is under another title."
+  },
+  {
+   "page": "explain",
+   "kind": "tables",
+   "text": "The same node as `aws_fargate.ecs~1`. TerraVision's rules use the second name; graph files, and the answers, have the first, with the other in parentheses",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "explain",
+   "kind": "sentences",
+   "text": "A diagram has nodes that are in no plan, one node for several resources, copies of others, and arrows that nobody wrote. internal/explain answers where each comes from, and what became of a resource that is not there.",
+   "reason": "Reworded: the name of a Go package or function was taken out of a user page."
+  },
+  {
+   "page": "faq",
+   "kind": "sentences",
+   "text": "The picture has the guesses in a dashed frame, and the graph file does not have them. --correction KW-07=off treats them like the rest, as TerraVision does.",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "faq",
+   "kind": "sentences",
+   "text": "TerraVision often points the other way. --correction KW-03=off does as well; the page about it compares both.",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "graph-format",
+   "kind": "sentences",
+   "text": "There are 59 designs for the three clouds, by TerraVision.",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "Learn it step by step",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "[Your first diagram](./tutorials/first-diagram.md) and the tutorials after it",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "[Examples](./examples.md)",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "Look something up",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "[Usage](./usage.md), the [command line](./reference/cli/gocasso.md), [questions and answers](./faq.md), [troubleshooting](./troubleshooting.md)",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "[Several units in one diagram](./stacks.md)",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "Let an assistant draw",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "[Use with AI assistants](./ai-assistants.md)",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "[In CI](./cicd-integration.md)",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "Come from TerraVision",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "tables",
+   "text": "[Move from TerraVision](./tutorials/migrating-from-terravision.md), [corrections](./reference/corrections.md), [decisions](./decisions/index.md), and [every known difference](https://github.com/0xnyn/gocasso/blob/main/DEVIATIONS.md)",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "sentences",
+   "text": "gocasso lets Terraform or OpenTofu plan your code, works out what contains what and what connects to what, and draws it: networks as nested boxes, resources with the vendors' icons, arrows between them.",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "sentences",
+   "text": "PNG, SVG, PDF, draw.io, or an interactive page.",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "sentences",
+   "text": "It is a Go port of TerraVision; see the credits.",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "sentences",
+   "text": "It needs no Python and no Graphviz, and writes nothing into your code.",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "sentences",
+   "text": "Installation says how to build it.",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "index",
+   "kind": "sentences",
+   "text": "Learn it step by step See what it can draw Look something up Draw in a pipeline",
+   "reason": "The home page is a new landing page: the Next table became cards, and the introduction was shortened; installing is on guide/start/install."
+  },
+  {
+   "page": "reference/corrections",
+   "kind": "sentences",
+   "text": "With KW-197 they come from the references that Terraform lists in the plan's configuration, and from the syntax of the source for what the plan leaves out: the definitions of locals, dynamic, lifecycle and connection blocks, and the index of a reference.",
+   "reason": "Reworded for the user page; the facts are unchanged, and what was about tests or code is in project/internals."
+  },
+  {
+   "page": "reference/corrections",
+   "kind": "sentences",
+   "text": "Four other corrections build on it: a link to x[0] means that one (KW-111), values from data sources (KW-169), copies in subnets that come from a variable (KW-202), and labels aside, no text is searched for names any more, so KW-10, 11, 14, 18, 81, 88 and others only matter with --correction KW-197=off; their examples have it off.",
+   "reason": "Reworded for the user page; the facts are unchanged, and what was about tests or code is in project/internals."
+  },
+  {
+   "page": "reference/ingest",
+   "kind": "headings",
+   "text": "Planning Terraform code",
+   "reason": "The page was split or renamed as the site map says; its content is under another title."
+  },
+  {
+   "page": "reference/ingest",
+   "kind": "sentences",
+   "text": "GOCASSO_MAX_NODES (or TV_MAX_NODES, default 10000) limits the size of the graph; Usage lists the limits for links, nesting, addresses and files. 0 is no limit.",
+   "reason": "Reworded: the link names the page that now has the content."
+  },
+  {
+   "page": "reference/ingest",
+   "kind": "sentences",
+   "text": "With a graph file from OpenTofu, links through variables, locals and outputs are missing, as in TerraVision.",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "reference/ingest",
+   "kind": "sentences",
+   "text": "Secrets in it are hidden: what the plan marks as sensitive, and what is named like a secret.",
+   "reason": "Reworded for the user page; the facts are unchanged, and what was about tests or code is in project/internals."
+  },
+  {
+   "page": "reference/overlays",
+   "kind": "headings",
+   "text": "Overlays",
+   "reason": "The page was split or renamed as the site map says; its content is under another title."
+  },
+  {
+   "page": "reference/overlays",
+   "kind": "sentences",
+   "text": "Index tries these in turn; the first that finds a node wins.",
+   "reason": "Reworded: the name of a Go package or function was taken out of a user page."
+  },
+  {
+   "page": "reference/overlays",
+   "kind": "sentences",
+   "text": "internal/overlay/redact replaces these with (sensitive), in plan values, enriched attributes, deployed values and findings alike:",
+   "reason": "Reworded: the name of a Go package or function was taken out of a user page."
+  },
+  {
+   "page": "reference/rendering",
+   "kind": "headings",
+   "text": "Rendering",
+   "reason": "The page was split or renamed as the site map says; its content is under another title."
+  },
+  {
+   "page": "reference/rendering",
+   "kind": "tables",
+   "text": "`Renderer.Signs` has the marks of each overlay by its ID. The page shows those of one at a time, with a legend; the overlay's button changes to it. What no node shows is listed in the tab",
+   "reason": "Reworded: the name of a Go package or function was taken out of a user page."
+  },
+  {
+   "page": "reference/rendering",
+   "kind": "tables",
+   "text": "A font of the system, if there is one: Noto, Source Han Sans, Hiragino, PingFang, Microsoft YaHei, Malgun, Arial Unicode and others by the name of their file, in the usual folders (`raster.SystemFontDirs`). It is fitted into the measured space",
+   "reason": "Reworded: the name of a Go package or function was taken out of a user page."
+  },
+  {
+   "page": "reference/rendering",
+   "kind": "sentences",
+   "text": "RenderOptions.Scale is relative to the size at which SVG is first shown.",
+   "reason": "Reworded: the name of a Go package or function was taken out of a user page."
+  },
+  {
+   "page": "reference/rendering",
+   "kind": "sentences",
+   "text": "--format drawio writes an uncompressed .drawio file (internal/render/drawio).",
+   "reason": "Reworded: the name of a Go package or function was taken out of a user page."
+  },
+  {
+   "page": "reference/rendering",
+   "kind": "sentences",
+   "text": "In a graph file the order of nodes is the author's and does influence the layout, as in the reference.",
+   "reason": "Reworded for the user page; the facts are unchanged, and what was about tests or code is in project/internals."
+  },
+  {
+   "page": "reference/source",
+   "kind": "headings",
+   "text": "Reading Terraform source",
+   "reason": "The page was split or renamed as the site map says; its content is under another title."
+  },
+  {
+   "page": "reference/source",
+   "kind": "sentences",
+   "text": "Switching the corrections off gives TerraVision's rules, in which any name counts that ends in terravision.yml, there is no gocasso.yml, a file in a module replaces that of the source (KW-41), and --annotate replaces instead of joining (KW-37). --compat terravision switches off both.",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "reference/source",
+   "kind": "sentences",
+   "text": "With --correction KW-190=off it is as in TerraVision: only .tf files are read, and override files are files like any other.",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "reference/source",
+   "kind": "sentences",
+   "text": "What an address is, its form says, as in Terraform (getter/classify.go, KW-211).",
+   "reason": "Reworded for the user page; the facts are unchanged, and what was about tests or code is in project/internals."
+  },
+  {
+   "page": "stacks",
+   "kind": "headings",
+   "text": "Limits",
+   "reason": "The page was split or renamed as the site map says; its content is under another title."
+  },
+  {
+   "page": "troubleshooting",
+   "kind": "sentences",
+   "text": "Any host will do; Usage lists the forms of an address.",
+   "reason": "Reworded: the link names the page that now has the content."
+  },
+  {
+   "page": "tutorials/migrating-from-terravision",
+   "kind": "headings",
+   "text": "Move from TerraVision",
+   "reason": "The page was split or renamed as the site map says; its content is under another title."
+  },
+  {
+   "page": "usage",
+   "kind": "headings",
+   "text": "Usage",
+   "reason": "The usage page was split: the section became a page of its own, or a heading with another name on it."
+  },
+  {
+   "page": "usage",
+   "kind": "headings",
+   "text": "Git repositories",
+   "reason": "The usage page was split: the section became a page of its own, or a heading with another name on it."
+  },
+  {
+   "page": "usage",
+   "kind": "headings",
+   "text": "html",
+   "reason": "The usage page was split: the section became a page of its own, or a heading with another name on it."
+  },
+  {
+   "page": "usage",
+   "kind": "headings",
+   "text": "explain",
+   "reason": "The usage page was split: the section became a page of its own, or a heading with another name on it."
+  },
+  {
+   "page": "usage",
+   "kind": "headings",
+   "text": "corrections",
+   "reason": "The usage page was split: the section became a page of its own, or a heading with another name on it."
+  },
+  {
+   "page": "usage",
+   "kind": "headings",
+   "text": "doctor",
+   "reason": "The usage page was split: the section became a page of its own, or a heading with another name on it."
+  },
+  {
+   "page": "usage",
+   "kind": "headings",
+   "text": "Environment variables",
+   "reason": "The usage page was split: the section became a page of its own, or a heading with another name on it."
+  },
+  {
+   "page": "usage",
+   "kind": "tables",
+   "text": "Lists what gocasso does otherwise than TerraVision",
+   "reason": "Reworded or cut: a comparison with TerraVision that does not help to act. TerraVision is compared in guide/help/terravision."
+  },
+  {
+   "page": "usage",
+   "kind": "sentences",
+   "text": "Several root modules in one diagram has the details, and example 16 shows it.",
+   "reason": "Reworded: the link names the page that now has the content."
+  },
+  {
+   "page": "usage",
+   "kind": "sentences",
+   "text": "Secrets are hidden as far as they can be recognised, see Overlays.",
+   "reason": "Reworded: the link names the page that now has the content."
+  },
+  {
+   "page": "usage",
+   "kind": "sentences",
+   "text": "See Why is this in the diagram?",
+   "reason": "Reworded: the link names the page that now has the content."
+  },
+  {
+   "page": "usage",
+   "kind": "sentences",
+   "text": "Positions, sizes and the look are gocasso's either way; Rendering lists what else differs. --correction does not change the drawing rules.",
+   "reason": "Reworded: the link names the page that now has the content."
+  },
+  {
+   "page": "reference/ingest",
+   "kind": "sentences",
+   "text": "GOCASSO_TIMEOUT_MINUTES (or TV_TIMEOUT_MINUTES, default 20) limits all commands together, then the enrichment steps together, and then the drawing.",
+   "reason": "Said twice on reference/environment: the table has the variable and its default, and the next sentence says what the limit counts for."
+  },
+  {
+   "page": "usage",
+   "kind": "tables",
+   "text": "Suggestions by a language model, see [AI suggestions](./ai-annotations.md)",
+   "reason": "A table row that only pointed at the AI suggestions page; the flag is introduced there."
+  },
+  {"page": "ai-annotations", "kind": "sentences", "text": "Each variable also works with the prefix TV_, as in TerraVision; GOCASSO_ wins if both are set.", "reason": "reworded: TerraVision is named only where it is a control or a migration aid; the fact is in the new sentence and in Coming from TerraVision"},
+  {"page": "ai-assistants", "kind": "sentences", "text": "An assistant that can run commands but has no MCP can use the skill instead, a folder of instructions, rules and examples.", "reason": "repetition on one page removed; the same sentence says it once"},
+  {"page": "cicd-integration", "kind": "code blocks", "text": "356ff1465628274d5bdb4f4330c1c23e8d3d1fd3daf9086d83ee9cb0f8af5191", "reason": "the version in the recipe is now that of the repository, 0.1.0-alpha.1"},
+  {"page": "cicd-integration", "kind": "tables", "text": "`...:0.1.0-terraform`, `...:0.1.0-tofu`", "reason": "the version in the recipe is now that of the repository, 0.1.0-alpha.1"},
+  {"page": "drawio", "kind": "sentences", "text": "--keep-removed keeps what is gone from the code, faded. --restore-deleted brings back what you deleted.", "reason": "now rows of the table of options on the same page"},
+  {"page": "drawio", "kind": "sentences", "text": "The file must be a .drawio file, compressed or not. .drawio.png and .drawio.svg are not read.", "reason": "untrue of the program now: picture exports are refused with advice; reworded"},
+  {"page": "faq", "kind": "headings", "text": "How is it different from TerraVision?", "reason": "the section is now \"In short\" and The two profiles on the same page"},
+  {"page": "faq", "kind": "sentences", "text": "AI suggestions says what is in it, and --ai-preview shows it without sending.", "reason": "now links What is sent and what is not"},
+  {"page": "faq", "kind": "sentences", "text": "It is a port of it, in Go, by the same rules.", "reason": "the section is now \"In short\" and The two profiles on the same page"},
+  {"page": "faq", "kind": "sentences", "text": "With --compat terravision it makes TerraVision's graph.", "reason": "the section is now \"In short\" and The two profiles on the same page"},
+  {"page": "graph-format", "kind": "headings", "text": "Graph files", "reason": "the section repeated the graph file pages; the format version is under What stays in Coming from TerraVision"},
+  {"page": "graph-format", "kind": "sentences", "text": "A graph file describes an architecture as JSON, without Terraform and without a cloud account. gocasso draws it as written.", "reason": "the section repeated the graph file pages; the format version is under What stays in Coming from TerraVision"},
+  {"page": "graph-format", "kind": "sentences", "text": "The format is TerraVision's Graph Format 1.0, unchanged, and gocasso graph writes it.", "reason": "the section repeated the graph file pages; the format version is under What stays in Coming from TerraVision"},
+  {"page": "index", "kind": "sentences", "text": "By default gocasso corrects what TerraVision is known to get wrong, so its diagrams differ; gocasso corrections lists what it corrects. --compat terravision makes the graph of TerraVision 0.60 instead, identical in 41 of 41 recorded projects.", "reason": "reworded: TerraVision is named only where it is a control or a migration aid; the fact is in the new sentence and in Coming from TerraVision"},
+  {"page": "installation", "kind": "tables", "text": "Not decided: it needs a token of a person", "reason": "internal notes about the release channels, rewritten for users"},
+  {"page": "installation", "kind": "sentences", "text": "None of these works today.", "reason": "internal notes about the release channels, rewritten for users"},
+  {"page": "installation", "kind": "sentences", "text": "They are written and, as far as possible without a public repository, tested:", "reason": "internal notes about the release channels, rewritten for users"},
+  {"page": "mcp-server", "kind": "sentences", "text": "The three tools that take a source correct known mistakes of TerraVision, as the command line does. compat:", "reason": "reworded: TerraVision is named only where it is a control or a migration aid; the fact is in the new sentence and in Coming from TerraVision"},
+  {"page": "mcp-server", "kind": "sentences", "text": "We have tested it in the reference host of the MCP Apps project, not yet in any chat app.", "reason": "rewritten from test evidence into user language on the same page"},
+  {"page": "mcp-server", "kind": "sentences", "text": "If you have one, this is the test:", "reason": "rewritten from test evidence into user language on the same page"},
+  {"page": "reference/cli/gocasso", "kind": "sentences", "text": "gocasso corrections - List the corrections of TerraVision's mistakes", "reason": "generated CLI reference: the help text of the binary changed"},
+  {"page": "reference/cli/gocasso_corrections", "kind": "sentences", "text": "List the corrections of TerraVision's mistakes", "reason": "generated CLI reference: the help text of the binary changed"},
+  {"page": "reference/cli/gocasso_draw", "kind": "code blocks", "text": "8d52b85e2d1ee5411de9950a9e010e848d6db66a1c477949dbd27e33dd15bc6c", "reason": "generated CLI reference: the help text of the binary changed"},
+  {"page": "reference/cli/gocasso_html", "kind": "code blocks", "text": "9ad0f30c3635629d1a03781f4ba4046b1849ed3c5922f1e7ee5de81af43a6d9a", "reason": "generated CLI reference: the help text of the binary changed"},
+  {"page": "reference/corrections", "kind": "sentences", "text": "The ten differences that you are most likely to see.", "reason": "repetition removed; the table and The two profiles say it"},
+  {"page": "reference/corrections", "kind": "sentences", "text": "gocasso uses default. --compat terravision chooses the other, and --correction KW-10=off switches a single one; gocasso corrections lists them. --debug says which made a difference for a source, and gocasso explain which of them one resource or link depends on.", "reason": "repetition removed; the table and The two profiles say it"},
+  {"page": "reference/ingest", "kind": "sentences", "text": "--engine is auto, terraform or tofu.", "reason": "repetition of the flag table on the same page removed; the rest is in the next paragraph"},
+  {"page": "reference/ingest", "kind": "sentences", "text": "Without it, GOCASSO_ENGINE counts, then TERRAVISION_ENGINE. auto prefers Terraform, except for a root module with .tofu or .tofu.json files, which Terraform does not read: that is planned with OpenTofu, and is an error if there is none.", "reason": "repetition of the flag table on the same page removed; the rest is in the next paragraph"},
+  {"page": "reference/ingest", "kind": "sentences", "text": "Tried with versions 3.117.1, 4.81.0 and 5.16.0 of azurerm and Terraform, on macOS.", "reason": "\"Tried with\" is now \"Tested with\""},
+  {"page": "reference/ingest", "kind": "sentences", "text": "--planfile and --graphfile are the outputs of terraform show -json and terraform graph.", "reason": "the plan file page said everything twice; said once now, under The options"},
+  {"page": "reference/ingest", "kind": "sentences", "text": "No engine runs. --source must name the folder of the code they were made from; . is right if that is the current one.", "reason": "the plan file page said everything twice; said once now, under The options"},
+  {"page": "reference/ingest", "kind": "sentences", "text": "A plan in UTF-16 or with a byte order mark is read too, as > writes it in Windows PowerShell 5.", "reason": "the plan file page said everything twice; said once now, under The options"},
+  {"page": "reference/ingest", "kind": "sentences", "text": "Modules are still downloaded if they are not on disk.", "reason": "the plan file page said everything twice; said once now, under The options"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "The HTML page shows all of them; the other formats show changes, drift or costs as signs.", "reason": "\"signs\" are now called marks"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "A resource without a zone makes steps draw a zone named \"UNKNOWN\".", "reason": "reworded on the same page"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "The input is the output of infracost breakdown --format json, format version 0.2, as of internal/output/output.go.", "reason": "the link to the source of Infracost is now on the words \"format version 0.2\""},
+  {"page": "reference/overlays", "kind": "sentences", "text": "Another 0.x version gives a note, others an error.", "reason": "reworded on the same page"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "What nothing marks and whose name and form say nothing stays visible.", "reason": "moved under What can go wrong on the same page"},
+  {"page": "reference/rendering", "kind": "tables", "text": "What `--simplified` does: no networks and IAM detail, one node for the copies of a resource", "reason": "the table of flags repeated the table of levels; the levels table says it"},
+  {"page": "reference/rendering", "kind": "tables", "text": "From `standard`, one icon for each resource type in each top-level container, with a count", "reason": "the table of flags repeated the table of levels; the levels table says it"},
+  {"page": "reference/rendering", "kind": "sentences", "text": "Positions are rounded to 1/100 point, but identical files on different processors have not been checked. --layout dot depends on the Graphviz installed.", "reason": "the measurement is in project/internals/rendering.md; reworded for users"},
+  {"page": "reference/source", "kind": "sentences", "text": "Annotation files are YAML 1.1, read as PyYAML does it, by one decoder (annot.DecodeYAML) for --annotate, these files, AI replies and the server.", "reason": "the name of the function removed from a reference page"},
+  {"page": "stacks", "kind": "code blocks", "text": "54f00c6a32ee3869d2798094dce42135d0ba4a4880f599d624e73a9950a453f5", "reason": "the two blocks of the same commands are one, with comments"},
+  {"page": "tutorials/editing-in-drawio", "kind": "code blocks", "text": "54b4b6d97fef1635a9df59089af77e3e4cbd18f6029ac0ad7ecb5f42fdf56a53", "reason": "an update no longer needs --title: the file remembers it"},
+  {"page": "tutorials/editing-in-drawio", "kind": "code blocks", "text": "453110216b1ec8068f63ebedfe07ecb0570450a76b8b143b9b2f81eb984954ea", "reason": "an update no longer needs --title: the file remembers it"},
+  {"page": "tutorials/migrating-from-terravision", "kind": "sentences", "text": "In this tutorial you draw one of your diagrams with both, see what differs, and change your scripts.", "reason": "the page is no longer a tutorial; reworded"},
+  {"page": "tutorials/working-with-assistants", "kind": "sentences", "text": "For Claude Code, copy it to .claude/skills/ in your project, and testdata/graphs/gallery and patterns into its examples folder: the example graphs are kept there in the repository.", "reason": "the manual install missed the annotation files; the page now links the commands that work"},
+  {"page": "tutorials/working-with-assistants", "kind": "sentences", "text": "The download of the first release will have them in place. gocasso has to be on its PATH.", "reason": "the manual install missed the annotation files; the page now links the commands that work"},
+  {"page": "usage", "kind": "code blocks", "text": "398855e2de061e94f206ca9cf1010758b73bf2a260a6bcf318859aca86f965a5", "reason": "the two blocks of the same commands are one, with comments"},
+  {"page": "usage", "kind": "code blocks", "text": "d97136e9abe4657196a534921297ba1cfa9624ce4ab722218ca59e614c8a3b7d", "reason": "the list command is shown once on the same page"},
+  {"page": "usage", "kind": "tables", "text": "Leave out networks, IAM detail and copies", "reason": "the table of flags repeated the table of levels; the levels table says it"},
+  {"page": "usage", "kind": "tables", "text": "An annotation file: title, labels, flows, and for Terraform also resources and arrows. A `terravision.yml` or `gocasso.yml` in the source folder is used by itself, and joined with it", "reason": "now a paragraph under the picture"},
+  {"page": "usage", "kind": "tables", "text": "Make exactly TerraVision's graph and draw it by TerraVision's rules, mistakes included, see [Corrections](#corrections)", "reason": "repetition of the table above it removed"},
+  {"page": "usage", "kind": "tables", "text": "Switch one correction off, or `on`; can be repeated", "reason": "repetition of the table above it removed"},
+  {"page": "usage", "kind": "tables", "text": "`full`, `standard` (the same as `--simplified`) or `services`: one icon for each type of resource in a network or region, with their number. Both keep a connection through something left out only [where one thing works through the other](./reference/rendering.md#links-through-what-is-left-out)", "reason": "the table of flags repeated the table of levels; the levels table says it"},
+  {"page": "usage", "kind": "tables", "text": "`layered`, used if not given, or `dot` (needs Graphviz). Programs built with `-tags elk` or `-tags graphvizwasm` also have `elk` or `graphviz`; `gocasso doctor` lists what yours has", "reason": "two tables of the engines are one"},
+  {"page": "usage", "kind": "tables", "text": "Open the first file", "reason": "now a sentence on the same page"},
+  {"page": "usage", "kind": "sentences", "text": "TerraVision's names graphdata and visualise work for graph and html, and flags may be written with underscores.", "reason": "reworded: TerraVision is named only where it is a control or a migration aid; the fact is in the new sentence and in Coming from TerraVision"},
+  {"page": "usage", "kind": "sentences", "text": "All three flags are needed: the code has names and references that a plan lacks.", "reason": "the plan file page said everything twice; said once now, under The options"},
+  {"page": "usage", "kind": "sentences", "text": "Files that > wrote in Windows PowerShell, as UTF-16 or with a byte order mark, can be read too; so can graph files.", "reason": "the plan file page said everything twice; said once now, under The options"},
+  {"page": "usage", "kind": "sentences", "text": "Modules that are not on disk are downloaded. --varfile and --workspace have no effect, as the plan is made already.", "reason": "the plan file page said everything twice; said once now, under The options"},
+  {"page": "usage", "kind": "sentences", "text": "A folder with several Terragrunt units is one diagram: an instance of one unit is drawn in the subnet of another.", "reason": "now comments on the commands and the paragraph above them"},
+  {"page": "usage", "kind": "sentences", "text": "The first command plans the units.", "reason": "now comments on the commands and the paragraph above them"},
+  {"page": "usage", "kind": "sentences", "text": "The second reads plans that you have made, and runs no other program.", "reason": "now comments on the commands and the paragraph above them"},
+  {"page": "usage", "kind": "sentences", "text": "The third draws a box for each unit.", "reason": "now comments on the commands and the paragraph above them"},
+  {"page": "usage", "kind": "sentences", "text": "The fourth is for root modules without Terragrunt, listed in a file.", "reason": "now comments on the commands and the paragraph above them"},
+  {"page": "usage", "kind": "sentences", "text": "So there is for links that are only known from unit to unit.", "reason": "grammar corrected"},
+  {"page": "usage", "kind": "sentences", "text": "The first replaces shop.drawio.", "reason": "untrue of the program now: an update that changes nothing does not rewrite the file"},
+  {"page": "usage", "kind": "sentences", "text": "With SOURCE_DATE_EPOCH set, the same source gives the same file every time.", "reason": "reworded on the same page, with --no-timestamp and What can go wrong"},
+  {"page": "usage", "kind": "sentences", "text": "One HTML file with search, zoom, and the attributes of each resource.", "reason": "the page said this twice; reworded once"},
+  {"page": "usage", "kind": "sentences", "text": "It needs no network.", "reason": "the page said this twice; reworded once"},
+  {"page": "usage", "kind": "sentences", "text": "A graph file has no attributes, so its page has names and connections only.", "reason": "the page said this twice; reworded once"},
+  {"page": "usage", "kind": "sentences", "text": "It says which step added, merged, copied or removed something, and why.", "reason": "the page said this twice; reworded once"},
+  {"page": "usage", "kind": "sentences", "text": "gocasso draws what TerraVision 0.60 draws, except where TerraVision says something false, such as two arrows for one dependency.", "reason": "reworded: TerraVision is named only where it is a control or a migration aid; the fact is in the new sentence and in Coming from TerraVision"},
+  {"page": "usage", "kind": "sentences", "text": "It prints errors and warnings, and exits with 3 if there are errors or the file is not JSON or YAML, and with 1 if it cannot be read.", "reason": "reworded on the same page, with --no-timestamp and What can go wrong"},
+  {"page": "usage", "kind": "sentences", "text": "TerraVision's names count if ours are not set.", "reason": "reworded: TerraVision is named only where it is a control or a migration aid; the fact is in the new sentence and in Coming from TerraVision"},
+  {"page": "index", "kind": "sentences", "text": "Cloud architecture diagrams from Terraform, as a single program.", "reason": "the description of the home page was rewritten, to match the README; that it is one program is in Coming from TerraVision and the README"},
+  {"page": "reference/cli/gocasso", "kind": "sentences", "text": "Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso", "kind": "sentences", "text": "gocasso draws cloud architecture diagrams from Terraform.", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_completion", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_corrections", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_doctor", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_draw", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_explain", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_graph", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_html", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_icons", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_mcp", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_validate", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "reference/cli/gocasso_version", "kind": "sentences", "text": "gocasso - Draw cloud architecture diagrams from Terraform", "reason": "the one-line description of the program was changed by the owner to 'Visualize your Terraform infrastructure'"},
+  {"page": "releasing", "kind": "sentences", "text": "Tried on a developer's machine only: goreleaser check; a snapshot of all archives, packages, bills of materials, bundle, cask, Scoop and winget files; install.sh against those; the three images for arm64, built with docker build, not with GoReleaser; the workflows with actionlint, which does not run them.", "reason": "updated after the verification pass: the snapshot now includes the six images, each run, and the Linux jobs of CI ran with act"},
+  {"page": "ai-annotations", "kind": "sentences", "text": "To be sure, look at the output of --ai-preview.", "reason": "reworded: strict redaction is what to use to be sure"},
+  {"page": "faq", "kind": "sentences", "text": "The interactive page has attributes; secrets in it are hidden as far as they can be recognised. plan.json has everything in clear; tfdata.json has the secrets hidden that can be recognised.", "reason": "reworded: strict redaction is what to use to be sure"},
+  {"page": "faq", "kind": "sentences", "text": "Look at a page before you share it.", "reason": "reworded: strict redaction is what to use to be sure"},
+  {"page": "reference/cli/gocasso_explain", "kind": "code blocks", "text": "25b2493b6bf037e92770a875d42a7c8cf421bb5abf7e8846c536603dcfa03cb5", "reason": "generated CLI reference: the help text of the binary changed (--redact)"},
+  {"page": "reference/cli/gocasso_graph", "kind": "code blocks", "text": "efc3e1a176a137f9bf3e564f399f31aaae374bb4df6a478faebd3e4c8c7834b0", "reason": "generated CLI reference: the help text of the binary changed (--redact)"},
+  {"page": "reference/cli/gocasso_html", "kind": "sentences", "text": "A secret that nothing marks can remain: check a page before you publish it. --show-sensitive turns this off; only you can read the file then, and the page says so.", "reason": "generated CLI reference: the help text of the binary changed (--redact)"},
+  {"page": "reference/cli/gocasso_mcp", "kind": "code blocks", "text": "032a18b47f62ebcb33289b509bd98fc318a432128d4b2cd1eb1fa452854e53e8", "reason": "generated CLI reference: the help text of the binary changed (--redact)"},
+  {"page": "reference/ingest", "kind": "sentences", "text": "What a replay needs stays, so it gives the same graph.", "reason": "reworded: the page about secrets is now around the two modes of --redact"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "What Terraform marks: after_sensitive, sensitive_values, sensitive_attributes, sensitive variables and outputs.", "reason": "reworded: the page about secrets is now around the two modes of --redact"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "Private keys, PASSWORD=x, --password x, passwords in URLs, and tokens with a known form, inside any text.", "reason": "reworded: the page about secrets is now around the two modes of --redact"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "Copies of values from rule 1 and of variables named like secrets, anywhere, also in JSON, base64 and gzip.", "reason": "reworded: the page about secrets is now around the two modes of --redact"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "Copies of values from rules 2 to 4 that nothing marks, in the same places: the password of password = \"...\" in a description, too.", "reason": "reworded: the page about secrets is now around the two modes of --redact"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "A weak secret such as password hides that word wherever it occurs in a value.", "reason": "reworded: the page about secrets is now around the two modes of --redact"},
+  {"page": "reference/overlays", "kind": "sentences", "text": "--show-sensitive turns all of this off, decodes user_data, puts a red notice on the page and makes the file readable by its owner only.", "reason": "reworded: the page about secrets is now around the two modes of --redact"},
+  {"page": "reference/source", "kind": "sentences", "text": "A section stack in gocasso.yml is left out here.", "reason": "gocasso.yml has the setting redact as well now"},
+  {"page": "troubleshooting", "kind": "sentences", "text": "Look into it before you attach it to an issue. --debug-unredacted leaves them in clear.", "reason": "reworded: strict redaction is what to use to be sure"},
+  {"page": "usage", "kind": "sentences", "text": "Look at a page before you publish it. --show-sensitive turns that off.", "reason": "reworded: strict redaction is what to use to be sure"}
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.0",
+  "provider_schemas": {
+    "registry.terraform.io/hashicorp/aws": {
+      "provider": {"version": 0, "block": {}},
+      "resource_schemas": {
+        "aws_instance": {"version": 2, "block": {"attributes": {"id": {"type": "string", "computed": true}}}},
+        "aws_vpc": {"version": 1, "block": {}},
+        "aws_lb_listener": {"version": 0, "block": {}},
+        "aws_brand_new_service": {"version": 0, "block": {}}
+      },
+      "data_source_schemas": {"aws_ami": {"version": 0, "block": {}}}
+    },
+    "registry.terraform.io/hashicorp/random": {
+      "resource_schemas": {"random_id": {"version": 0, "block": {}}}
+    }
+  }
+}

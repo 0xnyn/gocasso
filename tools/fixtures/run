@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs a recorder in the oracle's environment for v0.60:
+#   tools/fixtures/run <group>/<script>.py [arguments]
+# The working directory is the repository's root.
+set -eu
+cd "$(dirname "$0")/../.."
+script=$1
+shift
+UV_PROJECT_ENVIRONMENT="$PWD/.tools/oracle-060" PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED="${PYTHONHASHSEED:-0}"
+export UV_PROJECT_ENVIRONMENT PYTHONDONTWRITEBYTECODE PYTHONHASHSEED
+exec uv run --quiet --frozen --project tools/oracle --extra ref-060 python "tools/fixtures/$script" "$@"
