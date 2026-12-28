@@ -1,0 +1,10 @@
+# For the scan that can fail, of the images with an engine. What is compiled into
+# Terraform and OpenTofu can only be corrected by a new version of them, which
+# Renovate proposes. It is still listed under Security > Code scanning.
+ignore:
+  - package:
+      type: go-module
+      location: /usr/local/bin/terraform
+  - package:
+      type: go-module
+      location: /usr/local/bin/tofu

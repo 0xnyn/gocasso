@@ -1,0 +1,38 @@
+# ghcr.io/0xnyn/gocasso:X.Y.Z-terraform and :X.Y.Z-tofu - the binary, one
+# pinned engine, Git and a shell.
+#
+# The engine version is fixed in .goreleaser.yaml, never "latest", so a rebuild
+# of the same tag contains the same engine.
+
+FROM --platform=${BUILDPLATFORM} alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS engine
+ARG ENGINE
+ARG ENGINE_VERSION
+ARG TARGETARCH
+RUN apk add --no-cache curl gnupg unzip
+COPY docker/keys /keys
+COPY docker/fetch-engine.sh /fetch-engine.sh
+RUN sh /fetch-engine.sh "${ENGINE}" "${ENGINE_VERSION}" "${TARGETARCH}" /keys /out
+
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+ARG ENGINE
+ARG ENGINE_VERSION
+ARG TARGETPLATFORM
+LABEL io.github.0xnyn.engine.name="${ENGINE}" \
+      io.github.0xnyn.engine.version="${ENGINE_VERSION}"
+
+# Git and SSH fetch Terraform modules. The upgrade brings what was corrected after
+# the base image was made.
+RUN apk upgrade --no-cache \
+ && apk add --no-cache ca-certificates git openssh-client \
+ && adduser -D -u 65532 nonroot \
+ && install -d -o nonroot -g nonroot /work
+
+COPY --from=engine /out/bin/ /usr/local/bin/
+COPY --from=engine /out/doc/ /usr/share/doc/
+COPY LICENSE NOTICE CREDITS.md THIRD_PARTY_NOTICES.md /usr/share/doc/gocasso/
+COPY docker/entrypoint.sh /usr/local/bin/gocasso-entrypoint
+COPY ${TARGETPLATFORM}/gocasso /usr/bin/gocasso
+
+USER nonroot
+WORKDIR /work
+ENTRYPOINT ["/bin/sh", "/usr/local/bin/gocasso-entrypoint"]

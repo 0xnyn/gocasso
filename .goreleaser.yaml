@@ -1,0 +1,333 @@
+# Release pipeline. Design: project/planning/06-release-and-distribution.md.
+#
+#   mise run snapshot    build everything locally, publish and sign nothing
+#
+# Only .github/workflows/release.yml runs this for real.
+version: 2
+
+project_name: gocasso
+
+# Everything that is not a program: man pages and shell completions, made from
+# the command tree, and what tools/manifestgen makes (see universal_binaries).
+before:
+  hooks:
+    - rm -rf .release
+    - go run ./tools/docgen -man .release/man -completions .release/completions -date {{ .CommitDate }}
+
+# Reproducible builds need all of: CGO off, -trimpath, file times and the
+# injected date taken from the commit.
+builds:
+  - id: gocasso
+    main: ./cmd/gocasso
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    # GOCASSO_BUILD_TAGS=noicons makes a whole release without the vendors'
+    # icons, should their terms require that. There is no second set of
+    # downloads for it: see project/releasing.md. Never set elk or graphvizwasm here:
+    # they add layout engines under the Eclipse Public License to the program
+    # (THIRD_PARTY_NOTICES.md, section 4.3).
+    tags: ['{{ envOrDefault "GOCASSO_BUILD_TAGS" "" }}']
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    ldflags:
+      - -s -w
+      - -X {{ .ModulePath }}/internal/version.Version={{ .Version }}
+      - -X {{ .ModulePath }}/internal/version.Commit={{ .FullCommit }}
+      - -X {{ .ModulePath }}/internal/version.Date={{ .CommitDate }}
+
+# One macOS program for both processors, only for the bundle for Claude Desktop,
+# which has one place per system. The hook runs after all programs are built, so
+# it can also use the one for Windows. It writes, to .release/integrations:
+#
+#   gocasso.mcpb                 the bundle
+#   server.json                  its entry in the MCP Registry, with its checksum
+#   gocasso-cloud-diagrams.zip   the skill
+#   plugins/                     for assistants' plugin catalogues; not uploaded
+universal_binaries:
+  - id: gocasso-universal
+    ids: [gocasso]
+    name_template: gocasso
+    replace: false
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    hooks:
+      post:
+        - cmd: >-
+            {{ if .IsSingleTarget }}true{{ else }}go run ./tools/manifestgen -version {{ .Version }} -date {{ .CommitDate }}
+            -macos dist/gocasso-universal_darwin_all/gocasso
+            -windows dist/gocasso_windows_amd64_v1/gocasso.exe
+            -out .release/integrations{{ end }}
+
+archives:
+  - id: archives
+    ids: [gocasso] # not the universal one
+    # install.sh depends on this name.
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    builds_info: &reproducible
+      owner: root
+      group: root
+      mtime: "{{ .CommitDate }}"
+    files:
+      - { src: LICENSE, info: *reproducible }
+      - { src: NOTICE, info: *reproducible }
+      - { src: CREDITS.md, info: *reproducible }
+      - { src: THIRD_PARTY_NOTICES.md, info: *reproducible }
+      - { src: README.md, info: *reproducible }
+      - { src: .release/man/*, dst: man, strip_parent: true, info: *reproducible }
+      - { src: .release/completions/*, dst: completions, strip_parent: true, info: *reproducible }
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+  # Listed here, they are covered by the signature and the provenance too.
+  extra_files: &extra-files
+    - glob: .release/integrations/gocasso.mcpb
+    - glob: .release/integrations/gocasso-cloud-diagrams.zip
+    - glob: .release/integrations/server.json
+
+docker_digest:
+  name_template: digests.txt
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-snapshot.{{ .ShortCommit }}"
+
+sboms:
+  - id: archives
+    artifacts: archive
+    documents: ["${artifact}.spdx.json"]
+
+# Keyless: the certificate names this repository's release workflow and tag.
+# Signing the checksum file covers every file listed in it.
+signs:
+  - id: checksums
+    cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args: [sign-blob, "--bundle=${signature}", --yes, "${artifact}"]
+
+docker_signs:
+  - id: images
+    cmd: cosign
+    args: [sign, --yes, "${artifact}@${digest}"]
+
+nfpms:
+  - id: packages
+    ids: [gocasso]
+    package_name: gocasso
+    vendor: 0xnyn
+    homepage: https://github.com/0xnyn/gocasso
+    maintainer: gocasso maintainers <91504165+0xnyn@users.noreply.github.com>
+    description: Visualize your Terraform infrastructure.
+    license: AGPL-3.0-only
+    formats: [deb, rpm, apk]
+    section: utils
+    mtime: "{{ .CommitDate }}"
+    contents:
+      - src: LICENSE
+        dst: /usr/share/doc/gocasso/LICENSE
+      - src: NOTICE
+        dst: /usr/share/doc/gocasso/NOTICE
+      - src: CREDITS.md
+        dst: /usr/share/doc/gocasso/CREDITS.md
+      - src: THIRD_PARTY_NOTICES.md
+        dst: /usr/share/doc/gocasso/THIRD_PARTY_NOTICES.md
+      - src: .release/man/*.1
+        dst: /usr/share/man/man1/
+      - src: .release/completions/gocasso.bash
+        dst: /usr/share/bash-completion/completions/gocasso
+      - src: .release/completions/gocasso.zsh
+        dst: /usr/share/zsh/site-functions/_gocasso
+      - src: .release/completions/gocasso.fish
+        dst: /usr/share/fish/vendor_completions.d/gocasso.fish
+
+dockers_v2:
+  # Slim: the binary alone, for plan-file mode.
+  - id: slim
+    ids: [gocasso]
+    dockerfile: docker/Dockerfile
+    images: [ghcr.io/0xnyn/gocasso]
+    tags:
+      - "{{ .Version }}"
+      - "{{ if not .Prerelease }}latest{{ end }}"
+    platforms: [linux/amd64, linux/arm64]
+    extra_files: [LICENSE, NOTICE, CREDITS.md, THIRD_PARTY_NOTICES.md]
+    # Not in a snapshot: that builds each platform by itself, and Buildx refuses
+    # annotations of an index where there is none. GoReleaser leaves out an
+    # annotation whose name is empty.
+    annotations: &image-annotations
+      '{{ if not .IsSnapshot }}index,manifest:org.opencontainers.image.title{{ end }}': gocasso
+      '{{ if not .IsSnapshot }}index,manifest:org.opencontainers.image.description{{ end }}': Visualize your Terraform infrastructure
+      '{{ if not .IsSnapshot }}index,manifest:org.opencontainers.image.source{{ end }}': https://github.com/0xnyn/gocasso
+      '{{ if not .IsSnapshot }}index,manifest:org.opencontainers.image.version{{ end }}': "{{ .Version }}"
+      '{{ if not .IsSnapshot }}index,manifest:org.opencontainers.image.revision{{ end }}': "{{ .FullCommit }}"
+      '{{ if not .IsSnapshot }}index,manifest:org.opencontainers.image.created{{ end }}': "{{ .CommitDate }}"
+      '{{ if not .IsSnapshot }}index,manifest:org.opencontainers.image.licenses{{ end }}': AGPL-3.0-only
+    labels: &image-labels
+      org.opencontainers.image.title: gocasso
+      org.opencontainers.image.source: https://github.com/0xnyn/gocasso
+      org.opencontainers.image.version: "{{ .Version }}"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.created: "{{ .CommitDate }}"
+      org.opencontainers.image.licenses: AGPL-3.0-only
+
+  # With an engine and Git, for planning from source and as a CI job image.
+  - id: terraform
+    ids: [gocasso]
+    dockerfile: docker/Dockerfile.engine
+    images: [ghcr.io/0xnyn/gocasso]
+    tags:
+      - "{{ .Version }}-terraform"
+      - "{{ if not .Prerelease }}latest-terraform{{ end }}"
+    platforms: [linux/amd64, linux/arm64]
+    extra_files: &engine-files
+      - LICENSE
+      - NOTICE
+      - CREDITS.md
+      - THIRD_PARTY_NOTICES.md
+      - docker/entrypoint.sh
+      - docker/fetch-engine.sh
+      - docker/keys
+    build_args:
+      ENGINE: terraform
+      # renovate: datasource=github-releases depName=hashicorp/terraform
+      ENGINE_VERSION: "1.17.3"
+    annotations: *image-annotations
+    labels: *image-labels
+
+  - id: tofu
+    ids: [gocasso]
+    dockerfile: docker/Dockerfile.engine
+    images: [ghcr.io/0xnyn/gocasso]
+    tags:
+      - "{{ .Version }}-tofu"
+      - "{{ if not .Prerelease }}latest-tofu{{ end }}"
+    platforms: [linux/amd64, linux/arm64]
+    extra_files: *engine-files
+    build_args:
+      ENGINE: tofu
+      # renovate: datasource=github-releases depName=opentofu/opentofu
+      ENGINE_VERSION: "1.13.14"
+    annotations: *image-annotations
+    labels: *image-labels
+
+homebrew_casks:
+  - name: gocasso
+    ids: [archives]
+    repository: &tap
+      owner: 0xnyn
+      name: homebrew-tap
+      token: '{{ envOrDefault "TAP_GITHUB_TOKEN" "" }}'
+    commit_author: &bot
+      name: gocasso
+      email: 91504165+0xnyn@users.noreply.github.com
+    # Pre-releases are published too: until 1.0 they are the only releases, and
+    # the tap has to be proven before there is anything to lose.
+    skip_upload: false
+    homepage: https://github.com/0xnyn/gocasso
+    description: Visualize your Terraform infrastructure
+    license: AGPL-3.0-only
+    binaries: [gocasso]
+    # Every page has to be named; scripts/test-release.sh fails if one is not.
+    manpages:
+      - man/gocasso.1
+      - man/gocasso-completion.1
+      - man/gocasso-completion-bash.1
+      - man/gocasso-completion-fish.1
+      - man/gocasso-completion-powershell.1
+      - man/gocasso-completion-zsh.1
+      - man/gocasso-corrections.1
+      - man/gocasso-doctor.1
+      - man/gocasso-draw.1
+      - man/gocasso-explain.1
+      - man/gocasso-graph.1
+      - man/gocasso-html.1
+      - man/gocasso-icons.1
+      - man/gocasso-icons-licenses.1
+      - man/gocasso-mcp.1
+      - man/gocasso-validate.1
+      - man/gocasso-version.1
+    completions:
+      bash: completions/gocasso.bash
+      zsh: completions/gocasso.zsh
+      fish: completions/gocasso.fish
+    hooks:
+      post:
+        # The binaries are not notarised yet; without this macOS refuses to run
+        # them. Homebrew has already checked the archive's SHA-256.
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/gocasso"]
+          end
+
+scoops:
+  - name: gocasso
+    ids: [archives]
+    repository:
+      owner: 0xnyn
+      name: scoop-bucket
+      token: '{{ envOrDefault "TAP_GITHUB_TOKEN" "" }}'
+    directory: bucket
+    commit_author: *bot
+    skip_upload: auto # not for pre-releases
+    homepage: https://github.com/0xnyn/gocasso
+    description: Visualize your Terraform infrastructure
+    license: AGPL-3.0-only
+
+winget:
+  - name: gocasso
+    package_identifier: 0xnyn.gocasso
+    ids: [archives]
+    publisher: 0xnyn
+    publisher_url: https://github.com/0xnyn
+    publisher_support_url: https://github.com/0xnyn/gocasso/issues
+    short_description: Visualize your Terraform infrastructure
+    homepage: https://github.com/0xnyn/gocasso
+    license: AGPL-3.0-only
+    license_url: https://github.com/0xnyn/gocasso/blob/v{{ .Version }}/LICENSE
+    commit_author: *bot
+    # A pull request to microsoft/winget-pkgs needs a personal token: an app
+    # token is confined to our own account. Off until one is configured.
+    skip_upload: '{{ if envOrDefault "WINGET_GITHUB_TOKEN" "" }}auto{{ else }}true{{ end }}'
+    repository:
+      owner: 0xnyn
+      name: winget-pkgs
+      branch: "gocasso-{{ .Version }}"
+      token: '{{ envOrDefault "WINGET_GITHUB_TOKEN" "" }}'
+      pull_request:
+        enabled: true
+        base:
+          owner: microsoft
+          name: winget-pkgs
+          branch: master
+
+# release-please writes the changelog and opens a draft release with it.
+# GoReleaser uploads into that draft and publishes it when everything is there,
+# which is what immutable releases require.
+changelog:
+  disable: true
+
+release:
+  github:
+    owner: 0xnyn
+    name: gocasso
+  use_existing_draft: true
+  mode: append # keep the changelog, add the footer below
+  prerelease: auto
+  extra_files: *extra-files
+  footer: |
+    ---
+    **Verify a download** with `gh attestation verify <file> --repo 0xnyn/gocasso`,
+    or check `checksums.txt` against its signature:
+
+    ```sh
+    cosign verify-blob checksums.txt --bundle checksums.txt.sigstore.json \
+      --certificate-identity https://github.com/0xnyn/gocasso/.github/workflows/release.yml@refs/tags/{{ .Tag }} \
+      --certificate-oidc-issuer https://token.actions.githubusercontent.com
+    sha256sum --check --ignore-missing checksums.txt
+    ```
+
+report_sizes: true
