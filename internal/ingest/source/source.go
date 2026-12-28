@@ -458,6 +458,7 @@ func (r *reader) findFiles(source string, req getter.Request) ([]string, error) 
 		if dir, err = r.opt.Getter.Get(r.ctx, req); err != nil {
 			return nil, fmt.Errorf("fetch %s: %w", source, err)
 		}
+		dir = graph.SlashPath(dir)
 	}
 	entries, err := os.ReadDir(r.path(dir)) // in the order of names
 	if err != nil {

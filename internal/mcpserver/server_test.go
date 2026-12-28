@@ -725,7 +725,7 @@ func TestGenerateDiagram(t *testing.T) {
 	if in.Path != again.Path || !bytes.Equal(before, after) {
 		t.Errorf("path = %s", in.Path)
 	}
-	wantError(t, call(t, c, "generate_diagram", fields{"source": "/nonexistent/terraform"}), "/nonexistent/terraform")
+	wantError(t, call(t, c, "generate_diagram", fields{"source": "/nonexistent/terraform"}), filepath.FromSlash("/nonexistent/terraform"))
 	wantError(t, call(t, c, "generate_diagram", fields{"source": " "}), "source must name")
 	wantError(t, call(t, c, "generate_architecture_graph", fields{"source": "missing.json"}), "missing.json")
 }
@@ -805,7 +805,11 @@ func TestFileTools(t *testing.T) {
 		t.Errorf("opened %v", d.opened)
 	}
 	must(t, os.WriteFile(filepath.Join(s.OutputDir(), "service-account.json"), []byte(`{"private_key": "x"}`), 0o600))
-	for _, path := range []string{filepath.Join(s.OutputDir(), "service-account.json"), "/etc/passwd", files["png"] + "/../t.png"} {
+	refused := []string{filepath.Join(s.OutputDir(), "service-account.json"), "/etc/passwd"}
+	if runtime.GOOS != "windows" { // which takes out .. first, and then this is our own file
+		refused = append(refused, files["png"]+"/../t.png")
+	}
+	for _, path := range refused {
 		wantError(t, call(t, c, "diagram_file", fields{"path": path}), errNotOurs.Error())
 		wantError(t, call(t, c, "open_diagram_file", fields{"path": path}), errNotOurs.Error())
 	}
@@ -1060,7 +1064,7 @@ func TestPathsStartFromTheLaunchDirectory(t *testing.T) {
 		t.Errorf("written to %s", d.Path)
 	}
 	// A file in the output folder is not found by its bare name.
-	wantError(t, call(t, c, "generate_diagram", fields{"source": filepath.Base(d.Files["graph"])}), "no such file")
+	wantError(t, call(t, c, "generate_diagram", fields{"source": filepath.Base(d.Files["graph"])}), "read graph: open ")
 	if got := entries(t, launch); !slices.Equal(got, []string{"diagrams", "notes.yml", "tf"}) {
 		t.Errorf("the launch directory has %v", got)
 	}

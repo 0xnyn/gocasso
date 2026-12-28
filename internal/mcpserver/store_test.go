@@ -177,6 +177,11 @@ func TestRefusedPaths(t *testing.T) {
 		"another server's": other.path("web.svg"), "folder": s.dir, "NUL": s.path("web.svg\x00"), "URL": "file://" + s.path("web.svg"),
 		"missing": s.path("missing.svg"), "lock": filepath.Join(s.index, "web.json"),
 	}
+	if runtime.GOOS == "windows" {
+		// Windows takes out .. before it looks at any folder, so these are our own file.
+		delete(paths, "through a file")
+		delete(paths, "missing folder")
+	}
 	for name, path := range paths {
 		if _, err := s.read(path); !errors.Is(err, errNotOurs) {
 			t.Errorf("%s: read(%q) = %v", name, path, err)

@@ -81,9 +81,13 @@ func (r rawJSON) MarshalJSON() ([]byte, error) { return []byte(r), nil }
 func TestRepositoryPaths(t *testing.T) {
 	t.Parallel()
 	r := resolver{launch: t.TempDir(), home: "/h"}
+	srv := "/srv/infra.git"
+	if runtime.GOOS == "windows" {
+		srv = "C:" + srv // without a drive a path is relative there
+	}
 	for name, want := range map[string]string{
 		"repos/infra.git//app?ref=v1": filepath.Join(r.launch, "repos/infra.git") + "//app?ref=v1",
-		"/srv/infra.git//app":         filepath.Clean("/srv/infra.git") + "//app",
+		srv + "//app":                 filepath.Clean(srv) + "//app",
 		"git::file:///srv/x.git//a":   "git::file:///srv/x.git//a",
 		"https://git.corp.dev/a//b":   "https://git.corp.dev/a//b",
 		"infra/app":                   filepath.Join(r.launch, "infra/app"),

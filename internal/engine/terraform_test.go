@@ -52,6 +52,7 @@ func TestCompilePlanFiles(t *testing.T) {
 func TestCompileCodeErrors(t *testing.T) {
 	t.Parallel()
 	empty := t.TempDir()
+	none := filepath.Join(empty, "none")
 	plan := plans("hybrid_network")
 	for name, c := range map[string]struct {
 		in   engine.Input
@@ -65,7 +66,7 @@ func TestCompileCodeErrors(t *testing.T) {
 		"no cache":        {engine.Input{Source: "https://github.com/o/r"}, "cannot download without a cache folder"},
 		"graph alone":     {engine.Input{Source: empty, GraphFile: "g"}, "--graphfile requires --planfile."},
 		"plan alone":      {engine.Input{Source: empty, PlanFile: "p"}, "--planfile requires --graphfile and --source."},
-		"no plan":         {engine.Input{Source: empty, PlanFile: "/none", GraphFile: plan.GraphFile}, "Plan file not found: /none"},
+		"no plan":         {engine.Input{Source: empty, PlanFile: none, GraphFile: plan.GraphFile}, "Plan file not found: " + none},
 		"swapped":         {engine.Input{Source: empty, PlanFile: plan.GraphFile, GraphFile: plan.PlanFile}, "File is not valid JSON"},
 		"another project": {engine.Input{Source: plan.Source, PlanFile: plan.PlanFile, GraphFile: plans("glue_catalog_planfile").GraphFile}, "Cannot map node "},
 	} {

@@ -73,7 +73,10 @@ connect:
 `
 	results := map[string]string{}
 	for name, encode := range map[string]func(string) string{"LF": func(s string) string { return s }, "CRLF": crlf} {
-		dir := t.TempDir()
+		dir, err := filepath.EvalSymlinks(t.TempDir())
+		if err != nil {
+			t.Fatal(err)
+		}
 		for file, text := range map[string]string{"main.tf": code, "terraform.tfvars": "name = \"orders\"\n", "terravision.yml": notes} {
 			if err := os.WriteFile(filepath.Join(dir, file), []byte(encode(text)), 0o600); err != nil {
 				t.Fatal(err)
@@ -89,7 +92,7 @@ connect:
 		if strings.Contains(text, `\r`) {
 			t.Errorf("%s: a carriage return is left: ...%s", name, text[max(0, strings.Index(text, `\r`)-80):][:120])
 		}
-		results[name] = strings.ReplaceAll(text, dir, "DIR")
+		results[name] = strings.NewReplacer(filepath.ToSlash(dir), "DIR", strings.ReplaceAll(dir, `\`, `\\`), "DIR").Replace(text)
 	}
 	if results["LF"] != results["CRLF"] {
 		t.Error("the ends of lines change the result")
