@@ -1,0 +1,28 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "module.cloudfront.aws_cloudfront_distribution.this[0]~1": [],
+   "module.s3_bucket.aws_s3_bucket.this[0]~1": [],
+   "module.s3_bucket.aws_s3_bucket_acl.this[0]~1": [],
+   "module.s3_bucket.aws_s3_bucket_public_access_block.this[0]~1": [],
+   "module.s3_bucket.aws_s3_bucket_versioning.this[0]~1": [],
+   "module.s3_bucket.aws_s3_bucket_website_configuration.this[0]~1": []
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 27
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

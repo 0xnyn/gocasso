@@ -1,0 +1,140 @@
+{
+ "step": "consolidate_nodes",
+ "changed": [
+  "graphdict",
+  "meta_data",
+  "resource_name_map",
+  "consolidated_into"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_glue_catalog_database.etl_database": [
+    "aws_glue_crawler.source_crawler"
+   ],
+   "aws_glue_crawler.source_crawler": [
+    "aws_glue_catalog_database.etl_database",
+    "aws_s3_bucket.source"
+   ],
+   "aws_glue_job.etl_job": [
+    "aws_cloudwatch_log_group.cloudwatch",
+    "aws_s3_bucket.scripts",
+    "aws_s3_object.etl_script"
+   ],
+   "aws_iam_role.glue_role": [
+    "aws_glue_crawler.source_crawler",
+    "aws_glue_job.etl_job",
+    "aws_iam_role_policy.glue_s3_policy",
+    "aws_iam_role_policy_attachment.glue_service"
+   ],
+   "aws_iam_role_policy.glue_s3_policy": [
+    "aws_s3_bucket.source",
+    "aws_s3_bucket.destination",
+    "aws_s3_bucket.scripts"
+   ],
+   "aws_iam_role_policy_attachment.glue_service": [],
+   "aws_s3_bucket.destination": [
+    "aws_iam_role_policy.glue_s3_policy"
+   ],
+   "aws_s3_bucket.scripts": [
+    "aws_iam_role_policy.glue_s3_policy",
+    "aws_s3_object.etl_script"
+   ],
+   "aws_s3_bucket.source": [
+    "aws_glue_crawler.source_crawler",
+    "aws_iam_role_policy.glue_s3_policy"
+   ],
+   "aws_s3_object.etl_script": [
+    "aws_glue_job.etl_job",
+    "aws_s3_bucket.scripts"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": [
+    "aws_glue_job.etl_job"
+   ]
+  },
+  "meta_data": {
+   "aws_cloudwatch_log_group.glue_logs": {
+    "name": "/aws-glue/jobs/${aws_glue_job.etl_job.name}",
+    "retention_in_days": "7",
+    "skip_destroy": "False",
+    "module": "main"
+   },
+   "aws_glue_catalog_database.etl_database": {
+    "name": "etl_database",
+    "module": "main"
+   },
+   "aws_glue_crawler.source_crawler": {
+    "database_name": "${aws_glue_catalog_database.etl_database.name}",
+    "name": "source-data-crawler",
+    "s3_target": "[{'path': 's3://${aws_s3_bucket.source.bucket}/input/'}]",
+    "role": "${aws_iam_role.glue_role.arn}",
+    "module": "main"
+   },
+   "aws_glue_job.etl_job": {
+    "command": "[{'name': 'glueetl', 'script_location': 's3://${aws_s3_bucket.scripts.bucket}/${aws_s3_object.etl_script.key}', 'python_version': '3'}]",
+    "default_arguments": "{'--job-language': 'python', '--enable-metrics': 'true', '--enable-spark-ui': 'true', '--enable-job-insights': 'true'}",
+    "glue_version": "4.0",
+    "max_retries": "1",
+    "name": "data-transformation-job",
+    "number_of_workers": "2",
+    "timeout": "60",
+    "worker_type": "G.1X",
+    "role_arn": "${aws_iam_role.glue_role.arn}",
+    "module": "main"
+   },
+   "aws_iam_role.glue_role": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'glue.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "glue-etl-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role_policy.glue_s3_policy": {
+    "name": "glue-s3-access",
+    "policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Action': ['s3:GetObject', 's3:PutObject'], 'Resource': ['${aws_s3_bucket.source.arn}/*', '${aws_s3_bucket.destination.arn}/*', '${aws_s3_bucket.scripts.arn}/*']}]})}",
+    "role": "${aws_iam_role.glue_role.id}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.glue_service": {
+    "policy_arn": "arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole",
+    "role": "${aws_iam_role.glue_role.name}",
+    "module": "main"
+   },
+   "aws_s3_bucket.destination": {
+    "bucket": "glue-etl-destination",
+    "force_destroy": "False",
+    "module": "main"
+   },
+   "aws_s3_bucket.scripts": {
+    "bucket": "glue-scripts",
+    "force_destroy": "False",
+    "module": "main"
+   },
+   "aws_s3_bucket.source": {
+    "bucket": "glue-etl-source",
+    "force_destroy": "False",
+    "module": "main"
+   },
+   "aws_s3_object.etl_script": {
+    "content": "    import sys\n    from awsglue.transforms import *\n    from awsglue.utils import getResolvedOptions\n    from pyspark.context import SparkContext\n    from awsglue.context import GlueContext\n    from awsglue.job import Job\n\n    args = getResolvedOptions(sys.argv, ['JOB_NAME'])\n    sc = SparkContext()\n    glueContext = GlueContext(sc)\n    spark = glueContext.spark_session\n    job = Job(glueContext)\n    job.init(args['JOB_NAME'], args)\n\n    # Read from source\n    datasource = glueContext.create_dynamic_frame.from_options(\n        \"s3\",\n        {\"paths\": [\"s3://glue-etl-source/input/\"]},\n        format=\"parquet\"\n    )\n\n    # Transform data\n    transformed = ApplyMapping.apply(frame=datasource, mappings=[\n        (\"id\", \"string\", \"id\", \"string\"),\n        (\"value\", \"double\", \"value\", \"double\")\n    ])\n\n    # Write to destination\n    glueContext.write_dynamic_frame.from_options(\n        transformed,\n        connection_type=\"s3\",\n        connection_options={\"path\": \"s3://glue-etl-destination/output/\"},\n        format=\"parquet\"\n    )\n\n    job.commit()",
+    "force_destroy": "False",
+    "key": "scripts/transform.py",
+    "bucket": "${aws_s3_bucket.scripts.id}",
+    "module": "main"
+   },
+   "aws_cloudwatch_log_group.cloudwatch": {
+    "name": "/aws-glue/jobs/${aws_glue_job.etl_job.name}",
+    "retention_in_days": "7",
+    "skip_destroy": "False",
+    "module": "main"
+   }
+  },
+  "resource_name_map": {
+   "aws_cloudwatch_log_group.cloudwatch": "aws_cloudwatch_log_group.glue_logs"
+  },
+  "consolidated_into": {
+   "aws_cloudwatch_log_group.glue_logs": "aws_cloudwatch_log_group.cloudwatch"
+  }
+ }
+}

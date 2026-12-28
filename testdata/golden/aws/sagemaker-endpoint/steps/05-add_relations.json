@@ -1,0 +1,76 @@
+{
+ "step": "add_relations",
+ "changed": [
+  "graphdict",
+  "original_graphdict_with_relations"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_iam_role_policy.lambda_sagemaker_policy",
+    "aws_lambda_function.predictor"
+   ],
+   "aws_iam_role.sagemaker_role": [
+    "aws_iam_role_policy_attachment.sagemaker_full_access",
+    "aws_sagemaker_model.xgboost_model"
+   ],
+   "aws_iam_role_policy.lambda_sagemaker_policy": [
+    "aws_sagemaker_endpoint.xgboost_endpoint"
+   ],
+   "aws_iam_role_policy_attachment.sagemaker_full_access": [],
+   "aws_lambda_function.predictor": [
+    "aws_sagemaker_endpoint.xgboost_endpoint"
+   ],
+   "aws_s3_bucket.model_artifacts": [
+    "aws_sagemaker_model.xgboost_model"
+   ],
+   "aws_sagemaker_endpoint.xgboost_endpoint": [
+    "aws_iam_role_policy.lambda_sagemaker_policy",
+    "aws_lambda_function.predictor",
+    "aws_sagemaker_endpoint_configuration.xgboost_config"
+   ],
+   "aws_sagemaker_endpoint_configuration.xgboost_config": [
+    "aws_sagemaker_endpoint.xgboost_endpoint",
+    "aws_sagemaker_model.xgboost_model"
+   ],
+   "aws_sagemaker_model.xgboost_model": [
+    "aws_sagemaker_endpoint_configuration.xgboost_config",
+    "aws_s3_bucket.model_artifacts"
+   ]
+  },
+  "original_graphdict_with_relations": {
+   "aws_iam_role.lambda_role": [
+    "aws_iam_role_policy.lambda_sagemaker_policy",
+    "aws_lambda_function.predictor"
+   ],
+   "aws_iam_role.sagemaker_role": [
+    "aws_iam_role_policy_attachment.sagemaker_full_access",
+    "aws_sagemaker_model.xgboost_model"
+   ],
+   "aws_iam_role_policy.lambda_sagemaker_policy": [
+    "aws_sagemaker_endpoint.xgboost_endpoint"
+   ],
+   "aws_iam_role_policy_attachment.sagemaker_full_access": [],
+   "aws_lambda_function.predictor": [
+    "aws_sagemaker_endpoint.xgboost_endpoint"
+   ],
+   "aws_s3_bucket.model_artifacts": [
+    "aws_sagemaker_model.xgboost_model"
+   ],
+   "aws_sagemaker_endpoint.xgboost_endpoint": [
+    "aws_iam_role_policy.lambda_sagemaker_policy",
+    "aws_lambda_function.predictor",
+    "aws_sagemaker_endpoint_configuration.xgboost_config"
+   ],
+   "aws_sagemaker_endpoint_configuration.xgboost_config": [
+    "aws_sagemaker_endpoint.xgboost_endpoint",
+    "aws_sagemaker_model.xgboost_model"
+   ],
+   "aws_sagemaker_model.xgboost_model": [
+    "aws_sagemaker_endpoint_configuration.xgboost_config",
+    "aws_s3_bucket.model_artifacts"
+   ]
+  }
+ }
+}

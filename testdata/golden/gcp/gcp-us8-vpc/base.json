@@ -1,0 +1,408 @@
+{
+ "graphdict": {
+  "google_compute_firewall.allow_app_to_db": [],
+  "google_compute_firewall.allow_http": [],
+  "google_compute_firewall.allow_internal": [],
+  "google_compute_firewall.allow_ssh": [],
+  "google_compute_instance.app": [],
+  "google_compute_instance.web": [],
+  "google_compute_network.main": [
+   "google_compute_firewall.allow_app_to_db",
+   "google_compute_firewall.allow_http",
+   "google_compute_firewall.allow_internal",
+   "google_compute_firewall.allow_ssh",
+   "google_compute_subnetwork.app",
+   "google_compute_subnetwork.db",
+   "google_compute_subnetwork.web"
+  ],
+  "google_compute_subnetwork.app": [
+   "google_compute_instance.app"
+  ],
+  "google_compute_subnetwork.db": [],
+  "google_compute_subnetwork.web": [
+   "google_compute_instance.web"
+  ]
+ },
+ "meta_data": {
+  "google_compute_firewall.allow_app_to_db": {
+   "allow": [
+    {
+     "ports": [
+      false,
+      false
+     ]
+    }
+   ],
+   "deny": [],
+   "description": null,
+   "disabled": null,
+   "log_config": [],
+   "name": "allow-app-to-db",
+   "network": "main-vpc",
+   "priority": 1000,
+   "project": "test-project",
+   "source_ranges": null,
+   "source_service_accounts": null,
+   "source_tags": [
+    false
+   ],
+   "target_service_accounts": null,
+   "target_tags": [
+    false
+   ],
+   "timeouts": null,
+   "creation_timestamp": true,
+   "destination_ranges": [],
+   "direction": true,
+   "enable_logging": true,
+   "id": true,
+   "self_link": true,
+   "module": "main"
+  },
+  "google_compute_firewall.allow_http": {
+   "allow": [
+    {
+     "ports": [
+      false,
+      false
+     ]
+    }
+   ],
+   "deny": [],
+   "description": null,
+   "disabled": null,
+   "log_config": [],
+   "name": "allow-http",
+   "network": "main-vpc",
+   "priority": 1000,
+   "project": "test-project",
+   "source_ranges": [
+    false
+   ],
+   "source_service_accounts": null,
+   "source_tags": null,
+   "target_service_accounts": null,
+   "target_tags": [
+    false
+   ],
+   "timeouts": null,
+   "creation_timestamp": true,
+   "destination_ranges": [],
+   "direction": true,
+   "enable_logging": true,
+   "id": true,
+   "self_link": true,
+   "module": "main"
+  },
+  "google_compute_firewall.allow_internal": {
+   "allow": [
+    {
+     "ports": [
+      false
+     ]
+    },
+    {
+     "ports": [
+      false
+     ]
+    },
+    {
+     "ports": []
+    }
+   ],
+   "deny": [],
+   "description": null,
+   "disabled": null,
+   "log_config": [],
+   "name": "allow-internal",
+   "network": "main-vpc",
+   "priority": 1000,
+   "project": "test-project",
+   "source_ranges": [
+    false
+   ],
+   "source_service_accounts": null,
+   "source_tags": null,
+   "target_service_accounts": null,
+   "target_tags": null,
+   "timeouts": null,
+   "creation_timestamp": true,
+   "destination_ranges": [],
+   "direction": true,
+   "enable_logging": true,
+   "id": true,
+   "self_link": true,
+   "module": "main"
+  },
+  "google_compute_firewall.allow_ssh": {
+   "allow": [
+    {
+     "ports": [
+      false
+     ]
+    }
+   ],
+   "deny": [],
+   "description": null,
+   "disabled": null,
+   "log_config": [],
+   "name": "allow-ssh",
+   "network": "main-vpc",
+   "priority": 1000,
+   "project": "test-project",
+   "source_ranges": [
+    false
+   ],
+   "source_service_accounts": null,
+   "source_tags": null,
+   "target_service_accounts": null,
+   "target_tags": [
+    false
+   ],
+   "timeouts": null,
+   "creation_timestamp": true,
+   "destination_ranges": [],
+   "direction": true,
+   "enable_logging": true,
+   "id": true,
+   "self_link": true,
+   "module": "main"
+  },
+  "google_compute_instance.app": {
+   "advanced_machine_features": [],
+   "allow_stopping_for_update": null,
+   "attached_disk": [],
+   "boot_disk": [
+    {
+     "disk_encryption_key_raw": true,
+     "initialize_params": [
+      {
+       "labels": {}
+      }
+     ]
+    }
+   ],
+   "can_ip_forward": false,
+   "deletion_protection": false,
+   "description": null,
+   "desired_status": null,
+   "enable_display": null,
+   "hostname": null,
+   "labels": null,
+   "machine_type": "e2-medium",
+   "metadata": null,
+   "metadata_startup_script": null,
+   "name": "app-server",
+   "network_interface": [
+    {
+     "access_config": [],
+     "alias_ip_range": [],
+     "ipv6_access_config": []
+    }
+   ],
+   "network_performance_config": [],
+   "params": [],
+   "project": "test-project",
+   "resource_policies": null,
+   "scratch_disk": [],
+   "service_account": [],
+   "shielded_instance_config": [],
+   "tags": [
+    false
+   ],
+   "timeouts": null,
+   "zone": "us-central1-a",
+   "confidential_instance_config": [],
+   "cpu_platform": true,
+   "current_status": true,
+   "effective_labels": {},
+   "guest_accelerator": [],
+   "id": true,
+   "instance_id": true,
+   "label_fingerprint": true,
+   "metadata_fingerprint": true,
+   "min_cpu_platform": true,
+   "reservation_affinity": [],
+   "scheduling": [],
+   "self_link": true,
+   "tags_fingerprint": true,
+   "terraform_labels": {},
+   "module": "main"
+  },
+  "google_compute_instance.web": {
+   "advanced_machine_features": [],
+   "allow_stopping_for_update": null,
+   "attached_disk": [],
+   "boot_disk": [
+    {
+     "disk_encryption_key_raw": true,
+     "initialize_params": [
+      {
+       "labels": {}
+      }
+     ]
+    }
+   ],
+   "can_ip_forward": false,
+   "deletion_protection": false,
+   "description": null,
+   "desired_status": null,
+   "enable_display": null,
+   "hostname": null,
+   "labels": null,
+   "machine_type": "e2-medium",
+   "metadata": null,
+   "metadata_startup_script": null,
+   "name": "web-server",
+   "network_interface": [
+    {
+     "access_config": [
+      {}
+     ],
+     "alias_ip_range": [],
+     "ipv6_access_config": []
+    }
+   ],
+   "network_performance_config": [],
+   "params": [],
+   "project": "test-project",
+   "resource_policies": null,
+   "scratch_disk": [],
+   "service_account": [],
+   "shielded_instance_config": [],
+   "tags": [
+    false
+   ],
+   "timeouts": null,
+   "zone": "us-central1-a",
+   "confidential_instance_config": [],
+   "cpu_platform": true,
+   "current_status": true,
+   "effective_labels": {},
+   "guest_accelerator": [],
+   "id": true,
+   "instance_id": true,
+   "label_fingerprint": true,
+   "metadata_fingerprint": true,
+   "min_cpu_platform": true,
+   "reservation_affinity": [],
+   "scheduling": [],
+   "self_link": true,
+   "tags_fingerprint": true,
+   "terraform_labels": {},
+   "module": "main"
+  },
+  "google_compute_network.main": {
+   "auto_create_subnetworks": false,
+   "delete_default_routes_on_create": false,
+   "description": null,
+   "enable_ula_internal_ipv6": null,
+   "name": "main-vpc",
+   "network_firewall_policy_enforcement_order": "AFTER_CLASSIC_FIREWALL",
+   "project": "test-project",
+   "timeouts": null,
+   "gateway_ipv4": true,
+   "id": true,
+   "internal_ipv6_range": true,
+   "mtu": true,
+   "numeric_id": true,
+   "routing_mode": true,
+   "self_link": true,
+   "module": "main"
+  },
+  "google_compute_subnetwork.app": {
+   "description": null,
+   "ip_cidr_range": "10.2.0.0/24",
+   "ipv6_access_type": null,
+   "log_config": [],
+   "name": "app-subnet",
+   "project": "test-project",
+   "region": "us-central1",
+   "role": null,
+   "send_secondary_ip_range_if_empty": null,
+   "timeouts": null,
+   "creation_timestamp": true,
+   "external_ipv6_prefix": true,
+   "fingerprint": true,
+   "gateway_address": true,
+   "id": true,
+   "internal_ipv6_prefix": true,
+   "ipv6_cidr_range": true,
+   "network": true,
+   "private_ip_google_access": true,
+   "private_ipv6_google_access": true,
+   "purpose": true,
+   "secondary_ip_range": [],
+   "self_link": true,
+   "stack_type": true,
+   "module": "main"
+  },
+  "google_compute_subnetwork.db": {
+   "description": null,
+   "ip_cidr_range": "10.3.0.0/24",
+   "ipv6_access_type": null,
+   "log_config": [],
+   "name": "db-subnet",
+   "project": "test-project",
+   "region": "us-central1",
+   "role": null,
+   "send_secondary_ip_range_if_empty": null,
+   "timeouts": null,
+   "creation_timestamp": true,
+   "external_ipv6_prefix": true,
+   "fingerprint": true,
+   "gateway_address": true,
+   "id": true,
+   "internal_ipv6_prefix": true,
+   "ipv6_cidr_range": true,
+   "network": true,
+   "private_ip_google_access": true,
+   "private_ipv6_google_access": true,
+   "purpose": true,
+   "secondary_ip_range": [],
+   "self_link": true,
+   "stack_type": true,
+   "module": "main"
+  },
+  "google_compute_subnetwork.web": {
+   "description": null,
+   "ip_cidr_range": "10.1.0.0/24",
+   "ipv6_access_type": null,
+   "log_config": [],
+   "name": "web-subnet",
+   "project": "test-project",
+   "region": "us-central1",
+   "role": null,
+   "send_secondary_ip_range_if_empty": null,
+   "timeouts": null,
+   "creation_timestamp": true,
+   "external_ipv6_prefix": true,
+   "fingerprint": true,
+   "gateway_address": true,
+   "id": true,
+   "internal_ipv6_prefix": true,
+   "ipv6_cidr_range": true,
+   "network": true,
+   "private_ip_google_access": true,
+   "private_ipv6_google_access": true,
+   "purpose": true,
+   "secondary_ip_range": [],
+   "self_link": true,
+   "stack_type": true,
+   "module": "main"
+  }
+ },
+ "node_list": [
+  "google_compute_firewall.allow_app_to_db",
+  "google_compute_firewall.allow_http",
+  "google_compute_firewall.allow_internal",
+  "google_compute_firewall.allow_ssh",
+  "google_compute_instance.app",
+  "google_compute_instance.web",
+  "google_compute_network.main",
+  "google_compute_subnetwork.app",
+  "google_compute_subnetwork.db",
+  "google_compute_subnetwork.web"
+ ],
+ "hidden": []
+}

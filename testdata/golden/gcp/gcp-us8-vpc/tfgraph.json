@@ -1,0 +1,126 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "google_compute_firewall.allow_app_to_db",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.allow_app_to_db",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "google_compute_firewall.allow_http",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.allow_http",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "google_compute_firewall.allow_internal",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.allow_internal",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "google_compute_firewall.allow_ssh",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.allow_ssh",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "google_compute_instance.app",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance.app",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "google_compute_instance.web",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance.web",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "google_compute_network.main",
+   "fontname": "sans-serif",
+   "label": "google_compute_network.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "google_compute_subnetwork.app",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.app",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "google_compute_subnetwork.db",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.db",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "google_compute_subnetwork.web",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.web",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 0,
+   "head": 6
+  },
+  {
+   "_gvid": 1,
+   "tail": 1,
+   "head": 6
+  },
+  {
+   "_gvid": 2,
+   "tail": 2,
+   "head": 6
+  },
+  {
+   "_gvid": 3,
+   "tail": 3,
+   "head": 6
+  },
+  {
+   "_gvid": 4,
+   "tail": 4,
+   "head": 7
+  },
+  {
+   "_gvid": 5,
+   "tail": 5,
+   "head": 9
+  },
+  {
+   "_gvid": 6,
+   "tail": 7,
+   "head": 6
+  },
+  {
+   "_gvid": 7,
+   "tail": 8,
+   "head": 6
+  },
+  {
+   "_gvid": 8,
+   "tail": 9,
+   "head": 6
+  }
+ ]
+}

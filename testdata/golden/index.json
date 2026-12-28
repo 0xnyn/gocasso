@@ -1,0 +1,668 @@
+{
+ "reference": {
+  "version": "0.60.0",
+  "commit": "5294043ca489edf389c8f680ecc9d75632bf7396",
+  "dirty": false
+ },
+ "python": "3.14.6",
+ "python_hcl2": "8.2.0",
+ "cases": [
+  {
+   "path": "aws/agentcore",
+   "case": "agentcore",
+   "provider": "aws",
+   "terraform_version": "1.15.1",
+   "resources": 30,
+   "actions": {
+    "create": 30
+   },
+   "expected_nodes": 37,
+   "expected_edges": 61,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/api-gateway-rest-lambda",
+   "case": "api-gateway-rest-lambda",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 9,
+   "actions": {
+    "create": 9
+   },
+   "expected_nodes": 8,
+   "expected_edges": 14,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/bastion",
+   "case": "bastion",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 29,
+   "actions": {
+    "create": 29
+   },
+   "expected_nodes": 37,
+   "expected_edges": 64,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/cognito-api-gateway",
+   "case": "cognito-api-gateway",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 12,
+   "actions": {
+    "create": 12
+   },
+   "expected_nodes": 10,
+   "expected_edges": 18,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/dynamodb-streams-lambda",
+   "case": "dynamodb-streams-lambda",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 12,
+   "actions": {
+    "create": 12
+   },
+   "expected_nodes": 14,
+   "expected_edges": 24,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/eks-automode",
+   "case": "eks-automode",
+   "provider": "aws",
+   "terraform_version": "1.15.1",
+   "resources": 10,
+   "actions": {
+    "create": 10
+   },
+   "expected_nodes": 16,
+   "expected_edges": 19,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/eks-basic",
+   "case": "eks-basic",
+   "provider": "aws",
+   "terraform_version": "1.10.3",
+   "resources": 24,
+   "actions": {
+    "create": 24
+   },
+   "expected_nodes": 30,
+   "expected_edges": 52,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/eks-fargate",
+   "case": "eks-fargate",
+   "provider": "aws",
+   "terraform_version": "1.15.1",
+   "resources": 10,
+   "actions": {
+    "create": 10
+   },
+   "expected_nodes": 17,
+   "expected_edges": 28,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/eks-karpenter",
+   "case": "eks-karpenter",
+   "provider": "aws",
+   "terraform_version": "1.15.1",
+   "resources": 19,
+   "actions": {
+    "create": 19
+   },
+   "expected_nodes": 24,
+   "expected_edges": 31,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/eks-managed-nodes",
+   "case": "eks-managed-nodes",
+   "provider": "aws",
+   "terraform_version": "1.15.1",
+   "resources": 15,
+   "actions": {
+    "create": 15
+   },
+   "expected_nodes": 19,
+   "expected_edges": 27,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/eks-self-managed",
+   "case": "eks-self-managed",
+   "provider": "aws",
+   "terraform_version": "1.15.1",
+   "resources": 14,
+   "actions": {
+    "create": 14
+   },
+   "expected_nodes": 20,
+   "expected_edges": 32,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/elasticache-redis",
+   "case": "elasticache-redis",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 9,
+   "actions": {
+    "create": 9
+   },
+   "expected_nodes": 15,
+   "expected_edges": 20,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/elasticache-replication",
+   "case": "elasticache-replication",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 11,
+   "actions": {
+    "create": 11
+   },
+   "expected_nodes": 18,
+   "expected_edges": 22,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/eventbridge-lambda",
+   "case": "eventbridge-lambda",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 5,
+   "actions": {
+    "create": 5
+   },
+   "expected_nodes": 7,
+   "expected_edges": 10,
+   "oracle_equals_expected": true,
+   "base_stale": true,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/firehose-lambda",
+   "case": "firehose-lambda",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 12,
+   "actions": {
+    "create": 12
+   },
+   "expected_nodes": 12,
+   "expected_edges": 21,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/glue-s3",
+   "case": "glue-s3",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 11,
+   "actions": {
+    "create": 11
+   },
+   "expected_nodes": 13,
+   "expected_edges": 24,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/module-count-in-foreach",
+   "case": "module-count-in-foreach",
+   "provider": "aws",
+   "terraform_version": "1.15.1",
+   "resources": 30,
+   "actions": {
+    "create": 30
+   },
+   "expected_nodes": 32,
+   "expected_edges": 34,
+   "oracle_equals_expected": true,
+   "base_stale": true,
+   "recaptured_final_differs": true,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/module-sources",
+   "case": "module-sources",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 60,
+   "actions": {
+    "create": 60
+   },
+   "expected_nodes": 66,
+   "expected_edges": 57,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/multi-call-module",
+   "case": "multi-call-module",
+   "provider": "aws",
+   "terraform_version": "1.15.1",
+   "resources": 10,
+   "actions": {
+    "create": 10
+   },
+   "expected_nodes": 11,
+   "expected_edges": 8,
+   "oracle_equals_expected": true,
+   "base_stale": true,
+   "recaptured_final_differs": true,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/nested-modules",
+   "case": "nested-modules",
+   "provider": "aws",
+   "terraform_version": "1.14.8",
+   "resources": 123,
+   "actions": {
+    "no-op": 117,
+    "update": 6
+   },
+   "expected_nodes": 120,
+   "expected_edges": 161,
+   "oracle_equals_expected": true,
+   "base_stale": true,
+   "recaptured_final_differs": true,
+   "order_sensitivity": "final: keys 3/5, graph 3/5"
+  },
+  {
+   "path": "aws/s3-notification-lambda",
+   "case": "s3-notification-lambda",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 5,
+   "actions": {
+    "create": 5
+   },
+   "expected_nodes": 8,
+   "expected_edges": 13,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/s3-replication",
+   "case": "s3-replication",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 7,
+   "actions": {
+    "create": 7
+   },
+   "expected_nodes": 12,
+   "expected_edges": 24,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/sagemaker-endpoint",
+   "case": "sagemaker-endpoint",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 9,
+   "actions": {
+    "create": 9
+   },
+   "expected_nodes": 11,
+   "expected_edges": 17,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/sagemaker-notebook-vpc",
+   "case": "sagemaker-notebook-vpc",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 7,
+   "actions": {
+    "create": 7
+   },
+   "expected_nodes": 9,
+   "expected_edges": 7,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/secretsmanager-lambda",
+   "case": "secretsmanager-lambda",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 6,
+   "actions": {
+    "create": 6
+   },
+   "expected_nodes": 8,
+   "expected_edges": 13,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/secretsmanager-rds",
+   "case": "secretsmanager-rds",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 11,
+   "actions": {
+    "create": 11
+   },
+   "expected_nodes": 16,
+   "expected_edges": 20,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "final: keys 1/5, graph 1/5"
+  },
+  {
+   "path": "aws/sns-sqs-lambda",
+   "case": "sns-sqs-lambda",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 13,
+   "actions": {
+    "create": 13
+   },
+   "expected_nodes": 12,
+   "expected_edges": 21,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/static-website",
+   "case": "static-website",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 6,
+   "actions": {
+    "create": 6
+   },
+   "expected_nodes": 8,
+   "expected_edges": 7,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/stepfunctions-lambda",
+   "case": "stepfunctions-lambda",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 7,
+   "actions": {
+    "create": 7
+   },
+   "expected_nodes": 12,
+   "expected_edges": 19,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/stepfunctions-multi-service",
+   "case": "stepfunctions-multi-service",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 7,
+   "actions": {
+    "create": 7
+   },
+   "expected_nodes": 11,
+   "expected_edges": 12,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/waf-alb",
+   "case": "waf-alb",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 13,
+   "actions": {
+    "create": 13
+   },
+   "expected_nodes": 17,
+   "expected_edges": 25,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "aws/wordpress",
+   "case": "wordpress",
+   "provider": "aws",
+   "terraform_version": "1.13.3",
+   "resources": 74,
+   "actions": {
+    "create": 74
+   },
+   "expected_nodes": 76,
+   "expected_edges": 152,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "final: keys 5/5, graph 5/5"
+  },
+  {
+   "path": "azure/azure-aks",
+   "case": "azure-aks",
+   "provider": "azure",
+   "terraform_version": "1.13.3",
+   "resources": 9,
+   "actions": {
+    "create": 9
+   },
+   "expected_nodes": 14,
+   "expected_edges": 25,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "azure/azure-appgw-lb",
+   "case": "azure-appgw-lb",
+   "provider": "azure",
+   "terraform_version": "1.13.3",
+   "resources": 20,
+   "actions": {
+    "create": 20
+   },
+   "expected_nodes": 18,
+   "expected_edges": 28,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "azure/azure-vm-vmss",
+   "case": "azure-vm-vmss",
+   "provider": "azure",
+   "terraform_version": "1.13.3",
+   "resources": 11,
+   "actions": {
+    "create": 11
+   },
+   "expected_nodes": 17,
+   "expected_edges": 21,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "gcp/gcp-three-tier-webapp",
+   "case": "gcp-three-tier-webapp",
+   "provider": "gcp",
+   "terraform_version": "1.13.3",
+   "resources": 28,
+   "actions": {
+    "create": 28
+   },
+   "expected_nodes": 34,
+   "expected_edges": 52,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "final: keys 5/5, graph 5/5"
+  },
+  {
+   "path": "gcp/gcp-us1-compute",
+   "case": "gcp-us1-compute",
+   "provider": "gcp",
+   "terraform_version": "1.13.3",
+   "resources": 4,
+   "actions": {
+    "create": 4
+   },
+   "expected_nodes": 8,
+   "expected_edges": 8,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "gcp/gcp-us10-lb-http",
+   "case": "gcp-us10-lb-http",
+   "provider": "gcp",
+   "terraform_version": "1.13.3",
+   "resources": 11,
+   "actions": {
+    "create": 11
+   },
+   "expected_nodes": 18,
+   "expected_edges": 30,
+   "oracle_equals_expected": true,
+   "base_stale": true,
+   "recaptured_final_differs": true,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "gcp/gcp-us2-igm",
+   "case": "gcp-us2-igm",
+   "provider": "gcp",
+   "terraform_version": "1.13.3",
+   "resources": 4,
+   "actions": {
+    "create": 4
+   },
+   "expected_nodes": 10,
+   "expected_edges": 15,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "gcp/gcp-us4-gke",
+   "case": "gcp-us4-gke",
+   "provider": "gcp",
+   "terraform_version": "1.13.3",
+   "resources": 6,
+   "actions": {
+    "create": 6
+   },
+   "expected_nodes": 7,
+   "expected_edges": 9,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "-"
+  },
+  {
+   "path": "gcp/gcp-us8-vpc",
+   "case": "gcp-us8-vpc",
+   "provider": "gcp",
+   "terraform_version": "1.13.3",
+   "resources": 10,
+   "actions": {
+    "create": 10
+   },
+   "expected_nodes": 11,
+   "expected_edges": 11,
+   "oracle_equals_expected": true,
+   "base_stale": false,
+   "recaptured_final_differs": false,
+   "order_sensitivity": "final: keys 5/5, graph 5/5"
+  }
+ ]
+}

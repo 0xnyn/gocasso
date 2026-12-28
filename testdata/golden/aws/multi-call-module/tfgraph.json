@@ -1,0 +1,111 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "label": "",
+ "rankdir": "RL",
+ "_subgraph_cnt": 3,
+ "objects": [
+  {
+   "name": "cluster_module.other_call",
+   "fontname": "sans-serif",
+   "label": "module.other_call",
+   "rankdir": "RL",
+   "_gvid": 0,
+   "nodes": [
+    3,
+    4
+   ],
+   "edges": [
+    0
+   ]
+  },
+  {
+   "name": "cluster_module.per_team",
+   "fontname": "sans-serif",
+   "label": "module.per_team",
+   "rankdir": "RL",
+   "_gvid": 1,
+   "nodes": [
+    5,
+    6
+   ],
+   "edges": [
+    1
+   ]
+  },
+  {
+   "name": "cluster_module.shared",
+   "fontname": "sans-serif",
+   "label": "module.shared",
+   "rankdir": "RL",
+   "_gvid": 2,
+   "nodes": [
+    7,
+    8
+   ],
+   "edges": [
+    2
+   ]
+  },
+  {
+   "_gvid": 3,
+   "name": "module.other_call.aws_s3_bucket.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "module.other_call.aws_s3_bucket_versioning.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "module.per_team.aws_s3_bucket.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "module.per_team.aws_s3_bucket_versioning.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "module.shared.aws_s3_bucket.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "module.shared.aws_s3_bucket_versioning.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.this",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 4,
+   "head": 3
+  },
+  {
+   "_gvid": 1,
+   "tail": 6,
+   "head": 5
+  },
+  {
+   "_gvid": 2,
+   "tail": 8,
+   "head": 7
+  }
+ ]
+}

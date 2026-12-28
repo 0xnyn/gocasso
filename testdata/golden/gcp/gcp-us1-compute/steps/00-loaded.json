@@ -1,0 +1,31 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_instance.web_server_a": [],
+   "google_compute_instance.web_server_b": [],
+   "google_compute_network.main_vpc": [
+    "google_compute_subnetwork.main_subnet"
+   ],
+   "google_compute_subnetwork.main_subnet": [
+    "google_compute_instance.web_server_a",
+    "google_compute_instance.web_server_b"
+   ]
+  },
+  "provider_detection": {
+   "providers": [
+    "gcp"
+   ],
+   "primary_provider": "gcp",
+   "resource_counts": {
+    "gcp": 4
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

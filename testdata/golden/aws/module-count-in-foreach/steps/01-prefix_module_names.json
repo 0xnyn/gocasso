@@ -1,0 +1,310 @@
+{
+ "step": "prefix_module_names",
+ "changed": [
+  "all_resource"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "module.per_team[\"alpha\"].aws_dynamodb_table.terraform_state_lock": [],
+   "module.per_team[\"alpha\"].aws_s3_bucket.tfstate_bucket": [],
+   "module.per_team[\"alpha\"].aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle[0]~1": [],
+   "module.per_team[\"alpha\"].aws_s3_bucket_public_access_block.tfstate_bucket_public_access": [],
+   "module.per_team[\"alpha\"].aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption": [],
+   "module.per_team[\"alpha\"].aws_s3_bucket_versioning.tfstate_bucket_versioning": [],
+   "module.per_team[\"beta\"].aws_dynamodb_table.terraform_state_lock": [],
+   "module.per_team[\"beta\"].aws_s3_bucket.tfstate_bucket": [],
+   "module.per_team[\"beta\"].aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle[0]~1": [],
+   "module.per_team[\"beta\"].aws_s3_bucket_public_access_block.tfstate_bucket_public_access": [],
+   "module.per_team[\"beta\"].aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption": [],
+   "module.per_team[\"beta\"].aws_s3_bucket_versioning.tfstate_bucket_versioning": [],
+   "module.per_team[\"gamma\"].aws_dynamodb_table.terraform_state_lock": [],
+   "module.per_team[\"gamma\"].aws_s3_bucket.tfstate_bucket": [],
+   "module.per_team[\"gamma\"].aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle[0]~1": [],
+   "module.per_team[\"gamma\"].aws_s3_bucket_public_access_block.tfstate_bucket_public_access": [],
+   "module.per_team[\"gamma\"].aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption": [],
+   "module.per_team[\"gamma\"].aws_s3_bucket_versioning.tfstate_bucket_versioning": [],
+   "module.platform.aws_dynamodb_table.terraform_state_lock": [],
+   "module.platform.aws_s3_bucket.tfstate_bucket": [
+    "module.platform.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle[0]~1",
+    "module.platform.aws_s3_bucket_public_access_block.tfstate_bucket_public_access",
+    "module.platform.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption",
+    "module.platform.aws_s3_bucket_versioning.tfstate_bucket_versioning"
+   ],
+   "module.platform.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle[0]~1": [],
+   "module.platform.aws_s3_bucket_public_access_block.tfstate_bucket_public_access": [],
+   "module.platform.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption": [],
+   "module.platform.aws_s3_bucket_versioning.tfstate_bucket_versioning": [],
+   "module.shared.aws_dynamodb_table.terraform_state_lock": [],
+   "module.shared.aws_s3_bucket.tfstate_bucket": [
+    "module.shared.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle[0]~1",
+    "module.shared.aws_s3_bucket_public_access_block.tfstate_bucket_public_access",
+    "module.shared.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption",
+    "module.shared.aws_s3_bucket_versioning.tfstate_bucket_versioning"
+   ],
+   "module.shared.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle[0]~1": [],
+   "module.shared.aws_s3_bucket_public_access_block.tfstate_bucket_public_access": [],
+   "module.shared.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption": [],
+   "module.shared.aws_s3_bucket_versioning.tfstate_bucket_versioning": []
+  },
+  "all_resource": {
+   "/project/modules/state/main.tf": [
+    {
+     "aws_s3_bucket": {
+      "module.shared.aws_s3_bucket.tfstate_bucket": {
+       "bucket": "${var.name}-tfstate",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.platform.aws_s3_bucket.tfstate_bucket": {
+       "bucket": "${var.name}-tfstate",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.per_team.aws_s3_bucket.tfstate_bucket": {
+       "bucket": "${var.name}-tfstate",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.shared.aws_s3_bucket_versioning.tfstate_bucket_versioning": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "versioning_configuration": [
+        {
+         "status": "Enabled"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.platform.aws_s3_bucket_versioning.tfstate_bucket_versioning": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "versioning_configuration": [
+        {
+         "status": "Enabled"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.per_team.aws_s3_bucket_versioning.tfstate_bucket_versioning": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "versioning_configuration": [
+        {
+         "status": "Enabled"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_public_access_block": {
+      "module.shared.aws_s3_bucket_public_access_block.tfstate_bucket_public_access": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "block_public_acls": true,
+       "block_public_policy": true,
+       "ignore_public_acls": true,
+       "restrict_public_buckets": true
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_public_access_block": {
+      "module.platform.aws_s3_bucket_public_access_block.tfstate_bucket_public_access": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "block_public_acls": true,
+       "block_public_policy": true,
+       "ignore_public_acls": true,
+       "restrict_public_buckets": true
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_public_access_block": {
+      "module.per_team.aws_s3_bucket_public_access_block.tfstate_bucket_public_access": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "block_public_acls": true,
+       "block_public_policy": true,
+       "ignore_public_acls": true,
+       "restrict_public_buckets": true
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_server_side_encryption_configuration": {
+      "module.shared.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "rule": [
+        {
+         "apply_server_side_encryption_by_default": [
+          {
+           "sse_algorithm": "AES256"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_server_side_encryption_configuration": {
+      "module.platform.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "rule": [
+        {
+         "apply_server_side_encryption_by_default": [
+          {
+           "sse_algorithm": "AES256"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_server_side_encryption_configuration": {
+      "module.per_team.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption": {
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "rule": [
+        {
+         "apply_server_side_encryption_by_default": [
+          {
+           "sse_algorithm": "AES256"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_lifecycle_configuration": {
+      "module.shared.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle": {
+       "count": "${var.enable_lifecycle ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "rule": [
+        {
+         "id": "expire",
+         "status": "Enabled",
+         "filter": [
+          {}
+         ],
+         "noncurrent_version_expiration": [
+          {
+           "noncurrent_days": 90
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_lifecycle_configuration": {
+      "module.platform.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle": {
+       "count": "${var.enable_lifecycle ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "rule": [
+        {
+         "id": "expire",
+         "status": "Enabled",
+         "filter": [
+          {}
+         ],
+         "noncurrent_version_expiration": [
+          {
+           "noncurrent_days": 90
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_lifecycle_configuration": {
+      "module.per_team.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle": {
+       "count": "${var.enable_lifecycle ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.tfstate_bucket.id}",
+       "rule": [
+        {
+         "id": "expire",
+         "status": "Enabled",
+         "filter": [
+          {}
+         ],
+         "noncurrent_version_expiration": [
+          {
+           "noncurrent_days": 90
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_dynamodb_table": {
+      "module.shared.aws_dynamodb_table.terraform_state_lock": {
+       "name": "${var.name}-lock",
+       "billing_mode": "PAY_PER_REQUEST",
+       "hash_key": "LockID",
+       "attribute": [
+        {
+         "name": "LockID",
+         "type": "S"
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_dynamodb_table": {
+      "module.platform.aws_dynamodb_table.terraform_state_lock": {
+       "name": "${var.name}-lock",
+       "billing_mode": "PAY_PER_REQUEST",
+       "hash_key": "LockID",
+       "attribute": [
+        {
+         "name": "LockID",
+         "type": "S"
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_dynamodb_table": {
+      "module.per_team.aws_dynamodb_table.terraform_state_lock": {
+       "name": "${var.name}-lock",
+       "billing_mode": "PAY_PER_REQUEST",
+       "hash_key": "LockID",
+       "attribute": [
+        {
+         "name": "LockID",
+         "type": "S"
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

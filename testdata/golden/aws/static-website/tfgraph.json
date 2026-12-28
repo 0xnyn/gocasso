@@ -1,0 +1,647 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "label": "",
+ "rankdir": "RL",
+ "_subgraph_cnt": 2,
+ "objects": [
+  {
+   "name": "cluster_module.cloudfront",
+   "fontname": "sans-serif",
+   "label": "module.cloudfront",
+   "rankdir": "RL",
+   "_gvid": 0,
+   "nodes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "name": "cluster_module.s3_bucket",
+   "fontname": "sans-serif",
+   "label": "module.s3_bucket",
+   "rankdir": "RL",
+   "_gvid": 1,
+   "nodes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+   ],
+   "edges": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+   ]
+  },
+  {
+   "_gvid": 2,
+   "name": "module.cloudfront.data.aws_cloudfront_cache_policy.this",
+   "fontname": "sans-serif",
+   "label": "data.aws_cloudfront_cache_policy.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "module.cloudfront.data.aws_cloudfront_origin_request_policy.this",
+   "fontname": "sans-serif",
+   "label": "data.aws_cloudfront_origin_request_policy.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "module.cloudfront.data.aws_cloudfront_response_headers_policy.this",
+   "fontname": "sans-serif",
+   "label": "data.aws_cloudfront_response_headers_policy.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "module.cloudfront.aws_cloudfront_distribution.this",
+   "fontname": "sans-serif",
+   "label": "aws_cloudfront_distribution.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "module.cloudfront.aws_cloudfront_monitoring_subscription.this",
+   "fontname": "sans-serif",
+   "label": "aws_cloudfront_monitoring_subscription.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "module.cloudfront.aws_cloudfront_origin_access_control.this",
+   "fontname": "sans-serif",
+   "label": "aws_cloudfront_origin_access_control.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "module.cloudfront.aws_cloudfront_origin_access_identity.this",
+   "fontname": "sans-serif",
+   "label": "aws_cloudfront_origin_access_identity.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "module.s3_bucket.data.aws_caller_identity.current",
+   "fontname": "sans-serif",
+   "label": "data.aws_caller_identity.current",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "module.s3_bucket.data.aws_canonical_user_id.this",
+   "fontname": "sans-serif",
+   "label": "data.aws_canonical_user_id.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.access_log_delivery",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.access_log_delivery",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 12,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.combined",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.combined",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 13,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.deny_incorrect_encryption_headers",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.deny_incorrect_encryption_headers",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 14,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.deny_incorrect_kms_key_sse",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.deny_incorrect_kms_key_sse",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 15,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.deny_insecure_transport",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.deny_insecure_transport",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 16,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.deny_unencrypted_object_uploads",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.deny_unencrypted_object_uploads",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 17,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.elb_log_delivery",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.elb_log_delivery",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 18,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.inventory_and_analytics_destination_policy",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.inventory_and_analytics_destination_policy",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 19,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.lb_log_delivery",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.lb_log_delivery",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 20,
+   "name": "module.s3_bucket.data.aws_iam_policy_document.require_latest_tls",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.require_latest_tls",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 21,
+   "name": "module.s3_bucket.data.aws_partition.current",
+   "fontname": "sans-serif",
+   "label": "data.aws_partition.current",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 22,
+   "name": "module.s3_bucket.data.aws_region.current",
+   "fontname": "sans-serif",
+   "label": "data.aws_region.current",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 23,
+   "name": "module.s3_bucket.aws_s3_bucket.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 24,
+   "name": "module.s3_bucket.aws_s3_bucket_accelerate_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_accelerate_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 25,
+   "name": "module.s3_bucket.aws_s3_bucket_acl.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_acl.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 26,
+   "name": "module.s3_bucket.aws_s3_bucket_analytics_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_analytics_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 27,
+   "name": "module.s3_bucket.aws_s3_bucket_cors_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_cors_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 28,
+   "name": "module.s3_bucket.aws_s3_bucket_intelligent_tiering_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_intelligent_tiering_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 29,
+   "name": "module.s3_bucket.aws_s3_bucket_inventory.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_inventory.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 30,
+   "name": "module.s3_bucket.aws_s3_bucket_lifecycle_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_lifecycle_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 31,
+   "name": "module.s3_bucket.aws_s3_bucket_logging.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_logging.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 32,
+   "name": "module.s3_bucket.aws_s3_bucket_metric.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_metric.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 33,
+   "name": "module.s3_bucket.aws_s3_bucket_object_lock_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_object_lock_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 34,
+   "name": "module.s3_bucket.aws_s3_bucket_ownership_controls.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_ownership_controls.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 35,
+   "name": "module.s3_bucket.aws_s3_bucket_policy.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_policy.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 36,
+   "name": "module.s3_bucket.aws_s3_bucket_public_access_block.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_public_access_block.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 37,
+   "name": "module.s3_bucket.aws_s3_bucket_replication_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_replication_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 38,
+   "name": "module.s3_bucket.aws_s3_bucket_request_payment_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_request_payment_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 39,
+   "name": "module.s3_bucket.aws_s3_bucket_server_side_encryption_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_server_side_encryption_configuration.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 40,
+   "name": "module.s3_bucket.aws_s3_bucket_versioning.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 41,
+   "name": "module.s3_bucket.aws_s3_bucket_website_configuration.this",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_website_configuration.this",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 5,
+   "head": 2
+  },
+  {
+   "_gvid": 1,
+   "tail": 5,
+   "head": 3
+  },
+  {
+   "_gvid": 2,
+   "tail": 5,
+   "head": 4
+  },
+  {
+   "_gvid": 3,
+   "tail": 5,
+   "head": 7
+  },
+  {
+   "_gvid": 4,
+   "tail": 5,
+   "head": 8
+  },
+  {
+   "_gvid": 5,
+   "tail": 5,
+   "head": 23
+  },
+  {
+   "_gvid": 6,
+   "tail": 6,
+   "head": 5
+  },
+  {
+   "_gvid": 7,
+   "tail": 11,
+   "head": 23
+  },
+  {
+   "_gvid": 8,
+   "tail": 12,
+   "head": 11
+  },
+  {
+   "_gvid": 9,
+   "tail": 12,
+   "head": 13
+  },
+  {
+   "_gvid": 10,
+   "tail": 12,
+   "head": 14
+  },
+  {
+   "_gvid": 11,
+   "tail": 12,
+   "head": 15
+  },
+  {
+   "_gvid": 12,
+   "tail": 12,
+   "head": 16
+  },
+  {
+   "_gvid": 13,
+   "tail": 12,
+   "head": 17
+  },
+  {
+   "_gvid": 14,
+   "tail": 12,
+   "head": 18
+  },
+  {
+   "_gvid": 15,
+   "tail": 12,
+   "head": 19
+  },
+  {
+   "_gvid": 16,
+   "tail": 12,
+   "head": 20
+  },
+  {
+   "_gvid": 17,
+   "tail": 13,
+   "head": 23
+  },
+  {
+   "_gvid": 18,
+   "tail": 14,
+   "head": 23
+  },
+  {
+   "_gvid": 19,
+   "tail": 15,
+   "head": 23
+  },
+  {
+   "_gvid": 20,
+   "tail": 16,
+   "head": 23
+  },
+  {
+   "_gvid": 21,
+   "tail": 17,
+   "head": 21
+  },
+  {
+   "_gvid": 22,
+   "tail": 17,
+   "head": 22
+  },
+  {
+   "_gvid": 23,
+   "tail": 17,
+   "head": 23
+  },
+  {
+   "_gvid": 24,
+   "tail": 18,
+   "head": 9
+  },
+  {
+   "_gvid": 25,
+   "tail": 18,
+   "head": 23
+  },
+  {
+   "_gvid": 26,
+   "tail": 19,
+   "head": 23
+  },
+  {
+   "_gvid": 27,
+   "tail": 20,
+   "head": 23
+  },
+  {
+   "_gvid": 28,
+   "tail": 24,
+   "head": 23
+  },
+  {
+   "_gvid": 29,
+   "tail": 25,
+   "head": 10
+  },
+  {
+   "_gvid": 30,
+   "tail": 25,
+   "head": 34
+  },
+  {
+   "_gvid": 31,
+   "tail": 26,
+   "head": 9
+  },
+  {
+   "_gvid": 32,
+   "tail": 26,
+   "head": 23
+  },
+  {
+   "_gvid": 33,
+   "tail": 27,
+   "head": 23
+  },
+  {
+   "_gvid": 34,
+   "tail": 28,
+   "head": 23
+  },
+  {
+   "_gvid": 35,
+   "tail": 29,
+   "head": 23
+  },
+  {
+   "_gvid": 36,
+   "tail": 30,
+   "head": 40
+  },
+  {
+   "_gvid": 37,
+   "tail": 31,
+   "head": 23
+  },
+  {
+   "_gvid": 38,
+   "tail": 32,
+   "head": 23
+  },
+  {
+   "_gvid": 39,
+   "tail": 33,
+   "head": 23
+  },
+  {
+   "_gvid": 40,
+   "tail": 34,
+   "head": 35
+  },
+  {
+   "_gvid": 41,
+   "tail": 35,
+   "head": 12
+  },
+  {
+   "_gvid": 42,
+   "tail": 35,
+   "head": 36
+  },
+  {
+   "_gvid": 43,
+   "tail": 36,
+   "head": 23
+  },
+  {
+   "_gvid": 44,
+   "tail": 37,
+   "head": 40
+  },
+  {
+   "_gvid": 45,
+   "tail": 38,
+   "head": 23
+  },
+  {
+   "_gvid": 46,
+   "tail": 39,
+   "head": 23
+  },
+  {
+   "_gvid": 47,
+   "tail": 40,
+   "head": 23
+  },
+  {
+   "_gvid": 48,
+   "tail": 41,
+   "head": 23
+  }
+ ]
+}

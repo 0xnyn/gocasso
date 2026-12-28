@@ -1,0 +1,505 @@
+{
+ "graphdict": {
+  "aws_cloudwatch_log_group.eks": [],
+  "aws_eip.nat": [
+   "aws_nat_gateway.main"
+  ],
+  "aws_eks_cluster.main": [
+   "aws_eks_node_group.main"
+  ],
+  "aws_eks_node_group.main": [],
+  "aws_iam_role.eks_cluster": [
+   "aws_iam_role_policy_attachment.eks_cluster_policy"
+  ],
+  "aws_iam_role.eks_nodes": [
+   "aws_iam_role_policy_attachment.eks_cni_policy",
+   "aws_iam_role_policy_attachment.eks_container_registry_policy",
+   "aws_iam_role_policy_attachment.eks_worker_node_policy"
+  ],
+  "aws_iam_role_policy_attachment.eks_cluster_policy": [
+   "aws_eks_cluster.main"
+  ],
+  "aws_iam_role_policy_attachment.eks_cni_policy": [
+   "aws_eks_node_group.main"
+  ],
+  "aws_iam_role_policy_attachment.eks_container_registry_policy": [
+   "aws_eks_node_group.main"
+  ],
+  "aws_iam_role_policy_attachment.eks_worker_node_policy": [
+   "aws_eks_node_group.main"
+  ],
+  "aws_internet_gateway.main": [
+   "aws_route_table.public"
+  ],
+  "aws_nat_gateway.main": [
+   "aws_route_table.private"
+  ],
+  "aws_route_table.private": [
+   "aws_route_table_association.private"
+  ],
+  "aws_route_table.public": [
+   "aws_route_table_association.public"
+  ],
+  "aws_route_table_association.private[0]~1": [],
+  "aws_route_table_association.private[1]~2": [],
+  "aws_route_table_association.public[0]~1": [],
+  "aws_route_table_association.public[1]~2": [],
+  "aws_security_group.eks_cluster": [],
+  "aws_subnet.private[0]~1": [],
+  "aws_subnet.private[1]~2": [],
+  "aws_subnet.public[0]~1": [],
+  "aws_subnet.public[1]~2": [],
+  "aws_vpc.main": [
+   "aws_internet_gateway.main",
+   "aws_security_group.eks_cluster",
+   "aws_subnet.private",
+   "aws_subnet.public",
+   "aws_subnet.private[0]~1",
+   "aws_subnet.private[1]~2",
+   "aws_subnet.public[0]~1",
+   "aws_subnet.public[1]~2"
+  ]
+ },
+ "meta_data": {
+  "aws_cloudwatch_log_group.eks": {
+   "kms_key_id": null,
+   "name": "/aws/eks/my-eks-cluster/cluster",
+   "retention_in_days": 7,
+   "skip_destroy": false,
+   "tags": null,
+   "arn": true,
+   "id": true,
+   "log_group_class": true,
+   "name_prefix": true,
+   "tags_all": {},
+   "module": "main"
+  },
+  "aws_eip.nat": {
+   "address": null,
+   "associate_with_private_ip": null,
+   "customer_owned_ipv4_pool": null,
+   "domain": "vpc",
+   "tags": null,
+   "timeouts": null,
+   "allocation_id": true,
+   "arn": true,
+   "association_id": true,
+   "carrier_ip": true,
+   "customer_owned_ip": true,
+   "id": true,
+   "instance": true,
+   "ipam_pool_id": true,
+   "network_border_group": true,
+   "network_interface": true,
+   "private_dns": true,
+   "private_ip": true,
+   "ptr_record": true,
+   "public_dns": true,
+   "public_ip": true,
+   "public_ipv4_pool": true,
+   "tags_all": {},
+   "vpc": true,
+   "module": "main"
+  },
+  "aws_eks_cluster.main": {
+   "bootstrap_self_managed_addons": true,
+   "compute_config": [],
+   "enabled_cluster_log_types": null,
+   "encryption_config": [],
+   "force_update_version": null,
+   "name": "my-eks-cluster",
+   "outpost_config": [],
+   "remote_network_config": [],
+   "storage_config": [],
+   "tags": null,
+   "timeouts": null,
+   "version": "1.28",
+   "vpc_config": [
+    {
+     "public_access_cidrs": [],
+     "subnet_ids": []
+    }
+   ],
+   "zonal_shift_config": [],
+   "access_config": [],
+   "arn": true,
+   "certificate_authority": [],
+   "cluster_id": true,
+   "created_at": true,
+   "endpoint": true,
+   "id": true,
+   "identity": [],
+   "kubernetes_network_config": [],
+   "platform_version": true,
+   "role_arn": true,
+   "status": true,
+   "tags_all": {},
+   "upgrade_policy": [],
+   "module": "main"
+  },
+  "aws_eks_node_group.main": {
+   "cluster_name": "my-eks-cluster",
+   "force_update_version": null,
+   "instance_types": [
+    false
+   ],
+   "labels": null,
+   "launch_template": [],
+   "node_group_name": "main-node-group",
+   "remote_access": [],
+   "scaling_config": [
+    {}
+   ],
+   "tags": null,
+   "taint": [],
+   "timeouts": null,
+   "ami_type": true,
+   "arn": true,
+   "capacity_type": true,
+   "disk_size": true,
+   "id": true,
+   "node_group_name_prefix": true,
+   "node_repair_config": [],
+   "node_role_arn": true,
+   "release_version": true,
+   "resources": [],
+   "status": true,
+   "subnet_ids": [],
+   "tags_all": {},
+   "update_config": [],
+   "version": true,
+   "module": "main"
+  },
+  "aws_iam_role.eks_cluster": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"eks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "eks-cluster-role",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": [],
+   "managed_policy_arns": [],
+   "name_prefix": true,
+   "tags_all": {},
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role.eks_nodes": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "eks-node-group-role",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": [],
+   "managed_policy_arns": [],
+   "name_prefix": true,
+   "tags_all": {},
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role_policy_attachment.eks_cluster_policy": {
+   "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+   "role": "eks-cluster-role",
+   "id": true,
+   "module": "main"
+  },
+  "aws_iam_role_policy_attachment.eks_cni_policy": {
+   "policy_arn": "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+   "role": "eks-node-group-role",
+   "id": true,
+   "module": "main"
+  },
+  "aws_iam_role_policy_attachment.eks_container_registry_policy": {
+   "policy_arn": "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+   "role": "eks-node-group-role",
+   "id": true,
+   "module": "main"
+  },
+  "aws_iam_role_policy_attachment.eks_worker_node_policy": {
+   "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+   "role": "eks-node-group-role",
+   "id": true,
+   "module": "main"
+  },
+  "aws_internet_gateway.main": {
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "id": true,
+   "owner_id": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_nat_gateway.main": {
+   "connectivity_type": "public",
+   "secondary_allocation_ids": null,
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "allocation_id": true,
+   "association_id": true,
+   "id": true,
+   "network_interface_id": true,
+   "private_ip": true,
+   "public_ip": true,
+   "secondary_private_ip_address_count": true,
+   "secondary_private_ip_addresses": [],
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_route_table.private": {
+   "route": [
+    {}
+   ],
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "id": true,
+   "owner_id": true,
+   "propagating_vgws": [],
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_route_table.public": {
+   "route": [
+    {}
+   ],
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "id": true,
+   "owner_id": true,
+   "propagating_vgws": [],
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.private[0]~1": {
+   "gateway_id": null,
+   "timeouts": null,
+   "id": true,
+   "route_table_id": true,
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.private[1]~2": {
+   "gateway_id": null,
+   "timeouts": null,
+   "id": true,
+   "route_table_id": true,
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.public[0]~1": {
+   "gateway_id": null,
+   "timeouts": null,
+   "id": true,
+   "route_table_id": true,
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.public[1]~2": {
+   "gateway_id": null,
+   "timeouts": null,
+   "id": true,
+   "route_table_id": true,
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_security_group.eks_cluster": {
+   "description": "Security group for EKS cluster",
+   "egress": [
+    {
+     "cidr_blocks": [
+      false
+     ],
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "security_groups": []
+    }
+   ],
+   "name": "eks-cluster-sg",
+   "revoke_rules_on_delete": false,
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "id": true,
+   "ingress": [],
+   "name_prefix": true,
+   "owner_id": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_subnet.private[0]~1": {
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "us-east-1a",
+   "cidr_block": "10.0.1.0/24",
+   "customer_owned_ipv4_pool": null,
+   "enable_dns64": false,
+   "enable_lni_at_device_index": null,
+   "enable_resource_name_dns_a_record_on_launch": false,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "ipv6_cidr_block": null,
+   "ipv6_native": false,
+   "map_customer_owned_ip_on_launch": null,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": null,
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "availability_zone_id": true,
+   "id": true,
+   "ipv6_cidr_block_association_id": true,
+   "owner_id": true,
+   "private_dns_hostname_type_on_launch": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_subnet.private[1]~2": {
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "us-east-1b",
+   "cidr_block": "10.0.2.0/24",
+   "customer_owned_ipv4_pool": null,
+   "enable_dns64": false,
+   "enable_lni_at_device_index": null,
+   "enable_resource_name_dns_a_record_on_launch": false,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "ipv6_cidr_block": null,
+   "ipv6_native": false,
+   "map_customer_owned_ip_on_launch": null,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": null,
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "availability_zone_id": true,
+   "id": true,
+   "ipv6_cidr_block_association_id": true,
+   "owner_id": true,
+   "private_dns_hostname_type_on_launch": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_subnet.public[0]~1": {
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "us-east-1a",
+   "cidr_block": "10.0.10.0/24",
+   "customer_owned_ipv4_pool": null,
+   "enable_dns64": false,
+   "enable_lni_at_device_index": null,
+   "enable_resource_name_dns_a_record_on_launch": false,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "ipv6_cidr_block": null,
+   "ipv6_native": false,
+   "map_customer_owned_ip_on_launch": null,
+   "map_public_ip_on_launch": true,
+   "outpost_arn": null,
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "availability_zone_id": true,
+   "id": true,
+   "ipv6_cidr_block_association_id": true,
+   "owner_id": true,
+   "private_dns_hostname_type_on_launch": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_subnet.public[1]~2": {
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "us-east-1b",
+   "cidr_block": "10.0.11.0/24",
+   "customer_owned_ipv4_pool": null,
+   "enable_dns64": false,
+   "enable_lni_at_device_index": null,
+   "enable_resource_name_dns_a_record_on_launch": false,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "ipv6_cidr_block": null,
+   "ipv6_native": false,
+   "map_customer_owned_ip_on_launch": null,
+   "map_public_ip_on_launch": true,
+   "outpost_arn": null,
+   "tags": {},
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "availability_zone_id": true,
+   "id": true,
+   "ipv6_cidr_block_association_id": true,
+   "owner_id": true,
+   "private_dns_hostname_type_on_launch": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_vpc.main": {
+   "assign_generated_ipv6_cidr_block": null,
+   "cidr_block": "10.0.0.0/16",
+   "enable_dns_hostnames": true,
+   "enable_dns_support": true,
+   "instance_tenancy": "default",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_ipam_pool_id": null,
+   "ipv6_netmask_length": null,
+   "tags": {},
+   "tags_all": {},
+   "arn": true,
+   "default_network_acl_id": true,
+   "default_route_table_id": true,
+   "default_security_group_id": true,
+   "dhcp_options_id": true,
+   "enable_network_address_usage_metrics": true,
+   "id": true,
+   "ipv6_association_id": true,
+   "ipv6_cidr_block": true,
+   "ipv6_cidr_block_network_border_group": true,
+   "main_route_table_id": true,
+   "owner_id": true,
+   "module": "main"
+  }
+ },
+ "node_list": [
+  "aws_cloudwatch_log_group.eks",
+  "aws_eip.nat",
+  "aws_eks_cluster.main",
+  "aws_eks_node_group.main",
+  "aws_iam_role.eks_cluster",
+  "aws_iam_role.eks_nodes",
+  "aws_iam_role_policy_attachment.eks_cluster_policy",
+  "aws_iam_role_policy_attachment.eks_cni_policy",
+  "aws_iam_role_policy_attachment.eks_container_registry_policy",
+  "aws_iam_role_policy_attachment.eks_worker_node_policy",
+  "aws_internet_gateway.main",
+  "aws_nat_gateway.main",
+  "aws_route_table.private",
+  "aws_route_table.public",
+  "aws_route_table_association.private[0]~1",
+  "aws_route_table_association.private[1]~2",
+  "aws_route_table_association.public[0]~1",
+  "aws_route_table_association.public[1]~2",
+  "aws_security_group.eks_cluster",
+  "aws_subnet.private[0]~1",
+  "aws_subnet.private[1]~2",
+  "aws_subnet.public[0]~1",
+  "aws_subnet.public[1]~2",
+  "aws_vpc.main"
+ ],
+ "hidden": {}
+}

@@ -1,0 +1,341 @@
+{
+ "graphdict": {
+  "aws_api_gateway_authorizer.cognito": [
+   "aws_api_gateway_method.get_users"
+  ],
+  "aws_api_gateway_deployment.main": [],
+  "aws_api_gateway_integration.lambda": [
+   "aws_api_gateway_deployment.main"
+  ],
+  "aws_api_gateway_method.get_users": [
+   "aws_api_gateway_integration.lambda"
+  ],
+  "aws_api_gateway_resource.users": [
+   "aws_api_gateway_method.get_users"
+  ],
+  "aws_api_gateway_rest_api.main": [
+   "aws_api_gateway_authorizer.cognito",
+   "aws_api_gateway_resource.users",
+   "aws_lambda_permission.api_gateway"
+  ],
+  "aws_cognito_user_pool.main": [
+   "aws_api_gateway_authorizer.cognito",
+   "aws_cognito_user_pool_client.api_client",
+   "aws_lambda_function.get_users"
+  ],
+  "aws_cognito_user_pool_client.api_client": [],
+  "aws_iam_role.lambda": [
+   "aws_iam_role_policy_attachment.lambda_basic",
+   "aws_lambda_function.get_users"
+  ],
+  "aws_iam_role_policy_attachment.lambda_basic": [],
+  "aws_lambda_function.get_users": [
+   "aws_api_gateway_integration.lambda",
+   "aws_lambda_permission.api_gateway"
+  ],
+  "aws_lambda_permission.api_gateway": []
+ },
+ "meta_data": {
+  "aws_api_gateway_authorizer.cognito": {
+   "authorizer_credentials": null,
+   "authorizer_result_ttl_in_seconds": 300,
+   "authorizer_uri": null,
+   "identity_source": "method.request.header.Authorization",
+   "identity_validation_expression": null,
+   "name": "cognito-authorizer",
+   "type": "COGNITO_USER_POOLS",
+   "arn": true,
+   "id": true,
+   "provider_arns": [],
+   "rest_api_id": true,
+   "module": "main"
+  },
+  "aws_api_gateway_deployment.main": {
+   "canary_settings": [],
+   "description": null,
+   "stage_description": null,
+   "stage_name": "prod",
+   "triggers": null,
+   "variables": null,
+   "created_date": true,
+   "execution_arn": true,
+   "id": true,
+   "invoke_url": true,
+   "rest_api_id": true,
+   "module": "main"
+  },
+  "aws_api_gateway_integration.lambda": {
+   "cache_key_parameters": null,
+   "connection_id": null,
+   "connection_type": "INTERNET",
+   "content_handling": null,
+   "credentials": null,
+   "http_method": "GET",
+   "integration_http_method": "POST",
+   "request_parameters": null,
+   "request_templates": null,
+   "timeout_milliseconds": 29000,
+   "tls_config": [],
+   "type": "AWS_PROXY",
+   "cache_namespace": true,
+   "id": true,
+   "passthrough_behavior": true,
+   "resource_id": true,
+   "rest_api_id": true,
+   "uri": true,
+   "module": "main"
+  },
+  "aws_api_gateway_method.get_users": {
+   "api_key_required": false,
+   "authorization": "COGNITO_USER_POOLS",
+   "authorization_scopes": null,
+   "http_method": "GET",
+   "operation_name": null,
+   "request_models": null,
+   "request_parameters": null,
+   "request_validator_id": null,
+   "authorizer_id": true,
+   "id": true,
+   "resource_id": true,
+   "rest_api_id": true,
+   "module": "main"
+  },
+  "aws_api_gateway_resource.users": {
+   "path_part": "users",
+   "id": true,
+   "parent_id": true,
+   "path": true,
+   "rest_api_id": true,
+   "module": "main"
+  },
+  "aws_api_gateway_rest_api.main": {
+   "body": null,
+   "description": "API Gateway with Cognito authorizer",
+   "endpoint_configuration": [
+    {
+     "types": [
+      false
+     ],
+     "vpc_endpoint_ids": []
+    }
+   ],
+   "fail_on_warnings": null,
+   "name": "cognito-protected-api",
+   "parameters": null,
+   "put_rest_api_mode": null,
+   "tags": {},
+   "tags_all": {},
+   "api_key_source": true,
+   "arn": true,
+   "binary_media_types": [],
+   "created_date": true,
+   "disable_execute_api_endpoint": true,
+   "execution_arn": true,
+   "id": true,
+   "minimum_compression_size": true,
+   "policy": true,
+   "root_resource_id": true,
+   "module": "main"
+  },
+  "aws_cognito_user_pool.main": {
+   "account_recovery_setting": [],
+   "alias_attributes": null,
+   "auto_verified_attributes": [
+    false
+   ],
+   "deletion_protection": "INACTIVE",
+   "device_configuration": [],
+   "email_configuration": [],
+   "email_mfa_configuration": [],
+   "lambda_config": [],
+   "mfa_configuration": "OFF",
+   "name": "api-user-pool",
+   "password_policy": [
+    {}
+   ],
+   "schema": [
+    {
+     "number_attribute_constraints": [],
+     "string_attribute_constraints": []
+    }
+   ],
+   "sms_authentication_message": null,
+   "software_token_mfa_configuration": [],
+   "tags": {},
+   "tags_all": {},
+   "user_attribute_update_settings": [],
+   "user_pool_add_ons": [],
+   "username_attributes": null,
+   "web_authn_configuration": [],
+   "admin_create_user_config": [],
+   "arn": true,
+   "creation_date": true,
+   "custom_domain": true,
+   "domain": true,
+   "email_verification_message": true,
+   "email_verification_subject": true,
+   "endpoint": true,
+   "estimated_number_of_users": true,
+   "id": true,
+   "last_modified_date": true,
+   "sign_in_policy": [],
+   "sms_configuration": [],
+   "sms_verification_message": true,
+   "user_pool_tier": true,
+   "username_configuration": [],
+   "verification_message_template": [],
+   "module": "main"
+  },
+  "aws_cognito_user_pool_client.api_client": {
+   "allowed_oauth_flows": [
+    false,
+    false
+   ],
+   "allowed_oauth_scopes": [
+    false,
+    false,
+    false
+   ],
+   "analytics_configuration": [],
+   "callback_urls": [
+    false
+   ],
+   "generate_secret": false,
+   "logout_urls": [
+    false
+   ],
+   "name": "api-client",
+   "refresh_token_rotation": [],
+   "supported_identity_providers": [
+    false
+   ],
+   "token_validity_units": [],
+   "access_token_validity": true,
+   "allowed_oauth_flows_user_pool_client": true,
+   "auth_session_validity": true,
+   "client_secret": true,
+   "default_redirect_uri": true,
+   "enable_propagate_additional_user_context_data": true,
+   "enable_token_revocation": true,
+   "explicit_auth_flows": [],
+   "id": true,
+   "id_token_validity": true,
+   "prevent_user_existence_errors": true,
+   "read_attributes": [],
+   "refresh_token_validity": true,
+   "user_pool_id": true,
+   "write_attributes": [],
+   "module": "main"
+  },
+  "aws_iam_role.lambda": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "api-lambda-role",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": [],
+   "managed_policy_arns": [],
+   "name_prefix": true,
+   "tags_all": {},
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role_policy_attachment.lambda_basic": {
+   "policy_arn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+   "role": "api-lambda-role",
+   "id": true,
+   "module": "main"
+  },
+  "aws_lambda_function.get_users": {
+   "code_signing_config_arn": null,
+   "dead_letter_config": [],
+   "description": null,
+   "environment": [
+    {
+     "variables": {}
+    }
+   ],
+   "file_system_config": [],
+   "filename": "lambda.zip",
+   "function_name": "get-users-handler",
+   "handler": "index.handler",
+   "image_config": [],
+   "image_uri": null,
+   "kms_key_arn": null,
+   "layers": null,
+   "memory_size": 128,
+   "package_type": "Zip",
+   "publish": false,
+   "replace_security_groups_on_destroy": null,
+   "replacement_security_group_ids": null,
+   "reserved_concurrent_executions": -1,
+   "runtime": "python3.11",
+   "s3_bucket": null,
+   "s3_key": null,
+   "s3_object_version": null,
+   "skip_destroy": false,
+   "snap_start": [],
+   "tags": {},
+   "tags_all": {},
+   "timeout": 3,
+   "timeouts": null,
+   "vpc_config": [],
+   "architectures": [],
+   "arn": true,
+   "code_sha256": true,
+   "ephemeral_storage": [],
+   "id": true,
+   "invoke_arn": true,
+   "last_modified": true,
+   "logging_config": [],
+   "qualified_arn": true,
+   "qualified_invoke_arn": true,
+   "role": true,
+   "signing_job_arn": true,
+   "signing_profile_version_arn": true,
+   "source_code_hash": true,
+   "source_code_size": true,
+   "tracing_config": [],
+   "version": true,
+   "module": "main"
+  },
+  "aws_lambda_permission.api_gateway": {
+   "action": "lambda:InvokeFunction",
+   "event_source_token": null,
+   "function_name": "get-users-handler",
+   "function_url_auth_type": null,
+   "principal": "apigateway.amazonaws.com",
+   "principal_org_id": null,
+   "qualifier": null,
+   "source_account": null,
+   "statement_id": "AllowAPIGatewayInvoke",
+   "id": true,
+   "source_arn": true,
+   "statement_id_prefix": true,
+   "module": "main"
+  }
+ },
+ "node_list": [
+  "aws_api_gateway_authorizer.cognito",
+  "aws_api_gateway_deployment.main",
+  "aws_api_gateway_integration.lambda",
+  "aws_api_gateway_method.get_users",
+  "aws_api_gateway_resource.users",
+  "aws_api_gateway_rest_api.main",
+  "aws_cognito_user_pool.main",
+  "aws_cognito_user_pool_client.api_client",
+  "aws_iam_role.lambda",
+  "aws_iam_role_policy_attachment.lambda_basic",
+  "aws_lambda_function.get_users",
+  "aws_lambda_permission.api_gateway"
+ ],
+ "hidden": [
+  "aws_security_group_rule"
+ ]
+}

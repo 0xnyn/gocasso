@@ -1,0 +1,223 @@
+{
+ "format": 1,
+ "reference": {
+  "version": "0.60.0",
+  "commit": "5294043ca489edf389c8f680ecc9d75632bf7396",
+  "dirty": false
+ },
+ "python": "3.14.6",
+ "python_hcl2": "8.2.0",
+ "input": {
+  "name": "input.tfdata.json",
+  "sha256": "9c400179b5297adbb07e1c306932717aaeee1315894552326677b5c0b5137f56"
+ },
+ "base": "recorded",
+ "steps": [
+  {
+   "file": "steps/00-loaded.json",
+   "step": "loaded",
+   "changed": [
+    "provider_detection"
+   ],
+   "nodes": 60,
+   "edges": 14,
+   "sha256": "2e472cee5f2d780ae4526a75155e9932168041d186e639675b00713da60b1192"
+  },
+  {
+   "file": "steps/01-prefix_module_names.json",
+   "step": "prefix_module_names",
+   "changed": [
+    "all_resource"
+   ],
+   "nodes": 60,
+   "edges": 14,
+   "sha256": "32214c68c1fe0a8c0dfd3cfc4c2a7efcc7e7fd6e042ef808e737a42f57f2d1cd"
+  },
+  {
+   "file": "steps/02-resolve_all_variables.json",
+   "step": "resolve_all_variables",
+   "changed": [
+    "meta_data",
+    "all_locals",
+    "variable_list",
+    "variable_map"
+   ],
+   "nodes": 60,
+   "edges": 14,
+   "sha256": "764f7f9b61e875a85aa552c9b9d5fdc2426612c3e9582ed29c6147a51dd029c7"
+  },
+  {
+   "file": "steps/03-handle_special_cases.json",
+   "step": "handle_special_cases",
+   "changed": [],
+   "nodes": 60,
+   "edges": 14,
+   "sha256": "fd173793ce203929af6d3c0750b3bdb0b878b9d383019a9c177dfd5fac31c99e"
+  },
+  {
+   "file": "steps/04-inject_data_source_nodes.json",
+   "step": "inject_data_source_nodes",
+   "changed": [],
+   "nodes": 60,
+   "edges": 14,
+   "sha256": "1a5d66ca5e77052cd20103b3b6e08414488adf6bc4d08a8b639f913db4f1efec"
+  },
+  {
+   "file": "steps/05-add_relations.json",
+   "step": "add_relations",
+   "changed": [
+    "graphdict",
+    "original_graphdict_with_relations"
+   ],
+   "nodes": 60,
+   "edges": 46,
+   "sha256": "f29ef9ae0abfb5cbffc17d2594d85514a5ef3878ae73612bc0adbdc125252df1"
+  },
+  {
+   "file": "steps/06-inject_agentcore_project.json",
+   "step": "inject_agentcore_project",
+   "changed": [],
+   "nodes": 60,
+   "edges": 46,
+   "sha256": "f00e8fde51f688fc47d45c1a8b7c67db584a36807cea56c8fb4b3b536dcb513c"
+  },
+  {
+   "file": "steps/07-consolidate_nodes.json",
+   "step": "consolidate_nodes",
+   "changed": [
+    "graphdict",
+    "meta_data",
+    "resource_name_map",
+    "consolidated_into"
+   ],
+   "nodes": 59,
+   "edges": 44,
+   "sha256": "19fcd94204fe17c91e42d0a25971e4c909bcff9c37079cd1404e200c83a23695"
+  },
+  {
+   "file": "steps/08-add_annotations.json",
+   "step": "add_annotations",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 60,
+   "edges": 45,
+   "sha256": "fb160a14514ad09ba1492d19848b339d803747629f7ce9f9c45f068d337384fb"
+  },
+  {
+   "file": "steps/09-detect_and_set_counts.json",
+   "step": "detect_and_set_counts",
+   "changed": [],
+   "nodes": 60,
+   "edges": 45,
+   "sha256": "0d1f1698b9fa8cb9bd02a82d113ff56bf8518b002ca667e2b0e85e9553e6b693"
+  },
+  {
+   "file": "steps/10-handle_special_resources.json",
+   "step": "handle_special_resources",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 65,
+   "edges": 56,
+   "sha256": "21013c56d3e6f5c887ba4994c63b05efe1742af7048011c9c07c5e990eebe81c"
+  },
+  {
+   "file": "steps/11-handle_variants.json",
+   "step": "handle_variants",
+   "changed": [],
+   "nodes": 65,
+   "edges": 56,
+   "sha256": "75d52958eca8d62efaac106cfc2bfecb441685eb2ac31faeb2b3de4f4780ff9e"
+  },
+  {
+   "file": "steps/12-create_multiple_resources.json",
+   "step": "create_multiple_resources",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 65,
+   "edges": 56,
+   "sha256": "27a1b443a11cfe47d134672045aa1736f4a21c7e2faf305761e86cd99283f60c"
+  },
+  {
+   "file": "steps/13-cleanup_cross_subnet_connections.json",
+   "step": "cleanup_cross_subnet_connections",
+   "changed": [],
+   "nodes": 65,
+   "edges": 56,
+   "sha256": "8793e3f40af473fe3ec2374ac7661bdc72276148fec995eaf3ed95cf350d1990"
+  },
+  {
+   "file": "steps/14-reverse_relations.json",
+   "step": "reverse_relations",
+   "changed": [],
+   "nodes": 65,
+   "edges": 56,
+   "sha256": "03aecf4c372e4eef41d26809b35faefd6b4b01ea25a2528bb2bdc35953c980d7"
+  },
+  {
+   "file": "steps/15-find_bidirectional_links.json",
+   "step": "find_bidirectional_links",
+   "changed": [
+    "bidirectional_edges"
+   ],
+   "nodes": 65,
+   "edges": 56,
+   "sha256": "98664d3408a0992ca8acf18f07a8cde1205b935dfed56c4c8c3b34a1a9a8ec89"
+  },
+  {
+   "file": "steps/16-match_resources.json",
+   "step": "match_resources",
+   "changed": [
+    "graphdict"
+   ],
+   "nodes": 66,
+   "edges": 57,
+   "sha256": "33f21716ea3270ef3c976ff0f23ee90e4a75cfc27b29669113bb1c3347c61d85"
+  },
+  {
+   "file": "steps/17-group_repeated_types.json",
+   "step": "group_repeated_types",
+   "changed": [],
+   "nodes": 66,
+   "edges": 57,
+   "sha256": "c7b780327f7fe971b1080b3e2f277ceca12ed6f1f3a4c6ec5429ae1b4a3e20f0"
+  },
+  {
+   "file": "steps/18-place_annotation_groups.json",
+   "step": "place_annotation_groups",
+   "changed": [],
+   "nodes": 66,
+   "edges": 57,
+   "sha256": "e139738e59e19121bc900a9bcb5c81bcf00160c9bafc4a462917b84c5ac3547f"
+  },
+  {
+   "file": "steps/19-sort_graphdict.json",
+   "step": "sort_graphdict",
+   "changed": [
+    "graphdict"
+   ],
+   "nodes": 66,
+   "edges": 57,
+   "sha256": "ee2da8cf4e083c0bdd62141d933843e9265ad1e72fdb229760cee9f76f91f84a"
+  }
+ ],
+ "final": {
+  "file": "oracle-final.json",
+  "sha256": "06ff5272b6be0b3ed6ee605ca2b1f34652562e983c8928ab4bdaa75ee1a72bfa"
+ },
+ "error": null,
+ "warnings": [
+  "WARNING: Cannot fully resolve module.gitlab_vpc.aws_route.public_internet_gateway.count, unresolved references remain",
+  "WARNING: Cannot fully resolve module.gitlab_vpc.aws_route_table.private[0]~1.vpc_id, unresolved references remain",
+  "WARNING: Cannot fully resolve module.gitlab_vpc.aws_route_table.public.vpc_id, unresolved references remain",
+  "WARNING: Cannot fully resolve module.gitlab_vpc.aws_route_table.public.count, unresolved references remain",
+  "WARNING: Cannot fully resolve module.gitlab_vpc.aws_subnet.private[0]~1.vpc_id, unresolved references remain",
+  "WARNING: Cannot fully resolve module.gitlab_vpc.aws_subnet.public[0]~1.vpc_id, unresolved references remain",
+  "WARNING: Cannot fully resolve module.tfc_test.aws_s3_bucket.this.count, unresolved references remain"
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "all_variable",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_eks_cluster.main": [
+    "aws_eks_node_group.main",
+    "aws_iam_openid_connect_provider.eks"
+   ],
+   "aws_eks_node_group.main": [],
+   "aws_iam_openid_connect_provider.eks": [
+    "aws_iam_role.cluster_autoscaler"
+   ],
+   "aws_iam_policy.cluster_autoscaler": [
+    "aws_iam_role_policy_attachment.cluster_autoscaler"
+   ],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.main",
+    "aws_iam_role_policy_attachment.cluster_policy"
+   ],
+   "aws_iam_role.cluster_autoscaler": [
+    "aws_iam_role_policy_attachment.cluster_autoscaler"
+   ],
+   "aws_iam_role.node": [
+    "aws_eks_node_group.main",
+    "aws_iam_role_policy_attachment.node_cni_policy",
+    "aws_iam_role_policy_attachment.node_policy",
+    "aws_iam_role_policy_attachment.node_registry_policy"
+   ],
+   "aws_iam_role_policy_attachment.cluster_autoscaler": [],
+   "aws_iam_role_policy_attachment.cluster_policy": [],
+   "aws_iam_role_policy_attachment.node_cni_policy": [],
+   "aws_iam_role_policy_attachment.node_policy": [],
+   "aws_iam_role_policy_attachment.node_registry_policy": [],
+   "aws_subnet.private_1": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_subnet.private_2": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_1",
+    "aws_subnet.private_2"
+   ]
+  },
+  "meta_data": {
+   "aws_eks_cluster.main": {
+    "name": "eks-managed-cluster",
+    "region": "us-east-1",
+    "version": "1.28",
+    "vpc_config": "[{'subnet_ids': ['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}'], 'endpoint_private_access': True, 'endpoint_public_access': True}]",
+    "role_arn": "${aws_iam_role.cluster.arn}",
+    "module": "main"
+   },
+   "aws_eks_node_group.main": {
+    "capacity_type": "ON_DEMAND",
+    "cluster_name": "${aws_eks_cluster.main.name}",
+    "instance_types": "['t3.medium']",
+    "node_group_name": "managed-node-group",
+    "region": "us-east-1",
+    "scaling_config": "[{'desired_size': 3, 'max_size': 5, 'min_size': 1}]",
+    "update_config": "[{'max_unavailable': 1}]",
+    "node_role_arn": "${aws_iam_role.node.arn}",
+    "subnet_ids": "['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}']",
+    "module": "main"
+   },
+   "aws_iam_openid_connect_provider.eks": {
+    "client_id_list": "['sts.amazonaws.com']",
+    "thumbprint_list": "['9e99a48a9960b14926bb7f3b02e22da2b0ab7280']",
+    "url": "${aws_eks_cluster.main.identity[0].oidc[0].issuer}",
+    "module": "main"
+   },
+   "aws_iam_policy.cluster_autoscaler": {
+    "name": "eks-cluster-autoscaler-policy",
+    "path": "/",
+    "policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Action': ['autoscaling:DescribeAutoScalingGroups', 'autoscaling:DescribeAutoScalingInstances', 'autoscaling:DescribeLaunchConfigurations', 'autoscaling:DescribeScalingActivities', 'autoscaling:DescribeTags', 'ec2:DescribeInstanceTypes', 'ec2:DescribeLaunchTemplateVersions'], 'Resource': '*'}, {'Effect': 'Allow', 'Action': ['autoscaling:SetDesiredCapacity', 'autoscaling:TerminateInstanceInAutoScalingGroup'], 'Resource': '*'}, {'Effect': 'Allow', 'Action': ['eks:DescribeNodegroup'], 'Resource': '*'}]})}",
+    "module": "main"
+   },
+   "aws_iam_role.cluster": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'eks.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-cluster-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role.cluster_autoscaler": {
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-cluster-role",
+    "path": "/",
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'eks.amazonaws.com'}}]})}",
+    "module": "main"
+   },
+   "aws_iam_role.node": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'ec2.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-node-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.cluster_autoscaler": {
+    "role": "${aws_iam_role.cluster_autoscaler.name}",
+    "policy_arn": "${aws_iam_policy.cluster_autoscaler.arn}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.cluster_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+    "role": "${aws_iam_role.cluster.name}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.node_cni_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+    "role": "${aws_iam_role.node.name}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.node_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+    "role": "${aws_iam_role.node.name}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.node_registry_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+    "role": "${aws_iam_role.node.name}",
+    "module": "main"
+   },
+   "aws_subnet.private_1": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_subnet.private_2": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_vpc.main": {
+    "cidr_block": "10.0.0.0/16",
+    "instance_tenancy": "default",
+    "region": "us-east-1",
+    "module": "main"
+   }
+  },
+  "all_variable": {},
+  "variable_list": {},
+  "variable_map": {},
+  "all_locals": {}
+ }
+}

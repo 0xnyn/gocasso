@@ -1,0 +1,88 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "all_variable",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_network.vpc": [
+    "google_compute_subnetwork.gke_subnet"
+   ],
+   "google_compute_subnetwork.gke_subnet": [
+    "google_container_cluster.primary"
+   ],
+   "google_container_cluster.primary": [
+    "google_container_node_pool.general",
+    "google_container_node_pool.highmem"
+   ],
+   "google_container_node_pool.general": [],
+   "google_container_node_pool.highmem": [],
+   "google_container_registry.gcr": []
+  },
+  "meta_data": {
+   "google_compute_network.vpc": {
+    "auto_create_subnetworks": "False",
+    "delete_default_routes_on_create": "False",
+    "name": "gke-vpc",
+    "network_firewall_policy_enforcement_order": "AFTER_CLASSIC_FIREWALL",
+    "project": "test-project",
+    "module": "main"
+   },
+   "google_compute_subnetwork.gke_subnet": {
+    "ip_cidr_range": "10.0.0.0/16",
+    "name": "gke-subnet",
+    "project": "test-project",
+    "region": "us-central1",
+    "secondary_ip_range": "[{'range_name': 'pods', 'ip_cidr_range': '10.1.0.0/16'}, {'range_name': 'services', 'ip_cidr_range': '10.2.0.0/16'}]",
+    "network": "${google_compute_network.vpc.id}",
+    "module": "main"
+   },
+   "google_container_cluster.primary": {
+    "enable_cilium_clusterwide_network_policy": "False",
+    "enable_kubernetes_alpha": "False",
+    "enable_l4_ilb_subsetting": "False",
+    "enable_legacy_abac": "False",
+    "enable_multi_networking": "False",
+    "initial_node_count": "1",
+    "ip_allocation_policy": "[{'cluster_secondary_range_name': 'pods', 'services_secondary_range_name': 'services'}]",
+    "location": "us-central1",
+    "name": "primary-cluster",
+    "network": "${google_compute_network.vpc.name}",
+    "subnetwork": "${google_compute_subnetwork.gke_subnet.name}",
+    "module": "main"
+   },
+   "google_container_node_pool.general": {
+    "cluster": "${google_container_cluster.primary.name}",
+    "location": "us-central1",
+    "name": "general-pool",
+    "node_config": "[{'machine_type': 'e2-medium', 'disk_size_gb': 100, 'oauth_scopes': ['https://www.googleapis.com/auth/cloud-platform'], 'labels': {'workload': 'general'}}]",
+    "node_count": "2",
+    "project": "test-project",
+    "module": "main"
+   },
+   "google_container_node_pool.highmem": {
+    "cluster": "${google_container_cluster.primary.name}",
+    "location": "us-central1",
+    "name": "highmem-pool",
+    "node_config": "[{'machine_type': 'n2-highmem-4', 'disk_size_gb': 200, 'oauth_scopes': ['https://www.googleapis.com/auth/cloud-platform'], 'labels': {'workload': 'highmem'}}]",
+    "node_count": "1",
+    "project": "test-project",
+    "module": "main"
+   },
+   "google_container_registry.gcr": {
+    "location": "US",
+    "project": "test-project",
+    "module": "main"
+   }
+  },
+  "all_variable": {},
+  "variable_list": {},
+  "variable_map": {},
+  "all_locals": {}
+ }
+}

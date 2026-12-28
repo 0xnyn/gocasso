@@ -1,0 +1,177 @@
+{
+ "graphdict": {
+  "module.cloudfront.aws_cloudfront_distribution.this[0]~1": [],
+  "module.s3_bucket.aws_s3_bucket.this[0]~1": [],
+  "module.s3_bucket.aws_s3_bucket_acl.this[0]~1": [],
+  "module.s3_bucket.aws_s3_bucket_public_access_block.this[0]~1": [],
+  "module.s3_bucket.aws_s3_bucket_versioning.this[0]~1": [],
+  "module.s3_bucket.aws_s3_bucket_website_configuration.this[0]~1": []
+ },
+ "meta_data": {
+  "module.cloudfront.aws_cloudfront_distribution.this[0]~1": {
+   "aliases": null,
+   "comment": "CloudFront distribution for my-react-static-website",
+   "custom_error_response": [],
+   "default_cache_behavior": [
+    {
+     "allowed_methods": [
+      false,
+      false
+     ],
+     "cached_methods": [
+      false,
+      false
+     ],
+     "forwarded_values": [
+      {
+       "cookies": [
+        {
+         "whitelisted_names": []
+        }
+       ],
+       "headers": [],
+       "query_string_cache_keys": []
+      }
+     ],
+     "function_association": [],
+     "grpc_config": [],
+     "lambda_function_association": [],
+     "trusted_key_groups": [],
+     "trusted_signers": []
+    }
+   ],
+   "default_root_object": "index.html",
+   "enabled": true,
+   "http_version": "http2",
+   "is_ipv6_enabled": true,
+   "logging_config": [],
+   "ordered_cache_behavior": [],
+   "origin": [
+    {
+     "custom_header": [],
+     "custom_origin_config": [],
+     "origin_shield": [],
+     "s3_origin_config": [],
+     "vpc_origin_config": []
+    }
+   ],
+   "origin_group": [],
+   "price_class": "PriceClass_100",
+   "restrictions": [
+    {
+     "geo_restriction": [
+      {
+       "locations": []
+      }
+     ]
+    }
+   ],
+   "retain_on_delete": false,
+   "staging": false,
+   "tags": null,
+   "viewer_certificate": [
+    {}
+   ],
+   "wait_for_deployment": true,
+   "web_acl_id": null,
+   "arn": true,
+   "caller_reference": true,
+   "continuous_deployment_policy_id": true,
+   "domain_name": true,
+   "etag": true,
+   "hosted_zone_id": true,
+   "id": true,
+   "in_progress_validation_batches": true,
+   "last_modified_time": true,
+   "status": true,
+   "tags_all": {},
+   "trusted_key_groups": [],
+   "trusted_signers": [],
+   "module": "cloudfront"
+  },
+  "module.s3_bucket.aws_s3_bucket.this[0]~1": {
+   "bucket": "my-react-static-website",
+   "force_destroy": false,
+   "object_lock_enabled": false,
+   "tags": null,
+   "timeouts": null,
+   "acceleration_status": true,
+   "acl": true,
+   "arn": true,
+   "bucket_domain_name": true,
+   "bucket_prefix": true,
+   "bucket_regional_domain_name": true,
+   "cors_rule": [],
+   "grant": [],
+   "hosted_zone_id": true,
+   "id": true,
+   "lifecycle_rule": [],
+   "logging": [],
+   "object_lock_configuration": [],
+   "policy": true,
+   "region": true,
+   "replication_configuration": [],
+   "request_payer": true,
+   "server_side_encryption_configuration": [],
+   "tags_all": {},
+   "versioning": [],
+   "website": [],
+   "website_domain": true,
+   "website_endpoint": true,
+   "module": "s3_bucket"
+  },
+  "module.s3_bucket.aws_s3_bucket_acl.this[0]~1": {
+   "acl": "private",
+   "expected_bucket_owner": null,
+   "access_control_policy": [],
+   "bucket": true,
+   "id": true,
+   "module": "s3_bucket"
+  },
+  "module.s3_bucket.aws_s3_bucket_public_access_block.this[0]~1": {
+   "block_public_acls": false,
+   "block_public_policy": false,
+   "ignore_public_acls": false,
+   "restrict_public_buckets": false,
+   "bucket": true,
+   "id": true,
+   "module": "s3_bucket"
+  },
+  "module.s3_bucket.aws_s3_bucket_versioning.this[0]~1": {
+   "expected_bucket_owner": null,
+   "mfa": null,
+   "versioning_configuration": [
+    {}
+   ],
+   "bucket": true,
+   "id": true,
+   "module": "s3_bucket"
+  },
+  "module.s3_bucket.aws_s3_bucket_website_configuration.this[0]~1": {
+   "error_document": [
+    {}
+   ],
+   "expected_bucket_owner": null,
+   "index_document": [
+    {}
+   ],
+   "redirect_all_requests_to": [],
+   "bucket": true,
+   "id": true,
+   "routing_rule": [],
+   "routing_rules": true,
+   "website_domain": true,
+   "website_endpoint": true,
+   "module": "s3_bucket"
+  }
+ },
+ "node_list": [
+  "module.cloudfront.aws_cloudfront_distribution.this[0]~1",
+  "module.s3_bucket.aws_s3_bucket.this[0]~1",
+  "module.s3_bucket.aws_s3_bucket_acl.this[0]~1",
+  "module.s3_bucket.aws_s3_bucket_public_access_block.this[0]~1",
+  "module.s3_bucket.aws_s3_bucket_versioning.this[0]~1",
+  "module.s3_bucket.aws_s3_bucket_website_configuration.this[0]~1"
+ ],
+ "hidden": {}
+}

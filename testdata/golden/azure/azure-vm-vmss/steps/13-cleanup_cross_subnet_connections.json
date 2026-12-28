@@ -1,0 +1,54 @@
+{
+ "step": "cleanup_cross_subnet_connections",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "azurerm_lb.main": [
+    "azurerm_linux_virtual_machine_scale_set.main~1",
+    "azurerm_linux_virtual_machine_scale_set.main~2",
+    "azurerm_linux_virtual_machine_scale_set.main~3"
+   ],
+   "azurerm_linux_virtual_machine.main": [
+    "azurerm_network_interface.vm"
+   ],
+   "azurerm_network_interface.vm": [
+    "azurerm_linux_virtual_machine.main"
+   ],
+   "azurerm_network_security_group.main": [],
+   "azurerm_resource_group.main": [
+    "azurerm_network_security_group.main",
+    "azurerm_public_ip.public_ip",
+    "azurerm_virtual_network.main",
+    "azurerm_lb.main",
+    "azurerm_linux_virtual_machine.main",
+    "azurerm_network_interface.vm",
+    "azurerm_linux_virtual_machine_scale_set.main~1",
+    "azurerm_linux_virtual_machine_scale_set.main~2",
+    "azurerm_linux_virtual_machine_scale_set.main~3"
+   ],
+   "azurerm_subnet.main": [
+    "azurerm_network_interface.vm",
+    "azurerm_network_security_group.main",
+    "azurerm_linux_virtual_machine_scale_set.main~1",
+    "azurerm_linux_virtual_machine_scale_set.main~2",
+    "azurerm_linux_virtual_machine_scale_set.main~3"
+   ],
+   "azurerm_virtual_network.main": [
+    "azurerm_subnet.main"
+   ],
+   "azurerm_subscription.current": [],
+   "azurerm_public_ip.public_ip": [
+    "azurerm_lb.main",
+    "tv_azurerm_internet.internet"
+   ],
+   "tv_azurerm_internet.internet": [],
+   "tv_azurerm_users.users": [
+    "azurerm_public_ip.public_ip"
+   ],
+   "azurerm_linux_virtual_machine_scale_set.main~1": [],
+   "azurerm_linux_virtual_machine_scale_set.main~2": [],
+   "azurerm_linux_virtual_machine_scale_set.main~3": []
+  }
+ }
+}

@@ -1,0 +1,2717 @@
+{
+ "step": "prefix_module_names",
+ "changed": [
+  "all_resource"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_cloudwatch_log_group.ecs_exec": [],
+   "aws_default_route_table.main": [],
+   "aws_iam_instance_profile.bastion": [],
+   "aws_iam_role.bastion": [
+    "aws_iam_instance_profile.bastion",
+    "aws_iam_role_policy_attachment.ssm_core"
+   ],
+   "aws_iam_role.ecs_task_role": [
+    "aws_iam_role_policy.ecs_task_role_policy"
+   ],
+   "aws_iam_role_policy.ecs_pgadmin_exec_secrets": [],
+   "aws_iam_role_policy.ecs_task_role_policy": [],
+   "aws_iam_role_policy_attachment.ssm_core": [],
+   "aws_internet_gateway.this": [
+    "aws_nat_gateway.this"
+   ],
+   "aws_nat_gateway.this": [],
+   "aws_secretsmanager_secret.pgadmin_task": [
+    "aws_secretsmanager_secret_version.pgadmin_task"
+   ],
+   "aws_secretsmanager_secret_version.pgadmin_task": [],
+   "aws_security_group_rule.alb_to_ecs": [],
+   "random_password.pgadmin_task": [
+    "aws_secretsmanager_secret_version.pgadmin_task"
+   ],
+   "module.aws_rds_data_sn_group.aws_db_subnet_group.data": [],
+   "module.az1_aws_route_table_association[\"data-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"data-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": [],
+   "module.az1_subnets[\"data-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"data-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pub-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pub-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pvt-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pvt-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"vpce-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"vpce-2\"].aws_subnet.this": [],
+   "module.az2_aws_route_table_association[\"data-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"data-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": [],
+   "module.az2_subnets[\"data-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"data-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pub-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pub-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pvt-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pvt-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"vpce-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"vpce-2\"].aws_subnet.this": [],
+   "module.pgadmin_alb_sg.aws_security_group.this": [
+    "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+    "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+   ],
+   "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [],
+   "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": [],
+   "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this": [],
+   "module.pgadmin_ecr_repository.aws_ecr_repository.this": [
+    "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb_listener.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener_rule.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb_listener_rule.this": [],
+   "module.pgadmin_ecs_alb.aws_lb_target_group.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener_rule.this"
+   ],
+   "module.pgadmin_ecs_cluster.aws_ecs_cluster.this": [],
+   "module.pgadmin_ecs_service.aws_ecs_service.this": [],
+   "module.pgadmin_ecs_sg.aws_security_group.this": [
+    "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]"
+   ],
+   "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [],
+   "module.pgadmin_ecs_task.aws_cloudwatch_log_group.ecs": [],
+   "module.pgadmin_ecs_task.aws_ecs_task_definition.this": [],
+   "module.rt_data.aws_route_table.this": [],
+   "module.rt_pub.aws_route_table.this": [],
+   "module.rt_pvt.aws_route_table.this": [],
+   "module.rt_vpce.aws_route_table.this": [],
+   "module.s3_vpce_gw.aws_vpc_endpoint.this": [],
+   "module.ssm_bastion_host.aws_instance.bastion": [],
+   "module.ssm_bastion_sg.aws_security_group.this": [
+    "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this"
+   ],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"1-0.0.0.0/0\"][1-0.0.0.0/0]": [],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"2-0.0.0.0/0\"][2-0.0.0.0/0]": [],
+   "module.gocasso-demo_aws_rds.aws_db_instance.this": [],
+   "module.gocasso-demo_aws_rds.aws_iam_role.rds_enhanced_monitoring": [
+    "module.gocasso-demo_aws_rds.aws_db_instance.this",
+    "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring"
+   ],
+   "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring": [],
+   "module.gocasso-demo_aws_rds.aws_security_group.this": [
+    "module.gocasso-demo_aws_rds.aws_db_instance.this",
+    "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all",
+    "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs"
+   ],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all": [],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"0\"][0]": [],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"1\"][1]": [],
+   "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this": [],
+   "module.gocasso-demo_ecr_repository.aws_ecr_repository.this": [
+    "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this"
+   ],
+   "module.gocasso-demo_private_route53.aws_route53_record.this[\"private:apse2-sandbox-rds-01:CNAME\"][private:apse2-sandbox-rds-01:CNAME]": [],
+   "module.gocasso-demo_private_route53.aws_route53_zone.private[0]~1": [],
+   "module.gocasso-demo_public_route53.aws_route53_record.this[\"public:pgadmin:A\"][public:pgadmin:A]": [],
+   "module.gocasso-demo_public_route53.aws_route53_zone.public[0]~1": [],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this": [],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1": [],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1": [],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this": [],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1": [],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1": [],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this": [],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1": [],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1": [],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this": [],
+   "module.gocasso-demo_s3_images.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1": [],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1": [],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this": [],
+   "module.gocasso-demo_vpc.aws_vpc.this": [],
+   "module.gocasso-demo_vpce_pl[\"ec2messages\"].aws_vpc_endpoint.this": [],
+   "module.gocasso-demo_vpce_pl[\"kms\"].aws_vpc_endpoint.this": [],
+   "module.gocasso-demo_vpce_pl[\"lambda\"].aws_vpc_endpoint.this": [],
+   "module.gocasso-demo_vpce_pl[\"secretsmanager\"].aws_vpc_endpoint.this": [],
+   "module.gocasso-demo_vpce_pl[\"ssm\"].aws_vpc_endpoint.this": [],
+   "module.gocasso-demo_vpce_pl[\"ssmmessages\"].aws_vpc_endpoint.this": [],
+   "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": [
+    "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+    "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+   ],
+   "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [],
+   "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": []
+  },
+  "all_resource": {
+   "/project/bastion.tf": [
+    {
+     "aws_iam_role": {
+      "bastion": {
+       "name": "${format(\"apse2-%s-%s-%s-role\", var.global_env, local.short[\"bastion\"], local.short[\"iam\"])}",
+       "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Principal': {'Service': 'ec2.amazonaws.com'}, 'Action': 'sts:AssumeRole'}]})}",
+       "tags": {
+        "Name": "${format(\"apse2-%s-%s-%s-role\", var.global_env, local.short[\"bastion\"], local.short[\"iam\"])}"
+       }
+      }
+     }
+    },
+    {
+     "aws_iam_role_policy_attachment": {
+      "ssm_core": {
+       "role": "${aws_iam_role.bastion.name}",
+       "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      }
+     }
+    },
+    {
+     "aws_iam_instance_profile": {
+      "bastion": {
+       "name": "${format(\"apse2-%s-%s-%s-profile\", var.global_env, local.short[\"bastion\"], local.short[\"iam\"])}",
+       "role": "${aws_iam_role.bastion.name}"
+      }
+     }
+    }
+   ],
+   "/project/ecs.tf": [
+    {
+     "random_password": {
+      "pgadmin_task": {
+       "length": 16,
+       "special": true
+      }
+     }
+    },
+    {
+     "aws_secretsmanager_secret": {
+      "pgadmin_task": {
+       "name": "pgadmin_task/${var.global_env}"
+      }
+     }
+    },
+    {
+     "aws_secretsmanager_secret_version": {
+      "pgadmin_task": {
+       "secret_id": "${aws_secretsmanager_secret.pgadmin_task.id}",
+       "secret_string": "***REDACTED***"
+      }
+     }
+    },
+    {
+     "aws_iam_role": {
+      "ecs_task_role": {
+       "name": "ecsTaskRole",
+       "assume_role_policy": "${data.aws_iam_policy_document.ecs_task_trust.json}"
+      }
+     }
+    },
+    {
+     "aws_iam_role_policy": {
+      "ecs_task_role_policy": {
+       "name": "ecsTaskRolePolicy",
+       "role": "${aws_iam_role.ecs_task_role.id}",
+       "policy": "${data.aws_iam_policy_document.ecs_task_role_policy.json}"
+      }
+     }
+    },
+    {
+     "aws_iam_role_policy": {
+      "ecs_pgadmin_exec_secrets": {
+       "name": "ecsPGAdminExecSecrets",
+       "role": "${data.aws_iam_role.ecs_pgadmin_task_execution_role.id}",
+       "policy": "${data.aws_iam_policy_document.ecs_exec_secrets.json}"
+      }
+     }
+    },
+    {
+     "aws_cloudwatch_log_group": {
+      "ecs_exec": {
+       "name": "/ecs/${var.global_env}/pgadmin/exec",
+       "retention_in_days": 30
+      }
+     }
+    },
+    {
+     "aws_security_group_rule": {
+      "alb_to_ecs": {
+       "type": "ingress",
+       "from_port": 80,
+       "to_port": 80,
+       "protocol": "tcp",
+       "security_group_id": "${module.pgadmin_ecs_sg.security_group_id}",
+       "source_security_group_id": "${module.pgadmin_alb_sg.security_group_id}",
+       "depends_on": [
+        "${module.pgadmin_ecs_sg}",
+        "${module.pgadmin_alb_sg}"
+       ]
+      }
+     }
+    }
+   ],
+   "/project/main.tf": [
+    {
+     "aws_internet_gateway": {
+      "this": {
+       "vpc_id": "${module.gocasso-demo_vpc.vpc_id}",
+       "tags": {
+        "Name": "${format(\"apse2-%s-%s-%s\", var.global_project, var.global_env, local.short[\"igw\"])}",
+        "Environment": "${var.global_env}",
+        "Project": "${var.global_project}"
+       }
+      }
+     }
+    },
+    {
+     "aws_nat_gateway": {
+      "this": {
+       "vpc_id": "${module.gocasso-demo_vpc.vpc_id}",
+       "availability_mode": "regional",
+       "connectivity_type": "public",
+       "tags": {
+        "Name": "${format(\"apse2-%s-%s-%s\", var.global_project, var.global_env, local.short[\"ngw\"])}",
+        "Environment": "${var.global_env}",
+        "Project": "${var.global_project}"
+       },
+       "depends_on": [
+        "${aws_internet_gateway.this}"
+       ]
+      }
+     }
+    },
+    {
+     "aws_default_route_table": {
+      "main": {
+       "default_route_table_id": "${module.gocasso-demo_vpc.default_route_table_id}",
+       "tags": {
+        "Name": "default-rt-do-not-use"
+       }
+      }
+     }
+    }
+   ],
+   "/project/modules/network/sg/main.tf": [
+    {
+     "aws_security_group": {
+      "module.ssm_bastion_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.pgadmin_ecs_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.pgadmin_alb_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_egress_rule": {
+      "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this": {
+       "for_each": "${{for r in local.egress_rules_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "cidr_ipv4": "${each.value.cidr_ipv4}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_egress_rule": {
+      "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this": {
+       "for_each": "${{for r in local.egress_rules_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "cidr_ipv4": "${each.value.cidr_ipv4}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_egress_rule": {
+      "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this": {
+       "for_each": "${{for r in local.egress_rules_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "cidr_ipv4": "${each.value.cidr_ipv4}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_egress_rule": {
+      "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this": {
+       "for_each": "${{for r in local.egress_rules_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "cidr_ipv4": "${each.value.cidr_ipv4}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.ssm_bastion_sg.aws_vpc_security_group_ingress_rule.cidr": {
+       "for_each": "${{for r in local.ingress_cidr_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "cidr_ipv4": "${each.value.cidr_ipv4}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.pgadmin_ecs_sg.aws_vpc_security_group_ingress_rule.cidr": {
+       "for_each": "${{for r in local.ingress_cidr_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "cidr_ipv4": "${each.value.cidr_ipv4}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr": {
+       "for_each": "${{for r in local.ingress_cidr_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "cidr_ipv4": "${each.value.cidr_ipv4}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr": {
+       "for_each": "${{for r in local.ingress_cidr_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "cidr_ipv4": "${each.value.cidr_ipv4}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.ssm_bastion_sg.aws_vpc_security_group_ingress_rule.sg": {
+       "for_each": "${{for r in local.ingress_sg_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "referenced_security_group_id": "${each.value.src_sg_id}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.pgadmin_ecs_sg.aws_vpc_security_group_ingress_rule.sg": {
+       "for_each": "${{for r in local.ingress_sg_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "referenced_security_group_id": "${each.value.src_sg_id}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.sg": {
+       "for_each": "${{for r in local.ingress_sg_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "referenced_security_group_id": "${each.value.src_sg_id}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.sg": {
+       "for_each": "${{for r in local.ingress_sg_flat : r.key => r}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "from_port": "${each.value.protocol == \"-1\" ? None : try(each.value.from_port, None)}",
+       "to_port": "${each.value.protocol == \"-1\" ? None : try(each.value.to_port, None)}",
+       "ip_protocol": "${each.value.protocol}",
+       "referenced_security_group_id": "${each.value.src_sg_id}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.ssm_bastion_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.pgadmin_ecs_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.pgadmin_alb_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.ssm_bastion_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.pgadmin_ecs_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.pgadmin_alb_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.ssm_bastion_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.pgadmin_ecs_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.pgadmin_alb_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "${var.sg_description}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    }
+   ],
+   "/project/modules/compute/bastion/main.tf": [
+    {
+     "aws_instance": {
+      "module.ssm_bastion_host.aws_instance.bastion": {
+       "ami": "${var.ami_id}",
+       "instance_type": "${var.instance_type}",
+       "subnet_id": "${var.subnet_id}",
+       "vpc_security_group_ids": "${var.security_group_ids}",
+       "iam_instance_profile": "${var.aws_iam_instance_profile_name}",
+       "associate_public_ip_address": "${var.associate_public_ip_address}",
+       "key_name": "${var.ssh_key_name}",
+       "user_data": "${var.user_data}",
+       "metadata_options": [
+        {
+         "http_endpoint": "enabled",
+         "http_tokens": "required"
+        }
+       ],
+       "tags": "${merge(var.tags, {'Name': '${var.name}', 'Role': 'bastion'})}"
+      }
+     }
+    }
+   ],
+   "/project/modules/compute/ecr/main.tf": [
+    {
+     "aws_ecr_repository": {
+      "module.gocasso-demo_ecr_repository.aws_ecr_repository.this": {
+       "name": "${var.ecr_repository_name}",
+       "image_tag_mutability": "${var.image_tag_mutability}",
+       "encryption_configuration": [
+        {
+         "encryption_type": "KMS"
+        }
+       ],
+       "image_scanning_configuration": [
+        {
+         "scan_on_push": true
+        }
+       ],
+       "tags": "${merge(var.tags, {'Name': '${var.ecr_repository_name}'})}"
+      }
+     }
+    },
+    {
+     "aws_ecr_repository": {
+      "module.pgadmin_ecr_repository.aws_ecr_repository.this": {
+       "name": "${var.ecr_repository_name}",
+       "image_tag_mutability": "${var.image_tag_mutability}",
+       "encryption_configuration": [
+        {
+         "encryption_type": "KMS"
+        }
+       ],
+       "image_scanning_configuration": [
+        {
+         "scan_on_push": true
+        }
+       ],
+       "tags": "${merge(var.tags, {'Name': '${var.ecr_repository_name}'})}"
+      }
+     }
+    },
+    {
+     "aws_ecr_lifecycle_policy": {
+      "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this": {
+       "repository": "${aws_ecr_repository.this.name}",
+       "policy": "${jsonencode({'rules': [{'rulePriority': 1, 'description': 'Keep last ${var.untagged_image_count} untagged images', 'selection': {'tagStatus': 'untagged', 'countType': 'imageCountMoreThan', 'countNumber': '${var.untagged_image_count}'}, 'action': {'type': 'expire'}}]})}"
+      }
+     }
+    },
+    {
+     "aws_ecr_lifecycle_policy": {
+      "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this": {
+       "repository": "${aws_ecr_repository.this.name}",
+       "policy": "${jsonencode({'rules': [{'rulePriority': 1, 'description': 'Keep last ${var.untagged_image_count} untagged images', 'selection': {'tagStatus': 'untagged', 'countType': 'imageCountMoreThan', 'countNumber': '${var.untagged_image_count}'}, 'action': {'type': 'expire'}}]})}"
+      }
+     }
+    },
+    {
+     "aws_ecr_repository": {
+      "module.gocasso-demo_ecr_repository.aws_ecr_repository.this": {
+       "name": "${var.ecr_repository_name}",
+       "image_tag_mutability": "${var.image_tag_mutability}",
+       "encryption_configuration": [
+        {
+         "encryption_type": "KMS"
+        }
+       ],
+       "image_scanning_configuration": [
+        {
+         "scan_on_push": true
+        }
+       ],
+       "tags": "${merge(var.tags, {'Name': '${var.ecr_repository_name}'})}"
+      }
+     }
+    },
+    {
+     "aws_ecr_repository": {
+      "module.pgadmin_ecr_repository.aws_ecr_repository.this": {
+       "name": "${var.ecr_repository_name}",
+       "image_tag_mutability": "${var.image_tag_mutability}",
+       "encryption_configuration": [
+        {
+         "encryption_type": "KMS"
+        }
+       ],
+       "image_scanning_configuration": [
+        {
+         "scan_on_push": true
+        }
+       ],
+       "tags": "${merge(var.tags, {'Name': '${var.ecr_repository_name}'})}"
+      }
+     }
+    }
+   ],
+   "/project/modules/compute/ecs/ecstask/ecstask.tf": [
+    {
+     "aws_ecs_task_definition": {
+      "module.pgadmin_ecs_task.aws_ecs_task_definition.this": {
+       "family": "${var.ecs_task_family_name}",
+       "requires_compatibilities": "${var.ecs_task_requires_compatibilities}",
+       "network_mode": "awsvpc",
+       "cpu": "${var.ecs_task_cpu}",
+       "memory": "${var.ecs_task_memory}",
+       "task_role_arn": "${var.task_role_arn}",
+       "execution_role_arn": "${var.ecs_task_execution_role_arn}",
+       "container_definitions": "${local.container_definitions_json}",
+       "runtime_platform": [
+        {
+         "operating_system_family": "${var.ecs_task_operating_system_family}",
+         "cpu_architecture": "${var.ecs_task_cpu_architecture}"
+        }
+       ],
+       "tags": "${merge(var.tags, {'Name': '${var.ecs_task_family_name}'})}"
+      }
+     }
+    },
+    {
+     "aws_cloudwatch_log_group": {
+      "module.pgadmin_ecs_task.aws_cloudwatch_log_group.ecs": {
+       "name": "${var.ecs_task_log_group_name}",
+       "retention_in_days": 30
+      }
+     }
+    }
+   ],
+   "/project/modules/compute/ecs/ecscluster/ecscluster.tf": [
+    {
+     "aws_ecs_cluster": {
+      "module.pgadmin_ecs_cluster.aws_ecs_cluster.this": {
+       "name": "${var.ecs_cluster_name}",
+       "setting": [
+        {
+         "name": "containerInsights",
+         "value": "enhanced"
+        }
+       ],
+       "configuration": [
+        {
+         "execute_command_configuration": [
+          {
+           "logging": "OVERRIDE",
+           "log_configuration": [
+            {
+             "cloud_watch_log_group_name": "${var.ecs_exec_log_group_name}"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "lifecycle": [
+        {
+         "create_before_destroy": true
+        }
+       ],
+       "tags": "${merge(var.tags, {'Name': '${var.ecs_cluster_name}'})}"
+      }
+     }
+    }
+   ],
+   "/project/modules/compute/alb/main.tf": [
+    {
+     "aws_lb": {
+      "module.pgadmin_ecs_alb.aws_lb.this": {
+       "name": "${var.alb_name}",
+       "load_balancer_type": "${var.alb_load_balancer_type}",
+       "internal": "${var.alb_internal}",
+       "security_groups": "${var.alb_security_groups}",
+       "subnets": "${local.alb_selected_subnets}",
+       "tags": "${var.tags}",
+       "lifecycle": [
+        {
+         "precondition": [
+          {
+           "condition": "${length(local.alb_selected_subnets) >= 2}",
+           "error_message": "Provide at least 2 subnets for tier '${var.alb_subnet_tier}' in alb_subnets_by_tier (for multi-AZ ALB)."
+          }
+         ],
+         "create_before_destroy": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_lb_listener": {
+      "module.pgadmin_ecs_alb.aws_lb_listener.this": {
+       "load_balancer_arn": "${aws_lb.this.arn}",
+       "port": "${var.alb_listener_port}",
+       "protocol": "${var.alb_listener_protocol}",
+       "tags": "${var.tags}",
+       "default_action": [
+        {
+         "type": "fixed-response",
+         "fixed_response": [
+          {
+           "content_type": "text/plain",
+           "message_body": "Not Found",
+           "status_code": "404"
+          }
+         ]
+        }
+       ],
+       "lifecycle": [
+        {
+         "create_before_destroy": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_lb_listener_rule": {
+      "module.pgadmin_ecs_alb.aws_lb_listener_rule.this": {
+       "listener_arn": "${aws_lb_listener.this.arn}",
+       "priority": "${var.listener_rule_priority}",
+       "action": [
+        {
+         "type": "forward",
+         "target_group_arn": "${aws_lb_target_group.this.arn}"
+        }
+       ],
+       "condition": [
+        {
+         "path_pattern": [
+          {
+           "values": "${var.listener_rule_path_patterns}"
+          }
+         ]
+        }
+       ],
+       "lifecycle": [
+        {
+         "create_before_destroy": true
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_lb_target_group": {
+      "module.pgadmin_ecs_alb.aws_lb_target_group.this": {
+       "name": "${var.alb_target_group_name}",
+       "port": "${var.alb_target_group_port}",
+       "protocol": "${var.alb_target_group_protocol}",
+       "vpc_id": "${var.vpc_id}",
+       "target_type": "ip",
+       "health_check": [
+        {
+         "enabled": true,
+         "protocol": "${var.alb_target_group_protocol}",
+         "path": "${var.alb_target_group_health_check_path}",
+         "port": "traffic-port",
+         "healthy_threshold": 2,
+         "unhealthy_threshold": 2,
+         "interval": 30,
+         "timeout": 5,
+         "matcher": "200-399"
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    }
+   ],
+   "/project/modules/compute/ecs/ecsservice/main.tf": [
+    {
+     "aws_ecs_service": {
+      "module.pgadmin_ecs_service.aws_ecs_service.this": {
+       "name": "${var.ecs_service_name}",
+       "cluster": "${var.ecs_cluster_id}",
+       "task_definition": "${var.ecs_task_definition_arn}",
+       "desired_count": "${var.desired_count}",
+       "scheduling_strategy": "REPLICA",
+       "launch_type": "${var.launch_type}",
+       "platform_version": "${var.platform_version}",
+       "health_check_grace_period_seconds": "${var.health_check_grace_period_seconds}",
+       "availability_zone_rebalancing": "${var.availability_zone_rebalancing}",
+       "enable_execute_command": "${var.enable_execute_command}",
+       "deployment_controller": [
+        {
+         "type": "${var.deployment_controller_type}"
+        }
+       ],
+       "load_balancer": [
+        {
+         "target_group_arn": "${var.target_group_arn}",
+         "container_name": "${var.container_name}",
+         "container_port": "${var.container_port}"
+        }
+       ],
+       "network_configuration": [
+        {
+         "subnets": "${var.subnet_ids}",
+         "security_groups": "${var.security_group_ids}",
+         "assign_public_ip": "${var.assign_public_ip}"
+        }
+       ],
+       "tags": "${merge(var.tags, {'Name': '${var.ecs_service_name}'})}"
+      }
+     }
+    }
+   ],
+   "/project/modules/network/vpc/main.tf": [
+    {
+     "aws_vpc": {
+      "module.gocasso-demo_vpc.aws_vpc.this": {
+       "cidr_block": "${var.vpc_cidr}",
+       "enable_dns_support": "${var.enable_dns_support}",
+       "enable_dns_hostnames": "${var.enable_dns_hostname}",
+       "tags": {
+        "Name": "${var.Name}",
+        "name": "${var.name}",
+        "environment": "${var.environment}"
+       }
+      }
+     }
+    }
+   ],
+   "/project/modules/network/subnet/main.tf": [
+    {
+     "aws_subnet": {
+      "module.az1_subnets.aws_subnet.this": {
+       "vpc_id": "${var.vpc_id}",
+       "cidr_block": "${var.cidr_block}",
+       "availability_zone": "${var.az}",
+       "map_public_ip_on_launch": "${var.is_public}",
+       "enable_resource_name_dns_a_record_on_launch": "${var.enable_resource_name_dns_a_record_on_launch}",
+       "tags": {
+        "Name": "${var.subnet_name}",
+        "tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_subnet": {
+      "module.az2_subnets.aws_subnet.this": {
+       "vpc_id": "${var.vpc_id}",
+       "cidr_block": "${var.cidr_block}",
+       "availability_zone": "${var.az}",
+       "map_public_ip_on_launch": "${var.is_public}",
+       "enable_resource_name_dns_a_record_on_launch": "${var.enable_resource_name_dns_a_record_on_launch}",
+       "tags": {
+        "Name": "${var.subnet_name}",
+        "tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_subnet": {
+      "module.az1_subnets.aws_subnet.this": {
+       "vpc_id": "${var.vpc_id}",
+       "cidr_block": "${var.cidr_block}",
+       "availability_zone": "${var.az}",
+       "map_public_ip_on_launch": "${var.is_public}",
+       "enable_resource_name_dns_a_record_on_launch": "${var.enable_resource_name_dns_a_record_on_launch}",
+       "tags": {
+        "Name": "${var.subnet_name}",
+        "tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_subnet": {
+      "module.az2_subnets.aws_subnet.this": {
+       "vpc_id": "${var.vpc_id}",
+       "cidr_block": "${var.cidr_block}",
+       "availability_zone": "${var.az}",
+       "map_public_ip_on_launch": "${var.is_public}",
+       "enable_resource_name_dns_a_record_on_launch": "${var.enable_resource_name_dns_a_record_on_launch}",
+       "tags": {
+        "Name": "${var.subnet_name}",
+        "tier": "${var.tier}"
+       }
+      }
+     }
+    }
+   ],
+   "/project/modules/network/route-table-association/main.tf": [
+    {
+     "aws_route_table_association": {
+      "module.az1_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az2_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az1_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az2_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az1_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az2_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az1_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az2_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az1_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    },
+    {
+     "aws_route_table_association": {
+      "module.az2_aws_route_table_association.aws_route_table_association.this": {
+       "subnet_id": "${var.subnet_id}",
+       "route_table_id": "${var.route_table_id}"
+      }
+     }
+    }
+   ],
+   "/project/modules/network/route-table/main.tf": [
+    {
+     "aws_route_table": {
+      "module.rt_pub.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_pvt.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_data.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_vpce.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_pub.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_pvt.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_data.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_vpce.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_pub.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_pvt.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_data.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_vpce.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_pub.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_pvt.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_data.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    },
+    {
+     "aws_route_table": {
+      "module.rt_vpce.aws_route_table.this": {
+       "vpc_id": "${var.vpc_id}",
+       "dynamic": [
+        {
+         "route": {
+          "for_each": "${var.gateway_id != None || var.nat_gateway_id != None ? [1] : []}",
+          "content": [
+           {
+            "cidr_block": "0.0.0.0/0",
+            "gateway_id": "${var.gateway_id}",
+            "nat_gateway_id": "${var.nat_gateway_id}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": {
+        "Name": "${var.rt_name}",
+        "Tier": "${var.tier}"
+       }
+      }
+     }
+    }
+   ],
+   "/project/modules/data/subnetgroup/main.tf": [
+    {
+     "aws_db_subnet_group": {
+      "module.aws_rds_data_sn_group.aws_db_subnet_group.data": {
+       "name": "${var.db_sn_grp_name}",
+       "description": "Subnet group for RDS instances in the data tier",
+       "subnet_ids": "${var.subnet_ids}",
+       "tags": "${merge(var.tags, {'Name': '${var.db_sn_grp_name}'})}"
+      }
+     }
+    }
+   ],
+   "/project/modules/data/rds/main.tf": [
+    {
+     "aws_iam_role": {
+      "module.gocasso-demo_aws_rds.aws_iam_role.rds_enhanced_monitoring": {
+       "name": "rds-enhanced-monitoring-role",
+       "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Principal': {'Service': 'monitoring.rds.amazonaws.com'}, 'Action': 'sts:AssumeRole'}]})}"
+      }
+     }
+    },
+    {
+     "aws_iam_role_policy_attachment": {
+      "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring": {
+       "role": "${aws_iam_role.rds_enhanced_monitoring.name}",
+       "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole"
+      }
+     }
+    },
+    {
+     "aws_security_group": {
+      "module.gocasso-demo_aws_rds.aws_security_group.this": {
+       "name": "${var.sg_name}",
+       "description": "RDS PostgreSQL security group for ${var.name}",
+       "vpc_id": "${var.vpc_id}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.cidrs": {
+       "for_each": "${var.allowed_cidr_blocks}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "description": "Postgres from ${each.key}",
+       "ip_protocol": "tcp",
+       "from_port": "${var.src_port}",
+       "to_port": "${var.dst_port}",
+       "cidr_ipv4": "${each.value}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_ingress_rule": {
+      "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs": {
+       "for_each": "${{for idx , sg_id in var.allowed_security_group_ids : idx => sg_id}}",
+       "security_group_id": "${aws_security_group.this.id}",
+       "description": "Postgres from SG index ${each.key}",
+       "ip_protocol": "tcp",
+       "from_port": "${var.src_port}",
+       "to_port": "${var.dst_port}",
+       "referenced_security_group_id": "${each.value}"
+      }
+     }
+    },
+    {
+     "aws_vpc_security_group_egress_rule": {
+      "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all": {
+       "security_group_id": "${aws_security_group.this.id}",
+       "description": "Allow all egress",
+       "ip_protocol": "-1",
+       "cidr_ipv4": "0.0.0.0/0"
+      }
+     }
+    },
+    {
+     "aws_db_instance": {
+      "module.gocasso-demo_aws_rds.aws_db_instance.this": {
+       "identifier": "${var.identifier != \"\" ? var.identifier : var.name}",
+       "engine": "postgres",
+       "engine_version": "${var.engine_version != \"\" ? var.engine_version : data.aws_rds_engine_version.postgres_latest.version}",
+       "instance_class": "${var.instance_class}",
+       "allocated_storage": "${var.allocated_storage}",
+       "max_allocated_storage": "${var.max_allocated_storage}",
+       "storage_type": "${var.storage_type}",
+       "storage_encrypted": "${var.storage_encrypted}",
+       "db_name": "${var.db_name}",
+       "username": "${var.username}",
+       "manage_master_user_password": true,
+       "performance_insights_enabled": true,
+       "performance_insights_retention_period": 7,
+       "monitoring_interval": 60,
+       "monitoring_role_arn": "${aws_iam_role.rds_enhanced_monitoring.arn}",
+       "port": "${var.dst_port}",
+       "db_subnet_group_name": "${var.db_subnet_group_name}",
+       "vpc_security_group_ids": "${concat(['${aws_security_group.this.id}'], var.additional_security_group_ids)}",
+       "publicly_accessible": "${var.publicly_accessible}",
+       "multi_az": "${var.multi_az}",
+       "availability_zone": "${var.availability_zone != \"\" ? var.availability_zone : None}",
+       "parameter_group_name": "${var.parameter_group_name != \"\" ? var.parameter_group_name : None}",
+       "option_group_name": "${var.option_group_name != \"\" ? var.option_group_name : None}",
+       "backup_retention_period": "${var.backup_retention_period}",
+       "backup_window": "${var.backup_window != \"\" ? var.backup_window : None}",
+       "maintenance_window": "${var.maintenance_window != \"\" ? var.maintenance_window : None}",
+       "snapshot_identifier": "${var.snapshot_identifier}",
+       "deletion_protection": "${var.deletion_protection}",
+       "skip_final_snapshot": "${var.skip_final_snapshot}",
+       "final_snapshot_identifier": "${var.skip_final_snapshot ? None : var.final_snapshot_identifier != \"\" ? var.final_snapshot_identifier : \"${var.name}-final\"}",
+       "apply_immediately": "${var.apply_immediately}",
+       "enabled_cloudwatch_logs_exports": "${var.enabled_cloudwatch_logs_exports}",
+       "tags": "${var.tags}"
+      }
+     }
+    }
+   ],
+   "/project/modules/network/route53/private-zone.tf": [
+    {
+     "aws_route53_zone": {
+      "module.gocasso-demo_private_route53.aws_route53_zone.private": {
+       "count": "${var.create_private_zone ? 1 : 0}",
+       "name": "${var.private_zone_name}",
+       "comment": "${var.private_zone_comment}",
+       "dynamic": [
+        {
+         "vpc": {
+          "for_each": "${var.vpc_associations}",
+          "content": [
+           {
+            "vpc_id": "${vpc.value.vpc_id}",
+            "vpc_region": "${vpc.value.region}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_route53_zone": {
+      "module.gocasso-demo_public_route53.aws_route53_zone.private": {
+       "count": "${var.create_private_zone ? 1 : 0}",
+       "name": "${var.private_zone_name}",
+       "comment": "${var.private_zone_comment}",
+       "dynamic": [
+        {
+         "vpc": {
+          "for_each": "${var.vpc_associations}",
+          "content": [
+           {
+            "vpc_id": "${vpc.value.vpc_id}",
+            "vpc_region": "${vpc.value.region}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_route53_zone": {
+      "module.gocasso-demo_private_route53.aws_route53_zone.private": {
+       "count": "${var.create_private_zone ? 1 : 0}",
+       "name": "${var.private_zone_name}",
+       "comment": "${var.private_zone_comment}",
+       "dynamic": [
+        {
+         "vpc": {
+          "for_each": "${var.vpc_associations}",
+          "content": [
+           {
+            "vpc_id": "${vpc.value.vpc_id}",
+            "vpc_region": "${vpc.value.region}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_route53_zone": {
+      "module.gocasso-demo_public_route53.aws_route53_zone.private": {
+       "count": "${var.create_private_zone ? 1 : 0}",
+       "name": "${var.private_zone_name}",
+       "comment": "${var.private_zone_comment}",
+       "dynamic": [
+        {
+         "vpc": {
+          "for_each": "${var.vpc_associations}",
+          "content": [
+           {
+            "vpc_id": "${vpc.value.vpc_id}",
+            "vpc_region": "${vpc.value.region}"
+           }
+          ]
+         }
+        }
+       ],
+       "tags": "${var.tags}"
+      }
+     }
+    }
+   ],
+   "/project/modules/network/route53/public-zone.tf": [
+    {
+     "aws_route53_zone": {
+      "module.gocasso-demo_private_route53.aws_route53_zone.public": {
+       "count": "${var.create_public_zone ? 1 : 0}",
+       "name": "${var.public_zone_name}",
+       "comment": "${var.public_zone_comment}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_route53_zone": {
+      "module.gocasso-demo_public_route53.aws_route53_zone.public": {
+       "count": "${var.create_public_zone ? 1 : 0}",
+       "name": "${var.public_zone_name}",
+       "comment": "${var.public_zone_comment}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_route53_zone": {
+      "module.gocasso-demo_private_route53.aws_route53_zone.public": {
+       "count": "${var.create_public_zone ? 1 : 0}",
+       "name": "${var.public_zone_name}",
+       "comment": "${var.public_zone_comment}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_route53_zone": {
+      "module.gocasso-demo_public_route53.aws_route53_zone.public": {
+       "count": "${var.create_public_zone ? 1 : 0}",
+       "name": "${var.public_zone_name}",
+       "comment": "${var.public_zone_comment}",
+       "tags": "${var.tags}"
+      }
+     }
+    }
+   ],
+   "/project/modules/network/route53/records.tf": [
+    {
+     "aws_route53_record": {
+      "module.gocasso-demo_private_route53.aws_route53_record.this": {
+       "for_each": "${local.records_by_key}",
+       "zone_id": "${each.value.zone_type == \"public\" ? local.public_zone_id : local.private_zone_id}",
+       "name": "${each.value.name}",
+       "type": "${upper(each.value.type)}",
+       "ttl": "${try(each.value.alias, None) == None ? try(each.value.ttl, 300) : None}",
+       "records": "${try(each.value.alias, None) == None ? try(each.value.records, []) : None}",
+       "dynamic": [
+        {
+         "alias": {
+          "for_each": "${try(each.value.alias, None) == None ? [] : ['${each.value.alias}']}",
+          "content": [
+           {
+            "name": "${alias.value.name}",
+            "zone_id": "${alias.value.zone_id}",
+            "evaluate_target_health": "${try(alias.value.evaluate_target_health, False)}"
+           }
+          ]
+         }
+        }
+       ],
+       "lifecycle": [
+        {
+         "precondition": [
+          {
+           "condition": "${each.value.zone_type == \"public\" && local.public_zone_id != None || each.value.zone_type == \"private\" && local.private_zone_id != None}",
+           "error_message": "Record ${each.key} references zone_type=${each.value.zone_type} but that zone is not created."
+          },
+          {
+           "condition": "${try(each.value.alias, None) != None != try(each.value.records, None) != None}",
+           "error_message": "Record ${each.key} must specify exactly one of: `records` (non-alias) OR `alias`."
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_route53_record": {
+      "module.gocasso-demo_public_route53.aws_route53_record.this": {
+       "for_each": "${local.records_by_key}",
+       "zone_id": "${each.value.zone_type == \"public\" ? local.public_zone_id : local.private_zone_id}",
+       "name": "${each.value.name}",
+       "type": "${upper(each.value.type)}",
+       "ttl": "${try(each.value.alias, None) == None ? try(each.value.ttl, 300) : None}",
+       "records": "${try(each.value.alias, None) == None ? try(each.value.records, []) : None}",
+       "dynamic": [
+        {
+         "alias": {
+          "for_each": "${try(each.value.alias, None) == None ? [] : ['${each.value.alias}']}",
+          "content": [
+           {
+            "name": "${alias.value.name}",
+            "zone_id": "${alias.value.zone_id}",
+            "evaluate_target_health": "${try(alias.value.evaluate_target_health, False)}"
+           }
+          ]
+         }
+        }
+       ],
+       "lifecycle": [
+        {
+         "precondition": [
+          {
+           "condition": "${each.value.zone_type == \"public\" && local.public_zone_id != None || each.value.zone_type == \"private\" && local.private_zone_id != None}",
+           "error_message": "Record ${each.key} references zone_type=${each.value.zone_type} but that zone is not created."
+          },
+          {
+           "condition": "${try(each.value.alias, None) != None != try(each.value.records, None) != None}",
+           "error_message": "Record ${each.key} must specify exactly one of: `records` (non-alias) OR `alias`."
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_route53_record": {
+      "module.gocasso-demo_private_route53.aws_route53_record.this": {
+       "for_each": "${local.records_by_key}",
+       "zone_id": "${each.value.zone_type == \"public\" ? local.public_zone_id : local.private_zone_id}",
+       "name": "${each.value.name}",
+       "type": "${upper(each.value.type)}",
+       "ttl": "${try(each.value.alias, None) == None ? try(each.value.ttl, 300) : None}",
+       "records": "${try(each.value.alias, None) == None ? try(each.value.records, []) : None}",
+       "dynamic": [
+        {
+         "alias": {
+          "for_each": "${try(each.value.alias, None) == None ? [] : ['${each.value.alias}']}",
+          "content": [
+           {
+            "name": "${alias.value.name}",
+            "zone_id": "${alias.value.zone_id}",
+            "evaluate_target_health": "${try(alias.value.evaluate_target_health, False)}"
+           }
+          ]
+         }
+        }
+       ],
+       "lifecycle": [
+        {
+         "precondition": [
+          {
+           "condition": "${each.value.zone_type == \"public\" && local.public_zone_id != None || each.value.zone_type == \"private\" && local.private_zone_id != None}",
+           "error_message": "Record ${each.key} references zone_type=${each.value.zone_type} but that zone is not created."
+          },
+          {
+           "condition": "${try(each.value.alias, None) != None != try(each.value.records, None) != None}",
+           "error_message": "Record ${each.key} must specify exactly one of: `records` (non-alias) OR `alias`."
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_route53_record": {
+      "module.gocasso-demo_public_route53.aws_route53_record.this": {
+       "for_each": "${local.records_by_key}",
+       "zone_id": "${each.value.zone_type == \"public\" ? local.public_zone_id : local.private_zone_id}",
+       "name": "${each.value.name}",
+       "type": "${upper(each.value.type)}",
+       "ttl": "${try(each.value.alias, None) == None ? try(each.value.ttl, 300) : None}",
+       "records": "${try(each.value.alias, None) == None ? try(each.value.records, []) : None}",
+       "dynamic": [
+        {
+         "alias": {
+          "for_each": "${try(each.value.alias, None) == None ? [] : ['${each.value.alias}']}",
+          "content": [
+           {
+            "name": "${alias.value.name}",
+            "zone_id": "${alias.value.zone_id}",
+            "evaluate_target_health": "${try(alias.value.evaluate_target_health, False)}"
+           }
+          ]
+         }
+        }
+       ],
+       "lifecycle": [
+        {
+         "precondition": [
+          {
+           "condition": "${each.value.zone_type == \"public\" && local.public_zone_id != None || each.value.zone_type == \"private\" && local.private_zone_id != None}",
+           "error_message": "Record ${each.key} references zone_type=${each.value.zone_type} but that zone is not created."
+          },
+          {
+           "condition": "${try(each.value.alias, None) != None != try(each.value.records, None) != None}",
+           "error_message": "Record ${each.key} must specify exactly one of: `records` (non-alias) OR `alias`."
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "/project/modules/storage/s3/main.tf": [
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "${var.versioning_status}",
+         "mfa_delete": "${var.mfa_delete}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "${var.versioning_status}",
+         "mfa_delete": "${var.mfa_delete}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "${var.versioning_status}",
+         "mfa_delete": "${var.mfa_delete}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "${var.versioning_status}",
+         "mfa_delete": "${var.mfa_delete}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "${var.versioning_status}",
+         "mfa_delete": "${var.mfa_delete}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_logging": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket_logging.this": {
+       "count": "${var.enable_server_access_logging ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "target_bucket": "${var.server_access_log_bucket_id}",
+       "target_prefix": "${var.server_access_log_prefix}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_logging": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this": {
+       "count": "${var.enable_server_access_logging ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "target_bucket": "${var.server_access_log_bucket_id}",
+       "target_prefix": "${var.server_access_log_prefix}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_logging": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this": {
+       "count": "${var.enable_server_access_logging ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "target_bucket": "${var.server_access_log_bucket_id}",
+       "target_prefix": "${var.server_access_log_prefix}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_logging": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this": {
+       "count": "${var.enable_server_access_logging ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "target_bucket": "${var.server_access_log_bucket_id}",
+       "target_prefix": "${var.server_access_log_prefix}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_logging": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this": {
+       "count": "${var.enable_server_access_logging ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "target_bucket": "${var.server_access_log_bucket_id}",
+       "target_prefix": "${var.server_access_log_prefix}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_lifecycle_configuration": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this": {
+       "count": "${var.enable_lifecycle ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "id": "retention-7y-tiering",
+         "status": "Enabled",
+         "filter": [
+          {}
+         ],
+         "dynamic": [
+          {
+           "transition": {
+            "for_each": "${var.enable_intelligent_tiering ? [1] : []}",
+            "content": [
+             {
+              "days": "${var.intelligent_tiering_days}",
+              "storage_class": "INTELLIGENT_TIERING"
+             }
+            ]
+           }
+          },
+          {
+           "noncurrent_version_expiration": {
+            "for_each": "${var.enable_noncurrent_version_rules ? [1] : []}",
+            "content": [
+             {
+              "noncurrent_days": "${var.noncurrent_expire_days}"
+             }
+            ]
+           }
+          }
+         ],
+         "expiration": [
+          {
+           "days": "${var.retention_days}"
+          }
+         ],
+         "abort_incomplete_multipart_upload": [
+          {
+           "days_after_initiation": "${var.abort_multipart_after_days}"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_lifecycle_configuration": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this": {
+       "count": "${var.enable_lifecycle ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "id": "retention-7y-tiering",
+         "status": "Enabled",
+         "filter": [
+          {}
+         ],
+         "dynamic": [
+          {
+           "transition": {
+            "for_each": "${var.enable_intelligent_tiering ? [1] : []}",
+            "content": [
+             {
+              "days": "${var.intelligent_tiering_days}",
+              "storage_class": "INTELLIGENT_TIERING"
+             }
+            ]
+           }
+          },
+          {
+           "noncurrent_version_expiration": {
+            "for_each": "${var.enable_noncurrent_version_rules ? [1] : []}",
+            "content": [
+             {
+              "noncurrent_days": "${var.noncurrent_expire_days}"
+             }
+            ]
+           }
+          }
+         ],
+         "expiration": [
+          {
+           "days": "${var.retention_days}"
+          }
+         ],
+         "abort_incomplete_multipart_upload": [
+          {
+           "days_after_initiation": "${var.abort_multipart_after_days}"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_lifecycle_configuration": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this": {
+       "count": "${var.enable_lifecycle ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "id": "retention-7y-tiering",
+         "status": "Enabled",
+         "filter": [
+          {}
+         ],
+         "dynamic": [
+          {
+           "transition": {
+            "for_each": "${var.enable_intelligent_tiering ? [1] : []}",
+            "content": [
+             {
+              "days": "${var.intelligent_tiering_days}",
+              "storage_class": "INTELLIGENT_TIERING"
+             }
+            ]
+           }
+          },
+          {
+           "noncurrent_version_expiration": {
+            "for_each": "${var.enable_noncurrent_version_rules ? [1] : []}",
+            "content": [
+             {
+              "noncurrent_days": "${var.noncurrent_expire_days}"
+             }
+            ]
+           }
+          }
+         ],
+         "expiration": [
+          {
+           "days": "${var.retention_days}"
+          }
+         ],
+         "abort_incomplete_multipart_upload": [
+          {
+           "days_after_initiation": "${var.abort_multipart_after_days}"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_lifecycle_configuration": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this": {
+       "count": "${var.enable_lifecycle ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "id": "retention-7y-tiering",
+         "status": "Enabled",
+         "filter": [
+          {}
+         ],
+         "dynamic": [
+          {
+           "transition": {
+            "for_each": "${var.enable_intelligent_tiering ? [1] : []}",
+            "content": [
+             {
+              "days": "${var.intelligent_tiering_days}",
+              "storage_class": "INTELLIGENT_TIERING"
+             }
+            ]
+           }
+          },
+          {
+           "noncurrent_version_expiration": {
+            "for_each": "${var.enable_noncurrent_version_rules ? [1] : []}",
+            "content": [
+             {
+              "noncurrent_days": "${var.noncurrent_expire_days}"
+             }
+            ]
+           }
+          }
+         ],
+         "expiration": [
+          {
+           "days": "${var.retention_days}"
+          }
+         ],
+         "abort_incomplete_multipart_upload": [
+          {
+           "days_after_initiation": "${var.abort_multipart_after_days}"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_lifecycle_configuration": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this": {
+       "count": "${var.enable_lifecycle ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "id": "retention-7y-tiering",
+         "status": "Enabled",
+         "filter": [
+          {}
+         ],
+         "dynamic": [
+          {
+           "transition": {
+            "for_each": "${var.enable_intelligent_tiering ? [1] : []}",
+            "content": [
+             {
+              "days": "${var.intelligent_tiering_days}",
+              "storage_class": "INTELLIGENT_TIERING"
+             }
+            ]
+           }
+          },
+          {
+           "noncurrent_version_expiration": {
+            "for_each": "${var.enable_noncurrent_version_rules ? [1] : []}",
+            "content": [
+             {
+              "noncurrent_days": "${var.noncurrent_expire_days}"
+             }
+            ]
+           }
+          }
+         ],
+         "expiration": [
+          {
+           "days": "${var.retention_days}"
+          }
+         ],
+         "abort_incomplete_multipart_upload": [
+          {
+           "days_after_initiation": "${var.abort_multipart_after_days}"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_server_side_encryption_configuration": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this": {
+       "count": "${var.enable_default_encryption ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "apply_server_side_encryption_by_default": [
+          {
+           "sse_algorithm": "${var.encryption_type == \"SSE-KMS\" ? \"aws:kms\" : \"AES256\"}",
+           "kms_master_key_id": "${var.encryption_type == \"SSE-KMS\" ? local.kms_key_arn : None}"
+          }
+         ],
+         "bucket_key_enabled": "${var.encryption_type == \"SSE-KMS\"}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_server_side_encryption_configuration": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this": {
+       "count": "${var.enable_default_encryption ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "apply_server_side_encryption_by_default": [
+          {
+           "sse_algorithm": "${var.encryption_type == \"SSE-KMS\" ? \"aws:kms\" : \"AES256\"}",
+           "kms_master_key_id": "${var.encryption_type == \"SSE-KMS\" ? local.kms_key_arn : None}"
+          }
+         ],
+         "bucket_key_enabled": "${var.encryption_type == \"SSE-KMS\"}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_server_side_encryption_configuration": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this": {
+       "count": "${var.enable_default_encryption ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "apply_server_side_encryption_by_default": [
+          {
+           "sse_algorithm": "${var.encryption_type == \"SSE-KMS\" ? \"aws:kms\" : \"AES256\"}",
+           "kms_master_key_id": "${var.encryption_type == \"SSE-KMS\" ? local.kms_key_arn : None}"
+          }
+         ],
+         "bucket_key_enabled": "${var.encryption_type == \"SSE-KMS\"}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_server_side_encryption_configuration": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this": {
+       "count": "${var.enable_default_encryption ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "apply_server_side_encryption_by_default": [
+          {
+           "sse_algorithm": "${var.encryption_type == \"SSE-KMS\" ? \"aws:kms\" : \"AES256\"}",
+           "kms_master_key_id": "${var.encryption_type == \"SSE-KMS\" ? local.kms_key_arn : None}"
+          }
+         ],
+         "bucket_key_enabled": "${var.encryption_type == \"SSE-KMS\"}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_server_side_encryption_configuration": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this": {
+       "count": "${var.enable_default_encryption ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "rule": [
+        {
+         "apply_server_side_encryption_by_default": [
+          {
+           "sse_algorithm": "${var.encryption_type == \"SSE-KMS\" ? \"aws:kms\" : \"AES256\"}",
+           "kms_master_key_id": "${var.encryption_type == \"SSE-KMS\" ? local.kms_key_arn : None}"
+          }
+         ],
+         "bucket_key_enabled": "${var.encryption_type == \"SSE-KMS\"}"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_policy": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket_policy.this": {
+       "count": "${var.enable_bucket_policy ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "policy": "${var.bucket_policy_json}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_policy": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this": {
+       "count": "${var.enable_bucket_policy ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "policy": "${var.bucket_policy_json}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_policy": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this": {
+       "count": "${var.enable_bucket_policy ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "policy": "${var.bucket_policy_json}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_policy": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this": {
+       "count": "${var.enable_bucket_policy ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "policy": "${var.bucket_policy_json}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_policy": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this": {
+       "count": "${var.enable_bucket_policy ? 1 : 0}",
+       "bucket": "${aws_s3_bucket.this.id}",
+       "policy": "${var.bucket_policy_json}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_documents.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_guides.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.gocasso-demo_s3_images.aws_s3_bucket.this": {
+       "bucket": "${var.bucket_name}",
+       "force_destroy": "${var.force_destroy}",
+       "tags": "${var.tags}"
+      }
+     }
+    }
+   ],
+   "/project/modules/network/vpce-gw/main.tf": [
+    {
+     "aws_vpc_endpoint": {
+      "module.s3_vpce_gw.aws_vpc_endpoint.this": {
+       "vpc_id": "${var.vpc_id}",
+       "service_name": "${var.service_name}",
+       "vpc_endpoint_type": "Gateway",
+       "route_table_ids": "${var.route_table_ids}",
+       "policy": "${var.policy_json}",
+       "tags": "${merge(var.tags, {'Name': '${var.name}'})}"
+      }
+     }
+    }
+   ],
+   "/project/modules/network/vpce-pl/main.tf": [
+    {
+     "aws_vpc_endpoint": {
+      "module.gocasso-demo_vpce_pl.aws_vpc_endpoint.this": {
+       "vpc_id": "${var.vpc_id}",
+       "service_name": "${var.service_name}",
+       "vpc_endpoint_type": "Interface",
+       "subnet_ids": "${var.subnet_ids}",
+       "security_group_ids": "${var.security_group_ids}",
+       "private_dns_enabled": "${var.private_dns_enabled}",
+       "policy": "${var.policy_json}",
+       "tags": "${merge(var.tags, {'Name': '${var.name}'})}"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

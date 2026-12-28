@@ -1,0 +1,128 @@
+{
+ "step": "prefix_module_names",
+ "changed": [
+  "all_resource"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "module.other_call.aws_s3_bucket.this": [
+    "module.other_call.aws_s3_bucket_versioning.this"
+   ],
+   "module.other_call.aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"a\"].aws_s3_bucket.this": [],
+   "module.per_team[\"a\"].aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"b\"].aws_s3_bucket.this": [],
+   "module.per_team[\"b\"].aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"c\"].aws_s3_bucket.this": [],
+   "module.per_team[\"c\"].aws_s3_bucket_versioning.this": [],
+   "module.shared.aws_s3_bucket.this": [
+    "module.shared.aws_s3_bucket_versioning.this"
+   ],
+   "module.shared.aws_s3_bucket_versioning.this": []
+  },
+  "all_resource": {
+   "/project/modules/bucket/main.tf": [
+    {
+     "aws_s3_bucket": {
+      "module.per_team.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.shared.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.other_call.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.per_team.aws_s3_bucket_versioning.this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "Enabled"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.shared.aws_s3_bucket_versioning.this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "Enabled"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "module.other_call.aws_s3_bucket_versioning.this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "Enabled"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.per_team.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.shared.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.other_call.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.per_team.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.shared.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket": {
+      "module.other_call.aws_s3_bucket.this": {
+       "bucket": "${var.name}"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

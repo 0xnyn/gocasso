@@ -1,0 +1,796 @@
+{
+ "step": "add_relations",
+ "changed": [
+  "graphdict",
+  "original_graphdict_with_relations"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_cloudwatch_log_group.ecs_exec": [],
+   "aws_default_route_table.main": [],
+   "aws_iam_instance_profile.bastion": [],
+   "aws_iam_role.bastion": [
+    "aws_iam_instance_profile.bastion",
+    "aws_iam_role_policy_attachment.ssm_core"
+   ],
+   "aws_iam_role.ecs_task_role": [
+    "aws_iam_role_policy.ecs_task_role_policy",
+    "module.pgadmin_ecs_task.aws_ecs_task_definition.this"
+   ],
+   "aws_iam_role_policy.ecs_pgadmin_exec_secrets": [],
+   "aws_iam_role_policy.ecs_task_role_policy": [],
+   "aws_iam_role_policy_attachment.ssm_core": [],
+   "aws_internet_gateway.this": [
+    "aws_nat_gateway.this"
+   ],
+   "aws_nat_gateway.this": [
+    "aws_internet_gateway.this"
+   ],
+   "aws_secretsmanager_secret.pgadmin_task": [
+    "aws_secretsmanager_secret_version.pgadmin_task"
+   ],
+   "aws_secretsmanager_secret_version.pgadmin_task": [
+    "aws_secretsmanager_secret.pgadmin_task"
+   ],
+   "aws_security_group_rule.alb_to_ecs": [],
+   "random_password.pgadmin_task": [
+    "aws_secretsmanager_secret_version.pgadmin_task"
+   ],
+   "module.aws_rds_data_sn_group.aws_db_subnet_group.data": [],
+   "module.az1_aws_route_table_association[\"data-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"data-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": [],
+   "module.az1_subnets[\"data-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"data-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pub-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pub-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pvt-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pvt-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"vpce-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"vpce-2\"].aws_subnet.this": [],
+   "module.az2_aws_route_table_association[\"data-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"data-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": [],
+   "module.az2_subnets[\"data-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"data-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pub-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pub-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pvt-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pvt-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"vpce-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"vpce-2\"].aws_subnet.this": [],
+   "module.pgadmin_alb_sg.aws_security_group.this": [
+    "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+    "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+   ],
+   "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [
+    "module.pgadmin_alb_sg.aws_security_group.this"
+   ],
+   "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": [
+    "module.pgadmin_alb_sg.aws_security_group.this"
+   ],
+   "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this": [
+    "module.pgadmin_ecr_repository.aws_ecr_repository.this"
+   ],
+   "module.pgadmin_ecr_repository.aws_ecr_repository.this": [
+    "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener.this",
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb_listener.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener_rule.this",
+    "module.pgadmin_ecs_alb.aws_lb.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb_listener_rule.this": [
+    "module.pgadmin_ecs_alb.aws_lb_target_group.this",
+    "module.pgadmin_ecs_alb.aws_lb_listener.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb_target_group.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener_rule.this"
+   ],
+   "module.pgadmin_ecs_cluster.aws_ecs_cluster.this": [
+    "aws_cloudwatch_log_group.ecs_exec"
+   ],
+   "module.pgadmin_ecs_service.aws_ecs_service.this": [
+    "module.pgadmin_ecs_cluster.aws_ecs_cluster.this",
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this",
+    "module.pgadmin_ecs_task.aws_ecs_task_definition.this"
+   ],
+   "module.pgadmin_ecs_sg.aws_security_group.this": [
+    "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]"
+   ],
+   "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [
+    "module.pgadmin_ecs_sg.aws_security_group.this"
+   ],
+   "module.pgadmin_ecs_task.aws_cloudwatch_log_group.ecs": [
+    "module.pgadmin_ecr_repository.aws_ecr_repository.this",
+    "module.gocasso-demo_ecr_repository.aws_ecr_repository.this"
+   ],
+   "module.pgadmin_ecs_task.aws_ecs_task_definition.this": [
+    "module.pgadmin_ecr_repository.aws_ecr_repository.this",
+    "module.gocasso-demo_ecr_repository.aws_ecr_repository.this",
+    "aws_secretsmanager_secret.pgadmin_task"
+   ],
+   "module.rt_data.aws_route_table.this": [],
+   "module.rt_pub.aws_route_table.this": [
+    "aws_internet_gateway.this"
+   ],
+   "module.rt_pvt.aws_route_table.this": [
+    "aws_nat_gateway.this"
+   ],
+   "module.rt_vpce.aws_route_table.this": [],
+   "module.s3_vpce_gw.aws_vpc_endpoint.this": [],
+   "module.ssm_bastion_host.aws_instance.bastion": [
+    "aws_iam_instance_profile.bastion",
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.ssm_bastion_sg.aws_security_group.this": [
+    "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this"
+   ],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [
+    "module.ssm_bastion_sg.aws_security_group.this"
+   ],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"1-0.0.0.0/0\"][1-0.0.0.0/0]": [
+    "module.ssm_bastion_sg.aws_security_group.this"
+   ],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"2-0.0.0.0/0\"][2-0.0.0.0/0]": [
+    "module.ssm_bastion_sg.aws_security_group.this"
+   ],
+   "module.gocasso-demo_aws_rds.aws_db_instance.this": [
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_aws_rds.aws_iam_role.rds_enhanced_monitoring": [
+    "module.gocasso-demo_aws_rds.aws_db_instance.this",
+    "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring",
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring": [
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_aws_rds.aws_security_group.this": [
+    "module.gocasso-demo_aws_rds.aws_db_instance.this",
+    "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all",
+    "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs"
+   ],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all": [
+    "module.gocasso-demo_aws_rds.aws_security_group.this",
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"0\"][0]": [
+    "module.gocasso-demo_aws_rds.aws_security_group.this",
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"1\"][1]": [
+    "module.gocasso-demo_aws_rds.aws_security_group.this",
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this": [
+    "module.gocasso-demo_ecr_repository.aws_ecr_repository.this"
+   ],
+   "module.gocasso-demo_ecr_repository.aws_ecr_repository.this": [
+    "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this"
+   ],
+   "module.gocasso-demo_private_route53.aws_route53_record.this[\"private:apse2-sandbox-rds-01:CNAME\"][private:apse2-sandbox-rds-01:CNAME]": [
+    "module.gocasso-demo_aws_rds.aws_db_instance.this"
+   ],
+   "module.gocasso-demo_private_route53.aws_route53_zone.private[0]~1": [
+    "module.gocasso-demo_private_route53.aws_route53_record.this[\"private:apse2-sandbox-rds-01:CNAME\"][private:apse2-sandbox-rds-01:CNAME]",
+    "module.gocasso-demo_vpc.aws_vpc.this"
+   ],
+   "module.gocasso-demo_public_route53.aws_route53_record.this[\"public:pgadmin:A\"][public:pgadmin:A]": [
+    "module.pgadmin_ecs_alb.aws_lb.this"
+   ],
+   "module.gocasso-demo_public_route53.aws_route53_zone.public[0]~1": [
+    "module.gocasso-demo_public_route53.aws_route53_record.this[\"public:pgadmin:A\"][public:pgadmin:A]",
+    "module.pgadmin_ecs_alb.aws_lb.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_vpc.aws_vpc.this": [
+    "aws_default_route_table.main",
+    "aws_internet_gateway.this",
+    "aws_nat_gateway.this",
+    "module.az1_subnets[\"data-1\"].aws_subnet.this",
+    "module.az1_subnets[\"data-2\"].aws_subnet.this",
+    "module.az1_subnets[\"pub-1\"].aws_subnet.this",
+    "module.az1_subnets[\"pub-2\"].aws_subnet.this",
+    "module.az1_subnets[\"pvt-1\"].aws_subnet.this",
+    "module.az1_subnets[\"pvt-2\"].aws_subnet.this",
+    "module.az1_subnets[\"vpce-1\"].aws_subnet.this",
+    "module.az1_subnets[\"vpce-2\"].aws_subnet.this",
+    "module.az2_subnets[\"data-1\"].aws_subnet.this",
+    "module.az2_subnets[\"data-2\"].aws_subnet.this",
+    "module.az2_subnets[\"pub-1\"].aws_subnet.this",
+    "module.az2_subnets[\"pub-2\"].aws_subnet.this",
+    "module.az2_subnets[\"pvt-1\"].aws_subnet.this",
+    "module.az2_subnets[\"pvt-2\"].aws_subnet.this",
+    "module.az2_subnets[\"vpce-1\"].aws_subnet.this",
+    "module.az2_subnets[\"vpce-2\"].aws_subnet.this",
+    "module.pgadmin_ecs_alb.aws_lb_target_group.this",
+    "module.rt_data.aws_route_table.this",
+    "module.rt_pub.aws_route_table.this",
+    "module.rt_pvt.aws_route_table.this",
+    "module.rt_vpce.aws_route_table.this",
+    "module.s3_vpce_gw.aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"ec2messages\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"kms\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"lambda\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"secretsmanager\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"ssm\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"ssmmessages\"].aws_vpc_endpoint.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"ec2messages\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"kms\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"lambda\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"secretsmanager\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"ssm\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"ssmmessages\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": [
+    "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+    "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+   ],
+   "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": [
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this"
+   ],
+   "aws_iam_role.ecs_pgadmin_task_execution_role": []
+  },
+  "original_graphdict_with_relations": {
+   "aws_cloudwatch_log_group.ecs_exec": [],
+   "aws_default_route_table.main": [],
+   "aws_iam_instance_profile.bastion": [],
+   "aws_iam_role.bastion": [
+    "aws_iam_instance_profile.bastion",
+    "aws_iam_role_policy_attachment.ssm_core"
+   ],
+   "aws_iam_role.ecs_task_role": [
+    "aws_iam_role_policy.ecs_task_role_policy",
+    "module.pgadmin_ecs_task.aws_ecs_task_definition.this"
+   ],
+   "aws_iam_role_policy.ecs_pgadmin_exec_secrets": [],
+   "aws_iam_role_policy.ecs_task_role_policy": [],
+   "aws_iam_role_policy_attachment.ssm_core": [],
+   "aws_internet_gateway.this": [
+    "aws_nat_gateway.this"
+   ],
+   "aws_nat_gateway.this": [
+    "aws_internet_gateway.this"
+   ],
+   "aws_secretsmanager_secret.pgadmin_task": [
+    "aws_secretsmanager_secret_version.pgadmin_task"
+   ],
+   "aws_secretsmanager_secret_version.pgadmin_task": [
+    "aws_secretsmanager_secret.pgadmin_task"
+   ],
+   "aws_security_group_rule.alb_to_ecs": [],
+   "random_password.pgadmin_task": [
+    "aws_secretsmanager_secret_version.pgadmin_task"
+   ],
+   "module.aws_rds_data_sn_group.aws_db_subnet_group.data": [],
+   "module.az1_aws_route_table_association[\"data-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"data-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": [],
+   "module.az1_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": [],
+   "module.az1_subnets[\"data-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"data-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pub-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pub-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pvt-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"pvt-2\"].aws_subnet.this": [],
+   "module.az1_subnets[\"vpce-1\"].aws_subnet.this": [],
+   "module.az1_subnets[\"vpce-2\"].aws_subnet.this": [],
+   "module.az2_aws_route_table_association[\"data-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"data-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": [],
+   "module.az2_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": [],
+   "module.az2_subnets[\"data-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"data-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pub-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pub-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pvt-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"pvt-2\"].aws_subnet.this": [],
+   "module.az2_subnets[\"vpce-1\"].aws_subnet.this": [],
+   "module.az2_subnets[\"vpce-2\"].aws_subnet.this": [],
+   "module.pgadmin_alb_sg.aws_security_group.this": [
+    "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+    "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+   ],
+   "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [
+    "module.pgadmin_alb_sg.aws_security_group.this"
+   ],
+   "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": [
+    "module.pgadmin_alb_sg.aws_security_group.this"
+   ],
+   "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this": [
+    "module.pgadmin_ecr_repository.aws_ecr_repository.this"
+   ],
+   "module.pgadmin_ecr_repository.aws_ecr_repository.this": [
+    "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener.this",
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb_listener.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener_rule.this",
+    "module.pgadmin_ecs_alb.aws_lb.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb_listener_rule.this": [
+    "module.pgadmin_ecs_alb.aws_lb_target_group.this",
+    "module.pgadmin_ecs_alb.aws_lb_listener.this"
+   ],
+   "module.pgadmin_ecs_alb.aws_lb_target_group.this": [
+    "module.pgadmin_ecs_alb.aws_lb_listener_rule.this"
+   ],
+   "module.pgadmin_ecs_cluster.aws_ecs_cluster.this": [
+    "aws_cloudwatch_log_group.ecs_exec"
+   ],
+   "module.pgadmin_ecs_service.aws_ecs_service.this": [
+    "module.pgadmin_ecs_cluster.aws_ecs_cluster.this",
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this",
+    "module.pgadmin_ecs_task.aws_ecs_task_definition.this"
+   ],
+   "module.pgadmin_ecs_sg.aws_security_group.this": [
+    "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]"
+   ],
+   "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [
+    "module.pgadmin_ecs_sg.aws_security_group.this"
+   ],
+   "module.pgadmin_ecs_task.aws_cloudwatch_log_group.ecs": [
+    "module.pgadmin_ecr_repository.aws_ecr_repository.this",
+    "module.gocasso-demo_ecr_repository.aws_ecr_repository.this"
+   ],
+   "module.pgadmin_ecs_task.aws_ecs_task_definition.this": [
+    "module.pgadmin_ecr_repository.aws_ecr_repository.this",
+    "module.gocasso-demo_ecr_repository.aws_ecr_repository.this",
+    "aws_secretsmanager_secret.pgadmin_task"
+   ],
+   "module.rt_data.aws_route_table.this": [],
+   "module.rt_pub.aws_route_table.this": [
+    "aws_internet_gateway.this"
+   ],
+   "module.rt_pvt.aws_route_table.this": [
+    "aws_nat_gateway.this"
+   ],
+   "module.rt_vpce.aws_route_table.this": [],
+   "module.s3_vpce_gw.aws_vpc_endpoint.this": [],
+   "module.ssm_bastion_host.aws_instance.bastion": [
+    "aws_iam_instance_profile.bastion",
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.ssm_bastion_sg.aws_security_group.this": [
+    "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this"
+   ],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [
+    "module.ssm_bastion_sg.aws_security_group.this"
+   ],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"1-0.0.0.0/0\"][1-0.0.0.0/0]": [
+    "module.ssm_bastion_sg.aws_security_group.this"
+   ],
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"2-0.0.0.0/0\"][2-0.0.0.0/0]": [
+    "module.ssm_bastion_sg.aws_security_group.this"
+   ],
+   "module.gocasso-demo_aws_rds.aws_db_instance.this": [
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_aws_rds.aws_iam_role.rds_enhanced_monitoring": [
+    "module.gocasso-demo_aws_rds.aws_db_instance.this",
+    "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring",
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring": [
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_aws_rds.aws_security_group.this": [
+    "module.gocasso-demo_aws_rds.aws_db_instance.this",
+    "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all",
+    "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs"
+   ],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all": [
+    "module.gocasso-demo_aws_rds.aws_security_group.this",
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"0\"][0]": [
+    "module.gocasso-demo_aws_rds.aws_security_group.this",
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"1\"][1]": [
+    "module.gocasso-demo_aws_rds.aws_security_group.this",
+    "module.aws_rds_data_sn_group.aws_db_subnet_group.data"
+   ],
+   "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this": [
+    "module.gocasso-demo_ecr_repository.aws_ecr_repository.this"
+   ],
+   "module.gocasso-demo_ecr_repository.aws_ecr_repository.this": [
+    "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this"
+   ],
+   "module.gocasso-demo_private_route53.aws_route53_record.this[\"private:apse2-sandbox-rds-01:CNAME\"][private:apse2-sandbox-rds-01:CNAME]": [
+    "module.gocasso-demo_aws_rds.aws_db_instance.this"
+   ],
+   "module.gocasso-demo_private_route53.aws_route53_zone.private[0]~1": [
+    "module.gocasso-demo_private_route53.aws_route53_record.this[\"private:apse2-sandbox-rds-01:CNAME\"][private:apse2-sandbox-rds-01:CNAME]",
+    "module.gocasso-demo_vpc.aws_vpc.this"
+   ],
+   "module.gocasso-demo_public_route53.aws_route53_record.this[\"public:pgadmin:A\"][public:pgadmin:A]": [
+    "module.pgadmin_ecs_alb.aws_lb.this"
+   ],
+   "module.gocasso-demo_public_route53.aws_route53_zone.public[0]~1": [
+    "module.gocasso-demo_public_route53.aws_route53_record.this[\"public:pgadmin:A\"][public:pgadmin:A]",
+    "module.pgadmin_ecs_alb.aws_lb.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_documents.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_frontend.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_guides.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket.this": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+    "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this": [
+    "module.gocasso-demo_s3_images.aws_s3_bucket.this"
+   ],
+   "module.gocasso-demo_vpc.aws_vpc.this": [
+    "aws_default_route_table.main",
+    "aws_internet_gateway.this",
+    "aws_nat_gateway.this",
+    "module.az1_subnets[\"data-1\"].aws_subnet.this",
+    "module.az1_subnets[\"data-2\"].aws_subnet.this",
+    "module.az1_subnets[\"pub-1\"].aws_subnet.this",
+    "module.az1_subnets[\"pub-2\"].aws_subnet.this",
+    "module.az1_subnets[\"pvt-1\"].aws_subnet.this",
+    "module.az1_subnets[\"pvt-2\"].aws_subnet.this",
+    "module.az1_subnets[\"vpce-1\"].aws_subnet.this",
+    "module.az1_subnets[\"vpce-2\"].aws_subnet.this",
+    "module.az2_subnets[\"data-1\"].aws_subnet.this",
+    "module.az2_subnets[\"data-2\"].aws_subnet.this",
+    "module.az2_subnets[\"pub-1\"].aws_subnet.this",
+    "module.az2_subnets[\"pub-2\"].aws_subnet.this",
+    "module.az2_subnets[\"pvt-1\"].aws_subnet.this",
+    "module.az2_subnets[\"pvt-2\"].aws_subnet.this",
+    "module.az2_subnets[\"vpce-1\"].aws_subnet.this",
+    "module.az2_subnets[\"vpce-2\"].aws_subnet.this",
+    "module.pgadmin_ecs_alb.aws_lb_target_group.this",
+    "module.rt_data.aws_route_table.this",
+    "module.rt_pub.aws_route_table.this",
+    "module.rt_pvt.aws_route_table.this",
+    "module.rt_vpce.aws_route_table.this",
+    "module.s3_vpce_gw.aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"ec2messages\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"kms\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"lambda\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"secretsmanager\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"ssm\"].aws_vpc_endpoint.this",
+    "module.gocasso-demo_vpce_pl[\"ssmmessages\"].aws_vpc_endpoint.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"ec2messages\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"kms\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"lambda\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"secretsmanager\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"ssm\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl[\"ssmmessages\"].aws_vpc_endpoint.this": [
+    "module.pgadmin_ecs_sg.aws_security_group.this",
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+    "module.pgadmin_alb_sg.aws_security_group.this",
+    "module.ssm_bastion_sg.aws_security_group.this",
+    "module.gocasso-demo_aws_rds.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": [
+    "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+    "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+   ],
+   "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this"
+   ],
+   "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": [
+    "module.gocasso-demo_vpce_pl_sg.aws_security_group.this"
+   ],
+   "aws_iam_role.ecs_pgadmin_task_execution_role": []
+  }
+ }
+}

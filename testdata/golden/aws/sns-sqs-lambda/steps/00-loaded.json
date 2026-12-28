@@ -1,0 +1,57 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.email_notifier",
+    "aws_lambda_function.order_processor"
+   ],
+   "aws_lambda_event_source_mapping.sqs_to_lambda": [],
+   "aws_lambda_function.email_notifier": [
+    "aws_lambda_permission.allow_sns",
+    "aws_sns_topic_subscription.lambda_subscription"
+   ],
+   "aws_lambda_function.order_processor": [
+    "aws_lambda_event_source_mapping.sqs_to_lambda"
+   ],
+   "aws_lambda_permission.allow_sns": [],
+   "aws_sns_topic.order_events": [
+    "aws_lambda_permission.allow_sns",
+    "aws_sns_topic_subscription.lambda_subscription",
+    "aws_sns_topic_subscription.notifications_subscription",
+    "aws_sns_topic_subscription.order_processing_subscription",
+    "aws_sqs_queue_policy.notifications_policy",
+    "aws_sqs_queue_policy.order_processing_policy"
+   ],
+   "aws_sns_topic_subscription.lambda_subscription": [],
+   "aws_sns_topic_subscription.notifications_subscription": [],
+   "aws_sns_topic_subscription.order_processing_subscription": [],
+   "aws_sqs_queue.notifications": [
+    "aws_sns_topic_subscription.notifications_subscription",
+    "aws_sqs_queue_policy.notifications_policy"
+   ],
+   "aws_sqs_queue.order_processing": [
+    "aws_lambda_event_source_mapping.sqs_to_lambda",
+    "aws_sns_topic_subscription.order_processing_subscription",
+    "aws_sqs_queue_policy.order_processing_policy"
+   ],
+   "aws_sqs_queue_policy.notifications_policy": [],
+   "aws_sqs_queue_policy.order_processing_policy": []
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 13
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

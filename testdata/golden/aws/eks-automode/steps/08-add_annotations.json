@@ -1,0 +1,126 @@
+{
+ "step": "add_annotations",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_eks_cluster.auto": [
+    "aws_ecr_repository.ecr"
+   ],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.auto",
+    "aws_iam_role_policy_attachment.cluster_policy"
+   ],
+   "aws_iam_role.node": [
+    "aws_eks_cluster.auto",
+    "aws_iam_role_policy_attachment.node_cni_policy",
+    "aws_iam_role_policy_attachment.node_policy",
+    "aws_iam_role_policy_attachment.node_registry_policy"
+   ],
+   "aws_iam_role_policy_attachment.cluster_policy": [],
+   "aws_iam_role_policy_attachment.node_cni_policy": [],
+   "aws_iam_role_policy_attachment.node_policy": [],
+   "aws_iam_role_policy_attachment.node_registry_policy": [],
+   "aws_subnet.private_1": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_subnet.private_2": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_1",
+    "aws_subnet.private_2"
+   ],
+   "aws_eks_service.eks": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_ecr_repository.ecr": []
+  },
+  "meta_data": {
+   "aws_eks_cluster.auto": {
+    "compute_config": "[{'enabled': True, 'node_pools': ['general-purpose', 'system'], 'node_role_arn': '${aws_iam_role.node.arn}'}]",
+    "kubernetes_network_config": "[{'elastic_load_balancing': [{'enabled': True}]}]",
+    "name": "eks-auto-cluster",
+    "region": "us-east-1",
+    "storage_config": "[{'block_storage': [{'enabled': True}]}]",
+    "version": "1.31",
+    "vpc_config": "[{'subnet_ids': ['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}'], 'endpoint_private_access': True, 'endpoint_public_access': True}]",
+    "role_arn": "${aws_iam_role.cluster.arn}",
+    "module": "main"
+   },
+   "aws_iam_role.cluster": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'eks.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-auto-cluster-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role.node": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'ec2.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-auto-node-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.cluster_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+    "role": "${aws_iam_role.cluster.name}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.node_cni_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+    "role": "${aws_iam_role.node.name}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.node_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+    "role": "${aws_iam_role.node.name}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.node_registry_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+    "role": "${aws_iam_role.node.name}",
+    "module": "main"
+   },
+   "aws_subnet.private_1": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_subnet.private_2": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_vpc.main": {
+    "cidr_block": "10.0.0.0/16",
+    "instance_tenancy": "default",
+    "region": "us-east-1",
+    "module": "main"
+   },
+   "aws_eks_service.eks": {},
+   "aws_ecr_repository.ecr": {}
+  }
+ }
+}

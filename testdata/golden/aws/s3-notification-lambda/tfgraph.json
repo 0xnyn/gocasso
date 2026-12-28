@@ -1,0 +1,71 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "aws_iam_role.lambda_role",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.lambda_role",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "aws_lambda_function.image_processor",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.image_processor",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "aws_lambda_permission.allow_s3",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_permission.allow_s3",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_s3_bucket.uploads",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.uploads",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_s3_bucket_notification.upload_notification",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_notification.upload_notification",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 1,
+   "head": 0
+  },
+  {
+   "_gvid": 1,
+   "tail": 2,
+   "head": 1
+  },
+  {
+   "_gvid": 2,
+   "tail": 2,
+   "head": 3
+  },
+  {
+   "_gvid": 3,
+   "tail": 4,
+   "head": 1
+  },
+  {
+   "_gvid": 4,
+   "tail": 4,
+   "head": 3
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "step": "match_resources",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "azurerm_container_registry.acr": [],
+   "azurerm_kubernetes_cluster.aks": [
+    "azurerm_container_registry.acr",
+    "azurerm_kubernetes_cluster_node_pool.workload~1",
+    "azurerm_kubernetes_cluster_node_pool.workload~2",
+    "azurerm_kubernetes_cluster_node_pool.workload~3"
+   ],
+   "azurerm_log_analytics_workspace.aks": [],
+   "azurerm_resource_group.aks": [
+    "azurerm_container_registry.acr",
+    "azurerm_log_analytics_workspace.aks",
+    "azurerm_storage_account.aks",
+    "azurerm_virtual_network.aks",
+    "azurerm_kubernetes_cluster.aks"
+   ],
+   "azurerm_storage_account.aks": [],
+   "azurerm_subnet.aks_nodes": [
+    "azurerm_kubernetes_cluster.aks",
+    "tv_azurerm_zone.zone_1",
+    "tv_azurerm_zone.zone_2",
+    "tv_azurerm_zone.zone_3"
+   ],
+   "azurerm_virtual_network.aks": [
+    "azurerm_subnet.aks_nodes"
+   ],
+   "azurerm_group.shared_services": [
+    "azurerm_container_registry.acr",
+    "azurerm_log_analytics_workspace.aks",
+    "azurerm_storage_account.aks"
+   ],
+   "azurerm_kubernetes_cluster_node_pool.workload~1": [
+    "azurerm_kubernetes_cluster.aks",
+    "azurerm_container_registry.acr"
+   ],
+   "azurerm_kubernetes_cluster_node_pool.workload~2": [
+    "azurerm_kubernetes_cluster.aks",
+    "azurerm_container_registry.acr"
+   ],
+   "azurerm_kubernetes_cluster_node_pool.workload~3": [
+    "azurerm_kubernetes_cluster.aks",
+    "azurerm_container_registry.acr"
+   ],
+   "tv_azurerm_zone.zone_1": [
+    "azurerm_kubernetes_cluster_node_pool.workload~1"
+   ],
+   "tv_azurerm_zone.zone_2": [
+    "azurerm_kubernetes_cluster_node_pool.workload~2"
+   ],
+   "tv_azurerm_zone.zone_3": [
+    "azurerm_kubernetes_cluster_node_pool.workload~3"
+   ]
+  },
+  "meta_data": {
+   "azurerm_container_registry.acr": {
+    "admin_enabled": "False",
+    "location": "${azurerm_resource_group.aks.location}",
+    "name": "acrakstest",
+    "network_rule_bypass_option": "AzureServices",
+    "resource_group_name": "${azurerm_resource_group.aks.name}",
+    "sku": "Standard",
+    "zone_redundancy_enabled": "False",
+    "module": "main"
+   },
+   "azurerm_kubernetes_cluster.aks": {
+    "default_node_pool": "[{'name': 'default', 'node_count': 3, 'vm_size': 'Standard_DS2_v2', 'vnet_subnet_id': '${azurerm_subnet.aks_nodes.id}', 'zones': ['1', '2', '3'], 'enable_auto_scaling': True, 'min_count': 1, 'max_count': 5}]",
+    "dns_prefix": "akstest",
+    "identity": "[{'type': 'SystemAssigned'}]",
+    "image_cleaner_enabled": "False",
+    "image_cleaner_interval_hours": "48",
+    "location": "${azurerm_resource_group.aks.location}",
+    "name": "aks-cluster",
+    "network_profile": "[{'network_plugin': 'azure', 'network_policy': 'calico', 'load_balancer_sku': 'standard'}]",
+    "private_cluster_enabled": "False",
+    "private_cluster_public_fqdn_enabled": "False",
+    "resource_group_name": "${azurerm_resource_group.aks.name}",
+    "sku_tier": "Free",
+    "support_plan": "KubernetesOfficial",
+    "workload_identity_enabled": "False",
+    "module": "main",
+    "permission_edges": [
+     "azurerm_container_registry.acr"
+    ],
+    "edge_labels": [
+     {
+      "azurerm_container_registry.acr": "AcrPull"
+     }
+    ]
+   },
+   "azurerm_kubernetes_cluster_node_pool.workload": {
+    "max_count": "10",
+    "min_count": "1",
+    "mode": "User",
+    "name": "workload",
+    "node_count": "3",
+    "os_disk_type": "Managed",
+    "os_type": "Linux",
+    "priority": "Regular",
+    "scale_down_mode": "Delete",
+    "spot_max_price": "-1",
+    "ultra_ssd_enabled": "False",
+    "vm_size": "Standard_DS3_v2",
+    "zones": "['1', '2', '3']",
+    "kubernetes_cluster_id": "${azurerm_kubernetes_cluster.aks.id}",
+    "vnet_subnet_id": "${azurerm_subnet.aks_nodes.id}",
+    "module": "main",
+    "count": 3
+   },
+   "azurerm_log_analytics_workspace.aks": {
+    "daily_quota_gb": "-1",
+    "local_authentication_disabled": "False",
+    "location": "${azurerm_resource_group.aks.location}",
+    "name": "law-aks-monitoring",
+    "resource_group_name": "${azurerm_resource_group.aks.name}",
+    "retention_in_days": "30",
+    "sku": "PerGB2018",
+    "module": "main"
+   },
+   "azurerm_resource_group.aks": {
+    "location": "eastus",
+    "name": "rg-aks-test",
+    "module": "main"
+   },
+   "azurerm_role_assignment.aks_acr": {
+    "role_definition_name": "AcrPull",
+    "principal_id": "${azurerm_kubernetes_cluster.aks.kubelet_identity[0].object_id}",
+    "scope": "${azurerm_container_registry.acr.id}",
+    "module": "main"
+   },
+   "azurerm_storage_account.aks": {
+    "account_kind": "StorageV2",
+    "account_replication_type": "LRS",
+    "account_tier": "Standard",
+    "default_to_oauth_authentication": "False",
+    "dns_endpoint_type": "Standard",
+    "infrastructure_encryption_enabled": "False",
+    "is_hns_enabled": "False",
+    "location": "${azurerm_resource_group.aks.location}",
+    "min_tls_version": "TLS1_2",
+    "name": "stakstest",
+    "nfsv3_enabled": "False",
+    "queue_encryption_key_type": "Service",
+    "resource_group_name": "${azurerm_resource_group.aks.name}",
+    "sftp_enabled": "False",
+    "table_encryption_key_type": "Service",
+    "module": "main"
+   },
+   "azurerm_subnet.aks_nodes": {
+    "address_prefixes": "['10.0.1.0/24']",
+    "name": "snet-aks-nodes",
+    "resource_group_name": "${azurerm_resource_group.aks.name}",
+    "virtual_network_name": "${azurerm_virtual_network.aks.name}",
+    "module": "main"
+   },
+   "azurerm_virtual_network.aks": {
+    "address_space": "['10.0.0.0/16']",
+    "location": "${azurerm_resource_group.aks.location}",
+    "name": "vnet-aks",
+    "resource_group_name": "${azurerm_resource_group.aks.name}",
+    "module": "main"
+   },
+   "azurerm_group.shared_services": {},
+   "azurerm_kubernetes_cluster_node_pool.workload~1": {
+    "max_count": "10",
+    "min_count": "1",
+    "mode": "User",
+    "name": "workload",
+    "node_count": "3",
+    "os_disk_type": "Managed",
+    "os_type": "Linux",
+    "priority": "Regular",
+    "scale_down_mode": "Delete",
+    "spot_max_price": "-1",
+    "ultra_ssd_enabled": "False",
+    "vm_size": "Standard_DS3_v2",
+    "zones": "['1', '2', '3']",
+    "kubernetes_cluster_id": "${azurerm_kubernetes_cluster.aks.id}",
+    "vnet_subnet_id": "${azurerm_subnet.aks_nodes.id}",
+    "module": "main",
+    "count": 3
+   },
+   "azurerm_kubernetes_cluster_node_pool.workload~2": {
+    "max_count": "10",
+    "min_count": "1",
+    "mode": "User",
+    "name": "workload",
+    "node_count": "3",
+    "os_disk_type": "Managed",
+    "os_type": "Linux",
+    "priority": "Regular",
+    "scale_down_mode": "Delete",
+    "spot_max_price": "-1",
+    "ultra_ssd_enabled": "False",
+    "vm_size": "Standard_DS3_v2",
+    "zones": "['1', '2', '3']",
+    "kubernetes_cluster_id": "${azurerm_kubernetes_cluster.aks.id}",
+    "vnet_subnet_id": "${azurerm_subnet.aks_nodes.id}",
+    "module": "main",
+    "count": 3
+   },
+   "azurerm_kubernetes_cluster_node_pool.workload~3": {
+    "max_count": "10",
+    "min_count": "1",
+    "mode": "User",
+    "name": "workload",
+    "node_count": "3",
+    "os_disk_type": "Managed",
+    "os_type": "Linux",
+    "priority": "Regular",
+    "scale_down_mode": "Delete",
+    "spot_max_price": "-1",
+    "ultra_ssd_enabled": "False",
+    "vm_size": "Standard_DS3_v2",
+    "zones": "['1', '2', '3']",
+    "kubernetes_cluster_id": "${azurerm_kubernetes_cluster.aks.id}",
+    "vnet_subnet_id": "${azurerm_subnet.aks_nodes.id}",
+    "module": "main",
+    "count": 3
+   },
+   "tv_azurerm_zone.zone_1": {
+    "zone_id": "1",
+    "name": "Availability Zone 1"
+   },
+   "tv_azurerm_zone.zone_2": {
+    "zone_id": "2",
+    "name": "Availability Zone 2"
+   },
+   "tv_azurerm_zone.zone_3": {
+    "zone_id": "3",
+    "name": "Availability Zone 3"
+   }
+  }
+ }
+}

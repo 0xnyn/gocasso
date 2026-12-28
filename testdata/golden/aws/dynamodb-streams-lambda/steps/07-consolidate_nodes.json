@@ -1,0 +1,55 @@
+{
+ "step": "consolidate_nodes",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_dynamodb_table.orders": [
+    "aws_iam_role_policy.lambda_dynamodb_policy",
+    "aws_lambda_function.stream_processor"
+   ],
+   "aws_dynamodb_table.users": [
+    "aws_lambda_event_source_mapping.user_stream"
+   ],
+   "aws_iam_role.lambda_role": [
+    "aws_iam_role_policy.lambda_dynamodb_policy",
+    "aws_iam_role_policy.lambda_kinesis_policy",
+    "aws_lambda_function.kinesis_processor",
+    "aws_lambda_function.stream_processor",
+    "aws_lambda_function.user_event_processor"
+   ],
+   "aws_iam_role_policy.lambda_dynamodb_policy": [
+    "aws_dynamodb_table.orders"
+   ],
+   "aws_iam_role_policy.lambda_kinesis_policy": [
+    "aws_kinesis_stream.events"
+   ],
+   "aws_kinesis_stream.events": [
+    "aws_iam_role_policy.lambda_kinesis_policy",
+    "aws_lambda_event_source_mapping.kinesis_stream"
+   ],
+   "aws_lambda_event_source_mapping.dynamodb_stream": [
+    "aws_dynamodb_table.orders",
+    "aws_lambda_function.stream_processor"
+   ],
+   "aws_lambda_event_source_mapping.kinesis_stream": [
+    "aws_kinesis_stream.events",
+    "aws_lambda_function.kinesis_processor"
+   ],
+   "aws_lambda_event_source_mapping.user_stream": [
+    "aws_dynamodb_table.users",
+    "aws_lambda_function.user_event_processor"
+   ],
+   "aws_lambda_function.kinesis_processor": [
+    "aws_lambda_event_source_mapping.kinesis_stream"
+   ],
+   "aws_lambda_function.stream_processor": [
+    "aws_lambda_event_source_mapping.dynamodb_stream",
+    "aws_dynamodb_table.orders"
+   ],
+   "aws_lambda_function.user_event_processor": [
+    "aws_lambda_event_source_mapping.user_stream"
+   ]
+  }
+ }
+}

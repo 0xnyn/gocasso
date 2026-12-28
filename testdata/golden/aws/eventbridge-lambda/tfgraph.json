@@ -1,0 +1,71 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "aws_cloudwatch_event_rule.every_five_minutes",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_event_rule.every_five_minutes",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "aws_cloudwatch_event_target.lambda_target",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_event_target.lambda_target",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "aws_iam_role.lambda_role",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.lambda_role",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_lambda_function.event_processor",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.event_processor",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_lambda_permission.allow_eventbridge",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_permission.allow_eventbridge",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 1,
+   "head": 0
+  },
+  {
+   "_gvid": 1,
+   "tail": 1,
+   "head": 3
+  },
+  {
+   "_gvid": 2,
+   "tail": 3,
+   "head": 2
+  },
+  {
+   "_gvid": 3,
+   "tail": 4,
+   "head": 0
+  },
+  {
+   "_gvid": 4,
+   "tail": 4,
+   "head": 3
+  }
+ ]
+}

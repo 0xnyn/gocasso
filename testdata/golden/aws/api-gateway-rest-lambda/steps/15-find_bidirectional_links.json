@@ -1,0 +1,69 @@
+{
+ "step": "find_bidirectional_links",
+ "changed": [
+  "bidirectional_edges"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.api_handler"
+   ],
+   "aws_lambda_function.api_handler": [
+    "aws_api_gateway_integration.gateway",
+    "aws_cloudwatch_log_group.cloudwatch",
+    "aws_lambda_permission.api_gateway"
+   ],
+   "aws_lambda_permission.api_gateway": [
+    "aws_lambda_function.api_handler",
+    "aws_api_gateway_integration.gateway",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_api_gateway_integration.gateway": [
+    "aws_lambda_function.api_handler",
+    "aws_lambda_permission.api_gateway"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": [
+    "aws_lambda_function.api_handler"
+   ],
+   "tv_aws_mobile_client.mobile": [
+    "aws_api_gateway_integration.gateway"
+   ],
+   "aws_group.shared_services": [
+    "aws_cloudwatch_log_group.cloudwatch",
+    "aws_iam_group.of_services"
+   ],
+   "aws_group.iam_roles": [
+    "aws_iam_role.lambda_role"
+   ]
+  },
+  "bidirectional_edges": {
+   "$set": [
+    {
+     "$set": [
+      "aws_api_gateway_integration.gateway",
+      "aws_lambda_function.api_handler"
+     ]
+    },
+    {
+     "$set": [
+      "aws_api_gateway_integration.gateway",
+      "aws_lambda_permission.api_gateway"
+     ]
+    },
+    {
+     "$set": [
+      "aws_cloudwatch_log_group.cloudwatch",
+      "aws_lambda_function.api_handler"
+     ]
+    },
+    {
+     "$set": [
+      "aws_lambda_function.api_handler",
+      "aws_lambda_permission.api_gateway"
+     ]
+    }
+   ]
+  }
+ }
+}

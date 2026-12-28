@@ -1,0 +1,95 @@
+{
+ "step": "consolidate_nodes",
+ "changed": [
+  "graphdict",
+  "meta_data",
+  "resource_name_map",
+  "consolidated_into"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.event_processor"
+   ],
+   "aws_lambda_function.event_processor": [
+    "aws_cloudwatch_event_rule.eventbridge",
+    "aws_lambda_permission.allow_eventbridge"
+   ],
+   "aws_lambda_permission.allow_eventbridge": [
+    "aws_lambda_function.event_processor"
+   ],
+   "aws_cloudwatch_event_rule.eventbridge": [
+    "aws_lambda_permission.allow_eventbridge",
+    "aws_lambda_function.event_processor"
+   ]
+  },
+  "meta_data": {
+   "aws_cloudwatch_event_rule.every_five_minutes": {
+    "description": "Fires every five minutes",
+    "event_bus_name": "default",
+    "force_destroy": "False",
+    "name": "every-five-minutes",
+    "schedule_expression": "rate(5 minutes)",
+    "module": "main"
+   },
+   "aws_cloudwatch_event_target.lambda_target": {
+    "event_bus_name": "default",
+    "force_destroy": "False",
+    "rule": "${aws_cloudwatch_event_rule.every_five_minutes.name}",
+    "target_id": "SendToLambda",
+    "arn": "${aws_lambda_function.event_processor.arn}",
+    "module": "main"
+   },
+   "aws_iam_role.lambda_role": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'lambda.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "event-processor-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_lambda_function.event_processor": {
+    "environment": "[{'variables': {'ENVIRONMENT': 'test'}}]",
+    "filename": "lambda.zip",
+    "function_name": "event-processor",
+    "handler": "index.handler",
+    "memory_size": "128",
+    "package_type": "Zip",
+    "publish": "False",
+    "reserved_concurrent_executions": "-1",
+    "runtime": "nodejs18.x",
+    "skip_destroy": "False",
+    "timeout": "3",
+    "role": "${aws_iam_role.lambda_role.arn}",
+    "module": "main"
+   },
+   "aws_lambda_permission.allow_eventbridge": {
+    "action": "lambda:InvokeFunction",
+    "function_name": "${aws_lambda_function.event_processor.function_name}",
+    "principal": "events.amazonaws.com",
+    "statement_id": "AllowExecutionFromEventBridge",
+    "source_arn": "${aws_cloudwatch_event_rule.every_five_minutes.arn}",
+    "module": "main"
+   },
+   "aws_cloudwatch_event_rule.eventbridge": {
+    "description": "Fires every five minutes",
+    "event_bus_name": "default",
+    "force_destroy": "False",
+    "name": "every-five-minutes",
+    "schedule_expression": "rate(5 minutes)",
+    "module": "main",
+    "rule": "${aws_cloudwatch_event_rule.every_five_minutes.name}",
+    "target_id": "SendToLambda",
+    "arn": "${aws_lambda_function.event_processor.arn}"
+   }
+  },
+  "resource_name_map": {
+   "aws_cloudwatch_event_rule.eventbridge": "aws_cloudwatch_event_target.lambda_target"
+  },
+  "consolidated_into": {
+   "aws_cloudwatch_event_rule.every_five_minutes": "aws_cloudwatch_event_rule.eventbridge",
+   "aws_cloudwatch_event_target.lambda_target": "aws_cloudwatch_event_rule.eventbridge"
+  }
+ }
+}

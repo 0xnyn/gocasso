@@ -1,0 +1,300 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "label": "",
+ "rankdir": "RL",
+ "_subgraph_cnt": 1,
+ "objects": [
+  {
+   "name": "cluster_module.gce-lb-http",
+   "fontname": "sans-serif",
+   "label": "module.gce-lb-http",
+   "rankdir": "RL",
+   "_gvid": 0,
+   "nodes": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "edges": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "_gvid": 1,
+   "name": "google_compute_instance_group_manager.backend",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance_group_manager.backend",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "google_compute_instance_template.backend",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance_template.backend",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "google_compute_network.vpc",
+   "fontname": "sans-serif",
+   "label": "google_compute_network.vpc",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "google_compute_subnetwork.subnet",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.subnet",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "module.gce-lb-http.google_compute_backend_service.default",
+   "fontname": "sans-serif",
+   "label": "google_compute_backend_service.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "module.gce-lb-http.google_compute_firewall.default-hc",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.default-hc",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "module.gce-lb-http.google_compute_global_address.default",
+   "fontname": "sans-serif",
+   "label": "google_compute_global_address.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "module.gce-lb-http.google_compute_global_address.default_ipv6",
+   "fontname": "sans-serif",
+   "label": "google_compute_global_address.default_ipv6",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "module.gce-lb-http.google_compute_global_forwarding_rule.http",
+   "fontname": "sans-serif",
+   "label": "google_compute_global_forwarding_rule.http",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "module.gce-lb-http.google_compute_global_forwarding_rule.http_ipv6",
+   "fontname": "sans-serif",
+   "label": "google_compute_global_forwarding_rule.http_ipv6",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "module.gce-lb-http.google_compute_global_forwarding_rule.https",
+   "fontname": "sans-serif",
+   "label": "google_compute_global_forwarding_rule.https",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 12,
+   "name": "module.gce-lb-http.google_compute_global_forwarding_rule.https_ipv6",
+   "fontname": "sans-serif",
+   "label": "google_compute_global_forwarding_rule.https_ipv6",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 13,
+   "name": "module.gce-lb-http.google_compute_health_check.default",
+   "fontname": "sans-serif",
+   "label": "google_compute_health_check.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 14,
+   "name": "module.gce-lb-http.google_compute_managed_ssl_certificate.default",
+   "fontname": "sans-serif",
+   "label": "google_compute_managed_ssl_certificate.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 15,
+   "name": "module.gce-lb-http.google_compute_ssl_certificate.default",
+   "fontname": "sans-serif",
+   "label": "google_compute_ssl_certificate.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 16,
+   "name": "module.gce-lb-http.google_compute_target_http_proxy.default",
+   "fontname": "sans-serif",
+   "label": "google_compute_target_http_proxy.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 17,
+   "name": "module.gce-lb-http.google_compute_target_https_proxy.default",
+   "fontname": "sans-serif",
+   "label": "google_compute_target_https_proxy.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 18,
+   "name": "module.gce-lb-http.google_compute_url_map.default",
+   "fontname": "sans-serif",
+   "label": "google_compute_url_map.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 19,
+   "name": "module.gce-lb-http.google_compute_url_map.https_redirect",
+   "fontname": "sans-serif",
+   "label": "google_compute_url_map.https_redirect",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 20,
+   "name": "module.gce-lb-http.random_id.certificate",
+   "fontname": "sans-serif",
+   "label": "random_id.certificate",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 1,
+   "head": 2
+  },
+  {
+   "_gvid": 1,
+   "tail": 2,
+   "head": 4
+  },
+  {
+   "_gvid": 2,
+   "tail": 4,
+   "head": 3
+  },
+  {
+   "_gvid": 3,
+   "tail": 5,
+   "head": 13
+  },
+  {
+   "_gvid": 4,
+   "tail": 6,
+   "head": 1
+  },
+  {
+   "_gvid": 5,
+   "tail": 9,
+   "head": 7
+  },
+  {
+   "_gvid": 6,
+   "tail": 9,
+   "head": 16
+  },
+  {
+   "_gvid": 7,
+   "tail": 10,
+   "head": 8
+  },
+  {
+   "_gvid": 8,
+   "tail": 10,
+   "head": 16
+  },
+  {
+   "_gvid": 9,
+   "tail": 11,
+   "head": 7
+  },
+  {
+   "_gvid": 10,
+   "tail": 11,
+   "head": 17
+  },
+  {
+   "_gvid": 11,
+   "tail": 12,
+   "head": 8
+  },
+  {
+   "_gvid": 12,
+   "tail": 12,
+   "head": 17
+  },
+  {
+   "_gvid": 13,
+   "tail": 13,
+   "head": 1
+  },
+  {
+   "_gvid": 14,
+   "tail": 14,
+   "head": 20
+  },
+  {
+   "_gvid": 15,
+   "tail": 16,
+   "head": 18
+  },
+  {
+   "_gvid": 16,
+   "tail": 16,
+   "head": 19
+  },
+  {
+   "_gvid": 17,
+   "tail": 17,
+   "head": 14
+  },
+  {
+   "_gvid": 18,
+   "tail": 17,
+   "head": 15
+  },
+  {
+   "_gvid": 19,
+   "tail": 17,
+   "head": 18
+  },
+  {
+   "_gvid": 20,
+   "tail": 18,
+   "head": 5
+  }
+ ]
+}

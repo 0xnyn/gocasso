@@ -1,0 +1,36 @@
+{
+ "step": "inject_data_source_nodes",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_eks_cluster.main": [
+    "aws_eks_fargate_profile.default",
+    "aws_eks_fargate_profile.kube_system"
+   ],
+   "aws_eks_fargate_profile.default": [],
+   "aws_eks_fargate_profile.kube_system": [],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.main",
+    "aws_iam_role_policy_attachment.cluster_policy"
+   ],
+   "aws_iam_role.fargate_pod": [
+    "aws_eks_fargate_profile.default",
+    "aws_eks_fargate_profile.kube_system",
+    "aws_iam_role_policy_attachment.fargate_pod_policy"
+   ],
+   "aws_iam_role_policy_attachment.cluster_policy": [],
+   "aws_iam_role_policy_attachment.fargate_pod_policy": [],
+   "aws_subnet.private_1": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_subnet.private_2": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_1",
+    "aws_subnet.private_2"
+   ]
+  }
+ }
+}

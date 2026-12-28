@@ -1,0 +1,4547 @@
+{
+ "graphdict": {
+  "aws_cloudwatch_log_group.ecs_exec": [],
+  "aws_default_route_table.main": [],
+  "aws_iam_instance_profile.bastion": [],
+  "aws_iam_role.bastion": [
+   "aws_iam_instance_profile.bastion",
+   "aws_iam_role_policy_attachment.ssm_core"
+  ],
+  "aws_iam_role.ecs_task_role": [
+   "aws_iam_role_policy.ecs_task_role_policy"
+  ],
+  "aws_iam_role_policy.ecs_pgadmin_exec_secrets": [],
+  "aws_iam_role_policy.ecs_task_role_policy": [],
+  "aws_iam_role_policy_attachment.ssm_core": [],
+  "aws_internet_gateway.this": [
+   "aws_nat_gateway.this"
+  ],
+  "aws_nat_gateway.this": [],
+  "aws_secretsmanager_secret.pgadmin_task": [
+   "aws_secretsmanager_secret_version.pgadmin_task"
+  ],
+  "aws_secretsmanager_secret_version.pgadmin_task": [],
+  "aws_security_group_rule.alb_to_ecs": [],
+  "random_password.pgadmin_task": [
+   "aws_secretsmanager_secret_version.pgadmin_task"
+  ],
+  "module.aws_rds_data_sn_group.aws_db_subnet_group.data": [],
+  "module.az1_aws_route_table_association[\"data-1\"].aws_route_table_association.this": [],
+  "module.az1_aws_route_table_association[\"data-2\"].aws_route_table_association.this": [],
+  "module.az1_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": [],
+  "module.az1_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": [],
+  "module.az1_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": [],
+  "module.az1_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": [],
+  "module.az1_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": [],
+  "module.az1_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": [],
+  "module.az1_subnets[\"data-1\"].aws_subnet.this": [],
+  "module.az1_subnets[\"data-2\"].aws_subnet.this": [],
+  "module.az1_subnets[\"pub-1\"].aws_subnet.this": [],
+  "module.az1_subnets[\"pub-2\"].aws_subnet.this": [],
+  "module.az1_subnets[\"pvt-1\"].aws_subnet.this": [],
+  "module.az1_subnets[\"pvt-2\"].aws_subnet.this": [],
+  "module.az1_subnets[\"vpce-1\"].aws_subnet.this": [],
+  "module.az1_subnets[\"vpce-2\"].aws_subnet.this": [],
+  "module.az2_aws_route_table_association[\"data-1\"].aws_route_table_association.this": [],
+  "module.az2_aws_route_table_association[\"data-2\"].aws_route_table_association.this": [],
+  "module.az2_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": [],
+  "module.az2_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": [],
+  "module.az2_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": [],
+  "module.az2_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": [],
+  "module.az2_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": [],
+  "module.az2_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": [],
+  "module.az2_subnets[\"data-1\"].aws_subnet.this": [],
+  "module.az2_subnets[\"data-2\"].aws_subnet.this": [],
+  "module.az2_subnets[\"pub-1\"].aws_subnet.this": [],
+  "module.az2_subnets[\"pub-2\"].aws_subnet.this": [],
+  "module.az2_subnets[\"pvt-1\"].aws_subnet.this": [],
+  "module.az2_subnets[\"pvt-2\"].aws_subnet.this": [],
+  "module.az2_subnets[\"vpce-1\"].aws_subnet.this": [],
+  "module.az2_subnets[\"vpce-2\"].aws_subnet.this": [],
+  "module.pgadmin_alb_sg.aws_security_group.this": [
+   "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+   "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+  ],
+  "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [],
+  "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": [],
+  "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this": [],
+  "module.pgadmin_ecr_repository.aws_ecr_repository.this": [
+   "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this"
+  ],
+  "module.pgadmin_ecs_alb.aws_lb.this": [
+   "module.pgadmin_ecs_alb.aws_lb_listener.this"
+  ],
+  "module.pgadmin_ecs_alb.aws_lb_listener.this": [
+   "module.pgadmin_ecs_alb.aws_lb_listener_rule.this"
+  ],
+  "module.pgadmin_ecs_alb.aws_lb_listener_rule.this": [],
+  "module.pgadmin_ecs_alb.aws_lb_target_group.this": [
+   "module.pgadmin_ecs_alb.aws_lb_listener_rule.this"
+  ],
+  "module.pgadmin_ecs_cluster.aws_ecs_cluster.this": [],
+  "module.pgadmin_ecs_service.aws_ecs_service.this": [],
+  "module.pgadmin_ecs_sg.aws_security_group.this": [
+   "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]"
+  ],
+  "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [],
+  "module.pgadmin_ecs_task.aws_cloudwatch_log_group.ecs": [],
+  "module.pgadmin_ecs_task.aws_ecs_task_definition.this": [],
+  "module.rt_data.aws_route_table.this": [],
+  "module.rt_pub.aws_route_table.this": [],
+  "module.rt_pvt.aws_route_table.this": [],
+  "module.rt_vpce.aws_route_table.this": [],
+  "module.s3_vpce_gw.aws_vpc_endpoint.this": [],
+  "module.ssm_bastion_host.aws_instance.bastion": [],
+  "module.ssm_bastion_sg.aws_security_group.this": [
+   "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this"
+  ],
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [],
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"1-0.0.0.0/0\"][1-0.0.0.0/0]": [],
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"2-0.0.0.0/0\"][2-0.0.0.0/0]": [],
+  "module.gocasso-demo_aws_rds.aws_db_instance.this": [],
+  "module.gocasso-demo_aws_rds.aws_iam_role.rds_enhanced_monitoring": [
+   "module.gocasso-demo_aws_rds.aws_db_instance.this",
+   "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring"
+  ],
+  "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring": [],
+  "module.gocasso-demo_aws_rds.aws_security_group.this": [
+   "module.gocasso-demo_aws_rds.aws_db_instance.this",
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all",
+   "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs"
+  ],
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all": [],
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"0\"][0]": [],
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"1\"][1]": [],
+  "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this": [],
+  "module.gocasso-demo_ecr_repository.aws_ecr_repository.this": [
+   "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this"
+  ],
+  "module.gocasso-demo_private_route53.aws_route53_record.this[\"private:apse2-sandbox-rds-01:CNAME\"][private:apse2-sandbox-rds-01:CNAME]": [],
+  "module.gocasso-demo_private_route53.aws_route53_zone.private[0]~1": [],
+  "module.gocasso-demo_public_route53.aws_route53_record.this[\"public:pgadmin:A\"][public:pgadmin:A]": [],
+  "module.gocasso-demo_public_route53.aws_route53_zone.public[0]~1": [],
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": [
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+   "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this"
+  ],
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this": [],
+  "module.gocasso-demo_s3_documents.aws_s3_bucket.this": [
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1",
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1",
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+   "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this"
+  ],
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1": [],
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1": [],
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this": [],
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": [
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1",
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1",
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+   "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this"
+  ],
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1": [],
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1": [],
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this": [],
+  "module.gocasso-demo_s3_guides.aws_s3_bucket.this": [
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1",
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1",
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+   "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this"
+  ],
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1": [],
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1": [],
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this": [],
+  "module.gocasso-demo_s3_images.aws_s3_bucket.this": [
+   "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+   "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1",
+   "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1",
+   "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+   "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this"
+  ],
+  "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1": [],
+  "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1": [],
+  "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": [],
+  "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this": [],
+  "module.gocasso-demo_vpc.aws_vpc.this": [],
+  "module.gocasso-demo_vpce_pl[\"ec2messages\"].aws_vpc_endpoint.this": [],
+  "module.gocasso-demo_vpce_pl[\"kms\"].aws_vpc_endpoint.this": [],
+  "module.gocasso-demo_vpce_pl[\"lambda\"].aws_vpc_endpoint.this": [],
+  "module.gocasso-demo_vpce_pl[\"secretsmanager\"].aws_vpc_endpoint.this": [],
+  "module.gocasso-demo_vpce_pl[\"ssm\"].aws_vpc_endpoint.this": [],
+  "module.gocasso-demo_vpce_pl[\"ssmmessages\"].aws_vpc_endpoint.this": [],
+  "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": [
+   "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+   "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+  ],
+  "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": [],
+  "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": []
+ },
+ "meta_data": {
+  "aws_cloudwatch_log_group.ecs_exec": {
+   "arn": "arn:aws:logs:ap-southeast-2:123456789123:log-group:/ecs/sandbox/pgadmin/exec",
+   "deletion_protection_enabled": false,
+   "id": "/ecs/sandbox/pgadmin/exec",
+   "kms_key_id": "",
+   "log_group_class": "STANDARD",
+   "name": "/ecs/sandbox/pgadmin/exec",
+   "name_prefix": "",
+   "region": "ap-southeast-2",
+   "retention_in_days": 30,
+   "skip_destroy": false,
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "module": "main"
+  },
+  "aws_default_route_table.main": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:route-table/rtb-042d1b0e7713efff3",
+   "default_route_table_id": "rtb-042d1b0e7713efff3",
+   "id": "rtb-042d1b0e7713efff3",
+   "owner_id": "123456789123",
+   "propagating_vgws": [],
+   "region": "ap-southeast-2",
+   "route": [],
+   "tags": {
+    "Name": "default-rt-do-not-use"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "default-rt-do-not-use",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "main"
+  },
+  "aws_iam_instance_profile.bastion": {
+   "arn": "arn:aws:iam::123456789123:instance-profile/apse2-sandbox-bstn-iam-profile",
+   "create_date": "2026-03-30T11:10:54Z",
+   "id": "apse2-sandbox-bstn-iam-profile",
+   "name": "apse2-sandbox-bstn-iam-profile",
+   "name_prefix": "",
+   "path": "/",
+   "role": "apse2-sandbox-bstn-iam-role",
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "unique_id": "AIPATWKBIR2UFM5I66Z5W",
+   "module": "main"
+  },
+  "aws_iam_role.bastion": {
+   "arn": "arn:aws:iam::123456789123:role/apse2-sandbox-bstn-iam-role",
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "create_date": "2026-03-30T11:10:51Z",
+   "description": "",
+   "force_detach_policies": false,
+   "id": "apse2-sandbox-bstn-iam-role",
+   "inline_policy": [],
+   "managed_policy_arns": [
+    "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+   ],
+   "max_session_duration": 3600,
+   "name": "apse2-sandbox-bstn-iam-role",
+   "name_prefix": "",
+   "path": "/",
+   "permissions_boundary": "",
+   "tags": {
+    "Name": "apse2-sandbox-bstn-iam-role"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-bstn-iam-role",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "unique_id": "AROAEXAMPLE0000000004",
+   "module": "main"
+  },
+  "aws_iam_role.ecs_task_role": {
+   "arn": "arn:aws:iam::123456789123:role/ecsTaskRole",
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "create_date": "2026-03-31T02:16:50Z",
+   "description": "",
+   "force_detach_policies": false,
+   "id": "ecsTaskRole",
+   "inline_policy": [
+    {
+     "name": "ecsTaskRolePolicy",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"ssmmessages:OpenDataChannel\",\"ssmmessages:OpenControlChannel\",\"ssmmessages:CreateDataChannel\",\"ssmmessages:CreateControlChannel\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"s3:ListBucket\",\"s3:ListAllMyBuckets\",\"s3:GetBucketLocation\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::*\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::*/*\"}]}"
+    }
+   ],
+   "managed_policy_arns": [],
+   "max_session_duration": 3600,
+   "name": "ecsTaskRole",
+   "name_prefix": "",
+   "path": "/",
+   "permissions_boundary": "",
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "unique_id": "AROAEXAMPLE0000000003",
+   "module": "main"
+  },
+  "aws_iam_role_policy.ecs_pgadmin_exec_secrets": {
+   "id": "ecsTaskExecutionRole:ecsPGAdminExecSecrets",
+   "name": "ecsPGAdminExecSecrets",
+   "name_prefix": "",
+   "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":\"secretsmanager:GetSecretValue\",\"Effect\":\"Allow\",\"Resource\":\"arn:aws:secretsmanager:ap-southeast-2:123456789123:secret:pgadmin_task/sandbox-KoJET2\"},{\"Action\":[\"s3:ListBucket\",\"s3:ListAllMyBuckets\",\"s3:GetBucketLocation\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::*\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::*/*\"}]}",
+   "role": "ecsTaskExecutionRole",
+   "module": "main"
+  },
+  "aws_iam_role_policy.ecs_task_role_policy": {
+   "id": "ecsTaskRole:ecsTaskRolePolicy",
+   "name": "ecsTaskRolePolicy",
+   "name_prefix": "",
+   "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"ssmmessages:OpenDataChannel\",\"ssmmessages:OpenControlChannel\",\"ssmmessages:CreateDataChannel\",\"ssmmessages:CreateControlChannel\"],\"Effect\":\"Allow\",\"Resource\":\"*\"},{\"Action\":[\"s3:ListBucket\",\"s3:ListAllMyBuckets\",\"s3:GetBucketLocation\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::*\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::*/*\"}]}",
+   "role": "ecsTaskRole",
+   "module": "main"
+  },
+  "aws_iam_role_policy_attachment.ssm_core": {
+   "id": "apse2-sandbox-bstn-iam-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+   "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+   "role": "apse2-sandbox-bstn-iam-role",
+   "module": "main"
+  },
+  "aws_internet_gateway.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:internet-gateway/igw-06877aff89af2e5a5",
+   "id": "igw-06877aff89af2e5a5",
+   "owner_id": "123456789123",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Environment": "sandbox",
+    "Name": "apse2-gocasso-demo-sandbox-igw",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Name": "apse2-gocasso-demo-sandbox-igw",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "main"
+  },
+  "aws_nat_gateway.this": {
+   "allocation_id": null,
+   "association_id": null,
+   "auto_provision_zones": "enabled",
+   "auto_scaling_ips": "enabled",
+   "availability_mode": "regional",
+   "availability_zone_address": [],
+   "connectivity_type": "public",
+   "id": "nat-14d589df6dcd056e8",
+   "network_interface_id": null,
+   "private_ip": null,
+   "public_ip": null,
+   "region": "ap-southeast-2",
+   "regional_nat_gateway_address": [
+    {
+     "allocation_id": "eipalloc-0646356f79f129432",
+     "association_id": "eipassoc-0c11e7707a65076c1",
+     "availability_zone": "ap-southeast-2b",
+     "availability_zone_id": "apse2-az3",
+     "network_interface_id": "",
+     "public_ip": "203.0.113.4",
+     "status": "succeeded"
+    },
+    {
+     "allocation_id": "eipalloc-0776ed10bd00fe5bb",
+     "association_id": "eipassoc-04f357dd64f9bd301",
+     "availability_zone": "ap-southeast-2a",
+     "availability_zone_id": "apse2-az1",
+     "network_interface_id": "",
+     "public_ip": "203.0.113.3",
+     "status": "succeeded"
+    }
+   ],
+   "regional_nat_gateway_auto_mode": "enabled",
+   "route_table_id": "rtb-0d708ee50d675f9a6",
+   "secondary_allocation_ids": [],
+   "secondary_private_ip_address_count": null,
+   "secondary_private_ip_addresses": [],
+   "subnet_id": null,
+   "tags": {
+    "Environment": "sandbox",
+    "Name": "apse2-gocasso-demo-sandbox-ngw",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Name": "apse2-gocasso-demo-sandbox-ngw",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "main"
+  },
+  "aws_secretsmanager_secret.pgadmin_task": {
+   "arn": "arn:aws:secretsmanager:ap-southeast-2:123456789123:secret:pgadmin_task/sandbox-KoJET2",
+   "description": "",
+   "force_overwrite_replica_secret": false,
+   "id": "arn:aws:secretsmanager:ap-southeast-2:123456789123:secret:pgadmin_task/sandbox-KoJET2",
+   "kms_key_id": "",
+   "name": "pgadmin_task/sandbox",
+   "name_prefix": "",
+   "policy": "",
+   "recovery_window_in_days": 30,
+   "region": "ap-southeast-2",
+   "replica": [],
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "module": "main"
+  },
+  "aws_secretsmanager_secret_version.pgadmin_task": {
+   "arn": "arn:aws:secretsmanager:ap-southeast-2:123456789123:secret:pgadmin_task/sandbox-KoJET2",
+   "has_secret_string_wo": null,
+   "id": "arn:aws:secretsmanager:ap-southeast-2:123456789123:secret:pgadmin_task/sandbox-KoJET2|terraform-20260330124240905400000006",
+   "region": "ap-southeast-2",
+   "secret_binary": "",
+   "secret_id": "arn:aws:secretsmanager:ap-southeast-2:123456789123:secret:pgadmin_task/sandbox-KoJET2",
+   "secret_string": "***REDACTED***",
+   "secret_string_wo": null,
+   "secret_string_wo_version": null,
+   "version_id": "terraform-20260330124240905400000006",
+   "version_stages": [
+    "AWSCURRENT"
+   ],
+   "module": "main"
+  },
+  "aws_security_group_rule.alb_to_ecs": {
+   "cidr_blocks": null,
+   "description": null,
+   "from_port": 80,
+   "id": "sgrule-2072791886",
+   "ipv6_cidr_blocks": null,
+   "prefix_list_ids": null,
+   "protocol": "tcp",
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-04876c8faa3ee8f08",
+   "security_group_rule_id": "sgr-0717bc8ade29f75cf",
+   "self": false,
+   "source_security_group_id": "sg-02e9abcfe1a1b5db5",
+   "timeouts": null,
+   "to_port": 80,
+   "type": "ingress",
+   "module": "main"
+  },
+  "random_password.pgadmin_task": {
+   "bcrypt_hash": "$2a$10$fSNJQPhw7ncIFnhLMbqbeeU.PzrDDI74hT/5YJU5T1LoXMSWSSb3C",
+   "id": "none",
+   "keepers": null,
+   "length": 16,
+   "lower": true,
+   "min_lower": 0,
+   "min_numeric": 0,
+   "min_special": 0,
+   "min_upper": 0,
+   "number": true,
+   "numeric": true,
+   "override_special": null,
+   "result": "***REDACTED***",
+   "special": true,
+   "upper": true,
+   "module": "main"
+  },
+  "module.aws_rds_data_sn_group.aws_db_subnet_group.data": {
+   "arn": "arn:aws:rds:ap-southeast-2:123456789123:subgrp:apse2-gocasso-demo-sandbox-rds-sngrp",
+   "description": "Subnet group for RDS instances in the data tier",
+   "id": "apse2-gocasso-demo-sandbox-rds-sngrp",
+   "name": "apse2-gocasso-demo-sandbox-rds-sngrp",
+   "name_prefix": "",
+   "region": "ap-southeast-2",
+   "subnet_ids": [
+    "subnet-00276b2ac76ce8299",
+    "subnet-0d44374adc19f6203"
+   ],
+   "supported_network_types": [
+    "IPV4"
+   ],
+   "tags": {
+    "Environment": "sandbox",
+    "Name": "apse2-gocasso-demo-sandbox-rds-sngrp",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Name": "apse2-gocasso-demo-sandbox-rds-sngrp",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "aws_rds_data_sn_group"
+  },
+  "module.az1_aws_route_table_association[\"data-1\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-0853fac2e197531ff",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-0e1273e70276a31fd",
+   "subnet_id": "subnet-00276b2ac76ce8299",
+   "timeouts": null,
+   "module": "az1_aws_route_table_association[\"data-1\"]"
+  },
+  "module.az1_aws_route_table_association[\"data-2\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-06c2111a3760df1bf",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-0e1273e70276a31fd",
+   "subnet_id": "subnet-0145f7fc7033cf423",
+   "timeouts": null,
+   "module": "az1_aws_route_table_association[\"data-2\"]"
+  },
+  "module.az1_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-016c8bf9385126d4f",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-03160db631a875570",
+   "subnet_id": "subnet-08eabe8b7dd4c00b3",
+   "timeouts": null,
+   "module": "az1_aws_route_table_association[\"pub-1\"]"
+  },
+  "module.az1_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-00e2ec1f78a7e384c",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-03160db631a875570",
+   "subnet_id": "subnet-0b691499b1b667cb0",
+   "timeouts": null,
+   "module": "az1_aws_route_table_association[\"pub-2\"]"
+  },
+  "module.az1_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-037b29e7d11b24455",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-0cd332bfacddf13df",
+   "subnet_id": "subnet-0d86bc1fdd91cb901",
+   "timeouts": null,
+   "module": "az1_aws_route_table_association[\"pvt-1\"]"
+  },
+  "module.az1_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-0fe6795a261e300b4",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-0cd332bfacddf13df",
+   "subnet_id": "subnet-02ca2e37d5e1efc8a",
+   "timeouts": null,
+   "module": "az1_aws_route_table_association[\"pvt-2\"]"
+  },
+  "module.az1_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-03deee20a35e83205",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-069f6ea5e9dd94f3a",
+   "subnet_id": "subnet-0c5eae84493ec6ac7",
+   "timeouts": null,
+   "module": "az1_aws_route_table_association[\"vpce-1\"]"
+  },
+  "module.az1_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-05c605a3256bf1b63",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-069f6ea5e9dd94f3a",
+   "subnet_id": "subnet-02d1cd100acd24830",
+   "timeouts": null,
+   "module": "az1_aws_route_table_association[\"vpce-2\"]"
+  },
+  "module.az1_subnets[\"data-1\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-00276b2ac76ce8299",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2a",
+   "availability_zone_id": "apse2-az1",
+   "cidr_block": "10.2.1.0/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-00276b2ac76ce8299",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az1-sandbox-data-01",
+    "tier": "data"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az1-sandbox-data-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "data"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az1_subnets[\"data-1\"]"
+  },
+  "module.az1_subnets[\"data-2\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-0145f7fc7033cf423",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2a",
+   "availability_zone_id": "apse2-az1",
+   "cidr_block": "10.2.1.64/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-0145f7fc7033cf423",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az1-sandbox-data-02",
+    "tier": "data"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az1-sandbox-data-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "data"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az1_subnets[\"data-2\"]"
+  },
+  "module.az1_subnets[\"pub-1\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-08eabe8b7dd4c00b3",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2a",
+   "availability_zone_id": "apse2-az1",
+   "cidr_block": "10.2.0.0/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-08eabe8b7dd4c00b3",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": true,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az1-sandbox-pub-01",
+    "tier": "pub"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az1-sandbox-pub-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "pub"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az1_subnets[\"pub-1\"]"
+  },
+  "module.az1_subnets[\"pub-2\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-0b691499b1b667cb0",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2a",
+   "availability_zone_id": "apse2-az1",
+   "cidr_block": "10.2.0.64/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-0b691499b1b667cb0",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": true,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az1-sandbox-pub-02",
+    "tier": "pub"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az1-sandbox-pub-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "pub"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az1_subnets[\"pub-2\"]"
+  },
+  "module.az1_subnets[\"pvt-1\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-0d86bc1fdd91cb901",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2a",
+   "availability_zone_id": "apse2-az1",
+   "cidr_block": "10.2.0.128/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-0d86bc1fdd91cb901",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az1-sandbox-pvt-01",
+    "tier": "pvt"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az1-sandbox-pvt-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "pvt"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az1_subnets[\"pvt-1\"]"
+  },
+  "module.az1_subnets[\"pvt-2\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-02ca2e37d5e1efc8a",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2a",
+   "availability_zone_id": "apse2-az1",
+   "cidr_block": "10.2.0.192/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-02ca2e37d5e1efc8a",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az1-sandbox-pvt-02",
+    "tier": "pvt"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az1-sandbox-pvt-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "pvt"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az1_subnets[\"pvt-2\"]"
+  },
+  "module.az1_subnets[\"vpce-1\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-0c5eae84493ec6ac7",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2a",
+   "availability_zone_id": "apse2-az1",
+   "cidr_block": "10.2.1.128/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-0c5eae84493ec6ac7",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az1-sandbox-vpce-01",
+    "tier": "vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az1-sandbox-vpce-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "vpce"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az1_subnets[\"vpce-1\"]"
+  },
+  "module.az1_subnets[\"vpce-2\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-02d1cd100acd24830",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2a",
+   "availability_zone_id": "apse2-az1",
+   "cidr_block": "10.2.1.192/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-02d1cd100acd24830",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az1-sandbox-vpce-02",
+    "tier": "vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az1-sandbox-vpce-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "vpce"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az1_subnets[\"vpce-2\"]"
+  },
+  "module.az2_aws_route_table_association[\"data-1\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-0b7a36f62a1ed42de",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-0e1273e70276a31fd",
+   "subnet_id": "subnet-0d44374adc19f6203",
+   "timeouts": null,
+   "module": "az2_aws_route_table_association[\"data-1\"]"
+  },
+  "module.az2_aws_route_table_association[\"data-2\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-0ddd397759cf9fec0",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-0e1273e70276a31fd",
+   "subnet_id": "subnet-02cbd557105a74b70",
+   "timeouts": null,
+   "module": "az2_aws_route_table_association[\"data-2\"]"
+  },
+  "module.az2_aws_route_table_association[\"pub-1\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-03c11fbacc25eccbe",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-03160db631a875570",
+   "subnet_id": "subnet-08060974c260b1316",
+   "timeouts": null,
+   "module": "az2_aws_route_table_association[\"pub-1\"]"
+  },
+  "module.az2_aws_route_table_association[\"pub-2\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-0e1c9f4a196b2cbb7",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-03160db631a875570",
+   "subnet_id": "subnet-0ca25116689eeea1f",
+   "timeouts": null,
+   "module": "az2_aws_route_table_association[\"pub-2\"]"
+  },
+  "module.az2_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-0e7f76453506e28f1",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-0cd332bfacddf13df",
+   "subnet_id": "subnet-0eead8d1d504ad9e3",
+   "timeouts": null,
+   "module": "az2_aws_route_table_association[\"pvt-1\"]"
+  },
+  "module.az2_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-0e7162ac8c7b37137",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-0cd332bfacddf13df",
+   "subnet_id": "subnet-095d872fa5abf3006",
+   "timeouts": null,
+   "module": "az2_aws_route_table_association[\"pvt-2\"]"
+  },
+  "module.az2_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-0d68a9e77a87edb21",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-069f6ea5e9dd94f3a",
+   "subnet_id": "subnet-0b4e18bf1403bb208",
+   "timeouts": null,
+   "module": "az2_aws_route_table_association[\"vpce-1\"]"
+  },
+  "module.az2_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this": {
+   "gateway_id": "",
+   "id": "rtbassoc-011ea82467fb86907",
+   "region": "ap-southeast-2",
+   "route_table_id": "rtb-069f6ea5e9dd94f3a",
+   "subnet_id": "subnet-05187bd42b270753b",
+   "timeouts": null,
+   "module": "az2_aws_route_table_association[\"vpce-2\"]"
+  },
+  "module.az2_subnets[\"data-1\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-0d44374adc19f6203",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2b",
+   "availability_zone_id": "apse2-az3",
+   "cidr_block": "10.2.3.0/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-0d44374adc19f6203",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az2-sandbox-data-01",
+    "tier": "data"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az2-sandbox-data-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "data"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az2_subnets[\"data-1\"]"
+  },
+  "module.az2_subnets[\"data-2\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-02cbd557105a74b70",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2b",
+   "availability_zone_id": "apse2-az3",
+   "cidr_block": "10.2.3.64/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-02cbd557105a74b70",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az2-sandbox-data-02",
+    "tier": "data"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az2-sandbox-data-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "data"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az2_subnets[\"data-2\"]"
+  },
+  "module.az2_subnets[\"pub-1\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-08060974c260b1316",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2b",
+   "availability_zone_id": "apse2-az3",
+   "cidr_block": "10.2.2.0/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-08060974c260b1316",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": true,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az2-sandbox-pub-01",
+    "tier": "pub"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az2-sandbox-pub-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "pub"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az2_subnets[\"pub-1\"]"
+  },
+  "module.az2_subnets[\"pub-2\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-0ca25116689eeea1f",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2b",
+   "availability_zone_id": "apse2-az3",
+   "cidr_block": "10.2.2.64/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-0ca25116689eeea1f",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": true,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az2-sandbox-pub-02",
+    "tier": "pub"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az2-sandbox-pub-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "pub"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az2_subnets[\"pub-2\"]"
+  },
+  "module.az2_subnets[\"pvt-1\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-0eead8d1d504ad9e3",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2b",
+   "availability_zone_id": "apse2-az3",
+   "cidr_block": "10.2.2.128/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-0eead8d1d504ad9e3",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az2-sandbox-pvt-01",
+    "tier": "pvt"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az2-sandbox-pvt-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "pvt"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az2_subnets[\"pvt-1\"]"
+  },
+  "module.az2_subnets[\"pvt-2\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-095d872fa5abf3006",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2b",
+   "availability_zone_id": "apse2-az3",
+   "cidr_block": "10.2.2.192/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-095d872fa5abf3006",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az2-sandbox-pvt-02",
+    "tier": "pvt"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az2-sandbox-pvt-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "pvt"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az2_subnets[\"pvt-2\"]"
+  },
+  "module.az2_subnets[\"vpce-1\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-0b4e18bf1403bb208",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2b",
+   "availability_zone_id": "apse2-az3",
+   "cidr_block": "10.2.3.128/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-0b4e18bf1403bb208",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az2-sandbox-vpce-01",
+    "tier": "vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az2-sandbox-vpce-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "vpce"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az2_subnets[\"vpce-1\"]"
+  },
+  "module.az2_subnets[\"vpce-2\"].aws_subnet.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:subnet/subnet-05187bd42b270753b",
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone": "ap-southeast-2b",
+   "availability_zone_id": "apse2-az3",
+   "cidr_block": "10.2.3.192/26",
+   "customer_owned_ipv4_pool": "",
+   "enable_dns64": false,
+   "enable_lni_at_device_index": 0,
+   "enable_resource_name_dns_a_record_on_launch": true,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "id": "subnet-05187bd42b270753b",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_association_id": "",
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": false,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": "",
+   "owner_id": "123456789123",
+   "private_dns_hostname_type_on_launch": "ip-name",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-az2-sandbox-vpce-02",
+    "tier": "vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-az2-sandbox-vpce-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "tier": "vpce"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "az2_subnets[\"vpce-2\"]"
+  },
+  "module.pgadmin_alb_sg.aws_security_group.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group/sg-02e9abcfe1a1b5db5",
+   "description": "Security group for ECS Service & ALB",
+   "egress": [
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "",
+     "from_port": 80,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [],
+     "self": false,
+     "to_port": 80
+    }
+   ],
+   "id": "sg-02e9abcfe1a1b5db5",
+   "ingress": [
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "",
+     "from_port": 80,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [],
+     "self": false,
+     "to_port": 80
+    }
+   ],
+   "name": "apse2-sandbox-ecssvc-alb-sg-01",
+   "name_prefix": "",
+   "owner_id": "123456789123",
+   "region": "ap-southeast-2",
+   "revoke_rules_on_delete": false,
+   "tags": {
+    "Name": "apse2-sandbox-ecssvc-alb-sg-01"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ecssvc-alb-sg-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "pgadmin_alb_sg"
+  },
+  "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-099e98cea940669ef",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": null,
+   "from_port": 80,
+   "id": "sgr-099e98cea940669ef",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-02e9abcfe1a1b5db5",
+   "security_group_rule_id": "sgr-099e98cea940669ef",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 80,
+   "module": "pgadmin_alb_sg"
+  },
+  "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-066f75b1ca6e3deea",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": null,
+   "from_port": 80,
+   "id": "sgr-066f75b1ca6e3deea",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-02e9abcfe1a1b5db5",
+   "security_group_rule_id": "sgr-066f75b1ca6e3deea",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 80,
+   "module": "pgadmin_alb_sg"
+  },
+  "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this": {
+   "id": "apse2-sandbox-ecr-pgadmin-02",
+   "policy": "{\"rules\":[{\"action\":{\"type\":\"expire\"},\"description\":\"Keep last 10 untagged images\",\"rulePriority\":1,\"selection\":{\"countNumber\":10,\"countType\":\"imageCountMoreThan\",\"tagStatus\":\"untagged\"}}]}",
+   "region": "ap-southeast-2",
+   "registry_id": "123456789123",
+   "repository": "apse2-sandbox-ecr-pgadmin-02",
+   "module": "pgadmin_ecr_repository"
+  },
+  "module.pgadmin_ecr_repository.aws_ecr_repository.this": {
+   "arn": "arn:aws:ecr:ap-southeast-2:123456789123:repository/apse2-sandbox-ecr-pgadmin-02",
+   "encryption_configuration": [
+    {
+     "encryption_type": "KMS",
+     "kms_key": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000004"
+    }
+   ],
+   "force_delete": null,
+   "id": "apse2-sandbox-ecr-pgadmin-02",
+   "image_scanning_configuration": [
+    {
+     "scan_on_push": true
+    }
+   ],
+   "image_tag_mutability": "IMMUTABLE",
+   "image_tag_mutability_exclusion_filter": [],
+   "name": "apse2-sandbox-ecr-pgadmin-02",
+   "region": "ap-southeast-2",
+   "registry_id": "123456789123",
+   "repository_url": "123456789123.dkr.ecr.ap-southeast-2.amazonaws.com/apse2-sandbox-ecr-pgadmin-02",
+   "tags": {
+    "Environment": "sandbox",
+    "Name": "apse2-sandbox-ecr-pgadmin-02",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ecr-pgadmin-02",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "timeouts": null,
+   "module": "pgadmin_ecr_repository"
+  },
+  "module.pgadmin_ecs_alb.aws_lb.this": {
+   "access_logs": [
+    {
+     "bucket": "",
+     "enabled": false,
+     "prefix": ""
+    }
+   ],
+   "arn": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:loadbalancer/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b",
+   "arn_suffix": "app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b",
+   "client_keep_alive": 3600,
+   "connection_logs": [
+    {
+     "bucket": "",
+     "enabled": false,
+     "prefix": ""
+    }
+   ],
+   "customer_owned_ipv4_pool": "",
+   "desync_mitigation_mode": "defensive",
+   "dns_name": "apse2-sandbox-ecssvc-alb-01-0000000002.ap-southeast-2.elb.amazonaws.com",
+   "dns_record_client_routing_policy": null,
+   "drop_invalid_header_fields": false,
+   "enable_cross_zone_load_balancing": true,
+   "enable_deletion_protection": false,
+   "enable_http2": true,
+   "enable_tls_version_and_cipher_suite_headers": false,
+   "enable_waf_fail_open": false,
+   "enable_xff_client_port": false,
+   "enable_zonal_shift": false,
+   "enforce_security_group_inbound_rules_on_private_link_traffic": "",
+   "health_check_logs": [
+    {
+     "bucket": "",
+     "enabled": false,
+     "prefix": ""
+    }
+   ],
+   "id": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:loadbalancer/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b",
+   "idle_timeout": 60,
+   "internal": false,
+   "ip_address_type": "ipv4",
+   "ipam_pools": [],
+   "load_balancer_type": "application",
+   "minimum_load_balancer_capacity": [],
+   "name": "apse2-sandbox-ecssvc-alb-01",
+   "name_prefix": "",
+   "preserve_host_header": false,
+   "region": "ap-southeast-2",
+   "secondary_ips_auto_assigned_per_subnet": null,
+   "security_groups": [
+    "sg-02e9abcfe1a1b5db5"
+   ],
+   "subnet_mapping": [
+    {
+     "allocation_id": "",
+     "ipv6_address": "",
+     "outpost_id": "",
+     "private_ipv4_address": "",
+     "subnet_id": "subnet-08060974c260b1316"
+    },
+    {
+     "allocation_id": "",
+     "ipv6_address": "",
+     "outpost_id": "",
+     "private_ipv4_address": "",
+     "subnet_id": "subnet-08eabe8b7dd4c00b3"
+    }
+   ],
+   "subnets": [
+    "subnet-08060974c260b1316",
+    "subnet-08eabe8b7dd4c00b3"
+   ],
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "xff_header_processing_mode": "append",
+   "zone_id": "Z1GM3OXH4ZPM65",
+   "module": "pgadmin_ecs_alb"
+  },
+  "module.pgadmin_ecs_alb.aws_lb_listener.this": {
+   "alpn_policy": null,
+   "arn": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:listener/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b/04593885aa1062f6",
+   "certificate_arn": null,
+   "default_action": [
+    {
+     "authenticate_cognito": [],
+     "authenticate_oidc": [],
+     "fixed_response": [
+      {
+       "content_type": "text/plain",
+       "message_body": "Not Found",
+       "status_code": "404"
+      }
+     ],
+     "forward": [],
+     "jwt_validation": [],
+     "order": 1,
+     "redirect": [],
+     "target_group_arn": "",
+     "type": "fixed-response"
+    }
+   ],
+   "id": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:listener/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b/04593885aa1062f6",
+   "load_balancer_arn": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:loadbalancer/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b",
+   "mutual_authentication": [],
+   "port": 80,
+   "protocol": "HTTP",
+   "region": "ap-southeast-2",
+   "routing_http_request_x_amzn_mtls_clientcert_header_name": null,
+   "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": null,
+   "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": null,
+   "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": null,
+   "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": null,
+   "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": null,
+   "routing_http_request_x_amzn_tls_cipher_suite_header_name": null,
+   "routing_http_request_x_amzn_tls_version_header_name": null,
+   "routing_http_response_access_control_allow_credentials_header_value": "",
+   "routing_http_response_access_control_allow_headers_header_value": "",
+   "routing_http_response_access_control_allow_methods_header_value": "",
+   "routing_http_response_access_control_allow_origin_header_value": "",
+   "routing_http_response_access_control_expose_headers_header_value": "",
+   "routing_http_response_access_control_max_age_header_value": "",
+   "routing_http_response_content_security_policy_header_value": "",
+   "routing_http_response_server_enabled": true,
+   "routing_http_response_strict_transport_security_header_value": "",
+   "routing_http_response_x_content_type_options_header_value": "",
+   "routing_http_response_x_frame_options_header_value": "",
+   "ssl_policy": "",
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "tcp_idle_timeout_seconds": null,
+   "timeouts": null,
+   "module": "pgadmin_ecs_alb"
+  },
+  "module.pgadmin_ecs_alb.aws_lb_listener_rule.this": {
+   "action": [
+    {
+     "authenticate_cognito": [],
+     "authenticate_oidc": [],
+     "fixed_response": [],
+     "forward": [],
+     "jwt_validation": [],
+     "order": 1,
+     "redirect": [],
+     "target_group_arn": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:targetgroup/apse2-sandbox-ecssvc-tg-01/bfd3c04e40845047",
+     "type": "forward"
+    }
+   ],
+   "arn": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:listener-rule/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b/04593885aa1062f6/8b9cbe1f93d5db95",
+   "condition": [
+    {
+     "host_header": [],
+     "http_header": [],
+     "http_request_method": [],
+     "path_pattern": [
+      {
+       "regex_values": [],
+       "values": [
+        "/*"
+       ]
+      }
+     ],
+     "query_string": [],
+     "source_ip": []
+    }
+   ],
+   "id": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:listener-rule/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b/04593885aa1062f6/8b9cbe1f93d5db95",
+   "listener_arn": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:listener/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b/04593885aa1062f6",
+   "priority": 10,
+   "region": "ap-southeast-2",
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "transform": [],
+   "module": "pgadmin_ecs_alb"
+  },
+  "module.pgadmin_ecs_alb.aws_lb_target_group.this": {
+   "arn": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:targetgroup/apse2-sandbox-ecssvc-tg-01/bfd3c04e40845047",
+   "arn_suffix": "targetgroup/apse2-sandbox-ecssvc-tg-01/bfd3c04e40845047",
+   "connection_termination": null,
+   "deregistration_delay": "300",
+   "health_check": [
+    {
+     "enabled": true,
+     "healthy_threshold": 2,
+     "interval": 30,
+     "matcher": "200-399",
+     "path": "/",
+     "port": "traffic-port",
+     "protocol": "HTTP",
+     "timeout": 5,
+     "unhealthy_threshold": 2
+    }
+   ],
+   "id": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:targetgroup/apse2-sandbox-ecssvc-tg-01/bfd3c04e40845047",
+   "ip_address_type": "ipv4",
+   "lambda_multi_value_headers_enabled": false,
+   "load_balancer_arns": [
+    "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:loadbalancer/app/apse2-sandbox-ecssvc-alb-01/d88df57f8ff0c14b"
+   ],
+   "load_balancing_algorithm_type": "round_robin",
+   "load_balancing_anomaly_mitigation": "off",
+   "load_balancing_cross_zone_enabled": "use_load_balancer_configuration",
+   "name": "apse2-sandbox-ecssvc-tg-01",
+   "name_prefix": "",
+   "port": 80,
+   "preserve_client_ip": null,
+   "protocol": "HTTP",
+   "protocol_version": "HTTP1",
+   "proxy_protocol_v2": false,
+   "region": "ap-southeast-2",
+   "slow_start": 0,
+   "stickiness": [
+    {
+     "cookie_duration": 86400,
+     "cookie_name": "",
+     "enabled": false,
+     "type": "lb_cookie"
+    }
+   ],
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "target_control_port": 0,
+   "target_failover": [
+    {
+     "on_deregistration": null,
+     "on_unhealthy": null
+    }
+   ],
+   "target_group_health": [
+    {
+     "dns_failover": [
+      {
+       "minimum_healthy_targets_count": "1",
+       "minimum_healthy_targets_percentage": "off"
+      }
+     ],
+     "unhealthy_state_routing": [
+      {
+       "minimum_healthy_targets_count": 1,
+       "minimum_healthy_targets_percentage": "off"
+      }
+     ]
+    }
+   ],
+   "target_health_state": [
+    {
+     "enable_unhealthy_connection_termination": null,
+     "unhealthy_draining_interval": null
+    }
+   ],
+   "target_type": "ip",
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "pgadmin_ecs_alb"
+  },
+  "module.pgadmin_ecs_cluster.aws_ecs_cluster.this": {
+   "arn": "arn:aws:ecs:ap-southeast-2:123456789123:cluster/apse2-sandbox-ecscl-01",
+   "configuration": [
+    {
+     "execute_command_configuration": [
+      {
+       "kms_key_id": "",
+       "log_configuration": [
+        {
+         "cloud_watch_encryption_enabled": false,
+         "cloud_watch_log_group_name": "/ecs/sandbox/pgadmin/exec",
+         "s3_bucket_encryption_enabled": false,
+         "s3_bucket_name": "",
+         "s3_key_prefix": ""
+        }
+       ],
+       "logging": "OVERRIDE"
+      }
+     ],
+     "managed_storage_configuration": []
+    }
+   ],
+   "id": "arn:aws:ecs:ap-southeast-2:123456789123:cluster/apse2-sandbox-ecscl-01",
+   "name": "apse2-sandbox-ecscl-01",
+   "region": "ap-southeast-2",
+   "service_connect_defaults": [],
+   "setting": [
+    {
+     "name": "containerInsights",
+     "value": "enhanced"
+    }
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-ecscl-01"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ecscl-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "module": "pgadmin_ecs_cluster"
+  },
+  "module.pgadmin_ecs_service.aws_ecs_service.this": {
+   "alarms": [],
+   "arn": "arn:aws:ecs:ap-southeast-2:123456789123:service/apse2-sandbox-ecscl-01/apse2-sandbox-ecssvc",
+   "availability_zone_rebalancing": "ENABLED",
+   "capacity_provider_strategy": [],
+   "cluster": "arn:aws:ecs:ap-southeast-2:123456789123:cluster/apse2-sandbox-ecscl-01",
+   "deployment_circuit_breaker": [],
+   "deployment_configuration": [
+    {
+     "bake_time_in_minutes": "0",
+     "canary_configuration": [],
+     "lifecycle_hook": [],
+     "linear_configuration": [],
+     "strategy": ""
+    }
+   ],
+   "deployment_controller": [
+    {
+     "type": "CODE_DEPLOY"
+    }
+   ],
+   "deployment_maximum_percent": 200,
+   "deployment_minimum_healthy_percent": 100,
+   "desired_count": 2,
+   "enable_ecs_managed_tags": false,
+   "enable_execute_command": true,
+   "force_delete": null,
+   "force_new_deployment": null,
+   "health_check_grace_period_seconds": 60,
+   "iam_role": "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+   "id": "arn:aws:ecs:ap-southeast-2:123456789123:service/apse2-sandbox-ecscl-01/apse2-sandbox-ecssvc",
+   "launch_type": "FARGATE",
+   "load_balancer": [
+    {
+     "advanced_configuration": [],
+     "container_name": "apse2-sandbox-ecstsk-01-container",
+     "container_port": 80,
+     "elb_name": "",
+     "target_group_arn": "arn:aws:elasticloadbalancing:ap-southeast-2:123456789123:targetgroup/apse2-sandbox-ecssvc-tg-01/bfd3c04e40845047"
+    }
+   ],
+   "name": "apse2-sandbox-ecssvc",
+   "network_configuration": [
+    {
+     "assign_public_ip": false,
+     "security_groups": [
+      "sg-04876c8faa3ee8f08"
+     ],
+     "subnets": [
+      "subnet-02ca2e37d5e1efc8a",
+      "subnet-095d872fa5abf3006",
+      "subnet-0d86bc1fdd91cb901",
+      "subnet-0eead8d1d504ad9e3"
+     ]
+    }
+   ],
+   "ordered_placement_strategy": [],
+   "placement_constraints": [],
+   "platform_version": "LATEST",
+   "propagate_tags": "NONE",
+   "region": "ap-southeast-2",
+   "scheduling_strategy": "REPLICA",
+   "service_connect_configuration": [],
+   "service_registries": [],
+   "sigint_rollback": null,
+   "tags": {
+    "Name": "apse2-sandbox-ecssvc"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ecssvc",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "task_definition": "arn:aws:ecs:ap-southeast-2:123456789123:task-definition/apse2-sandbox-ecstsk-01:27",
+   "timeouts": null,
+   "triggers": {},
+   "volume_configuration": [],
+   "vpc_lattice_configurations": [],
+   "wait_for_steady_state": false,
+   "module": "pgadmin_ecs_service"
+  },
+  "module.pgadmin_ecs_sg.aws_security_group.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group/sg-04876c8faa3ee8f08",
+   "description": "Security group for ECS Service & ALB",
+   "egress": [
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "",
+     "from_port": 443,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [],
+     "self": false,
+     "to_port": 443
+    }
+   ],
+   "id": "sg-04876c8faa3ee8f08",
+   "ingress": [
+    {
+     "cidr_blocks": [],
+     "description": "",
+     "from_port": 80,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [
+      "sg-02e9abcfe1a1b5db5"
+     ],
+     "self": false,
+     "to_port": 80
+    }
+   ],
+   "name": "apse2-sandbox-ecssvc-ecs-sg-01",
+   "name_prefix": "",
+   "owner_id": "123456789123",
+   "region": "ap-southeast-2",
+   "revoke_rules_on_delete": false,
+   "tags": {
+    "Name": "apse2-sandbox-ecssvc-sg-01"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ecssvc-sg-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "pgadmin_ecs_sg"
+  },
+  "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-0a0e4c0fd9832701a",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": null,
+   "from_port": 443,
+   "id": "sgr-0a0e4c0fd9832701a",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-04876c8faa3ee8f08",
+   "security_group_rule_id": "sgr-0a0e4c0fd9832701a",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 443,
+   "module": "pgadmin_ecs_sg"
+  },
+  "module.pgadmin_ecs_task.aws_cloudwatch_log_group.ecs": {
+   "arn": "arn:aws:logs:ap-southeast-2:123456789123:log-group:/ecs/sandbox/ecs",
+   "deletion_protection_enabled": false,
+   "id": "/ecs/sandbox/ecs",
+   "kms_key_id": "",
+   "log_group_class": "STANDARD",
+   "name": "/ecs/sandbox/ecs",
+   "name_prefix": "",
+   "region": "ap-southeast-2",
+   "retention_in_days": 30,
+   "skip_destroy": false,
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "module": "pgadmin_ecs_task"
+  },
+  "module.pgadmin_ecs_task.aws_ecs_task_definition.this": {
+   "arn": "arn:aws:ecs:ap-southeast-2:123456789123:task-definition/apse2-sandbox-ecstsk-01:27",
+   "arn_without_revision": "arn:aws:ecs:ap-southeast-2:123456789123:task-definition/apse2-sandbox-ecstsk-01",
+   "container_definitions": "[{\"cpu\":1024,\"environment\":[{\"name\":\"PGADMIN_CONFIG_COOKIE_SECURE\",\"value\":\"false\"},{\"name\":\"PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION\",\"value\":\"false\"},{\"name\":\"PGADMIN_CONFIG_PROXY_X_FORWARDED_COUNT\",\"value\":\"1\"},{\"name\":\"PGADMIN_CONFIG_PROXY_X_HOST_COUNT\",\"value\":\"1\"},{\"name\":\"PGADMIN_CONFIG_PROXY_X_PROTO_COUNT\",\"value\":\"1\"},{\"name\":\"PGADMIN_DEFAULT_EMAIL\",\"value\":\"pgadmin@example.com\"}],\"essential\":true,\"image\":\"123456789123.dkr.ecr.ap-southeast-2.amazonaws.com/apse2-sandbox-ecr-pgadmin-02:latest\",\"logConfiguration\":{\"logDriver\":\"awslogs\",\"options\":{\"awslogs-region\":\"ap-southeast-2\",\"awslogs-stream-prefix\":\"ecs\",\"awslogs-group\":\"/ecs/sandbox/ecs\"}},\"memory\":3072,\"mountPoints\":[],\"name\":\"apse2-sandbox-ecstsk-01-container\",\"portMappings\":[{\"containerPort\":80,\"hostPort\":80,\"protocol\":\"tcp\"}],\"secrets\":[{\"name\":\"PGADMIN_DEFAULT_PASSWORD\",\"valueFrom\":\"arn:aws:secretsmanager:ap-southeast-2:123456789123:secret:pgadmin_task/sandbox-KoJET2:PGADMIN_DEFAULT_PASSWORD::\"}],\"systemControls\":[],\"volumesFrom\":[]}]",
+   "cpu": "1024",
+   "enable_fault_injection": false,
+   "ephemeral_storage": [],
+   "execution_role_arn": "arn:aws:iam::123456789123:role/ecsTaskExecutionRole",
+   "family": "apse2-sandbox-ecstsk-01",
+   "id": "apse2-sandbox-ecstsk-01",
+   "ipc_mode": "",
+   "memory": "3072",
+   "network_mode": "awsvpc",
+   "pid_mode": "",
+   "placement_constraints": [],
+   "proxy_configuration": [],
+   "region": "ap-southeast-2",
+   "requires_compatibilities": [
+    "FARGATE"
+   ],
+   "revision": 27,
+   "runtime_platform": [
+    {
+     "cpu_architecture": "X86_64",
+     "operating_system_family": "LINUX"
+    }
+   ],
+   "skip_destroy": false,
+   "tags": {
+    "Name": "apse2-sandbox-ecstsk-01"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ecstsk-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "task_role_arn": "arn:aws:iam::123456789123:role/ecsTaskRole",
+   "track_latest": false,
+   "volume": [],
+   "module": "pgadmin_ecs_task"
+  },
+  "module.rt_data.aws_route_table.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:route-table/rtb-0e1273e70276a31fd",
+   "id": "rtb-0e1273e70276a31fd",
+   "owner_id": "123456789123",
+   "propagating_vgws": [],
+   "region": "ap-southeast-2",
+   "route": [],
+   "tags": {
+    "Name": "apse2-sandbox-data",
+    "Tier": "data"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-data",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "Tier": "data"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "rt_data"
+  },
+  "module.rt_pub.aws_route_table.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:route-table/rtb-03160db631a875570",
+   "id": "rtb-03160db631a875570",
+   "owner_id": "123456789123",
+   "propagating_vgws": [],
+   "region": "ap-southeast-2",
+   "route": [
+    {
+     "carrier_gateway_id": "",
+     "cidr_block": "0.0.0.0/0",
+     "core_network_arn": "",
+     "destination_prefix_list_id": "",
+     "egress_only_gateway_id": "",
+     "gateway_id": "igw-06877aff89af2e5a5",
+     "ipv6_cidr_block": "",
+     "local_gateway_id": "",
+     "nat_gateway_id": "",
+     "network_interface_id": "",
+     "transit_gateway_id": "",
+     "vpc_endpoint_id": "",
+     "vpc_peering_connection_id": ""
+    }
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-pub",
+    "Tier": "pub"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-pub",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "Tier": "pub"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "rt_pub"
+  },
+  "module.rt_pvt.aws_route_table.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:route-table/rtb-0cd332bfacddf13df",
+   "id": "rtb-0cd332bfacddf13df",
+   "owner_id": "123456789123",
+   "propagating_vgws": [],
+   "region": "ap-southeast-2",
+   "route": [
+    {
+     "carrier_gateway_id": "",
+     "cidr_block": "0.0.0.0/0",
+     "core_network_arn": "",
+     "destination_prefix_list_id": "",
+     "egress_only_gateway_id": "",
+     "gateway_id": "",
+     "ipv6_cidr_block": "",
+     "local_gateway_id": "",
+     "nat_gateway_id": "nat-14d589df6dcd056e8",
+     "network_interface_id": "",
+     "transit_gateway_id": "",
+     "vpc_endpoint_id": "",
+     "vpc_peering_connection_id": ""
+    }
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-pvt",
+    "Tier": "pvt"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-pvt",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "Tier": "pvt"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "rt_pvt"
+  },
+  "module.rt_vpce.aws_route_table.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:route-table/rtb-069f6ea5e9dd94f3a",
+   "id": "rtb-069f6ea5e9dd94f3a",
+   "owner_id": "123456789123",
+   "propagating_vgws": [],
+   "region": "ap-southeast-2",
+   "route": [],
+   "tags": {
+    "Name": "apse2-sandbox-vpce",
+    "Tier": "vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-vpce",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "Tier": "vpce"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "rt_vpce"
+  },
+  "module.s3_vpce_gw.aws_vpc_endpoint.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:vpc-endpoint/vpce-0cbea1576b7303f70",
+   "auto_accept": null,
+   "cidr_blocks": [
+    "3.5.164.0/22",
+    "16.12.74.0/24",
+    "3.5.168.0/23",
+    "52.95.128.0/21"
+   ],
+   "dns_entry": [],
+   "dns_options": [
+    {
+     "dns_record_ip_type": "service-defined",
+     "private_dns_only_for_inbound_resolver_endpoint": false,
+     "private_dns_preference": "",
+     "private_dns_specified_domains": []
+    }
+   ],
+   "id": "vpce-0cbea1576b7303f70",
+   "ip_address_type": "ipv4",
+   "network_interface_ids": [],
+   "owner_id": "123456789123",
+   "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"*\"}],\"Version\":\"2008-10-17\"}",
+   "prefix_list_id": "pl-6ca54005",
+   "private_dns_enabled": false,
+   "region": "ap-southeast-2",
+   "requester_managed": false,
+   "resource_configuration_arn": "",
+   "route_table_ids": [
+    "rtb-069f6ea5e9dd94f3a",
+    "rtb-0cd332bfacddf13df",
+    "rtb-0e1273e70276a31fd"
+   ],
+   "security_group_ids": [],
+   "service_name": "com.amazonaws.ap-southeast-2.s3",
+   "service_network_arn": "",
+   "service_region": "ap-southeast-2",
+   "state": "available",
+   "subnet_configuration": [],
+   "subnet_ids": [],
+   "tags": {
+    "Name": "apse2-sandbox-s3-vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-s3-vpce",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_endpoint_type": "Gateway",
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "s3_vpce_gw"
+  },
+  "module.ssm_bastion_host.aws_instance.bastion": {
+   "ami": "ami-0259043fd56c59ab2",
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:instance/i-01323c701ee850e5b",
+   "associate_public_ip_address": false,
+   "availability_zone": "ap-southeast-2a",
+   "capacity_reservation_specification": [
+    {
+     "capacity_reservation_preference": "open",
+     "capacity_reservation_target": []
+    }
+   ],
+   "cpu_options": [
+    {
+     "amd_sev_snp": "",
+     "core_count": 1,
+     "nested_virtualization": "",
+     "threads_per_core": 1
+    }
+   ],
+   "credit_specification": [
+    {
+     "cpu_credits": "standard"
+    }
+   ],
+   "disable_api_stop": false,
+   "disable_api_termination": false,
+   "ebs_block_device": [],
+   "ebs_optimized": false,
+   "enable_primary_ipv6": null,
+   "enclave_options": [
+    {
+     "enabled": false
+    }
+   ],
+   "ephemeral_block_device": [],
+   "force_destroy": false,
+   "get_password_data": false,
+   "hibernation": false,
+   "host_id": "",
+   "host_resource_group_arn": null,
+   "iam_instance_profile": "apse2-sandbox-bstn-iam-profile",
+   "id": "i-01323c701ee850e5b",
+   "instance_initiated_shutdown_behavior": "stop",
+   "instance_lifecycle": "",
+   "instance_market_options": [],
+   "instance_state": "running",
+   "instance_type": "t2.micro",
+   "ipv6_address_count": 0,
+   "ipv6_addresses": [],
+   "key_name": "",
+   "launch_template": [],
+   "maintenance_options": [
+    {
+     "auto_recovery": "default"
+    }
+   ],
+   "metadata_options": [
+    {
+     "http_endpoint": "enabled",
+     "http_protocol_ipv6": "disabled",
+     "http_put_response_hop_limit": 2,
+     "http_tokens": "required",
+     "instance_metadata_tags": "disabled"
+    }
+   ],
+   "monitoring": false,
+   "network_interface": [],
+   "outpost_arn": "",
+   "password_data": "",
+   "placement_group": "",
+   "placement_group_id": "",
+   "placement_partition_number": 0,
+   "primary_network_interface": [
+    {
+     "delete_on_termination": true,
+     "network_interface_id": "eni-0153368cf7e8f54e4"
+    }
+   ],
+   "primary_network_interface_id": "eni-0153368cf7e8f54e4",
+   "private_dns": "ip-10-2-0-139.ap-southeast-2.compute.internal",
+   "private_dns_name_options": [
+    {
+     "enable_resource_name_dns_a_record": true,
+     "enable_resource_name_dns_aaaa_record": false,
+     "hostname_type": "ip-name"
+    }
+   ],
+   "private_ip": "10.2.0.139",
+   "public_dns": "",
+   "public_ip": "",
+   "region": "ap-southeast-2",
+   "root_block_device": [
+    {
+     "delete_on_termination": true,
+     "device_name": "/dev/xvda",
+     "encrypted": false,
+     "iops": 3000,
+     "kms_key_id": "",
+     "tags": {
+      "ManagedBy": "terraform",
+      "Owner": "Acme Corp",
+      "Project": "gocasso-demo-infra"
+     },
+     "tags_all": {
+      "ManagedBy": "terraform",
+      "Owner": "Acme Corp",
+      "Project": "gocasso-demo-infra"
+     },
+     "throughput": 125,
+     "volume_id": "vol-0bdee0eb7d35266cd",
+     "volume_size": 8,
+     "volume_type": "gp3"
+    }
+   ],
+   "secondary_network_interface": [],
+   "secondary_private_ips": [],
+   "security_groups": [],
+   "source_dest_check": true,
+   "spot_instance_request_id": "",
+   "subnet_id": "subnet-0d86bc1fdd91cb901",
+   "tags": {
+    "Environment": "sandbox",
+    "Name": "apse2-sandbox-bstn-01",
+    "Project": "gocasso-demo",
+    "Role": "bastion"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-bstn-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo",
+    "Role": "bastion"
+   },
+   "tenancy": "default",
+   "timeouts": null,
+   "user_data": "#!/bin/bash\nset -euxo pipefail\n\n# Values rendered by Terraform templatefile()\n\nGLOBAL_PROJECT=\"gocasso-demo\"\nGLOBAL_ENV=\"sandbox\"\n\nHOSTNAME=\"apse2-gocasso-demo-sandbox-bastion-01\"\n\nsudo hostname \"$HOSTNAME\"\nsudo hostnamectl set-hostname \"$HOSTNAME\"\n\nsudo sed -i \"s/^preserve_hostname: false/preserve_hostname: true/\" /etc/cloud/cloud.cfg || true\n\nif ! grep -q \"$HOSTNAME\" /etc/hosts; then\n  sudo sed -i \"/^127.0.0.1/ s/$/ $HOSTNAME/\" /etc/hosts\nfi\n\nPKG_MGR=$(command -v dnf >/dev/null 2>&1 && echo \"dnf\" || echo \"yum\")\nsudo $PKG_MGR -y update\nsudo $PKG_MGR -y install awscli postgresql15 nc telnet\n\nsudo cat <<'BANNER' > /etc/motd\n********************************************************************\n*                                                                  *\n* WARNING: AUTHORIZED ACCESS ONLY                                  *\n*                                                                  *\n* This system is the property of the organisation.                 *\n* Access is restricted to authorised users only.                   *\n*                                                                  *\n* All activities on this system are logged and monitored.          *\n* Unauthorized access may result in disciplinary action.           *\n*                                                                  *\n********************************************************************\nBANNER\n\nsudo cat <<'EOF' > /etc/profile.d/ssm-banner.sh\nif [[ $- == *i* ]]; then\n  [ -f /etc/motd ] && cat /etc/motd\nfi\nEOF\nsudo chmod 0644 /etc/profile.d/ssm-banner.sh\n\nsudo cat <<'EOF' > /etc/profile.d/00-bastion-prompt.sh\nexport HOSTNAME=$(hostname)\nexport PS1='[\\u@\\h \\W]\\$ '\nEOF\nsudo chmod 0644 /etc/profile.d/00-bastion-prompt.sh\n\necho \"User-data completed successfully for $HOSTNAME\" | sudo tee /var/log/user-data-complete.log",
+   "user_data_base64": null,
+   "user_data_replace_on_change": false,
+   "volume_tags": null,
+   "vpc_security_group_ids": [
+    "sg-0fba4d37ddce83409"
+   ],
+   "module": "ssm_bastion_host"
+  },
+  "module.ssm_bastion_sg.aws_security_group.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group/sg-0fba4d37ddce83409",
+   "description": "Security Group for SSM Bastion Host",
+   "egress": [
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "",
+     "from_port": 443,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [],
+     "self": false,
+     "to_port": 443
+    },
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "",
+     "from_port": 5432,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [],
+     "self": false,
+     "to_port": 5432
+    },
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "",
+     "from_port": 80,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [],
+     "self": false,
+     "to_port": 80
+    }
+   ],
+   "id": "sg-0fba4d37ddce83409",
+   "ingress": [],
+   "name": "apse2-sandbox-sg-01",
+   "name_prefix": "",
+   "owner_id": "123456789123",
+   "region": "ap-southeast-2",
+   "revoke_rules_on_delete": false,
+   "tags": {
+    "Name": "apse2-sandbox-bstn-sg-01"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-bstn-sg-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "ssm_bastion_sg"
+  },
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-0e0a8ca7c82282cfd",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": null,
+   "from_port": 443,
+   "id": "sgr-0e0a8ca7c82282cfd",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-0fba4d37ddce83409",
+   "security_group_rule_id": "sgr-0e0a8ca7c82282cfd",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 443,
+   "module": "ssm_bastion_sg"
+  },
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"1-0.0.0.0/0\"][1-0.0.0.0/0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-0cd33ec1c1617461a",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": null,
+   "from_port": 80,
+   "id": "sgr-0cd33ec1c1617461a",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-0fba4d37ddce83409",
+   "security_group_rule_id": "sgr-0cd33ec1c1617461a",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 80,
+   "module": "ssm_bastion_sg"
+  },
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"2-0.0.0.0/0\"][2-0.0.0.0/0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-0bfeb9505ae6018f5",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": null,
+   "from_port": 5432,
+   "id": "sgr-0bfeb9505ae6018f5",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-0fba4d37ddce83409",
+   "security_group_rule_id": "sgr-0bfeb9505ae6018f5",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 5432,
+   "module": "ssm_bastion_sg"
+  },
+  "module.gocasso-demo_aws_rds.aws_db_instance.this": {
+   "address": "apse2-sandbox-rds-01.000000000001.ap-southeast-2.rds.amazonaws.com",
+   "allocated_storage": 20,
+   "allow_major_version_upgrade": null,
+   "apply_immediately": false,
+   "arn": "arn:aws:rds:ap-southeast-2:123456789123:db:apse2-sandbox-rds-01",
+   "auto_minor_version_upgrade": true,
+   "availability_zone": "ap-southeast-2b",
+   "backup_retention_period": 7,
+   "backup_target": "region",
+   "backup_window": "16:20-16:50",
+   "blue_green_update": [],
+   "ca_cert_identifier": "rds-ca-rsa2048-g1",
+   "character_set_name": "",
+   "copy_tags_to_snapshot": false,
+   "custom_iam_instance_profile": "",
+   "customer_owned_ip_enabled": false,
+   "database_insights_mode": "standard",
+   "db_name": "",
+   "db_subnet_group_name": "apse2-gocasso-demo-sandbox-rds-sngrp",
+   "dedicated_log_volume": false,
+   "delete_automated_backups": true,
+   "deletion_protection": true,
+   "domain": "",
+   "domain_auth_secret_arn": "",
+   "domain_dns_ips": [],
+   "domain_fqdn": "",
+   "domain_iam_role_name": "",
+   "domain_ou": "",
+   "enabled_cloudwatch_logs_exports": [
+    "postgresql",
+    "upgrade"
+   ],
+   "endpoint": "apse2-sandbox-rds-01.000000000001.ap-southeast-2.rds.amazonaws.com:5432",
+   "engine": "postgres",
+   "engine_lifecycle_support": "open-source-rds-extended-support",
+   "engine_version": "17.6",
+   "engine_version_actual": "17.6",
+   "final_snapshot_identifier": "rds-postgres-final",
+   "hosted_zone_id": "Z32T0VRHXEXS0V",
+   "iam_database_authentication_enabled": false,
+   "id": "db-3YXZMAM6NSK6NMILPNF3DVRZ2I",
+   "identifier": "apse2-sandbox-rds-01",
+   "identifier_prefix": "",
+   "instance_class": "db.t4g.micro",
+   "iops": 3000,
+   "kms_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000002",
+   "latest_restorable_time": "2026-04-10T06:44:31Z",
+   "license_model": "postgresql-license",
+   "listener_endpoint": [],
+   "maintenance_window": "wed:13:12-wed:13:42",
+   "manage_master_user_password": true,
+   "master_user_secret": [
+    {
+     "kms_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000005",
+     "secret_arn": "arn:aws:secretsmanager:ap-southeast-2:123456789123:secret:rds!db-00000000-0000-4000-8000-000000000001-G9BRAt",
+     "secret_status": "active"
+    }
+   ],
+   "master_user_secret_kms_key_id": null,
+   "max_allocated_storage": 100,
+   "monitoring_interval": 60,
+   "monitoring_role_arn": "arn:aws:iam::123456789123:role/rds-enhanced-monitoring-role",
+   "multi_az": true,
+   "nchar_character_set_name": "",
+   "network_type": "IPV4",
+   "option_group_name": "default:postgres-17",
+   "parameter_group_name": "default.postgres17",
+   "password": null,
+   "password_wo": null,
+   "password_wo_version": null,
+   "performance_insights_enabled": true,
+   "performance_insights_kms_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000002",
+   "performance_insights_retention_period": 7,
+   "port": 5432,
+   "publicly_accessible": false,
+   "region": "ap-southeast-2",
+   "replica_mode": "",
+   "replicas": [],
+   "replicate_source_db": "",
+   "resource_id": "db-3YXZMAM6NSK6NMILPNF3DVRZ2I",
+   "restore_to_point_in_time": [],
+   "s3_import": [],
+   "skip_final_snapshot": false,
+   "snapshot_identifier": "rds-postgres-final",
+   "status": "available",
+   "storage_encrypted": true,
+   "storage_throughput": 125,
+   "storage_type": "gp3",
+   "tags": {
+    "Environment": "sandbox",
+    "Name": "apse2-sandbox-rds-01",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-rds-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "timeouts": null,
+   "timezone": "",
+   "upgrade_rollout_order": "second",
+   "upgrade_storage_config": null,
+   "username": "pgadmin",
+   "vpc_security_group_ids": [
+    "sg-04ae4b5f739f9cc99"
+   ],
+   "module": "gocasso-demo_aws_rds"
+  },
+  "module.gocasso-demo_aws_rds.aws_iam_role.rds_enhanced_monitoring": {
+   "arn": "arn:aws:iam::123456789123:role/rds-enhanced-monitoring-role",
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"monitoring.rds.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "create_date": "2026-03-30T11:11:11Z",
+   "description": "",
+   "force_detach_policies": false,
+   "id": "rds-enhanced-monitoring-role",
+   "inline_policy": [],
+   "managed_policy_arns": [
+    "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole"
+   ],
+   "max_session_duration": 3600,
+   "name": "rds-enhanced-monitoring-role",
+   "name_prefix": "",
+   "path": "/",
+   "permissions_boundary": "",
+   "tags": {},
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "unique_id": "AROAEXAMPLE0000000005",
+   "module": "gocasso-demo_aws_rds"
+  },
+  "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring": {
+   "id": "rds-enhanced-monitoring-role/arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole",
+   "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole",
+   "role": "rds-enhanced-monitoring-role",
+   "module": "gocasso-demo_aws_rds"
+  },
+  "module.gocasso-demo_aws_rds.aws_security_group.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group/sg-04ae4b5f739f9cc99",
+   "description": "RDS PostgreSQL security group for rds-postgres",
+   "egress": [
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "Allow all egress",
+     "from_port": 0,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "-1",
+     "security_groups": [],
+     "self": false,
+     "to_port": 0
+    }
+   ],
+   "id": "sg-04ae4b5f739f9cc99",
+   "ingress": [
+    {
+     "cidr_blocks": [],
+     "description": "Postgres from SG index 0",
+     "from_port": 5432,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [
+      "sg-0fba4d37ddce83409"
+     ],
+     "self": false,
+     "to_port": 5432
+    },
+    {
+     "cidr_blocks": [],
+     "description": "Postgres from SG index 1",
+     "from_port": 5432,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [
+      "sg-04876c8faa3ee8f08"
+     ],
+     "self": false,
+     "to_port": 5432
+    }
+   ],
+   "name": "terraform-20260330111112750000000009",
+   "name_prefix": "terraform-",
+   "owner_id": "123456789123",
+   "region": "ap-southeast-2",
+   "revoke_rules_on_delete": false,
+   "tags": {
+    "Environment": "sandbox",
+    "Name": "apse2-sandbox-rds-01",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-rds-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "gocasso-demo_aws_rds"
+  },
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-077190304c33a9f14",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": "Allow all egress",
+   "from_port": null,
+   "id": "sgr-077190304c33a9f14",
+   "ip_protocol": "-1",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-04ae4b5f739f9cc99",
+   "security_group_rule_id": "sgr-077190304c33a9f14",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": null,
+   "module": "gocasso-demo_aws_rds"
+  },
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"0\"][0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-0cc628b81eb701977",
+   "cidr_ipv4": null,
+   "cidr_ipv6": null,
+   "description": "Postgres from SG index 0",
+   "from_port": 5432,
+   "id": "sgr-0cc628b81eb701977",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": "sg-0fba4d37ddce83409",
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-04ae4b5f739f9cc99",
+   "security_group_rule_id": "sgr-0cc628b81eb701977",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 5432,
+   "module": "gocasso-demo_aws_rds"
+  },
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"1\"][1]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-09a5c8e170219a272",
+   "cidr_ipv4": null,
+   "cidr_ipv6": null,
+   "description": "Postgres from SG index 1",
+   "from_port": 5432,
+   "id": "sgr-09a5c8e170219a272",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": "sg-04876c8faa3ee8f08",
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-04ae4b5f739f9cc99",
+   "security_group_rule_id": "sgr-09a5c8e170219a272",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 5432,
+   "module": "gocasso-demo_aws_rds"
+  },
+  "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this": {
+   "id": "apse2-sandbox-ecr-01",
+   "policy": "{\"rules\":[{\"action\":{\"type\":\"expire\"},\"description\":\"Keep last 10 untagged images\",\"rulePriority\":1,\"selection\":{\"countNumber\":10,\"countType\":\"imageCountMoreThan\",\"tagStatus\":\"untagged\"}}]}",
+   "region": "ap-southeast-2",
+   "registry_id": "123456789123",
+   "repository": "apse2-sandbox-ecr-01",
+   "module": "gocasso-demo_ecr_repository"
+  },
+  "module.gocasso-demo_ecr_repository.aws_ecr_repository.this": {
+   "arn": "arn:aws:ecr:ap-southeast-2:123456789123:repository/apse2-sandbox-ecr-01",
+   "encryption_configuration": [
+    {
+     "encryption_type": "KMS",
+     "kms_key": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000004"
+    }
+   ],
+   "force_delete": null,
+   "id": "apse2-sandbox-ecr-01",
+   "image_scanning_configuration": [
+    {
+     "scan_on_push": true
+    }
+   ],
+   "image_tag_mutability": "IMMUTABLE",
+   "image_tag_mutability_exclusion_filter": [],
+   "name": "apse2-sandbox-ecr-01",
+   "region": "ap-southeast-2",
+   "registry_id": "123456789123",
+   "repository_url": "123456789123.dkr.ecr.ap-southeast-2.amazonaws.com/apse2-sandbox-ecr-01",
+   "tags": {
+    "Environment": "sandbox",
+    "Name": "apse2-sandbox-ecr-01",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ecr-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "timeouts": null,
+   "module": "gocasso-demo_ecr_repository"
+  },
+  "module.gocasso-demo_private_route53.aws_route53_record.this[\"private:apse2-sandbox-rds-01:CNAME\"][private:apse2-sandbox-rds-01:CNAME]": {
+   "alias": [],
+   "allow_overwrite": null,
+   "cidr_routing_policy": [],
+   "failover_routing_policy": [],
+   "fqdn": "apse2-sandbox-rds-01.sandbox.gocasso-demo.example.com",
+   "geolocation_routing_policy": [],
+   "geoproximity_routing_policy": [],
+   "health_check_id": "",
+   "id": "Z08195602I8LAAHHBASSA_apse2-sandbox-rds-01_CNAME",
+   "latency_routing_policy": [],
+   "multivalue_answer_routing_policy": false,
+   "name": "apse2-sandbox-rds-01",
+   "records": [
+    "apse2-sandbox-rds-01.000000000001.ap-southeast-2.rds.amazonaws.com"
+   ],
+   "set_identifier": "",
+   "timeouts": null,
+   "ttl": 300,
+   "type": "CNAME",
+   "weighted_routing_policy": [],
+   "zone_id": "Z08195602I8LAAHHBASSA",
+   "module": "gocasso-demo_private_route53"
+  },
+  "module.gocasso-demo_private_route53.aws_route53_zone.private[0]~1": {
+   "arn": "arn:aws:route53:::hostedzone/Z08195602I8LAAHHBASSA",
+   "comment": "Managed by Terraform",
+   "delegation_set_id": "",
+   "enable_accelerated_recovery": false,
+   "force_destroy": false,
+   "id": "Z08195602I8LAAHHBASSA",
+   "name": "sandbox.gocasso-demo.example.com",
+   "name_servers": [
+    "ns-0.awsdns-00.com.",
+    "ns-1024.awsdns-00.org.",
+    "ns-1536.awsdns-00.co.uk.",
+    "ns-512.awsdns-00.net."
+   ],
+   "primary_name_server": "ns-0.awsdns-00.com.",
+   "tags": {
+    "Environment": "sandbox",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "timeouts": null,
+   "vpc": [
+    {
+     "vpc_id": "vpc-0871c940a267d8508",
+     "vpc_region": "ap-southeast-2"
+    }
+   ],
+   "zone_id": "Z08195602I8LAAHHBASSA",
+   "module": "gocasso-demo_private_route53"
+  },
+  "module.gocasso-demo_public_route53.aws_route53_record.this[\"public:pgadmin:A\"][public:pgadmin:A]": {
+   "alias": [
+    {
+     "evaluate_target_health": true,
+     "name": "apse2-sandbox-ecssvc-alb-01-0000000002.ap-southeast-2.elb.amazonaws.com",
+     "zone_id": "Z1GM3OXH4ZPM65"
+    }
+   ],
+   "allow_overwrite": null,
+   "cidr_routing_policy": [],
+   "failover_routing_policy": [],
+   "fqdn": "pgadmin.sandbox.gocasso-demo.example.com",
+   "geolocation_routing_policy": [],
+   "geoproximity_routing_policy": [],
+   "health_check_id": "",
+   "id": "Z01825481GF862NAXAJKX_pgadmin_A",
+   "latency_routing_policy": [],
+   "multivalue_answer_routing_policy": false,
+   "name": "pgadmin",
+   "records": [],
+   "set_identifier": "",
+   "timeouts": null,
+   "ttl": 0,
+   "type": "A",
+   "weighted_routing_policy": [],
+   "zone_id": "Z01825481GF862NAXAJKX",
+   "module": "gocasso-demo_public_route53"
+  },
+  "module.gocasso-demo_public_route53.aws_route53_zone.public[0]~1": {
+   "arn": "arn:aws:route53:::hostedzone/Z01825481GF862NAXAJKX",
+   "comment": "Managed by Terraform",
+   "delegation_set_id": "",
+   "enable_accelerated_recovery": false,
+   "force_destroy": false,
+   "id": "Z01825481GF862NAXAJKX",
+   "name": "sandbox.gocasso-demo.example.com",
+   "name_servers": [
+    "ns-1362.awsdns-42.org",
+    "ns-150.awsdns-18.com",
+    "ns-1662.awsdns-15.co.uk",
+    "ns-705.awsdns-24.net"
+   ],
+   "primary_name_server": "ns-705.awsdns-24.net",
+   "tags": {
+    "Environment": "sandbox",
+    "Project": "gocasso-demo"
+   },
+   "tags_all": {
+    "Environment": "sandbox",
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo"
+   },
+   "timeouts": null,
+   "vpc": [],
+   "zone_id": "Z01825481GF862NAXAJKX",
+   "module": "gocasso-demo_public_route53"
+  },
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this": {
+   "acceleration_status": "",
+   "acl": null,
+   "arn": "arn:aws:s3:::gocasso-demo-s3accesslogs",
+   "bucket": "gocasso-demo-s3accesslogs",
+   "bucket_domain_name": "gocasso-demo-s3accesslogs.s3.amazonaws.com",
+   "bucket_prefix": "",
+   "bucket_region": "ap-southeast-2",
+   "bucket_regional_domain_name": "gocasso-demo-s3accesslogs.s3.ap-southeast-2.amazonaws.com",
+   "cors_rule": [],
+   "force_destroy": false,
+   "grant": [
+    {
+     "id": "0000000000000000000000000000000000000000000000000000000000000001",
+     "permissions": [
+      "FULL_CONTROL"
+     ],
+     "type": "CanonicalUser",
+     "uri": ""
+    }
+   ],
+   "hosted_zone_id": "Z1WCIGYICN2BYD",
+   "id": "gocasso-demo-s3accesslogs",
+   "lifecycle_rule": [
+    {
+     "abort_incomplete_multipart_upload_days": 7,
+     "enabled": true,
+     "expiration": [
+      {
+       "date": "",
+       "days": 30,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "tags": {},
+     "transition": []
+    }
+   ],
+   "logging": [],
+   "object_lock_configuration": [],
+   "object_lock_enabled": false,
+   "policy": "",
+   "region": "ap-southeast-2",
+   "replication_configuration": [],
+   "request_payer": "BucketOwner",
+   "server_side_encryption_configuration": [
+    {
+     "rule": [
+      {
+       "apply_server_side_encryption_by_default": [
+        {
+         "kms_master_key_id": "",
+         "sse_algorithm": "AES256"
+        }
+       ],
+       "bucket_key_enabled": false
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "Name": "gocasso-demo-s3accesslogs"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "gocasso-demo-s3accesslogs",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "versioning": [
+    {
+     "enabled": false,
+     "mfa_delete": false
+    }
+   ],
+   "website": [],
+   "website_domain": null,
+   "website_endpoint": null,
+   "module": "gocasso-demo_s3_access_logs"
+  },
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-s3accesslogs",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-s3accesslogs",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "abort_incomplete_multipart_upload": [
+      {
+       "days_after_initiation": 7
+      }
+     ],
+     "expiration": [
+      {
+       "date": null,
+       "days": 30,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "filter": [
+      {
+       "and": [],
+       "object_size_greater_than": null,
+       "object_size_less_than": null,
+       "prefix": "",
+       "tag": []
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "status": "Enabled",
+     "transition": []
+    }
+   ],
+   "timeouts": null,
+   "transition_default_minimum_object_size": "all_storage_classes_128K",
+   "module": "gocasso-demo_s3_access_logs"
+  },
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-s3accesslogs",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-s3accesslogs",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "apply_server_side_encryption_by_default": [
+      {
+       "kms_master_key_id": "",
+       "sse_algorithm": "AES256"
+      }
+     ],
+     "blocked_encryption_types": [],
+     "bucket_key_enabled": false
+    }
+   ],
+   "module": "gocasso-demo_s3_access_logs"
+  },
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this": {
+   "bucket": "gocasso-demo-s3accesslogs",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-s3accesslogs",
+   "mfa": null,
+   "region": "ap-southeast-2",
+   "versioning_configuration": [
+    {
+     "mfa_delete": "Disabled",
+     "status": "Suspended"
+    }
+   ],
+   "module": "gocasso-demo_s3_access_logs"
+  },
+  "module.gocasso-demo_s3_documents.aws_s3_bucket.this": {
+   "acceleration_status": "",
+   "acl": null,
+   "arn": "arn:aws:s3:::gocasso-demo-documents",
+   "bucket": "gocasso-demo-documents",
+   "bucket_domain_name": "gocasso-demo-documents.s3.amazonaws.com",
+   "bucket_prefix": "",
+   "bucket_region": "ap-southeast-2",
+   "bucket_regional_domain_name": "gocasso-demo-documents.s3.ap-southeast-2.amazonaws.com",
+   "cors_rule": [],
+   "force_destroy": false,
+   "grant": [
+    {
+     "id": "0000000000000000000000000000000000000000000000000000000000000001",
+     "permissions": [
+      "FULL_CONTROL"
+     ],
+     "type": "CanonicalUser",
+     "uri": ""
+    }
+   ],
+   "hosted_zone_id": "Z1WCIGYICN2BYD",
+   "id": "gocasso-demo-documents",
+   "lifecycle_rule": [
+    {
+     "abort_incomplete_multipart_upload_days": 7,
+     "enabled": true,
+     "expiration": [
+      {
+       "date": "",
+       "days": 2555,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "tags": {},
+     "transition": [
+      {
+       "date": "",
+       "days": 90,
+       "storage_class": "INTELLIGENT_TIERING"
+      }
+     ]
+    }
+   ],
+   "logging": [
+    {
+     "target_bucket": "gocasso-demo-s3accesslogs",
+     "target_prefix": "s3-access-logs/gocasso-demo-documents/"
+    }
+   ],
+   "object_lock_configuration": [],
+   "object_lock_enabled": false,
+   "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"terraformsbxuser\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-documents\",\"Sid\":\"AllowECSTaskExecutionRoleViaVPCE\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"ap-southeast-2\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-documents/*\",\"Sid\":\"AllowECSTaskExecutionRoleObjectsViaVPCE\"}],\"Version\":\"2012-10-17\"}",
+   "region": "ap-southeast-2",
+   "replication_configuration": [],
+   "request_payer": "BucketOwner",
+   "server_side_encryption_configuration": [
+    {
+     "rule": [
+      {
+       "apply_server_side_encryption_by_default": [
+        {
+         "kms_master_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000003",
+         "sse_algorithm": "aws:kms"
+        }
+       ],
+       "bucket_key_enabled": true
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "Name": "gocasso-demo-documents"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "gocasso-demo-documents",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "versioning": [
+    {
+     "enabled": false,
+     "mfa_delete": false
+    }
+   ],
+   "website": [],
+   "website_domain": null,
+   "website_endpoint": null,
+   "module": "gocasso-demo_s3_documents"
+  },
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-documents",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-documents",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "abort_incomplete_multipart_upload": [
+      {
+       "days_after_initiation": 7
+      }
+     ],
+     "expiration": [
+      {
+       "date": null,
+       "days": 2555,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "filter": [
+      {
+       "and": [],
+       "object_size_greater_than": null,
+       "object_size_less_than": null,
+       "prefix": "",
+       "tag": []
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "status": "Enabled",
+     "transition": [
+      {
+       "date": null,
+       "days": 90,
+       "storage_class": "INTELLIGENT_TIERING"
+      }
+     ]
+    }
+   ],
+   "timeouts": null,
+   "transition_default_minimum_object_size": "all_storage_classes_128K",
+   "module": "gocasso-demo_s3_documents"
+  },
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1": {
+   "bucket": "gocasso-demo-documents",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-documents",
+   "region": "ap-southeast-2",
+   "target_bucket": "gocasso-demo-s3accesslogs",
+   "target_grant": [],
+   "target_object_key_format": [],
+   "target_prefix": "s3-access-logs/gocasso-demo-documents/",
+   "module": "gocasso-demo_s3_documents"
+  },
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1": {
+   "bucket": "gocasso-demo-documents",
+   "id": "gocasso-demo-documents",
+   "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"terraformsbxuser\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-documents\",\"Sid\":\"AllowECSTaskExecutionRoleViaVPCE\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"ap-southeast-2\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-documents/*\",\"Sid\":\"AllowECSTaskExecutionRoleObjectsViaVPCE\"}],\"Version\":\"2012-10-17\"}",
+   "region": "ap-southeast-2",
+   "module": "gocasso-demo_s3_documents"
+  },
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-documents",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-documents",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "apply_server_side_encryption_by_default": [
+      {
+       "kms_master_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000003",
+       "sse_algorithm": "aws:kms"
+      }
+     ],
+     "blocked_encryption_types": [],
+     "bucket_key_enabled": true
+    }
+   ],
+   "module": "gocasso-demo_s3_documents"
+  },
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this": {
+   "bucket": "gocasso-demo-documents",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-documents",
+   "mfa": null,
+   "region": "ap-southeast-2",
+   "versioning_configuration": [
+    {
+     "mfa_delete": "Disabled",
+     "status": "Suspended"
+    }
+   ],
+   "module": "gocasso-demo_s3_documents"
+  },
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket.this": {
+   "acceleration_status": "",
+   "acl": null,
+   "arn": "arn:aws:s3:::gocasso-demo-frontend",
+   "bucket": "gocasso-demo-frontend",
+   "bucket_domain_name": "gocasso-demo-frontend.s3.amazonaws.com",
+   "bucket_prefix": "",
+   "bucket_region": "ap-southeast-2",
+   "bucket_regional_domain_name": "gocasso-demo-frontend.s3.ap-southeast-2.amazonaws.com",
+   "cors_rule": [],
+   "force_destroy": false,
+   "grant": [
+    {
+     "id": "0000000000000000000000000000000000000000000000000000000000000001",
+     "permissions": [
+      "FULL_CONTROL"
+     ],
+     "type": "CanonicalUser",
+     "uri": ""
+    }
+   ],
+   "hosted_zone_id": "Z1WCIGYICN2BYD",
+   "id": "gocasso-demo-frontend",
+   "lifecycle_rule": [
+    {
+     "abort_incomplete_multipart_upload_days": 7,
+     "enabled": true,
+     "expiration": [
+      {
+       "date": "",
+       "days": 2555,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "tags": {},
+     "transition": [
+      {
+       "date": "",
+       "days": 90,
+       "storage_class": "INTELLIGENT_TIERING"
+      }
+     ]
+    }
+   ],
+   "logging": [
+    {
+     "target_bucket": "gocasso-demo-s3accesslogs",
+     "target_prefix": "s3-access-logs/gocasso-demo-frontend/"
+    }
+   ],
+   "object_lock_configuration": [],
+   "object_lock_enabled": false,
+   "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"terraformsbxuser\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-frontend\",\"Sid\":\"AllowECSTaskExecutionRoleViaVPCE\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"ap-southeast-2\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-frontend/*\",\"Sid\":\"AllowECSTaskExecutionRoleObjectsViaVPCE\"}],\"Version\":\"2012-10-17\"}",
+   "region": "ap-southeast-2",
+   "replication_configuration": [],
+   "request_payer": "BucketOwner",
+   "server_side_encryption_configuration": [
+    {
+     "rule": [
+      {
+       "apply_server_side_encryption_by_default": [
+        {
+         "kms_master_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000003",
+         "sse_algorithm": "aws:kms"
+        }
+       ],
+       "bucket_key_enabled": true
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "Name": "gocasso-demo-frontend"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "gocasso-demo-frontend",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "versioning": [
+    {
+     "enabled": false,
+     "mfa_delete": false
+    }
+   ],
+   "website": [],
+   "website_domain": null,
+   "website_endpoint": null,
+   "module": "gocasso-demo_s3_frontend"
+  },
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-frontend",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-frontend",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "abort_incomplete_multipart_upload": [
+      {
+       "days_after_initiation": 7
+      }
+     ],
+     "expiration": [
+      {
+       "date": null,
+       "days": 2555,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "filter": [
+      {
+       "and": [],
+       "object_size_greater_than": null,
+       "object_size_less_than": null,
+       "prefix": "",
+       "tag": []
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "status": "Enabled",
+     "transition": [
+      {
+       "date": null,
+       "days": 90,
+       "storage_class": "INTELLIGENT_TIERING"
+      }
+     ]
+    }
+   ],
+   "timeouts": null,
+   "transition_default_minimum_object_size": "all_storage_classes_128K",
+   "module": "gocasso-demo_s3_frontend"
+  },
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1": {
+   "bucket": "gocasso-demo-frontend",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-frontend",
+   "region": "ap-southeast-2",
+   "target_bucket": "gocasso-demo-s3accesslogs",
+   "target_grant": [],
+   "target_object_key_format": [],
+   "target_prefix": "s3-access-logs/gocasso-demo-frontend/",
+   "module": "gocasso-demo_s3_frontend"
+  },
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1": {
+   "bucket": "gocasso-demo-frontend",
+   "id": "gocasso-demo-frontend",
+   "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"terraformsbxuser\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-frontend\",\"Sid\":\"AllowECSTaskExecutionRoleViaVPCE\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"ap-southeast-2\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-frontend/*\",\"Sid\":\"AllowECSTaskExecutionRoleObjectsViaVPCE\"}],\"Version\":\"2012-10-17\"}",
+   "region": "ap-southeast-2",
+   "module": "gocasso-demo_s3_frontend"
+  },
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-frontend",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-frontend",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "apply_server_side_encryption_by_default": [
+      {
+       "kms_master_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000003",
+       "sse_algorithm": "aws:kms"
+      }
+     ],
+     "blocked_encryption_types": [],
+     "bucket_key_enabled": true
+    }
+   ],
+   "module": "gocasso-demo_s3_frontend"
+  },
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this": {
+   "bucket": "gocasso-demo-frontend",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-frontend",
+   "mfa": null,
+   "region": "ap-southeast-2",
+   "versioning_configuration": [
+    {
+     "mfa_delete": "Disabled",
+     "status": "Suspended"
+    }
+   ],
+   "module": "gocasso-demo_s3_frontend"
+  },
+  "module.gocasso-demo_s3_guides.aws_s3_bucket.this": {
+   "acceleration_status": "",
+   "acl": null,
+   "arn": "arn:aws:s3:::gocasso-demo-guides",
+   "bucket": "gocasso-demo-guides",
+   "bucket_domain_name": "gocasso-demo-guides.s3.amazonaws.com",
+   "bucket_prefix": "",
+   "bucket_region": "ap-southeast-2",
+   "bucket_regional_domain_name": "gocasso-demo-guides.s3.ap-southeast-2.amazonaws.com",
+   "cors_rule": [],
+   "force_destroy": false,
+   "grant": [
+    {
+     "id": "0000000000000000000000000000000000000000000000000000000000000001",
+     "permissions": [
+      "FULL_CONTROL"
+     ],
+     "type": "CanonicalUser",
+     "uri": ""
+    }
+   ],
+   "hosted_zone_id": "Z1WCIGYICN2BYD",
+   "id": "gocasso-demo-guides",
+   "lifecycle_rule": [
+    {
+     "abort_incomplete_multipart_upload_days": 7,
+     "enabled": true,
+     "expiration": [
+      {
+       "date": "",
+       "days": 2555,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "tags": {},
+     "transition": [
+      {
+       "date": "",
+       "days": 90,
+       "storage_class": "INTELLIGENT_TIERING"
+      }
+     ]
+    }
+   ],
+   "logging": [
+    {
+     "target_bucket": "gocasso-demo-s3accesslogs",
+     "target_prefix": "s3-access-logs/guides/"
+    }
+   ],
+   "object_lock_configuration": [],
+   "object_lock_enabled": false,
+   "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"terraformsbxuser\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-guides\",\"Sid\":\"AllowECSTaskExecutionRoleViaVPCE\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"ap-southeast-2\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-guides/*\",\"Sid\":\"AllowECSTaskExecutionRoleObjectsViaVPCE\"}],\"Version\":\"2012-10-17\"}",
+   "region": "ap-southeast-2",
+   "replication_configuration": [],
+   "request_payer": "BucketOwner",
+   "server_side_encryption_configuration": [
+    {
+     "rule": [
+      {
+       "apply_server_side_encryption_by_default": [
+        {
+         "kms_master_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000003",
+         "sse_algorithm": "aws:kms"
+        }
+       ],
+       "bucket_key_enabled": true
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "Name": "gocasso-demo-guides"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "gocasso-demo-guides",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "versioning": [
+    {
+     "enabled": false,
+     "mfa_delete": false
+    }
+   ],
+   "website": [],
+   "website_domain": null,
+   "website_endpoint": null,
+   "module": "gocasso-demo_s3_guides"
+  },
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-guides",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-guides",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "abort_incomplete_multipart_upload": [
+      {
+       "days_after_initiation": 7
+      }
+     ],
+     "expiration": [
+      {
+       "date": null,
+       "days": 2555,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "filter": [
+      {
+       "and": [],
+       "object_size_greater_than": null,
+       "object_size_less_than": null,
+       "prefix": "",
+       "tag": []
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "status": "Enabled",
+     "transition": [
+      {
+       "date": null,
+       "days": 90,
+       "storage_class": "INTELLIGENT_TIERING"
+      }
+     ]
+    }
+   ],
+   "timeouts": null,
+   "transition_default_minimum_object_size": "all_storage_classes_128K",
+   "module": "gocasso-demo_s3_guides"
+  },
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1": {
+   "bucket": "gocasso-demo-guides",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-guides",
+   "region": "ap-southeast-2",
+   "target_bucket": "gocasso-demo-s3accesslogs",
+   "target_grant": [],
+   "target_object_key_format": [],
+   "target_prefix": "s3-access-logs/guides/",
+   "module": "gocasso-demo_s3_guides"
+  },
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1": {
+   "bucket": "gocasso-demo-guides",
+   "id": "gocasso-demo-guides",
+   "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"terraformsbxuser\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-guides\",\"Sid\":\"AllowECSTaskExecutionRoleViaVPCE\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"ap-southeast-2\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-guides/*\",\"Sid\":\"AllowECSTaskExecutionRoleObjectsViaVPCE\"}],\"Version\":\"2012-10-17\"}",
+   "region": "ap-southeast-2",
+   "module": "gocasso-demo_s3_guides"
+  },
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-guides",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-guides",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "apply_server_side_encryption_by_default": [
+      {
+       "kms_master_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000003",
+       "sse_algorithm": "aws:kms"
+      }
+     ],
+     "blocked_encryption_types": [],
+     "bucket_key_enabled": true
+    }
+   ],
+   "module": "gocasso-demo_s3_guides"
+  },
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this": {
+   "bucket": "gocasso-demo-guides",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-guides",
+   "mfa": null,
+   "region": "ap-southeast-2",
+   "versioning_configuration": [
+    {
+     "mfa_delete": "Disabled",
+     "status": "Suspended"
+    }
+   ],
+   "module": "gocasso-demo_s3_guides"
+  },
+  "module.gocasso-demo_s3_images.aws_s3_bucket.this": {
+   "acceleration_status": "",
+   "acl": null,
+   "arn": "arn:aws:s3:::gocasso-demo-images",
+   "bucket": "gocasso-demo-images",
+   "bucket_domain_name": "gocasso-demo-images.s3.amazonaws.com",
+   "bucket_prefix": "",
+   "bucket_region": "ap-southeast-2",
+   "bucket_regional_domain_name": "gocasso-demo-images.s3.ap-southeast-2.amazonaws.com",
+   "cors_rule": [],
+   "force_destroy": false,
+   "grant": [
+    {
+     "id": "0000000000000000000000000000000000000000000000000000000000000001",
+     "permissions": [
+      "FULL_CONTROL"
+     ],
+     "type": "CanonicalUser",
+     "uri": ""
+    }
+   ],
+   "hosted_zone_id": "Z1WCIGYICN2BYD",
+   "id": "gocasso-demo-images",
+   "lifecycle_rule": [
+    {
+     "abort_incomplete_multipart_upload_days": 7,
+     "enabled": true,
+     "expiration": [
+      {
+       "date": "",
+       "days": 2555,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "tags": {},
+     "transition": [
+      {
+       "date": "",
+       "days": 90,
+       "storage_class": "INTELLIGENT_TIERING"
+      }
+     ]
+    }
+   ],
+   "logging": [
+    {
+     "target_bucket": "gocasso-demo-s3accesslogs",
+     "target_prefix": "s3-access-logs/images/"
+    }
+   ],
+   "object_lock_configuration": [],
+   "object_lock_enabled": false,
+   "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"terraformsbxuser\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-images\",\"Sid\":\"AllowECSTaskExecutionRoleViaVPCE\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"ap-southeast-2\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-images/*\",\"Sid\":\"AllowECSTaskExecutionRoleObjectsViaVPCE\"}],\"Version\":\"2012-10-17\"}",
+   "region": "ap-southeast-2",
+   "replication_configuration": [],
+   "request_payer": "BucketOwner",
+   "server_side_encryption_configuration": [
+    {
+     "rule": [
+      {
+       "apply_server_side_encryption_by_default": [
+        {
+         "kms_master_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000003",
+         "sse_algorithm": "aws:kms"
+        }
+       ],
+       "bucket_key_enabled": true
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "Name": "gocasso-demo-images"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "gocasso-demo-images",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "versioning": [
+    {
+     "enabled": false,
+     "mfa_delete": false
+    }
+   ],
+   "website": [],
+   "website_domain": null,
+   "website_endpoint": null,
+   "module": "gocasso-demo_s3_images"
+  },
+  "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-images",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-images",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "abort_incomplete_multipart_upload": [
+      {
+       "days_after_initiation": 7
+      }
+     ],
+     "expiration": [
+      {
+       "date": null,
+       "days": 2555,
+       "expired_object_delete_marker": false
+      }
+     ],
+     "filter": [
+      {
+       "and": [],
+       "object_size_greater_than": null,
+       "object_size_less_than": null,
+       "prefix": "",
+       "tag": []
+      }
+     ],
+     "id": "retention-7y-tiering",
+     "noncurrent_version_expiration": [],
+     "noncurrent_version_transition": [],
+     "prefix": "",
+     "status": "Enabled",
+     "transition": [
+      {
+       "date": null,
+       "days": 90,
+       "storage_class": "INTELLIGENT_TIERING"
+      }
+     ]
+    }
+   ],
+   "timeouts": null,
+   "transition_default_minimum_object_size": "all_storage_classes_128K",
+   "module": "gocasso-demo_s3_images"
+  },
+  "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1": {
+   "bucket": "gocasso-demo-images",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-images",
+   "region": "ap-southeast-2",
+   "target_bucket": "gocasso-demo-s3accesslogs",
+   "target_grant": [],
+   "target_object_key_format": [],
+   "target_prefix": "s3-access-logs/images/",
+   "module": "gocasso-demo_s3_images"
+  },
+  "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1": {
+   "bucket": "gocasso-demo-images",
+   "id": "gocasso-demo-images",
+   "policy": "{\"Statement\":[{\"Action\":[\"s3:ListBucket\",\"s3:GetBucketLocation\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"terraformsbxuser\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-images\",\"Sid\":\"AllowECSTaskExecutionRoleViaVPCE\"},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\"],\"Condition\":{\"StringEquals\":{\"aws:RequestedRegion\":\"ap-southeast-2\",\"aws:SourceVpce\":\"vpce-0cbea1576b7303f70\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789123:role/ecsTaskExecutionRole\"},\"Resource\":\"arn:aws:s3:::gocasso-demo-images/*\",\"Sid\":\"AllowECSTaskExecutionRoleObjectsViaVPCE\"}],\"Version\":\"2012-10-17\"}",
+   "region": "ap-southeast-2",
+   "module": "gocasso-demo_s3_images"
+  },
+  "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1": {
+   "bucket": "gocasso-demo-images",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-images",
+   "region": "ap-southeast-2",
+   "rule": [
+    {
+     "apply_server_side_encryption_by_default": [
+      {
+       "kms_master_key_id": "arn:aws:kms:ap-southeast-2:123456789123:key/00000000-0000-4000-8000-000000000003",
+       "sse_algorithm": "aws:kms"
+      }
+     ],
+     "blocked_encryption_types": [],
+     "bucket_key_enabled": true
+    }
+   ],
+   "module": "gocasso-demo_s3_images"
+  },
+  "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this": {
+   "bucket": "gocasso-demo-images",
+   "expected_bucket_owner": "",
+   "id": "gocasso-demo-images",
+   "mfa": null,
+   "region": "ap-southeast-2",
+   "versioning_configuration": [
+    {
+     "mfa_delete": "Disabled",
+     "status": "Suspended"
+    }
+   ],
+   "module": "gocasso-demo_s3_images"
+  },
+  "module.gocasso-demo_vpc.aws_vpc.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:vpc/vpc-0871c940a267d8508",
+   "assign_generated_ipv6_cidr_block": false,
+   "cidr_block": "10.2.0.0/22",
+   "default_network_acl_id": "acl-0bbed036d0ab47aaf",
+   "default_route_table_id": "rtb-042d1b0e7713efff3",
+   "default_security_group_id": "sg-07e701362ace1a1c7",
+   "dhcp_options_id": "dopt-0f68f5905fd8e3f01",
+   "enable_dns_hostnames": true,
+   "enable_dns_support": true,
+   "enable_network_address_usage_metrics": false,
+   "id": "vpc-0871c940a267d8508",
+   "instance_tenancy": "default",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_association_id": "",
+   "ipv6_cidr_block": "",
+   "ipv6_cidr_block_network_border_group": "",
+   "ipv6_ipam_pool_id": "",
+   "ipv6_netmask_length": 0,
+   "main_route_table_id": "rtb-042d1b0e7713efff3",
+   "owner_id": "123456789123",
+   "region": "ap-southeast-2",
+   "tags": {
+    "Name": "apse2-gocasso-demo-sandbox-vpc-01",
+    "environment": "sandbox",
+    "name": "apse2-gocasso-demo-sandbox-vpc-01"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-gocasso-demo-sandbox-vpc-01",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra",
+    "environment": "sandbox",
+    "name": "apse2-gocasso-demo-sandbox-vpc-01"
+   },
+   "module": "gocasso-demo_vpc"
+  },
+  "module.gocasso-demo_vpce_pl[\"ec2messages\"].aws_vpc_endpoint.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:vpc-endpoint/vpce-0e892df47b949a747",
+   "auto_accept": null,
+   "cidr_blocks": [],
+   "dns_entry": [
+    {
+     "dns_name": "vpce-0e892df47b949a747-jxr2c6lv.ec2messages.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-0e892df47b949a747-jxr2c6lv-ap-southeast-2b.ec2messages.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-0e892df47b949a747-jxr2c6lv-ap-southeast-2a.ec2messages.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "ec2messages.ap-southeast-2.amazonaws.com",
+     "hosted_zone_id": "Z03673771PSBPOYH4X2XV"
+    }
+   ],
+   "dns_options": [
+    {
+     "dns_record_ip_type": "ipv4",
+     "private_dns_only_for_inbound_resolver_endpoint": false,
+     "private_dns_preference": "",
+     "private_dns_specified_domains": []
+    }
+   ],
+   "id": "vpce-0e892df47b949a747",
+   "ip_address_type": "ipv4",
+   "network_interface_ids": [
+    "eni-0cda841373278c96b",
+    "eni-0e1a873dd214bd33f"
+   ],
+   "owner_id": "123456789123",
+   "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"*\"}]}",
+   "prefix_list_id": null,
+   "private_dns_enabled": true,
+   "region": "ap-southeast-2",
+   "requester_managed": false,
+   "resource_configuration_arn": "",
+   "route_table_ids": [],
+   "security_group_ids": [
+    "sg-01ad217ea9d4dcaae"
+   ],
+   "service_name": "com.amazonaws.ap-southeast-2.ec2messages",
+   "service_network_arn": "",
+   "service_region": "ap-southeast-2",
+   "state": "available",
+   "subnet_configuration": [
+    {
+     "ipv4": "10.2.1.139",
+     "ipv6": "",
+     "subnet_id": "subnet-0c5eae84493ec6ac7"
+    },
+    {
+     "ipv4": "10.2.3.179",
+     "ipv6": "",
+     "subnet_id": "subnet-0b4e18bf1403bb208"
+    }
+   ],
+   "subnet_ids": [
+    "subnet-0b4e18bf1403bb208",
+    "subnet-0c5eae84493ec6ac7"
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-ec2messages-vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ec2messages-vpce",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_endpoint_type": "Interface",
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "gocasso-demo_vpce_pl[\"ec2messages\"]"
+  },
+  "module.gocasso-demo_vpce_pl[\"kms\"].aws_vpc_endpoint.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:vpc-endpoint/vpce-02ae1bc76f193e012",
+   "auto_accept": null,
+   "cidr_blocks": [],
+   "dns_entry": [
+    {
+     "dns_name": "vpce-02ae1bc76f193e012-dzo4avyk.kms.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-02ae1bc76f193e012-dzo4avyk-ap-southeast-2b.kms.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-02ae1bc76f193e012-dzo4avyk-ap-southeast-2a.kms.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "kms.ap-southeast-2.amazonaws.com",
+     "hosted_zone_id": "Z1044340Q43EBGS0PDCE"
+    },
+    {
+     "dns_name": "kms.ap-southeast-2.api.aws",
+     "hosted_zone_id": "Z08510872ZWRLKW2SJA6P"
+    }
+   ],
+   "dns_options": [
+    {
+     "dns_record_ip_type": "ipv4",
+     "private_dns_only_for_inbound_resolver_endpoint": false,
+     "private_dns_preference": "",
+     "private_dns_specified_domains": []
+    }
+   ],
+   "id": "vpce-02ae1bc76f193e012",
+   "ip_address_type": "ipv4",
+   "network_interface_ids": [
+    "eni-06d478b5f0947f514",
+    "eni-0ee989dbbcf545102"
+   ],
+   "owner_id": "123456789123",
+   "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"*\"}]}",
+   "prefix_list_id": null,
+   "private_dns_enabled": true,
+   "region": "ap-southeast-2",
+   "requester_managed": false,
+   "resource_configuration_arn": "",
+   "route_table_ids": [],
+   "security_group_ids": [
+    "sg-01ad217ea9d4dcaae"
+   ],
+   "service_name": "com.amazonaws.ap-southeast-2.kms",
+   "service_network_arn": "",
+   "service_region": "ap-southeast-2",
+   "state": "available",
+   "subnet_configuration": [
+    {
+     "ipv4": "10.2.1.158",
+     "ipv6": "",
+     "subnet_id": "subnet-0c5eae84493ec6ac7"
+    },
+    {
+     "ipv4": "10.2.3.159",
+     "ipv6": "",
+     "subnet_id": "subnet-0b4e18bf1403bb208"
+    }
+   ],
+   "subnet_ids": [
+    "subnet-0b4e18bf1403bb208",
+    "subnet-0c5eae84493ec6ac7"
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-kms-vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-kms-vpce",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_endpoint_type": "Interface",
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "gocasso-demo_vpce_pl[\"kms\"]"
+  },
+  "module.gocasso-demo_vpce_pl[\"lambda\"].aws_vpc_endpoint.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:vpc-endpoint/vpce-0730799ad8b888ea8",
+   "auto_accept": null,
+   "cidr_blocks": [],
+   "dns_entry": [
+    {
+     "dns_name": "vpce-0730799ad8b888ea8-9p3s0wft.lambda.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-0730799ad8b888ea8-9p3s0wft-ap-southeast-2b.lambda.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-0730799ad8b888ea8-9p3s0wft-ap-southeast-2a.lambda.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "lambda.ap-southeast-2.amazonaws.com",
+     "hosted_zone_id": "Z03253622FZPXYJ1ZYETX"
+    },
+    {
+     "dns_name": "lambda.ap-southeast-2.api.aws",
+     "hosted_zone_id": "Z10443252L2NVY15365NP"
+    }
+   ],
+   "dns_options": [
+    {
+     "dns_record_ip_type": "ipv4",
+     "private_dns_only_for_inbound_resolver_endpoint": false,
+     "private_dns_preference": "",
+     "private_dns_specified_domains": []
+    }
+   ],
+   "id": "vpce-0730799ad8b888ea8",
+   "ip_address_type": "ipv4",
+   "network_interface_ids": [
+    "eni-025f2ece3207bb6a8",
+    "eni-086fbe43d52abce7e"
+   ],
+   "owner_id": "123456789123",
+   "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"*\"}]}",
+   "prefix_list_id": null,
+   "private_dns_enabled": true,
+   "region": "ap-southeast-2",
+   "requester_managed": false,
+   "resource_configuration_arn": "",
+   "route_table_ids": [],
+   "security_group_ids": [
+    "sg-01ad217ea9d4dcaae"
+   ],
+   "service_name": "com.amazonaws.ap-southeast-2.lambda",
+   "service_network_arn": "",
+   "service_region": "ap-southeast-2",
+   "state": "available",
+   "subnet_configuration": [
+    {
+     "ipv4": "10.2.1.132",
+     "ipv6": "",
+     "subnet_id": "subnet-0c5eae84493ec6ac7"
+    },
+    {
+     "ipv4": "10.2.3.176",
+     "ipv6": "",
+     "subnet_id": "subnet-0b4e18bf1403bb208"
+    }
+   ],
+   "subnet_ids": [
+    "subnet-0b4e18bf1403bb208",
+    "subnet-0c5eae84493ec6ac7"
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-lambda-vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-lambda-vpce",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_endpoint_type": "Interface",
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "gocasso-demo_vpce_pl[\"lambda\"]"
+  },
+  "module.gocasso-demo_vpce_pl[\"secretsmanager\"].aws_vpc_endpoint.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:vpc-endpoint/vpce-07fd39f6035ec9ee9",
+   "auto_accept": null,
+   "cidr_blocks": [],
+   "dns_entry": [
+    {
+     "dns_name": "vpce-07fd39f6035ec9ee9-8bjvfnbf.secretsmanager.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-07fd39f6035ec9ee9-8bjvfnbf-ap-southeast-2b.secretsmanager.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-07fd39f6035ec9ee9-8bjvfnbf-ap-southeast-2a.secretsmanager.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "secretsmanager.ap-southeast-2.amazonaws.com",
+     "hosted_zone_id": "Z032461139K1ZHUBIB35Z"
+    }
+   ],
+   "dns_options": [
+    {
+     "dns_record_ip_type": "ipv4",
+     "private_dns_only_for_inbound_resolver_endpoint": false,
+     "private_dns_preference": "",
+     "private_dns_specified_domains": []
+    }
+   ],
+   "id": "vpce-07fd39f6035ec9ee9",
+   "ip_address_type": "ipv4",
+   "network_interface_ids": [
+    "eni-002c6fddb58ab77a7",
+    "eni-0adb3ae5d715fd9fc"
+   ],
+   "owner_id": "123456789123",
+   "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"*\"}]}",
+   "prefix_list_id": null,
+   "private_dns_enabled": true,
+   "region": "ap-southeast-2",
+   "requester_managed": false,
+   "resource_configuration_arn": "",
+   "route_table_ids": [],
+   "security_group_ids": [
+    "sg-01ad217ea9d4dcaae"
+   ],
+   "service_name": "com.amazonaws.ap-southeast-2.secretsmanager",
+   "service_network_arn": "",
+   "service_region": "ap-southeast-2",
+   "state": "available",
+   "subnet_configuration": [
+    {
+     "ipv4": "10.2.1.133",
+     "ipv6": "",
+     "subnet_id": "subnet-0c5eae84493ec6ac7"
+    },
+    {
+     "ipv4": "10.2.3.133",
+     "ipv6": "",
+     "subnet_id": "subnet-0b4e18bf1403bb208"
+    }
+   ],
+   "subnet_ids": [
+    "subnet-0b4e18bf1403bb208",
+    "subnet-0c5eae84493ec6ac7"
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-secretsmanager-vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-secretsmanager-vpce",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_endpoint_type": "Interface",
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "gocasso-demo_vpce_pl[\"secretsmanager\"]"
+  },
+  "module.gocasso-demo_vpce_pl[\"ssm\"].aws_vpc_endpoint.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:vpc-endpoint/vpce-09666a0d264afd886",
+   "auto_accept": null,
+   "cidr_blocks": [],
+   "dns_entry": [
+    {
+     "dns_name": "vpce-09666a0d264afd886-2atyw36l.ssm.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-09666a0d264afd886-2atyw36l-ap-southeast-2b.ssm.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-09666a0d264afd886-2atyw36l-ap-southeast-2a.ssm.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "ssm.ap-southeast-2.amazonaws.com",
+     "hosted_zone_id": "Z03255052N7KHNM876OSE"
+    },
+    {
+     "dns_name": "ssm-facade.ap-southeast-2.amazonaws.com",
+     "hosted_zone_id": "Z08394361O470B10VULEK"
+    },
+    {
+     "dns_name": "ssm.ap-southeast-2.api.aws",
+     "hosted_zone_id": "Z03680702AODLUVVTG3CI"
+    }
+   ],
+   "dns_options": [
+    {
+     "dns_record_ip_type": "ipv4",
+     "private_dns_only_for_inbound_resolver_endpoint": false,
+     "private_dns_preference": "",
+     "private_dns_specified_domains": []
+    }
+   ],
+   "id": "vpce-09666a0d264afd886",
+   "ip_address_type": "ipv4",
+   "network_interface_ids": [
+    "eni-09508aa742509fcef",
+    "eni-09866a06e18335621"
+   ],
+   "owner_id": "123456789123",
+   "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"*\"}]}",
+   "prefix_list_id": null,
+   "private_dns_enabled": true,
+   "region": "ap-southeast-2",
+   "requester_managed": false,
+   "resource_configuration_arn": "",
+   "route_table_ids": [],
+   "security_group_ids": [
+    "sg-01ad217ea9d4dcaae"
+   ],
+   "service_name": "com.amazonaws.ap-southeast-2.ssm",
+   "service_network_arn": "",
+   "service_region": "ap-southeast-2",
+   "state": "available",
+   "subnet_configuration": [
+    {
+     "ipv4": "10.2.1.181",
+     "ipv6": "",
+     "subnet_id": "subnet-0c5eae84493ec6ac7"
+    },
+    {
+     "ipv4": "10.2.3.145",
+     "ipv6": "",
+     "subnet_id": "subnet-0b4e18bf1403bb208"
+    }
+   ],
+   "subnet_ids": [
+    "subnet-0b4e18bf1403bb208",
+    "subnet-0c5eae84493ec6ac7"
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-ssm-vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ssm-vpce",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_endpoint_type": "Interface",
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "gocasso-demo_vpce_pl[\"ssm\"]"
+  },
+  "module.gocasso-demo_vpce_pl[\"ssmmessages\"].aws_vpc_endpoint.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:vpc-endpoint/vpce-0ec085370fcd4b52b",
+   "auto_accept": null,
+   "cidr_blocks": [],
+   "dns_entry": [
+    {
+     "dns_name": "vpce-0ec085370fcd4b52b-akool5vm.ssmmessages.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-0ec085370fcd4b52b-akool5vm-ap-southeast-2b.ssmmessages.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "vpce-0ec085370fcd4b52b-akool5vm-ap-southeast-2a.ssmmessages.ap-southeast-2.vpce.amazonaws.com",
+     "hosted_zone_id": "ZDK2GCRPAFKGO"
+    },
+    {
+     "dns_name": "ssmmessages.ap-southeast-2.amazonaws.com",
+     "hosted_zone_id": "Z0847872REGFELPKC7ZR"
+    },
+    {
+     "dns_name": "ssmmessages.ap-southeast-2.api.aws",
+     "hosted_zone_id": "Z03249511L7BGJNUVN9Y9"
+    }
+   ],
+   "dns_options": [
+    {
+     "dns_record_ip_type": "ipv4",
+     "private_dns_only_for_inbound_resolver_endpoint": false,
+     "private_dns_preference": "",
+     "private_dns_specified_domains": []
+    }
+   ],
+   "id": "vpce-0ec085370fcd4b52b",
+   "ip_address_type": "ipv4",
+   "network_interface_ids": [
+    "eni-054f7a3e1fc4868e6",
+    "eni-0b2b7fa15c068ce5c"
+   ],
+   "owner_id": "123456789123",
+   "policy": "{\"Statement\":[{\"Action\":\"*\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Resource\":\"*\"}]}",
+   "prefix_list_id": null,
+   "private_dns_enabled": true,
+   "region": "ap-southeast-2",
+   "requester_managed": false,
+   "resource_configuration_arn": "",
+   "route_table_ids": [],
+   "security_group_ids": [
+    "sg-01ad217ea9d4dcaae"
+   ],
+   "service_name": "com.amazonaws.ap-southeast-2.ssmmessages",
+   "service_network_arn": "",
+   "service_region": "ap-southeast-2",
+   "state": "available",
+   "subnet_configuration": [
+    {
+     "ipv4": "10.2.1.173",
+     "ipv6": "",
+     "subnet_id": "subnet-0c5eae84493ec6ac7"
+    },
+    {
+     "ipv4": "10.2.3.166",
+     "ipv6": "",
+     "subnet_id": "subnet-0b4e18bf1403bb208"
+    }
+   ],
+   "subnet_ids": [
+    "subnet-0b4e18bf1403bb208",
+    "subnet-0c5eae84493ec6ac7"
+   ],
+   "tags": {
+    "Name": "apse2-sandbox-ssmmessages-vpce"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-ssmmessages-vpce",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_endpoint_type": "Interface",
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "gocasso-demo_vpce_pl[\"ssmmessages\"]"
+  },
+  "module.gocasso-demo_vpce_pl_sg.aws_security_group.this": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group/sg-01ad217ea9d4dcaae",
+   "description": "Security Group for SSM VPCE PL",
+   "egress": [
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "",
+     "from_port": 0,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "-1",
+     "security_groups": [],
+     "self": false,
+     "to_port": 0
+    }
+   ],
+   "id": "sg-01ad217ea9d4dcaae",
+   "ingress": [
+    {
+     "cidr_blocks": [
+      "0.0.0.0/0"
+     ],
+     "description": "",
+     "from_port": 443,
+     "ipv6_cidr_blocks": [],
+     "prefix_list_ids": [],
+     "protocol": "tcp",
+     "security_groups": [],
+     "self": false,
+     "to_port": 443
+    }
+   ],
+   "name": "apse2-sandbox-vpce-sg",
+   "name_prefix": "",
+   "owner_id": "123456789123",
+   "region": "ap-southeast-2",
+   "revoke_rules_on_delete": false,
+   "tags": {
+    "Name": "apse2-sandbox-vpce-sg"
+   },
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Name": "apse2-sandbox-vpce-sg",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "timeouts": null,
+   "vpc_id": "vpc-0871c940a267d8508",
+   "module": "gocasso-demo_vpce_pl_sg"
+  },
+  "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-0228e183d4514620c",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": null,
+   "from_port": null,
+   "id": "sgr-0228e183d4514620c",
+   "ip_protocol": "-1",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-01ad217ea9d4dcaae",
+   "security_group_rule_id": "sgr-0228e183d4514620c",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": null,
+   "module": "gocasso-demo_vpce_pl_sg"
+  },
+  "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]": {
+   "arn": "arn:aws:ec2:ap-southeast-2:123456789123:security-group-rule/sgr-08161f1ce7cc6de52",
+   "cidr_ipv4": "0.0.0.0/0",
+   "cidr_ipv6": null,
+   "description": null,
+   "from_port": 443,
+   "id": "sgr-08161f1ce7cc6de52",
+   "ip_protocol": "tcp",
+   "prefix_list_id": null,
+   "referenced_security_group_id": null,
+   "region": "ap-southeast-2",
+   "security_group_id": "sg-01ad217ea9d4dcaae",
+   "security_group_rule_id": "sgr-08161f1ce7cc6de52",
+   "tags": null,
+   "tags_all": {
+    "ManagedBy": "terraform",
+    "Owner": "Acme Corp",
+    "Project": "gocasso-demo-infra"
+   },
+   "to_port": 443,
+   "module": "gocasso-demo_vpce_pl_sg"
+  }
+ },
+ "node_list": [
+  "aws_cloudwatch_log_group.ecs_exec",
+  "aws_default_route_table.main",
+  "aws_iam_instance_profile.bastion",
+  "aws_iam_role.bastion",
+  "aws_iam_role.ecs_task_role",
+  "aws_iam_role_policy.ecs_pgadmin_exec_secrets",
+  "aws_iam_role_policy.ecs_task_role_policy",
+  "aws_iam_role_policy_attachment.ssm_core",
+  "aws_internet_gateway.this",
+  "aws_nat_gateway.this",
+  "aws_secretsmanager_secret.pgadmin_task",
+  "aws_secretsmanager_secret_version.pgadmin_task",
+  "aws_security_group_rule.alb_to_ecs",
+  "random_password.pgadmin_task",
+  "module.aws_rds_data_sn_group.aws_db_subnet_group.data",
+  "module.az1_aws_route_table_association[\"data-1\"].aws_route_table_association.this",
+  "module.az1_aws_route_table_association[\"data-2\"].aws_route_table_association.this",
+  "module.az1_aws_route_table_association[\"pub-1\"].aws_route_table_association.this",
+  "module.az1_aws_route_table_association[\"pub-2\"].aws_route_table_association.this",
+  "module.az1_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this",
+  "module.az1_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this",
+  "module.az1_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this",
+  "module.az1_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this",
+  "module.az1_subnets[\"data-1\"].aws_subnet.this",
+  "module.az1_subnets[\"data-2\"].aws_subnet.this",
+  "module.az1_subnets[\"pub-1\"].aws_subnet.this",
+  "module.az1_subnets[\"pub-2\"].aws_subnet.this",
+  "module.az1_subnets[\"pvt-1\"].aws_subnet.this",
+  "module.az1_subnets[\"pvt-2\"].aws_subnet.this",
+  "module.az1_subnets[\"vpce-1\"].aws_subnet.this",
+  "module.az1_subnets[\"vpce-2\"].aws_subnet.this",
+  "module.az2_aws_route_table_association[\"data-1\"].aws_route_table_association.this",
+  "module.az2_aws_route_table_association[\"data-2\"].aws_route_table_association.this",
+  "module.az2_aws_route_table_association[\"pub-1\"].aws_route_table_association.this",
+  "module.az2_aws_route_table_association[\"pub-2\"].aws_route_table_association.this",
+  "module.az2_aws_route_table_association[\"pvt-1\"].aws_route_table_association.this",
+  "module.az2_aws_route_table_association[\"pvt-2\"].aws_route_table_association.this",
+  "module.az2_aws_route_table_association[\"vpce-1\"].aws_route_table_association.this",
+  "module.az2_aws_route_table_association[\"vpce-2\"].aws_route_table_association.this",
+  "module.az2_subnets[\"data-1\"].aws_subnet.this",
+  "module.az2_subnets[\"data-2\"].aws_subnet.this",
+  "module.az2_subnets[\"pub-1\"].aws_subnet.this",
+  "module.az2_subnets[\"pub-2\"].aws_subnet.this",
+  "module.az2_subnets[\"pvt-1\"].aws_subnet.this",
+  "module.az2_subnets[\"pvt-2\"].aws_subnet.this",
+  "module.az2_subnets[\"vpce-1\"].aws_subnet.this",
+  "module.az2_subnets[\"vpce-2\"].aws_subnet.this",
+  "module.pgadmin_alb_sg.aws_security_group.this",
+  "module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+  "module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]",
+  "module.pgadmin_ecr_repository.aws_ecr_lifecycle_policy.this",
+  "module.pgadmin_ecr_repository.aws_ecr_repository.this",
+  "module.pgadmin_ecs_alb.aws_lb.this",
+  "module.pgadmin_ecs_alb.aws_lb_listener.this",
+  "module.pgadmin_ecs_alb.aws_lb_listener_rule.this",
+  "module.pgadmin_ecs_alb.aws_lb_target_group.this",
+  "module.pgadmin_ecs_cluster.aws_ecs_cluster.this",
+  "module.pgadmin_ecs_service.aws_ecs_service.this",
+  "module.pgadmin_ecs_sg.aws_security_group.this",
+  "module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+  "module.pgadmin_ecs_task.aws_cloudwatch_log_group.ecs",
+  "module.pgadmin_ecs_task.aws_ecs_task_definition.this",
+  "module.rt_data.aws_route_table.this",
+  "module.rt_pub.aws_route_table.this",
+  "module.rt_pvt.aws_route_table.this",
+  "module.rt_vpce.aws_route_table.this",
+  "module.s3_vpce_gw.aws_vpc_endpoint.this",
+  "module.ssm_bastion_host.aws_instance.bastion",
+  "module.ssm_bastion_sg.aws_security_group.this",
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"1-0.0.0.0/0\"][1-0.0.0.0/0]",
+  "module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this[\"2-0.0.0.0/0\"][2-0.0.0.0/0]",
+  "module.gocasso-demo_aws_rds.aws_db_instance.this",
+  "module.gocasso-demo_aws_rds.aws_iam_role.rds_enhanced_monitoring",
+  "module.gocasso-demo_aws_rds.aws_iam_role_policy_attachment.rds_enhanced_monitoring",
+  "module.gocasso-demo_aws_rds.aws_security_group.this",
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_egress_rule.all",
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"0\"][0]",
+  "module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs[\"1\"][1]",
+  "module.gocasso-demo_ecr_repository.aws_ecr_lifecycle_policy.this",
+  "module.gocasso-demo_ecr_repository.aws_ecr_repository.this",
+  "module.gocasso-demo_private_route53.aws_route53_record.this[\"private:apse2-sandbox-rds-01:CNAME\"][private:apse2-sandbox-rds-01:CNAME]",
+  "module.gocasso-demo_private_route53.aws_route53_zone.private[0]~1",
+  "module.gocasso-demo_public_route53.aws_route53_record.this[\"public:pgadmin:A\"][public:pgadmin:A]",
+  "module.gocasso-demo_public_route53.aws_route53_zone.public[0]~1",
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket.this",
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+  "module.gocasso-demo_s3_access_logs.aws_s3_bucket_versioning.this",
+  "module.gocasso-demo_s3_documents.aws_s3_bucket.this",
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_logging.this[0]~1",
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_policy.this[0]~1",
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+  "module.gocasso-demo_s3_documents.aws_s3_bucket_versioning.this",
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket.this",
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_logging.this[0]~1",
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_policy.this[0]~1",
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+  "module.gocasso-demo_s3_frontend.aws_s3_bucket_versioning.this",
+  "module.gocasso-demo_s3_guides.aws_s3_bucket.this",
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_logging.this[0]~1",
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_policy.this[0]~1",
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+  "module.gocasso-demo_s3_guides.aws_s3_bucket_versioning.this",
+  "module.gocasso-demo_s3_images.aws_s3_bucket.this",
+  "module.gocasso-demo_s3_images.aws_s3_bucket_lifecycle_configuration.this[0]~1",
+  "module.gocasso-demo_s3_images.aws_s3_bucket_logging.this[0]~1",
+  "module.gocasso-demo_s3_images.aws_s3_bucket_policy.this[0]~1",
+  "module.gocasso-demo_s3_images.aws_s3_bucket_server_side_encryption_configuration.this[0]~1",
+  "module.gocasso-demo_s3_images.aws_s3_bucket_versioning.this",
+  "module.gocasso-demo_vpc.aws_vpc.this",
+  "module.gocasso-demo_vpce_pl[\"ec2messages\"].aws_vpc_endpoint.this",
+  "module.gocasso-demo_vpce_pl[\"kms\"].aws_vpc_endpoint.this",
+  "module.gocasso-demo_vpce_pl[\"lambda\"].aws_vpc_endpoint.this",
+  "module.gocasso-demo_vpce_pl[\"secretsmanager\"].aws_vpc_endpoint.this",
+  "module.gocasso-demo_vpce_pl[\"ssm\"].aws_vpc_endpoint.this",
+  "module.gocasso-demo_vpce_pl[\"ssmmessages\"].aws_vpc_endpoint.this",
+  "module.gocasso-demo_vpce_pl_sg.aws_security_group.this",
+  "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this[\"0-0.0.0.0/0\"][0-0.0.0.0/0]",
+  "module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr[\"0-cidr-0.0.0.0/0\"][0-cidr-0.0.0.0/0]"
+ ],
+ "hidden": [
+  "aws_security_group_rule"
+ ]
+}

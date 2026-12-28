@@ -1,0 +1,158 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "aws_elasticache_replication_group.redis",
+   "fontname": "sans-serif",
+   "label": "aws_elasticache_replication_group.redis",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "aws_elasticache_subnet_group.redis",
+   "fontname": "sans-serif",
+   "label": "aws_elasticache_subnet_group.redis",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "aws_iam_role.lambda",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.lambda",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_iam_role_policy_attachment.lambda_vpc",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy_attachment.lambda_vpc",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_lambda_function.cache_reader",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.cache_reader",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "aws_lambda_function.cache_writer",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.cache_writer",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "aws_security_group.redis",
+   "fontname": "sans-serif",
+   "label": "aws_security_group.redis",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "aws_subnet.cache_a",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.cache_a",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "aws_subnet.cache_b",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.cache_b",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "aws_subnet.cache_c",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.cache_c",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "aws_vpc.main",
+   "fontname": "sans-serif",
+   "label": "aws_vpc.main",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 0,
+   "head": 1
+  },
+  {
+   "_gvid": 1,
+   "tail": 0,
+   "head": 6
+  },
+  {
+   "_gvid": 2,
+   "tail": 1,
+   "head": 7
+  },
+  {
+   "_gvid": 3,
+   "tail": 1,
+   "head": 8
+  },
+  {
+   "_gvid": 4,
+   "tail": 1,
+   "head": 9
+  },
+  {
+   "_gvid": 5,
+   "tail": 3,
+   "head": 2
+  },
+  {
+   "_gvid": 6,
+   "tail": 4,
+   "head": 0
+  },
+  {
+   "_gvid": 7,
+   "tail": 4,
+   "head": 2
+  },
+  {
+   "_gvid": 8,
+   "tail": 5,
+   "head": 0
+  },
+  {
+   "_gvid": 9,
+   "tail": 5,
+   "head": 2
+  },
+  {
+   "_gvid": 10,
+   "tail": 6,
+   "head": 10
+  },
+  {
+   "_gvid": 11,
+   "tail": 7,
+   "head": 10
+  },
+  {
+   "_gvid": 12,
+   "tail": 8,
+   "head": 10
+  },
+  {
+   "_gvid": 13,
+   "tail": 9,
+   "head": 10
+  }
+ ]
+}

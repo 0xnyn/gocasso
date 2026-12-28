@@ -1,0 +1,120 @@
+{
+ "step": "add_relations",
+ "changed": [
+  "graphdict",
+  "original_graphdict_with_relations"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_api_gateway_authorizer.cognito": [
+    "aws_api_gateway_method.get_users",
+    "aws_cognito_user_pool.main",
+    "aws_api_gateway_rest_api.main"
+   ],
+   "aws_api_gateway_deployment.main": [
+    "aws_api_gateway_rest_api.main",
+    "aws_api_gateway_integration.lambda"
+   ],
+   "aws_api_gateway_integration.lambda": [
+    "aws_api_gateway_deployment.main",
+    "aws_api_gateway_method.get_users",
+    "aws_api_gateway_resource.users",
+    "aws_api_gateway_rest_api.main",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_api_gateway_method.get_users": [
+    "aws_api_gateway_integration.lambda",
+    "aws_api_gateway_authorizer.cognito",
+    "aws_api_gateway_resource.users",
+    "aws_api_gateway_rest_api.main"
+   ],
+   "aws_api_gateway_resource.users": [
+    "aws_api_gateway_method.get_users",
+    "aws_api_gateway_rest_api.main"
+   ],
+   "aws_api_gateway_rest_api.main": [
+    "aws_api_gateway_authorizer.cognito",
+    "aws_api_gateway_resource.users",
+    "aws_lambda_permission.api_gateway"
+   ],
+   "aws_cognito_user_pool.main": [
+    "aws_api_gateway_authorizer.cognito",
+    "aws_cognito_user_pool_client.api_client",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_cognito_user_pool_client.api_client": [
+    "aws_cognito_user_pool.main"
+   ],
+   "aws_iam_role.lambda": [
+    "aws_iam_role_policy_attachment.lambda_basic",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_iam_role_policy_attachment.lambda_basic": [],
+   "aws_lambda_function.get_users": [
+    "aws_api_gateway_integration.lambda",
+    "aws_lambda_permission.api_gateway",
+    "aws_cognito_user_pool.main"
+   ],
+   "aws_lambda_permission.api_gateway": [
+    "aws_lambda_function.get_users",
+    "aws_api_gateway_rest_api.main"
+   ]
+  },
+  "original_graphdict_with_relations": {
+   "aws_api_gateway_authorizer.cognito": [
+    "aws_api_gateway_method.get_users",
+    "aws_cognito_user_pool.main",
+    "aws_api_gateway_rest_api.main"
+   ],
+   "aws_api_gateway_deployment.main": [
+    "aws_api_gateway_rest_api.main",
+    "aws_api_gateway_integration.lambda"
+   ],
+   "aws_api_gateway_integration.lambda": [
+    "aws_api_gateway_deployment.main",
+    "aws_api_gateway_method.get_users",
+    "aws_api_gateway_resource.users",
+    "aws_api_gateway_rest_api.main",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_api_gateway_method.get_users": [
+    "aws_api_gateway_integration.lambda",
+    "aws_api_gateway_authorizer.cognito",
+    "aws_api_gateway_resource.users",
+    "aws_api_gateway_rest_api.main"
+   ],
+   "aws_api_gateway_resource.users": [
+    "aws_api_gateway_method.get_users",
+    "aws_api_gateway_rest_api.main"
+   ],
+   "aws_api_gateway_rest_api.main": [
+    "aws_api_gateway_authorizer.cognito",
+    "aws_api_gateway_resource.users",
+    "aws_lambda_permission.api_gateway"
+   ],
+   "aws_cognito_user_pool.main": [
+    "aws_api_gateway_authorizer.cognito",
+    "aws_cognito_user_pool_client.api_client",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_cognito_user_pool_client.api_client": [
+    "aws_cognito_user_pool.main"
+   ],
+   "aws_iam_role.lambda": [
+    "aws_iam_role_policy_attachment.lambda_basic",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_iam_role_policy_attachment.lambda_basic": [],
+   "aws_lambda_function.get_users": [
+    "aws_api_gateway_integration.lambda",
+    "aws_lambda_permission.api_gateway",
+    "aws_cognito_user_pool.main"
+   ],
+   "aws_lambda_permission.api_gateway": [
+    "aws_lambda_function.get_users",
+    "aws_api_gateway_rest_api.main"
+   ]
+  }
+ }
+}

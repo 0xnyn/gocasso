@@ -1,0 +1,170 @@
+{
+ "graphdict": {
+  "aws_iam_role.replication": [
+   "aws_iam_role_policy.replication",
+   "aws_s3_bucket_replication_configuration.replication"
+  ],
+  "aws_iam_role_policy.replication": [],
+  "aws_s3_bucket.destination": [
+   "aws_iam_role_policy.replication",
+   "aws_s3_bucket_versioning.destination"
+  ],
+  "aws_s3_bucket.source": [
+   "aws_iam_role_policy.replication",
+   "aws_s3_bucket_versioning.source"
+  ],
+  "aws_s3_bucket_replication_configuration.replication": [],
+  "aws_s3_bucket_versioning.destination": [
+   "aws_s3_bucket_replication_configuration.replication"
+  ],
+  "aws_s3_bucket_versioning.source": [
+   "aws_s3_bucket_replication_configuration.replication"
+  ]
+ },
+ "meta_data": {
+  "aws_iam_role.replication": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"s3.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "s3-replication-role",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": [],
+   "managed_policy_arns": [],
+   "name_prefix": true,
+   "tags_all": {},
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role_policy.replication": {
+   "name": "s3-replication-policy",
+   "id": true,
+   "name_prefix": true,
+   "policy": true,
+   "role": true,
+   "module": "main"
+  },
+  "aws_s3_bucket.destination": {
+   "bucket": "data-replica-bucket",
+   "force_destroy": false,
+   "tags": null,
+   "timeouts": null,
+   "acceleration_status": true,
+   "acl": true,
+   "arn": true,
+   "bucket_domain_name": true,
+   "bucket_prefix": true,
+   "bucket_regional_domain_name": true,
+   "cors_rule": [],
+   "grant": [],
+   "hosted_zone_id": true,
+   "id": true,
+   "lifecycle_rule": [],
+   "logging": [],
+   "object_lock_configuration": [],
+   "object_lock_enabled": true,
+   "policy": true,
+   "region": true,
+   "replication_configuration": [],
+   "request_payer": true,
+   "server_side_encryption_configuration": [],
+   "tags_all": {},
+   "versioning": [],
+   "website": [],
+   "website_domain": true,
+   "website_endpoint": true,
+   "module": "main"
+  },
+  "aws_s3_bucket.source": {
+   "bucket": "data-source-bucket",
+   "force_destroy": false,
+   "tags": null,
+   "timeouts": null,
+   "acceleration_status": true,
+   "acl": true,
+   "arn": true,
+   "bucket_domain_name": true,
+   "bucket_prefix": true,
+   "bucket_regional_domain_name": true,
+   "cors_rule": [],
+   "grant": [],
+   "hosted_zone_id": true,
+   "id": true,
+   "lifecycle_rule": [],
+   "logging": [],
+   "object_lock_configuration": [],
+   "object_lock_enabled": true,
+   "policy": true,
+   "region": true,
+   "replication_configuration": [],
+   "request_payer": true,
+   "server_side_encryption_configuration": [],
+   "tags_all": {},
+   "versioning": [],
+   "website": [],
+   "website_domain": true,
+   "website_endpoint": true,
+   "module": "main"
+  },
+  "aws_s3_bucket_replication_configuration.replication": {
+   "rule": [
+    {
+     "delete_marker_replication": [],
+     "destination": [
+      {
+       "access_control_translation": [],
+       "encryption_configuration": [],
+       "metrics": [],
+       "replication_time": []
+      }
+     ],
+     "existing_object_replication": [],
+     "filter": [],
+     "source_selection_criteria": []
+    }
+   ],
+   "token": true,
+   "bucket": true,
+   "id": true,
+   "role": true,
+   "module": "main"
+  },
+  "aws_s3_bucket_versioning.destination": {
+   "expected_bucket_owner": null,
+   "mfa": null,
+   "versioning_configuration": [
+    {}
+   ],
+   "bucket": true,
+   "id": true,
+   "module": "main"
+  },
+  "aws_s3_bucket_versioning.source": {
+   "expected_bucket_owner": null,
+   "mfa": null,
+   "versioning_configuration": [
+    {}
+   ],
+   "bucket": true,
+   "id": true,
+   "module": "main"
+  }
+ },
+ "node_list": [
+  "aws_iam_role.replication",
+  "aws_iam_role_policy.replication",
+  "aws_s3_bucket.destination",
+  "aws_s3_bucket.source",
+  "aws_s3_bucket_replication_configuration.replication",
+  "aws_s3_bucket_versioning.destination",
+  "aws_s3_bucket_versioning.source"
+ ],
+ "hidden": [
+  "aws_security_group_rule"
+ ]
+}

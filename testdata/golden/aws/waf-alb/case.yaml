@@ -1,0 +1,41 @@
+case: waf-alb
+provider: aws
+reference: v0.60.0 (5294043ca489edf389c8f680ecc9d75632bf7396)
+upstream:
+  input: tests/json/waf-alb-tfdata.json
+  expected: tests/json/expected-waf-alb.json
+  terraform_source: tests/fixtures/aws_terraform/waf_alb
+terraform_version: 1.13.3
+resources: 13
+actions:
+  create: 13
+expected_nodes: 17
+expected_edges: 25
+expected_dangling_targets:
+- aws_iam_group.of_services
+oracle_equals_expected: true
+scrubbing_changes_result: false
+base_stale: false
+base_difference: null
+recaptured: null
+order_sensitivity:
+  seeds: 5
+  keys:
+    final_changed: 0
+    first_divergence: {}
+  lists:
+    final_changed: 0
+    first_divergence: {}
+  graph:
+    final_changed: 0
+    first_divergence: {}
+  meta:
+    final_changed: 0
+    first_divergence: {}
+  python_hash_seed:
+    steps_with_other_order:
+    - 07-consolidate_nodes
+    - 08-add_annotations
+    - 09-detect_and_set_counts
+    steps_with_other_content: []
+notes: []

@@ -1,0 +1,37 @@
+case: gcp-us4-gke
+provider: gcp
+reference: v0.60.0 (5294043ca489edf389c8f680ecc9d75632bf7396)
+upstream:
+  input: tests/json/gcp-us4-gke-tfdata.json
+  expected: tests/json/expected-gcp-us4-gke.json
+  terraform_source: tests/fixtures/gcp_terraform/us4_gke_cluster
+terraform_version: 1.13.3
+resources: 6
+actions:
+  create: 6
+expected_nodes: 7
+expected_edges: 9
+expected_dangling_targets: []
+oracle_equals_expected: true
+scrubbing_changes_result: false
+base_stale: false
+base_difference: null
+recaptured: null
+order_sensitivity:
+  seeds: 5
+  keys:
+    final_changed: 0
+    first_divergence: {}
+  lists:
+    final_changed: 0
+    first_divergence: {}
+  graph:
+    final_changed: 0
+    first_divergence: {}
+  meta:
+    final_changed: 0
+    first_divergence: {}
+  python_hash_seed:
+    steps_with_other_order: []
+    steps_with_other_content: []
+notes: []

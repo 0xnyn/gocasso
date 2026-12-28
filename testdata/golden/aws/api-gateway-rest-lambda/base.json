@@ -1,0 +1,224 @@
+{
+ "graphdict": {
+  "aws_api_gateway_deployment.example": [],
+  "aws_api_gateway_integration.lambda": [
+   "aws_api_gateway_deployment.example"
+  ],
+  "aws_api_gateway_method.get_users": [
+   "aws_api_gateway_integration.lambda"
+  ],
+  "aws_api_gateway_resource.users": [
+   "aws_api_gateway_method.get_users"
+  ],
+  "aws_api_gateway_rest_api.example": [
+   "aws_api_gateway_resource.users",
+   "aws_lambda_permission.api_gateway"
+  ],
+  "aws_cloudwatch_log_group.lambda_logs": [],
+  "aws_iam_role.lambda_role": [
+   "aws_lambda_function.api_handler"
+  ],
+  "aws_lambda_function.api_handler": [
+   "aws_api_gateway_integration.lambda",
+   "aws_cloudwatch_log_group.lambda_logs",
+   "aws_lambda_permission.api_gateway"
+  ],
+  "aws_lambda_permission.api_gateway": []
+ },
+ "meta_data": {
+  "aws_api_gateway_deployment.example": {
+   "canary_settings": [],
+   "description": null,
+   "stage_description": null,
+   "stage_name": "prod",
+   "triggers": null,
+   "variables": null,
+   "created_date": true,
+   "execution_arn": true,
+   "id": true,
+   "invoke_url": true,
+   "rest_api_id": true,
+   "module": "main"
+  },
+  "aws_api_gateway_integration.lambda": {
+   "cache_key_parameters": null,
+   "connection_id": null,
+   "connection_type": "INTERNET",
+   "content_handling": null,
+   "credentials": null,
+   "http_method": "GET",
+   "integration_http_method": "POST",
+   "request_parameters": null,
+   "request_templates": null,
+   "timeout_milliseconds": 29000,
+   "tls_config": [],
+   "type": "AWS_PROXY",
+   "cache_namespace": true,
+   "id": true,
+   "passthrough_behavior": true,
+   "resource_id": true,
+   "rest_api_id": true,
+   "uri": true,
+   "module": "main"
+  },
+  "aws_api_gateway_method.get_users": {
+   "api_key_required": false,
+   "authorization": "NONE",
+   "authorization_scopes": null,
+   "authorizer_id": null,
+   "http_method": "GET",
+   "operation_name": null,
+   "request_models": null,
+   "request_parameters": null,
+   "request_validator_id": null,
+   "id": true,
+   "resource_id": true,
+   "rest_api_id": true,
+   "module": "main"
+  },
+  "aws_api_gateway_resource.users": {
+   "path_part": "users",
+   "id": true,
+   "parent_id": true,
+   "path": true,
+   "rest_api_id": true,
+   "module": "main"
+  },
+  "aws_api_gateway_rest_api.example": {
+   "body": null,
+   "description": "Example REST API",
+   "fail_on_warnings": null,
+   "name": "example-api",
+   "parameters": null,
+   "put_rest_api_mode": null,
+   "tags": null,
+   "api_key_source": true,
+   "arn": true,
+   "binary_media_types": [],
+   "created_date": true,
+   "disable_execute_api_endpoint": true,
+   "endpoint_configuration": [],
+   "execution_arn": true,
+   "id": true,
+   "minimum_compression_size": true,
+   "policy": true,
+   "root_resource_id": true,
+   "tags_all": {},
+   "module": "main"
+  },
+  "aws_cloudwatch_log_group.lambda_logs": {
+   "kms_key_id": null,
+   "name": "/aws/lambda/api-handler",
+   "retention_in_days": 7,
+   "skip_destroy": false,
+   "tags": null,
+   "arn": true,
+   "id": true,
+   "log_group_class": true,
+   "name_prefix": true,
+   "tags_all": {},
+   "module": "main"
+  },
+  "aws_iam_role.lambda_role": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "api-handler-role",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": [],
+   "managed_policy_arns": [],
+   "name_prefix": true,
+   "tags_all": {},
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_lambda_function.api_handler": {
+   "code_signing_config_arn": null,
+   "dead_letter_config": [],
+   "description": null,
+   "environment": [
+    {
+     "variables": {}
+    }
+   ],
+   "file_system_config": [],
+   "filename": "lambda.zip",
+   "function_name": "api-handler",
+   "handler": "index.handler",
+   "image_config": [],
+   "image_uri": null,
+   "kms_key_arn": null,
+   "layers": null,
+   "memory_size": 128,
+   "package_type": "Zip",
+   "publish": false,
+   "replace_security_groups_on_destroy": null,
+   "replacement_security_group_ids": null,
+   "reserved_concurrent_executions": -1,
+   "runtime": "python3.11",
+   "s3_bucket": null,
+   "s3_key": null,
+   "s3_object_version": null,
+   "skip_destroy": false,
+   "snap_start": [],
+   "tags": null,
+   "timeout": 3,
+   "timeouts": null,
+   "vpc_config": [],
+   "architectures": [],
+   "arn": true,
+   "code_sha256": true,
+   "ephemeral_storage": [],
+   "id": true,
+   "invoke_arn": true,
+   "last_modified": true,
+   "logging_config": [],
+   "qualified_arn": true,
+   "qualified_invoke_arn": true,
+   "role": true,
+   "signing_job_arn": true,
+   "signing_profile_version_arn": true,
+   "source_code_hash": true,
+   "source_code_size": true,
+   "tags_all": {},
+   "tracing_config": [],
+   "version": true,
+   "module": "main"
+  },
+  "aws_lambda_permission.api_gateway": {
+   "action": "lambda:InvokeFunction",
+   "event_source_token": null,
+   "function_name": "api-handler",
+   "function_url_auth_type": null,
+   "principal": "apigateway.amazonaws.com",
+   "principal_org_id": null,
+   "qualifier": null,
+   "source_account": null,
+   "statement_id": "AllowAPIGatewayInvoke",
+   "id": true,
+   "source_arn": true,
+   "statement_id_prefix": true,
+   "module": "main"
+  }
+ },
+ "node_list": [
+  "aws_api_gateway_deployment.example",
+  "aws_api_gateway_integration.lambda",
+  "aws_api_gateway_method.get_users",
+  "aws_api_gateway_resource.users",
+  "aws_api_gateway_rest_api.example",
+  "aws_cloudwatch_log_group.lambda_logs",
+  "aws_iam_role.lambda_role",
+  "aws_lambda_function.api_handler",
+  "aws_lambda_permission.api_gateway"
+ ],
+ "hidden": [
+  "aws_security_group_rule"
+ ]
+}

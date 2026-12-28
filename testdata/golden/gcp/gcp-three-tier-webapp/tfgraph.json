@@ -1,0 +1,332 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "google_compute_backend_bucket.static",
+   "fontname": "sans-serif",
+   "label": "google_compute_backend_bucket.static",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "google_compute_backend_service.web",
+   "fontname": "sans-serif",
+   "label": "google_compute_backend_service.web",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "google_compute_firewall.allow_app",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.allow_app",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "google_compute_firewall.allow_db",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.allow_db",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "google_compute_firewall.allow_http",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.allow_http",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "google_compute_firewall.allow_ssh",
+   "fontname": "sans-serif",
+   "label": "google_compute_firewall.allow_ssh",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "google_compute_global_address.lb",
+   "fontname": "sans-serif",
+   "label": "google_compute_global_address.lb",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "google_compute_global_forwarding_rule.http",
+   "fontname": "sans-serif",
+   "label": "google_compute_global_forwarding_rule.http",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "google_compute_health_check.http",
+   "fontname": "sans-serif",
+   "label": "google_compute_health_check.http",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "google_compute_instance_group_manager.app",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance_group_manager.app",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "google_compute_instance_group_manager.web",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance_group_manager.web",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "google_compute_instance_template.app",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance_template.app",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 12,
+   "name": "google_compute_instance_template.web",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance_template.web",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 13,
+   "name": "google_compute_network.main",
+   "fontname": "sans-serif",
+   "label": "google_compute_network.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 14,
+   "name": "google_compute_subnetwork.app",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.app",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 15,
+   "name": "google_compute_subnetwork.db",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.db",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 16,
+   "name": "google_compute_subnetwork.web",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.web",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 17,
+   "name": "google_compute_target_http_proxy.web",
+   "fontname": "sans-serif",
+   "label": "google_compute_target_http_proxy.web",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 18,
+   "name": "google_compute_url_map.web",
+   "fontname": "sans-serif",
+   "label": "google_compute_url_map.web",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 19,
+   "name": "google_logging_project_sink.audit_logs",
+   "fontname": "sans-serif",
+   "label": "google_logging_project_sink.audit_logs",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 20,
+   "name": "google_monitoring_uptime_check_config.http",
+   "fontname": "sans-serif",
+   "label": "google_monitoring_uptime_check_config.http",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 21,
+   "name": "google_redis_instance.cache",
+   "fontname": "sans-serif",
+   "label": "google_redis_instance.cache",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 22,
+   "name": "google_sql_database.app_db",
+   "fontname": "sans-serif",
+   "label": "google_sql_database.app_db",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 23,
+   "name": "google_sql_database_instance.main",
+   "fontname": "sans-serif",
+   "label": "google_sql_database_instance.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 24,
+   "name": "google_sql_user.app_user",
+   "fontname": "sans-serif",
+   "label": "google_sql_user.app_user",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 25,
+   "name": "google_storage_bucket.logs",
+   "fontname": "sans-serif",
+   "label": "google_storage_bucket.logs",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 26,
+   "name": "google_storage_bucket.static_assets",
+   "fontname": "sans-serif",
+   "label": "google_storage_bucket.static_assets",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 27,
+   "name": "google_storage_bucket_iam_member.logs_writer",
+   "fontname": "sans-serif",
+   "label": "google_storage_bucket_iam_member.logs_writer",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 0,
+   "head": 26
+  },
+  {
+   "_gvid": 1,
+   "tail": 1,
+   "head": 8
+  },
+  {
+   "_gvid": 2,
+   "tail": 1,
+   "head": 10
+  },
+  {
+   "_gvid": 3,
+   "tail": 2,
+   "head": 13
+  },
+  {
+   "_gvid": 4,
+   "tail": 3,
+   "head": 13
+  },
+  {
+   "_gvid": 5,
+   "tail": 4,
+   "head": 13
+  },
+  {
+   "_gvid": 6,
+   "tail": 5,
+   "head": 13
+  },
+  {
+   "_gvid": 7,
+   "tail": 7,
+   "head": 6
+  },
+  {
+   "_gvid": 8,
+   "tail": 7,
+   "head": 17
+  },
+  {
+   "_gvid": 9,
+   "tail": 9,
+   "head": 11
+  },
+  {
+   "_gvid": 10,
+   "tail": 10,
+   "head": 12
+  },
+  {
+   "_gvid": 11,
+   "tail": 11,
+   "head": 14
+  },
+  {
+   "_gvid": 12,
+   "tail": 12,
+   "head": 16
+  },
+  {
+   "_gvid": 13,
+   "tail": 14,
+   "head": 13
+  },
+  {
+   "_gvid": 14,
+   "tail": 15,
+   "head": 13
+  },
+  {
+   "_gvid": 15,
+   "tail": 16,
+   "head": 13
+  },
+  {
+   "_gvid": 16,
+   "tail": 17,
+   "head": 18
+  },
+  {
+   "_gvid": 17,
+   "tail": 18,
+   "head": 1
+  },
+  {
+   "_gvid": 18,
+   "tail": 19,
+   "head": 25
+  },
+  {
+   "_gvid": 19,
+   "tail": 20,
+   "head": 6
+  },
+  {
+   "_gvid": 20,
+   "tail": 21,
+   "head": 13
+  },
+  {
+   "_gvid": 21,
+   "tail": 22,
+   "head": 23
+  },
+  {
+   "_gvid": 22,
+   "tail": 23,
+   "head": 13
+  },
+  {
+   "_gvid": 23,
+   "tail": 24,
+   "head": 23
+  },
+  {
+   "_gvid": 24,
+   "tail": 27,
+   "head": 19
+  }
+ ]
+}

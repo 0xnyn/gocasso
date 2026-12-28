@@ -1,0 +1,205 @@
+{
+ "format": 1,
+ "reference": {
+  "version": "0.60.0",
+  "commit": "5294043ca489edf389c8f680ecc9d75632bf7396",
+  "dirty": false
+ },
+ "python": "3.14.6",
+ "python_hcl2": "8.2.0",
+ "input": {
+  "name": "input.tfdata.json",
+  "sha256": "9690d4942a7c337a0e2638b09986a6e5a43f0a585a0b0eb766ad55c2232e575f"
+ },
+ "base": "recorded",
+ "steps": [
+  {
+   "file": "steps/00-loaded.json",
+   "step": "loaded",
+   "changed": [
+    "provider_detection"
+   ],
+   "nodes": 6,
+   "edges": 0,
+   "sha256": "7b06a9c2d097ca4d88d485a0e042463c8bd325627816c0a255a80caf6d58239e"
+  },
+  {
+   "file": "steps/01-prefix_module_names.json",
+   "step": "prefix_module_names",
+   "changed": [],
+   "nodes": 6,
+   "edges": 0,
+   "sha256": "478c177a7d74a5d98c3c81bb57f32c551b3676b38dca205f8d2ac0fbffbe76a3"
+  },
+  {
+   "file": "steps/02-resolve_all_variables.json",
+   "step": "resolve_all_variables",
+   "changed": [
+    "meta_data",
+    "all_locals",
+    "variable_list",
+    "variable_map"
+   ],
+   "nodes": 6,
+   "edges": 0,
+   "sha256": "c9e3a1cf011a5e2ee4cbc6e01eb486f5d3c5423a3e9c2d8b32a02b2683c2d05b"
+  },
+  {
+   "file": "steps/03-handle_special_cases.json",
+   "step": "handle_special_cases",
+   "changed": [],
+   "nodes": 6,
+   "edges": 0,
+   "sha256": "a973fb1ac2e194c10b9f7058ef17adafbb410a382caa603503b9eb405d991c51"
+  },
+  {
+   "file": "steps/04-inject_data_source_nodes.json",
+   "step": "inject_data_source_nodes",
+   "changed": [],
+   "nodes": 6,
+   "edges": 0,
+   "sha256": "8dff2592374b399dc49449d3b425972702c19323edb64381e7d3d602031a049d"
+  },
+  {
+   "file": "steps/05-add_relations.json",
+   "step": "add_relations",
+   "changed": [
+    "graphdict",
+    "original_graphdict_with_relations"
+   ],
+   "nodes": 6,
+   "edges": 6,
+   "sha256": "1a69289c71467c0652e338243985e595caa27f2971a904c4546e79fd965e5cc9"
+  },
+  {
+   "file": "steps/06-inject_agentcore_project.json",
+   "step": "inject_agentcore_project",
+   "changed": [],
+   "nodes": 6,
+   "edges": 6,
+   "sha256": "e7edbe010843bfc6662dd51b74aed096ae13814f44a813e873d888034ae0a50c"
+  },
+  {
+   "file": "steps/07-consolidate_nodes.json",
+   "step": "consolidate_nodes",
+   "changed": [],
+   "nodes": 6,
+   "edges": 6,
+   "sha256": "a2a9e24387c74681870debbbb049c487c07963657e1762b213c5c583d71410f0"
+  },
+  {
+   "file": "steps/08-add_annotations.json",
+   "step": "add_annotations",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 7,
+   "edges": 7,
+   "sha256": "d9d8f29f8b79daf8eea1a9e38fee235513777478675d2c709c262b10c3b892b8"
+  },
+  {
+   "file": "steps/09-detect_and_set_counts.json",
+   "step": "detect_and_set_counts",
+   "changed": [],
+   "nodes": 7,
+   "edges": 7,
+   "sha256": "b93907ab5c4cb800028bc5a7f72cf6f910027b26912174e8a0dc4d29aecbe2c7"
+  },
+  {
+   "file": "steps/10-handle_special_resources.json",
+   "step": "handle_special_resources",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 8,
+   "edges": 8,
+   "sha256": "8215f5af04f051da35a9f96cf20626bbfd4253b2ebbebf1e42612faf329cb85a"
+  },
+  {
+   "file": "steps/11-handle_variants.json",
+   "step": "handle_variants",
+   "changed": [],
+   "nodes": 8,
+   "edges": 8,
+   "sha256": "290d40e19ca83f577ab756050b7d34a5fbfa37b8d61479ed220a39869d6567b5"
+  },
+  {
+   "file": "steps/12-create_multiple_resources.json",
+   "step": "create_multiple_resources",
+   "changed": [],
+   "nodes": 8,
+   "edges": 8,
+   "sha256": "a9108586e152e6ee76a37178b9c8c13ed2fdff754f3ca010e03cc9e973b4b885"
+  },
+  {
+   "file": "steps/13-cleanup_cross_subnet_connections.json",
+   "step": "cleanup_cross_subnet_connections",
+   "changed": [],
+   "nodes": 8,
+   "edges": 8,
+   "sha256": "64514e207f3471b2342347dfa0aefdc49bde43f1433afe25ed811ff7b9ef89e5"
+  },
+  {
+   "file": "steps/14-reverse_relations.json",
+   "step": "reverse_relations",
+   "changed": [
+    "graphdict"
+   ],
+   "nodes": 8,
+   "edges": 7,
+   "sha256": "32669f41c40daf9de0e0c762e07168b57563f7fb8830354e20528b49c2b83618"
+  },
+  {
+   "file": "steps/15-find_bidirectional_links.json",
+   "step": "find_bidirectional_links",
+   "changed": [
+    "bidirectional_edges"
+   ],
+   "nodes": 8,
+   "edges": 7,
+   "sha256": "410adc672275b3e7e10c9d00a4fa6573b44ef025f09f8531bc38de68a9263c04"
+  },
+  {
+   "file": "steps/16-match_resources.json",
+   "step": "match_resources",
+   "changed": [],
+   "nodes": 8,
+   "edges": 7,
+   "sha256": "94f1a0e4b8fb9344219f18a744203324425e2c0e137e4dee865fc96b7ec5bf4d"
+  },
+  {
+   "file": "steps/17-group_repeated_types.json",
+   "step": "group_repeated_types",
+   "changed": [],
+   "nodes": 8,
+   "edges": 7,
+   "sha256": "dbae160d54f5c59250fe7ce10fe20b3004f1baa6c6cee6fef77c9ce020ceddee"
+  },
+  {
+   "file": "steps/18-place_annotation_groups.json",
+   "step": "place_annotation_groups",
+   "changed": [],
+   "nodes": 8,
+   "edges": 7,
+   "sha256": "55a530fc90a4f09697b62421eb3ebe1b4d587f35eb9ac39395d3164a9474026e"
+  },
+  {
+   "file": "steps/19-sort_graphdict.json",
+   "step": "sort_graphdict",
+   "changed": [
+    "graphdict"
+   ],
+   "nodes": 8,
+   "edges": 7,
+   "sha256": "202c8524e470fc9331b8579e3866eb34c7ed73f0c541a3b4451ad806240e530a"
+  }
+ ],
+ "final": {
+  "file": "oracle-final.json",
+  "sha256": "c77a75a61b46b9efae7dddfbb00d1d105835ad7482dc9b9faa0a4276ce6ab2d2"
+ },
+ "error": null,
+ "warnings": []
+}

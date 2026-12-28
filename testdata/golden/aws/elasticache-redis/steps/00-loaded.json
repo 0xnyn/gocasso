@@ -1,0 +1,49 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_ecs_cluster.app": [
+    "aws_ecs_service.app"
+   ],
+   "aws_ecs_service.app": [],
+   "aws_ecs_task_definition.app": [
+    "aws_ecs_service.app"
+   ],
+   "aws_elasticache_cluster.redis": [
+    "aws_ecs_task_definition.app"
+   ],
+   "aws_elasticache_subnet_group.redis": [
+    "aws_elasticache_cluster.redis"
+   ],
+   "aws_security_group.redis": [
+    "aws_elasticache_cluster.redis"
+   ],
+   "aws_subnet.private_a": [
+    "aws_elasticache_subnet_group.redis"
+   ],
+   "aws_subnet.private_b": [
+    "aws_elasticache_subnet_group.redis"
+   ],
+   "aws_vpc.main": [
+    "aws_security_group.redis",
+    "aws_subnet.private_a",
+    "aws_subnet.private_b"
+   ]
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 9
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

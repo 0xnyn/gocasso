@@ -1,0 +1,138 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "all_variable",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_firewall.allow_app_to_db": [],
+   "google_compute_firewall.allow_http": [],
+   "google_compute_firewall.allow_internal": [],
+   "google_compute_firewall.allow_ssh": [],
+   "google_compute_instance.app": [],
+   "google_compute_instance.web": [],
+   "google_compute_network.main": [
+    "google_compute_firewall.allow_app_to_db",
+    "google_compute_firewall.allow_http",
+    "google_compute_firewall.allow_internal",
+    "google_compute_firewall.allow_ssh",
+    "google_compute_subnetwork.app",
+    "google_compute_subnetwork.db",
+    "google_compute_subnetwork.web"
+   ],
+   "google_compute_subnetwork.app": [
+    "google_compute_instance.app"
+   ],
+   "google_compute_subnetwork.db": [],
+   "google_compute_subnetwork.web": [
+    "google_compute_instance.web"
+   ]
+  },
+  "meta_data": {
+   "google_compute_firewall.allow_app_to_db": {
+    "allow": "[{'protocol': 'tcp', 'ports': ['5432', '3306']}]",
+    "name": "allow-app-to-db",
+    "network": "${google_compute_network.main.name}",
+    "priority": "1000",
+    "project": "test-project",
+    "source_tags": "['app']",
+    "target_tags": "['db']",
+    "module": "main"
+   },
+   "google_compute_firewall.allow_http": {
+    "allow": "[{'protocol': 'tcp', 'ports': ['80', '443']}]",
+    "name": "allow-http",
+    "network": "${google_compute_network.main.name}",
+    "priority": "1000",
+    "project": "test-project",
+    "source_ranges": "['0.0.0.0/0']",
+    "target_tags": "['web']",
+    "module": "main"
+   },
+   "google_compute_firewall.allow_internal": {
+    "allow": "[{'protocol': 'tcp', 'ports': ['0-65535']}, {'protocol': 'udp', 'ports': ['0-65535']}, {'protocol': 'icmp'}]",
+    "name": "allow-internal",
+    "network": "${google_compute_network.main.name}",
+    "priority": "1000",
+    "project": "test-project",
+    "source_ranges": "['10.0.0.0/8']",
+    "module": "main"
+   },
+   "google_compute_firewall.allow_ssh": {
+    "allow": "[{'protocol': 'tcp', 'ports': ['22']}]",
+    "name": "allow-ssh",
+    "network": "${google_compute_network.main.name}",
+    "priority": "1000",
+    "project": "test-project",
+    "source_ranges": "['10.0.0.0/8']",
+    "target_tags": "['bastion']",
+    "module": "main"
+   },
+   "google_compute_instance.app": {
+    "boot_disk": "[{'initialize_params': [{'image': 'debian-cloud/debian-11'}]}]",
+    "can_ip_forward": "False",
+    "deletion_protection": "False",
+    "machine_type": "e2-medium",
+    "name": "app-server",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.app.id}'}]",
+    "project": "test-project",
+    "tags": "['app']",
+    "zone": "us-central1-a",
+    "module": "main"
+   },
+   "google_compute_instance.web": {
+    "boot_disk": "[{'initialize_params': [{'image': 'debian-cloud/debian-11'}]}]",
+    "can_ip_forward": "False",
+    "deletion_protection": "False",
+    "machine_type": "e2-medium",
+    "name": "web-server",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.web.id}', 'access_config': [{}]}]",
+    "project": "test-project",
+    "tags": "['web']",
+    "zone": "us-central1-a",
+    "module": "main"
+   },
+   "google_compute_network.main": {
+    "auto_create_subnetworks": "False",
+    "delete_default_routes_on_create": "False",
+    "name": "main-vpc",
+    "network_firewall_policy_enforcement_order": "AFTER_CLASSIC_FIREWALL",
+    "project": "test-project",
+    "module": "main"
+   },
+   "google_compute_subnetwork.app": {
+    "ip_cidr_range": "10.2.0.0/24",
+    "name": "app-subnet",
+    "project": "test-project",
+    "region": "us-central1",
+    "network": "${google_compute_network.main.id}",
+    "module": "main"
+   },
+   "google_compute_subnetwork.db": {
+    "ip_cidr_range": "10.3.0.0/24",
+    "name": "db-subnet",
+    "project": "test-project",
+    "region": "us-central1",
+    "network": "${google_compute_network.main.id}",
+    "module": "main"
+   },
+   "google_compute_subnetwork.web": {
+    "ip_cidr_range": "10.1.0.0/24",
+    "name": "web-subnet",
+    "project": "test-project",
+    "region": "us-central1",
+    "network": "${google_compute_network.main.id}",
+    "module": "main"
+   }
+  },
+  "all_variable": {},
+  "variable_list": {},
+  "variable_map": {},
+  "all_locals": {}
+ }
+}

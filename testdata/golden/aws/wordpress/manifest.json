@@ -1,0 +1,233 @@
+{
+ "format": 1,
+ "reference": {
+  "version": "0.60.0",
+  "commit": "5294043ca489edf389c8f680ecc9d75632bf7396",
+  "dirty": false
+ },
+ "python": "3.14.6",
+ "python_hcl2": "8.2.0",
+ "input": {
+  "name": "input.tfdata.json",
+  "sha256": "30ec65ac18bf5d89d00b79772a0d82b47babc89cfdad1d17acb35a2bd2b31e92"
+ },
+ "base": "recorded",
+ "steps": [
+  {
+   "file": "steps/00-loaded.json",
+   "step": "loaded",
+   "changed": [
+    "provider_detection"
+   ],
+   "nodes": 74,
+   "edges": 41,
+   "sha256": "2ac9bc65a677c0f60dd3da37997ad3a6dfac60b7207e7a781cff3fe9682e7ffc"
+  },
+  {
+   "file": "steps/01-prefix_module_names.json",
+   "step": "prefix_module_names",
+   "changed": [],
+   "nodes": 74,
+   "edges": 41,
+   "sha256": "0007eff2b69d56d74a78e4d08b4b00b81ccaab0fcda609e608a9e973cbf6538d"
+  },
+  {
+   "file": "steps/02-resolve_all_variables.json",
+   "step": "resolve_all_variables",
+   "changed": [
+    "meta_data",
+    "all_module",
+    "all_locals",
+    "variable_list",
+    "variable_map"
+   ],
+   "nodes": 74,
+   "edges": 41,
+   "sha256": "c75465a38a488ed2ad6873f1c6846da557cc05beb873718c6b5bc2466d100e12"
+  },
+  {
+   "file": "steps/03-handle_special_cases.json",
+   "step": "handle_special_cases",
+   "changed": [],
+   "nodes": 74,
+   "edges": 41,
+   "sha256": "62f016f5c4c9b8bf67d4bd5dbdf6a4727c4f9191a75713b648e07fade44e1374"
+  },
+  {
+   "file": "steps/04-inject_data_source_nodes.json",
+   "step": "inject_data_source_nodes",
+   "changed": [
+    "graphdict",
+    "meta_data",
+    "node_list"
+   ],
+   "nodes": 75,
+   "edges": 44,
+   "sha256": "ce0d19da7ffa451527166a6ce3e10412200c769f9a00269322e56a59f18bb643"
+  },
+  {
+   "file": "steps/05-add_relations.json",
+   "step": "add_relations",
+   "changed": [
+    "graphdict",
+    "original_graphdict_with_relations"
+   ],
+   "nodes": 75,
+   "edges": 144,
+   "sha256": "6c6406c8265024e2e253e05a610c1dc5c0c2105127005db825c05196b9b36418"
+  },
+  {
+   "file": "steps/06-inject_agentcore_project.json",
+   "step": "inject_agentcore_project",
+   "changed": [],
+   "nodes": 75,
+   "edges": 144,
+   "sha256": "3d9197149e06ae5b7782384f382a66e4c14788b3e1a4a0b80f1902852feb5a80"
+  },
+  {
+   "file": "steps/07-consolidate_nodes.json",
+   "step": "consolidate_nodes",
+   "changed": [
+    "graphdict",
+    "meta_data",
+    "resource_name_map",
+    "consolidated_into"
+   ],
+   "nodes": 58,
+   "edges": 101,
+   "sha256": "a780db63192d47715b36821b33aa09a5d1fb2b64b1eaf8b724c0880bab2ac802"
+  },
+  {
+   "file": "steps/08-add_annotations.json",
+   "step": "add_annotations",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 62,
+   "edges": 108,
+   "sha256": "d8346a0a355fe2f7b532a4b6afd213934b83df111bac922b706b0081d0c549ea"
+  },
+  {
+   "file": "steps/09-detect_and_set_counts.json",
+   "step": "detect_and_set_counts",
+   "changed": [],
+   "nodes": 62,
+   "edges": 108,
+   "sha256": "282ccc5c5ec1f5aad5ecc03d25eb7f96ab11b7c301d4328bdd26b2aa0c65b206"
+  },
+  {
+   "file": "steps/10-handle_special_resources.json",
+   "step": "handle_special_resources",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 66,
+   "edges": 103,
+   "sha256": "f4d4bad68cf842c58a0e5332699e19139a72d77e4b64e27b2c380744f2fc62bc"
+  },
+  {
+   "file": "steps/11-handle_variants.json",
+   "step": "handle_variants",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 66,
+   "edges": 103,
+   "sha256": "7bb41a658a2685e758c94583ea00bd5c2ff9963d9b73a4c69b14f33c23d16e2a"
+  },
+  {
+   "file": "steps/12-create_multiple_resources.json",
+   "step": "create_multiple_resources",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 74,
+   "edges": 143,
+   "sha256": "673706d04093c5c511cc175f13d0bcc35654a4b5ed361e1b7f7d2456720aea9a"
+  },
+  {
+   "file": "steps/13-cleanup_cross_subnet_connections.json",
+   "step": "cleanup_cross_subnet_connections",
+   "changed": [],
+   "nodes": 74,
+   "edges": 143,
+   "sha256": "42d1259bf9bb6f40676523412ec47a77874c5ba839adf9fb8730e506b69e847f"
+  },
+  {
+   "file": "steps/14-reverse_relations.json",
+   "step": "reverse_relations",
+   "changed": [
+    "graphdict"
+   ],
+   "nodes": 74,
+   "edges": 139,
+   "sha256": "9fea143faf3690a3a171975608051d342bee4675934570aeb2748ea4ba97c1b7"
+  },
+  {
+   "file": "steps/15-find_bidirectional_links.json",
+   "step": "find_bidirectional_links",
+   "changed": [
+    "bidirectional_edges"
+   ],
+   "nodes": 74,
+   "edges": 139,
+   "sha256": "2b8d8c982eaf8ba680ac273c41d3ae58d0f53fdb40b164dc21a5b86c2d7f5567"
+  },
+  {
+   "file": "steps/16-match_resources.json",
+   "step": "match_resources",
+   "changed": [
+    "graphdict",
+    "meta_data"
+   ],
+   "nodes": 76,
+   "edges": 152,
+   "sha256": "e091254217833dc42417f174e0dd6a384af79277cc1a63c3cecb82c7a8f108ee"
+  },
+  {
+   "file": "steps/17-group_repeated_types.json",
+   "step": "group_repeated_types",
+   "changed": [],
+   "nodes": 76,
+   "edges": 152,
+   "sha256": "f1507ac896d2c88ab0e95f199a7836a244c3cd0eb1d941023b83d5b13e91944b"
+  },
+  {
+   "file": "steps/18-place_annotation_groups.json",
+   "step": "place_annotation_groups",
+   "changed": [],
+   "nodes": 76,
+   "edges": 152,
+   "sha256": "322f5752ff48a924813163db1ff8eada63b0158bdf520eb27299fb6d708e5afc"
+  },
+  {
+   "file": "steps/19-sort_graphdict.json",
+   "step": "sort_graphdict",
+   "changed": [
+    "graphdict"
+   ],
+   "nodes": 76,
+   "edges": 152,
+   "sha256": "090b89e59df9d28497ddb99bf417405380facaa6f5d43e5774b820aca2a9278a"
+  }
+ ],
+ "final": {
+  "file": "oracle-final.json",
+  "sha256": "fbb330a0bbfb65d3cf87c1369c0c439f48b7c1a3fa9f4eb72fd75c57f47e3a14"
+ },
+ "error": null,
+ "warnings": [
+  "WARNING: Cannot fully resolve aws_cloudfront_distribution.this.origin, unresolved references remain",
+  "WARNING: Cannot fully resolve aws_cloudfront_distribution.this.viewer_certificate, unresolved references remain",
+  "WARNING: Cannot fully resolve aws_route53_record.wordpress.alias, unresolved references remain",
+  "WARNING: Cannot fully resolve module.alb.aws_lb_listener.frontend_https[0]~1.port, unresolved references remain",
+  "WARNING: Cannot fully resolve module.alb.aws_lb_listener.frontend_https[0]~1.protocol, unresolved references remain",
+  "WARNING: Cannot fully resolve module.alb.aws_lb_listener.frontend_https[0]~1.ssl_policy, unresolved references remain",
+  "WARNING: Cannot fully resolve module.alb.aws_lb_listener.frontend_https[0]~1.certificate_arn, unresolved references remain",
+  "WARNING: Cannot fully resolve module.alb.aws_lb_listener.frontend_https[0]~1.dynamic, unresolved references remain"
+ ]
+}

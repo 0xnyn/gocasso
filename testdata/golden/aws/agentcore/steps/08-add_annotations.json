@@ -1,0 +1,114 @@
+{
+ "step": "add_annotations",
+ "changed": [
+  "graphdict"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_bedrockagentcore_agent_runtime.agent": [
+    "aws_bedrockagentcore_agent_runtime_endpoint.live",
+    "aws_bedrockagentcore_memory.chat",
+    "aws_bedrockagentcore_gateway.tools",
+    "aws_dynamodb_table.sessions",
+    "aws_bedrockagentcore_code_interpreter.sandbox",
+    "aws_bedrockagentcore_browser.web"
+   ],
+   "aws_bedrockagentcore_agent_runtime_endpoint.live": [
+    "aws_bedrockagentcore_agent_runtime.agent"
+   ],
+   "aws_bedrockagentcore_api_key_credential_provider.search_api": [],
+   "aws_bedrockagentcore_browser.web": [
+    "aws_bedrockagentcore_agent_runtime.agent"
+   ],
+   "aws_bedrockagentcore_code_interpreter.sandbox": [
+    "aws_bedrockagentcore_agent_runtime.agent"
+   ],
+   "aws_bedrockagentcore_evaluator.helpful": [
+    "aws_bedrockagentcore_online_evaluation_config.live"
+   ],
+   "aws_bedrockagentcore_gateway.tools": [
+    "aws_bedrockagentcore_agent_runtime.agent",
+    "aws_bedrockagentcore_gateway_target.orders",
+    "aws_bedrockagentcore_gateway_target.search"
+   ],
+   "aws_bedrockagentcore_gateway_target.orders": [
+    "aws_lambda_function.orders",
+    "aws_bedrockagentcore_gateway.tools"
+   ],
+   "aws_bedrockagentcore_gateway_target.search": [
+    "aws_lambda_function.search",
+    "aws_bedrockagentcore_gateway.tools"
+   ],
+   "aws_bedrockagentcore_memory.chat": [
+    "aws_bedrockagentcore_agent_runtime.agent",
+    "aws_bedrockagentcore_memory_strategy.facts"
+   ],
+   "aws_bedrockagentcore_memory_strategy.facts": [
+    "aws_bedrockagentcore_memory.chat"
+   ],
+   "aws_bedrockagentcore_online_evaluation_config.live": [
+    "aws_cloudwatch_log_group.cloudwatch",
+    "aws_bedrockagentcore_evaluator.helpful"
+   ],
+   "aws_bedrockagentcore_token_vault_cmk.default": [
+    "aws_kms_key.kms"
+   ],
+   "aws_bedrockagentcore_workload_identity.agent": [
+    "aws_bedrockagentcore_agent_runtime.agent",
+    "aws_bedrockagentcore_gateway.tools",
+    "aws_bedrockagentcore_token_vault_cmk.default"
+   ],
+   "aws_dynamodb_table.sessions": [
+    "aws_bedrockagentcore_agent_runtime.agent",
+    "aws_lambda_function.orders"
+   ],
+   "aws_iam_role.evaluation": [
+    "aws_bedrockagentcore_online_evaluation_config.live"
+   ],
+   "aws_iam_role.gateway": [
+    "aws_bedrockagentcore_gateway.tools"
+   ],
+   "aws_iam_role.runtime": [
+    "aws_bedrockagentcore_agent_runtime.agent"
+   ],
+   "aws_iam_role.tools": [
+    "aws_lambda_function.orders",
+    "aws_lambda_function.search"
+   ],
+   "aws_lambda_function.orders": [
+    "aws_bedrockagentcore_gateway_target.orders",
+    "aws_dynamodb_table.sessions",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_lambda_function.search": [
+    "aws_bedrockagentcore_gateway_target.search",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_s3vectors_index.documents": [
+    "aws_s3vectors_vector_bucket.knowledge"
+   ],
+   "aws_s3vectors_vector_bucket.knowledge": [
+    "aws_s3vectors_index.documents"
+   ],
+   "module.sandbox.aws_bedrockagentcore_code_interpreter.vpc": [],
+   "module.sandbox.aws_security_group.sandbox": [
+    "module.sandbox.aws_bedrockagentcore_code_interpreter.vpc"
+   ],
+   "module.sandbox.aws_subnet.sandbox[\"euw1-az1\"]": [],
+   "module.sandbox.aws_subnet.sandbox[\"euw1-az2\"]": [],
+   "module.sandbox.aws_vpc.sandbox": [
+    "module.sandbox.aws_security_group.sandbox",
+    "module.sandbox.aws_subnet.sandbox",
+    "module.sandbox.aws_subnet.sandbox[\"euw1-az1\"]",
+    "module.sandbox.aws_subnet.sandbox[\"euw1-az2\"]"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": [
+    "aws_bedrockagentcore_online_evaluation_config.live"
+   ],
+   "aws_kms_key.kms": [
+    "aws_bedrockagentcore_token_vault_cmk.default"
+   ]
+  }
+ }
+}

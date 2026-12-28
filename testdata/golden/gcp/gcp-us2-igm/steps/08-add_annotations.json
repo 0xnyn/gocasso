@@ -1,0 +1,71 @@
+{
+ "step": "add_annotations",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_instance_group_manager.igm": [
+    "google_compute_instance_template.web",
+    "google_logging_project_sink.logging"
+   ],
+   "google_compute_instance_template.web": [
+    "google_compute_instance_group_manager.igm",
+    "google_logging_project_sink.logging"
+   ],
+   "google_compute_network.vpc": [
+    "google_compute_subnetwork.subnet"
+   ],
+   "google_compute_subnetwork.subnet": [
+    "google_compute_instance_template.web"
+   ],
+   "google_logging_project_sink.logging": []
+  },
+  "meta_data": {
+   "google_compute_instance_group_manager.igm": {
+    "base_instance_name": "web",
+    "list_managed_instances_results": "PAGELESS",
+    "name": "web-igm",
+    "named_port": "[{'name': 'http', 'port': 80}]",
+    "project": "test-project",
+    "target_size": "3",
+    "version": "[{'instance_template': '${google_compute_instance_template.web.id}'}]",
+    "wait_for_instances": "False",
+    "wait_for_instances_status": "STABLE",
+    "zone": "us-central1-a",
+    "module": "main"
+   },
+   "google_compute_instance_template.web": {
+    "can_ip_forward": "False",
+    "disk": "[{'source_image': 'debian-cloud/debian-11', 'boot': True}]",
+    "machine_type": "n1-standard-2",
+    "metadata": "{'startup-script': \"echo 'Hello, World!'\"}",
+    "name": "web-template",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.subnet.id}'}]",
+    "project": "test-project",
+    "region": "us-central1",
+    "tags": "['web', 'http-server']",
+    "module": "main"
+   },
+   "google_compute_network.vpc": {
+    "auto_create_subnetworks": "False",
+    "delete_default_routes_on_create": "False",
+    "name": "test-vpc",
+    "network_firewall_policy_enforcement_order": "AFTER_CLASSIC_FIREWALL",
+    "project": "test-project",
+    "module": "main"
+   },
+   "google_compute_subnetwork.subnet": {
+    "ip_cidr_range": "10.0.0.0/24",
+    "name": "test-subnet",
+    "project": "test-project",
+    "region": "us-central1",
+    "network": "${google_compute_network.vpc.id}",
+    "module": "main"
+   },
+   "google_logging_project_sink.logging": {}
+  }
+ }
+}

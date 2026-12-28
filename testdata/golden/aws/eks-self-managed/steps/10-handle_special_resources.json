@@ -1,0 +1,260 @@
+{
+ "step": "handle_special_resources",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_eks_cluster.main": [
+    "aws_ecr_repository.ecr",
+    "aws_autoscaling_group.node~1",
+    "aws_autoscaling_group.node~2"
+   ],
+   "aws_iam_instance_profile.node": [
+    "aws_launch_template.node~1",
+    "aws_launch_template.node~2"
+   ],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_iam_role.node": [
+    "aws_iam_instance_profile.node",
+    "aws_launch_template.node~1",
+    "aws_launch_template.node~2"
+   ],
+   "aws_security_group.node": [
+    "aws_launch_template.node~1",
+    "aws_launch_template.node~2"
+   ],
+   "aws_subnet.private_1": [
+    "aws_autoscaling_group.node~1"
+   ],
+   "aws_subnet.private_2": [
+    "aws_autoscaling_group.node~2"
+   ],
+   "aws_vpc.main": [
+    "aws_az.availability_zone_us_east_1a~1",
+    "aws_az.availability_zone_us_east_1b~2"
+   ],
+   "aws_eks_service.eks": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_ecr_repository.ecr": [],
+   "aws_autoscaling_group.node~1": [
+    "aws_security_group.node"
+   ],
+   "aws_launch_template.node~1": [
+    "aws_autoscaling_group.node",
+    "aws_iam_instance_profile.node",
+    "aws_eks_cluster.main"
+   ],
+   "aws_autoscaling_group.node~2": [
+    "aws_security_group.node"
+   ],
+   "aws_launch_template.node~2": [
+    "aws_autoscaling_group.node",
+    "aws_iam_instance_profile.node",
+    "aws_eks_cluster.main"
+   ],
+   "aws_az.availability_zone_us_east_1a~1": [
+    "aws_subnet.private_1"
+   ],
+   "aws_az.availability_zone_us_east_1b~2": [
+    "aws_subnet.private_2"
+   ],
+   "aws_account.eks_control_plane_main": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_group.shared_services": [
+    "aws_ecr_repository.ecr",
+    "aws_iam_group.of_services"
+   ],
+   "aws_group.iam_roles": [
+    "aws_iam_role.cluster",
+    "aws_iam_role.node"
+   ]
+  },
+  "meta_data": {
+   "aws_eks_cluster.main": {
+    "name": "eks-self-managed-cluster",
+    "region": "us-east-1",
+    "version": "1.28",
+    "vpc_config": "[{'subnet_ids': ['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}'], 'endpoint_private_access': True, 'endpoint_public_access': True}]",
+    "role_arn": "${aws_iam_role.cluster.arn}",
+    "module": "main"
+   },
+   "aws_iam_instance_profile.node": {
+    "name": "eks-node-profile",
+    "path": "/",
+    "role": "${aws_iam_role.node.name}",
+    "module": "main"
+   },
+   "aws_iam_role.cluster": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'eks.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-cluster-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role.node": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'ec2.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-node-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_launch_template.node": {
+    "iam_instance_profile": "[{'arn': '${aws_iam_instance_profile.node.arn}'}]",
+    "image_id": "ami-0c55b159cbfafe1f0",
+    "instance_type": "t3.medium",
+    "name_prefix": "eks-self-managed-",
+    "region": "us-east-1",
+    "tag_specifications": "[{'resource_type': 'instance', 'tags': {'Name': 'eks-self-managed-node'}}]",
+    "user_data": "${base64encode(\"#!/bin/bash\n/etc/eks/bootstrap.sh ${aws_eks_cluster.main.name}\")}",
+    "vpc_security_group_ids": "['${aws_security_group.node.id}']",
+    "module": "main"
+   },
+   "aws_security_group.node": {
+    "description": "Security group for EKS nodes",
+    "egress": "[{'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "name": "eks-node-sg",
+    "region": "us-east-1",
+    "revoke_rules_on_delete": "False",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_subnet.private_1": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_subnet.private_2": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_vpc.main": {
+    "cidr_block": "10.0.0.0/16",
+    "instance_tenancy": "default",
+    "region": "us-east-1",
+    "module": "main"
+   },
+   "aws_eks_service.eks": {},
+   "aws_ecr_repository.ecr": {},
+   "aws_autoscaling_group.node~1": {
+    "desired_capacity": "3",
+    "force_delete": "False",
+    "force_delete_warm_pool": "False",
+    "health_check_grace_period": "300",
+    "ignore_failed_scaling_activities": "False",
+    "launch_template": "[{'id': '${aws_launch_template.node.id}', 'version': '$Latest'}]",
+    "max_size": "5",
+    "metrics_granularity": "1Minute",
+    "min_size": "1",
+    "name": "eks-self-managed-asg",
+    "protect_from_scale_in": "False",
+    "region": "us-east-1",
+    "tag": "[{'key': 'kubernetes.io/cluster/${aws_eks_cluster.main.name}', 'value': 'owned', 'propagate_at_launch': True}]",
+    "wait_for_capacity_timeout": "10m",
+    "vpc_zone_identifier": "['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}']",
+    "module": "main"
+   },
+   "aws_launch_template.node~1": {
+    "iam_instance_profile": "[{'arn': '${aws_iam_instance_profile.node.arn}'}]",
+    "image_id": "ami-0c55b159cbfafe1f0",
+    "instance_type": "t3.medium",
+    "name_prefix": "eks-self-managed-",
+    "region": "us-east-1",
+    "tag_specifications": "[{'resource_type': 'instance', 'tags': {'Name': 'eks-self-managed-node'}}]",
+    "user_data": "${base64encode(\"#!/bin/bash\n/etc/eks/bootstrap.sh ${aws_eks_cluster.main.name}\")}",
+    "vpc_security_group_ids": "['${aws_security_group.node.id}']",
+    "module": "main"
+   },
+   "aws_autoscaling_group.node~2": {
+    "desired_capacity": "3",
+    "force_delete": "False",
+    "force_delete_warm_pool": "False",
+    "health_check_grace_period": "300",
+    "ignore_failed_scaling_activities": "False",
+    "launch_template": "[{'id': '${aws_launch_template.node.id}', 'version': '$Latest'}]",
+    "max_size": "5",
+    "metrics_granularity": "1Minute",
+    "min_size": "1",
+    "name": "eks-self-managed-asg",
+    "protect_from_scale_in": "False",
+    "region": "us-east-1",
+    "tag": "[{'key': 'kubernetes.io/cluster/${aws_eks_cluster.main.name}', 'value': 'owned', 'propagate_at_launch': True}]",
+    "wait_for_capacity_timeout": "10m",
+    "vpc_zone_identifier": "['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}']",
+    "module": "main"
+   },
+   "aws_launch_template.node~2": {
+    "iam_instance_profile": "[{'arn': '${aws_iam_instance_profile.node.arn}'}]",
+    "image_id": "ami-0c55b159cbfafe1f0",
+    "instance_type": "t3.medium",
+    "name_prefix": "eks-self-managed-",
+    "region": "us-east-1",
+    "tag_specifications": "[{'resource_type': 'instance', 'tags': {'Name': 'eks-self-managed-node'}}]",
+    "user_data": "${base64encode(\"#!/bin/bash\n/etc/eks/bootstrap.sh ${aws_eks_cluster.main.name}\")}",
+    "vpc_security_group_ids": "['${aws_security_group.node.id}']",
+    "module": "main"
+   },
+   "aws_az.availability_zone_us_east_1a~1": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_az.availability_zone_us_east_1b~2": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_account.eks_control_plane_main": {
+    "type": "eks_service",
+    "name": "EKS Service - main"
+   },
+   "aws_group.shared_services": {},
+   "aws_group.iam_roles": {}
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "module.other_call.aws_s3_bucket.this": [
+    "module.other_call.aws_s3_bucket_versioning.this"
+   ],
+   "module.other_call.aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"a\"].aws_s3_bucket.this": [],
+   "module.per_team[\"a\"].aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"b\"].aws_s3_bucket.this": [],
+   "module.per_team[\"b\"].aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"c\"].aws_s3_bucket.this": [],
+   "module.per_team[\"c\"].aws_s3_bucket_versioning.this": [],
+   "module.shared.aws_s3_bucket.this": [
+    "module.shared.aws_s3_bucket_versioning.this"
+   ],
+   "module.shared.aws_s3_bucket_versioning.this": []
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 4
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

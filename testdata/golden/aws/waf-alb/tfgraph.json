@@ -1,0 +1,187 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "aws_internet_gateway.main",
+   "fontname": "sans-serif",
+   "label": "aws_internet_gateway.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "aws_lb.main",
+   "fontname": "sans-serif",
+   "label": "aws_lb.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "aws_lb_listener.http",
+   "fontname": "sans-serif",
+   "label": "aws_lb_listener.http",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_lb_target_group.main",
+   "fontname": "sans-serif",
+   "label": "aws_lb_target_group.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_route_table.public",
+   "fontname": "sans-serif",
+   "label": "aws_route_table.public",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "aws_route_table_association.public_a",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.public_a",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "aws_route_table_association.public_b",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.public_b",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "aws_security_group.alb",
+   "fontname": "sans-serif",
+   "label": "aws_security_group.alb",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "aws_subnet.public_a",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.public_a",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "aws_subnet.public_b",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.public_b",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "aws_vpc.main",
+   "fontname": "sans-serif",
+   "label": "aws_vpc.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "aws_wafv2_web_acl.alb",
+   "fontname": "sans-serif",
+   "label": "aws_wafv2_web_acl.alb",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 12,
+   "name": "aws_wafv2_web_acl_association.alb",
+   "fontname": "sans-serif",
+   "label": "aws_wafv2_web_acl_association.alb",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 0,
+   "head": 10
+  },
+  {
+   "_gvid": 1,
+   "tail": 1,
+   "head": 7
+  },
+  {
+   "_gvid": 2,
+   "tail": 1,
+   "head": 8
+  },
+  {
+   "_gvid": 3,
+   "tail": 1,
+   "head": 9
+  },
+  {
+   "_gvid": 4,
+   "tail": 2,
+   "head": 1
+  },
+  {
+   "_gvid": 5,
+   "tail": 2,
+   "head": 3
+  },
+  {
+   "_gvid": 6,
+   "tail": 3,
+   "head": 10
+  },
+  {
+   "_gvid": 7,
+   "tail": 4,
+   "head": 0
+  },
+  {
+   "_gvid": 8,
+   "tail": 5,
+   "head": 4
+  },
+  {
+   "_gvid": 9,
+   "tail": 5,
+   "head": 8
+  },
+  {
+   "_gvid": 10,
+   "tail": 6,
+   "head": 4
+  },
+  {
+   "_gvid": 11,
+   "tail": 6,
+   "head": 9
+  },
+  {
+   "_gvid": 12,
+   "tail": 7,
+   "head": 10
+  },
+  {
+   "_gvid": 13,
+   "tail": 8,
+   "head": 10
+  },
+  {
+   "_gvid": 14,
+   "tail": 9,
+   "head": 10
+  },
+  {
+   "_gvid": 15,
+   "tail": 12,
+   "head": 1
+  },
+  {
+   "_gvid": 16,
+   "tail": 12,
+   "head": 11
+  }
+ ]
+}

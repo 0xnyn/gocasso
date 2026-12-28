@@ -1,0 +1,100 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "aws_iam_role.replication",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.replication",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "aws_iam_role_policy.replication",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy.replication",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "aws_s3_bucket.destination",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.destination",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_s3_bucket.source",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.source",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_s3_bucket_replication_configuration.replication",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_replication_configuration.replication",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "aws_s3_bucket_versioning.destination",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.destination",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "aws_s3_bucket_versioning.source",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.source",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 1,
+   "head": 0
+  },
+  {
+   "_gvid": 1,
+   "tail": 1,
+   "head": 2
+  },
+  {
+   "_gvid": 2,
+   "tail": 1,
+   "head": 3
+  },
+  {
+   "_gvid": 3,
+   "tail": 4,
+   "head": 0
+  },
+  {
+   "_gvid": 4,
+   "tail": 4,
+   "head": 5
+  },
+  {
+   "_gvid": 5,
+   "tail": 4,
+   "head": 6
+  },
+  {
+   "_gvid": 6,
+   "tail": 5,
+   "head": 2
+  },
+  {
+   "_gvid": 7,
+   "tail": 6,
+   "head": 3
+  }
+ ]
+}

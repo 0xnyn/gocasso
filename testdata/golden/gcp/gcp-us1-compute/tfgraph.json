@@ -1,0 +1,54 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "google_compute_instance.web_server_a",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance.web_server_a",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "google_compute_instance.web_server_b",
+   "fontname": "sans-serif",
+   "label": "google_compute_instance.web_server_b",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "google_compute_network.main_vpc",
+   "fontname": "sans-serif",
+   "label": "google_compute_network.main_vpc",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "google_compute_subnetwork.main_subnet",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.main_subnet",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 0,
+   "head": 3
+  },
+  {
+   "_gvid": 1,
+   "tail": 1,
+   "head": 3
+  },
+  {
+   "_gvid": 2,
+   "tail": 3,
+   "head": 2
+  }
+ ]
+}

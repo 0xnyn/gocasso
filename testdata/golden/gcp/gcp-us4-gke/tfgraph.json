@@ -1,0 +1,73 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "google_compute_network.vpc",
+   "fontname": "sans-serif",
+   "label": "google_compute_network.vpc",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "google_compute_subnetwork.gke_subnet",
+   "fontname": "sans-serif",
+   "label": "google_compute_subnetwork.gke_subnet",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "google_container_cluster.primary",
+   "fontname": "sans-serif",
+   "label": "google_container_cluster.primary",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "google_container_node_pool.general",
+   "fontname": "sans-serif",
+   "label": "google_container_node_pool.general",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "google_container_node_pool.highmem",
+   "fontname": "sans-serif",
+   "label": "google_container_node_pool.highmem",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "google_container_registry.gcr",
+   "fontname": "sans-serif",
+   "label": "google_container_registry.gcr",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 1,
+   "head": 0
+  },
+  {
+   "_gvid": 1,
+   "tail": 2,
+   "head": 1
+  },
+  {
+   "_gvid": 2,
+   "tail": 3,
+   "head": 2
+  },
+  {
+   "_gvid": 3,
+   "tail": 4,
+   "head": 2
+  }
+ ]
+}

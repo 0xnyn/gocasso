@@ -1,0 +1,47 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_eks_cluster.auto": [],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.auto",
+    "aws_iam_role_policy_attachment.cluster_policy"
+   ],
+   "aws_iam_role.node": [
+    "aws_eks_cluster.auto",
+    "aws_iam_role_policy_attachment.node_cni_policy",
+    "aws_iam_role_policy_attachment.node_policy",
+    "aws_iam_role_policy_attachment.node_registry_policy"
+   ],
+   "aws_iam_role_policy_attachment.cluster_policy": [],
+   "aws_iam_role_policy_attachment.node_cni_policy": [],
+   "aws_iam_role_policy_attachment.node_policy": [],
+   "aws_iam_role_policy_attachment.node_registry_policy": [],
+   "aws_subnet.private_1": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_subnet.private_2": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_1",
+    "aws_subnet.private_2"
+   ]
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 10
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

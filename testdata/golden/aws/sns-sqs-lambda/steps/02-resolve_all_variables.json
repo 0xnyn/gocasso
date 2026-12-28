@@ -1,0 +1,172 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "all_variable",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.email_notifier",
+    "aws_lambda_function.order_processor"
+   ],
+   "aws_lambda_event_source_mapping.sqs_to_lambda": [],
+   "aws_lambda_function.email_notifier": [
+    "aws_lambda_permission.allow_sns",
+    "aws_sns_topic_subscription.lambda_subscription"
+   ],
+   "aws_lambda_function.order_processor": [
+    "aws_lambda_event_source_mapping.sqs_to_lambda"
+   ],
+   "aws_lambda_permission.allow_sns": [],
+   "aws_sns_topic.order_events": [
+    "aws_lambda_permission.allow_sns",
+    "aws_sns_topic_subscription.lambda_subscription",
+    "aws_sns_topic_subscription.notifications_subscription",
+    "aws_sns_topic_subscription.order_processing_subscription",
+    "aws_sqs_queue_policy.notifications_policy",
+    "aws_sqs_queue_policy.order_processing_policy"
+   ],
+   "aws_sns_topic_subscription.lambda_subscription": [],
+   "aws_sns_topic_subscription.notifications_subscription": [],
+   "aws_sns_topic_subscription.order_processing_subscription": [],
+   "aws_sqs_queue.notifications": [
+    "aws_sns_topic_subscription.notifications_subscription",
+    "aws_sqs_queue_policy.notifications_policy"
+   ],
+   "aws_sqs_queue.order_processing": [
+    "aws_lambda_event_source_mapping.sqs_to_lambda",
+    "aws_sns_topic_subscription.order_processing_subscription",
+    "aws_sqs_queue_policy.order_processing_policy"
+   ],
+   "aws_sqs_queue_policy.notifications_policy": [],
+   "aws_sqs_queue_policy.order_processing_policy": []
+  },
+  "meta_data": {
+   "aws_iam_role.lambda_role": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'lambda.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "lambda-sns-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_lambda_event_source_mapping.sqs_to_lambda": {
+    "batch_size": "10",
+    "event_source_arn": "${aws_sqs_queue.order_processing.arn}",
+    "function_name": "${aws_lambda_function.order_processor.arn}",
+    "module": "main"
+   },
+   "aws_lambda_function.email_notifier": {
+    "environment": "[{'variables': {'EMAIL_FROM': 'noreply@example.com'}}]",
+    "filename": "lambda.zip",
+    "function_name": "email-notifier",
+    "handler": "index.handler",
+    "memory_size": "128",
+    "package_type": "Zip",
+    "publish": "False",
+    "reserved_concurrent_executions": "-1",
+    "runtime": "nodejs18.x",
+    "skip_destroy": "False",
+    "timeout": "3",
+    "role": "${aws_iam_role.lambda_role.arn}",
+    "module": "main"
+   },
+   "aws_lambda_function.order_processor": {
+    "filename": "lambda.zip",
+    "function_name": "order-processor",
+    "handler": "index.handler",
+    "memory_size": "128",
+    "package_type": "Zip",
+    "publish": "False",
+    "reserved_concurrent_executions": "-1",
+    "runtime": "nodejs18.x",
+    "skip_destroy": "False",
+    "timeout": "3",
+    "role": "${aws_iam_role.lambda_role.arn}",
+    "module": "main"
+   },
+   "aws_lambda_permission.allow_sns": {
+    "action": "lambda:InvokeFunction",
+    "function_name": "${aws_lambda_function.email_notifier.function_name}",
+    "principal": "sns.amazonaws.com",
+    "statement_id": "AllowExecutionFromSNS",
+    "source_arn": "${aws_sns_topic.order_events.arn}",
+    "module": "main"
+   },
+   "aws_sns_topic.order_events": {
+    "content_based_deduplication": "False",
+    "fifo_topic": "False",
+    "name": "order-events",
+    "module": "main"
+   },
+   "aws_sns_topic_subscription.lambda_subscription": {
+    "confirmation_timeout_in_minutes": "1",
+    "endpoint_auto_confirms": "False",
+    "protocol": "lambda",
+    "raw_message_delivery": "False",
+    "endpoint": "${aws_lambda_function.email_notifier.arn}",
+    "topic_arn": "${aws_sns_topic.order_events.arn}",
+    "module": "main"
+   },
+   "aws_sns_topic_subscription.notifications_subscription": {
+    "confirmation_timeout_in_minutes": "1",
+    "endpoint_auto_confirms": "False",
+    "protocol": "sqs",
+    "raw_message_delivery": "False",
+    "endpoint": "${aws_sqs_queue.notifications.arn}",
+    "topic_arn": "${aws_sns_topic.order_events.arn}",
+    "module": "main"
+   },
+   "aws_sns_topic_subscription.order_processing_subscription": {
+    "confirmation_timeout_in_minutes": "1",
+    "endpoint_auto_confirms": "False",
+    "protocol": "sqs",
+    "raw_message_delivery": "False",
+    "endpoint": "${aws_sqs_queue.order_processing.arn}",
+    "topic_arn": "${aws_sns_topic.order_events.arn}",
+    "module": "main"
+   },
+   "aws_sqs_queue.notifications": {
+    "content_based_deduplication": "False",
+    "delay_seconds": "0",
+    "fifo_queue": "False",
+    "max_message_size": "262144",
+    "message_retention_seconds": "345600",
+    "name": "notification-queue",
+    "receive_wait_time_seconds": "0",
+    "visibility_timeout_seconds": "30",
+    "module": "main"
+   },
+   "aws_sqs_queue.order_processing": {
+    "content_based_deduplication": "False",
+    "delay_seconds": "0",
+    "fifo_queue": "False",
+    "max_message_size": "262144",
+    "message_retention_seconds": "345600",
+    "name": "order-processing-queue",
+    "receive_wait_time_seconds": "10",
+    "visibility_timeout_seconds": "30",
+    "module": "main"
+   },
+   "aws_sqs_queue_policy.notifications_policy": {
+    "policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Principal': '*', 'Action': 'sqs:SendMessage', 'Resource': '${aws_sqs_queue.notifications.arn}', 'Condition': {'ArnEquals': {'aws:SourceArn': '${aws_sns_topic.order_events.arn}'}}}]})}",
+    "queue_url": "${aws_sqs_queue.notifications.id}",
+    "module": "main"
+   },
+   "aws_sqs_queue_policy.order_processing_policy": {
+    "policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Principal': '*', 'Action': 'sqs:SendMessage', 'Resource': '${aws_sqs_queue.order_processing.arn}', 'Condition': {'ArnEquals': {'aws:SourceArn': '${aws_sns_topic.order_events.arn}'}}}]})}",
+    "queue_url": "${aws_sqs_queue.order_processing.id}",
+    "module": "main"
+   }
+  },
+  "all_variable": {},
+  "variable_list": {},
+  "variable_map": {},
+  "all_locals": {}
+ }
+}

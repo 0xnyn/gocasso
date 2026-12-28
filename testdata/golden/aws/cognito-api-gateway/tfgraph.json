@@ -1,0 +1,165 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "aws_api_gateway_authorizer.cognito",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_authorizer.cognito",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "aws_api_gateway_deployment.main",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_deployment.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "aws_api_gateway_integration.lambda",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_integration.lambda",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_api_gateway_method.get_users",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_method.get_users",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_api_gateway_resource.users",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_resource.users",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "aws_api_gateway_rest_api.main",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_rest_api.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "aws_cognito_user_pool.main",
+   "fontname": "sans-serif",
+   "label": "aws_cognito_user_pool.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "aws_cognito_user_pool_client.api_client",
+   "fontname": "sans-serif",
+   "label": "aws_cognito_user_pool_client.api_client",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "aws_iam_role.lambda",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.lambda",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "aws_iam_role_policy_attachment.lambda_basic",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy_attachment.lambda_basic",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "aws_lambda_function.get_users",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.get_users",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "aws_lambda_permission.api_gateway",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_permission.api_gateway",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 0,
+   "head": 5
+  },
+  {
+   "_gvid": 1,
+   "tail": 0,
+   "head": 6
+  },
+  {
+   "_gvid": 2,
+   "tail": 1,
+   "head": 2
+  },
+  {
+   "_gvid": 3,
+   "tail": 2,
+   "head": 3
+  },
+  {
+   "_gvid": 4,
+   "tail": 2,
+   "head": 10
+  },
+  {
+   "_gvid": 5,
+   "tail": 3,
+   "head": 0
+  },
+  {
+   "_gvid": 6,
+   "tail": 3,
+   "head": 4
+  },
+  {
+   "_gvid": 7,
+   "tail": 4,
+   "head": 5
+  },
+  {
+   "_gvid": 8,
+   "tail": 7,
+   "head": 6
+  },
+  {
+   "_gvid": 9,
+   "tail": 9,
+   "head": 8
+  },
+  {
+   "_gvid": 10,
+   "tail": 10,
+   "head": 6
+  },
+  {
+   "_gvid": 11,
+   "tail": 10,
+   "head": 8
+  },
+  {
+   "_gvid": 12,
+   "tail": 11,
+   "head": 5
+  },
+  {
+   "_gvid": 13,
+   "tail": 11,
+   "head": 10
+  }
+ ]
+}

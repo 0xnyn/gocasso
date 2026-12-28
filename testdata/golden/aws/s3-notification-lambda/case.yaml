@@ -1,0 +1,38 @@
+case: s3-notification-lambda
+provider: aws
+reference: v0.60.0 (5294043ca489edf389c8f680ecc9d75632bf7396)
+upstream:
+  input: tests/json/s3-notification-lambda-tfdata.json
+  expected: tests/json/expected-s3-notification-lambda.json
+  terraform_source: tests/fixtures/aws_terraform/s3_notification_lambda
+terraform_version: 1.13.3
+resources: 5
+actions:
+  create: 5
+expected_nodes: 8
+expected_edges: 13
+expected_dangling_targets:
+- aws_iam_group.of_services
+oracle_equals_expected: true
+scrubbing_changes_result: false
+base_stale: false
+base_difference: null
+recaptured: null
+order_sensitivity:
+  seeds: 5
+  keys:
+    final_changed: 0
+    first_divergence: {}
+  lists:
+    final_changed: 0
+    first_divergence: {}
+  graph:
+    final_changed: 0
+    first_divergence: {}
+  meta:
+    final_changed: 0
+    first_divergence: {}
+  python_hash_seed:
+    steps_with_other_order: []
+    steps_with_other_content: []
+notes: []

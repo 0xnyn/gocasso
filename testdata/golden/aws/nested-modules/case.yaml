@@ -1,0 +1,173 @@
+case: nested-modules
+provider: aws
+reference: v0.60.0 (5294043ca489edf389c8f680ecc9d75632bf7396)
+upstream:
+  input: tests/json/nested-modules-tfdata.json
+  expected: tests/json/expected-nested-modules.json
+  terraform_source: null
+terraform_version: 1.14.8
+resources: 123
+actions:
+  no-op: 117
+  update: 6
+expected_nodes: 120
+expected_edges: 161
+expected_dangling_targets:
+- aws_iam_group.of_services
+oracle_equals_expected: true
+scrubbing_changes_result: false
+scrubbing_changes_order:
+- 05-add_relations
+- 06-inject_agentcore_project
+- 07-consolidate_nodes
+- 08-add_annotations
+- 09-detect_and_set_counts
+- 10-handle_special_resources
+- 11-handle_variants
+- 12-create_multiple_resources
+- 13-cleanup_cross_subnet_connections
+- 14-reverse_relations
+- 15-find_bidirectional_links
+- 16-match_resources
+- 17-group_repeated_types
+- 18-place_annotation_groups
+base_stale: true
+base_difference:
+  nodes_only_recorded:
+  - module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs["0"][0]
+  - module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs["1"][1]
+  - module.gocasso-demo_private_route53.aws_route53_record.this["private:apse2-sandbox-rds-01:CNAME"][private:apse2-sandbox-rds-01:CNAME]
+  - module.gocasso-demo_public_route53.aws_route53_record.this["public:pgadmin:A"][public:pgadmin:A]
+  - module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"][0-0.0.0.0/0]
+  - module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr["0-cidr-0.0.0.0/0"][0-cidr-0.0.0.0/0]
+  - module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"][0-0.0.0.0/0]
+  - module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr["0-cidr-0.0.0.0/0"][0-cidr-0.0.0.0/0]
+  - module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"][0-0.0.0.0/0]
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"][0-0.0.0.0/0]
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["1-0.0.0.0/0"][1-0.0.0.0/0]
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["2-0.0.0.0/0"][2-0.0.0.0/0]
+  nodes_only_rebuilt:
+  - module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs["0"]
+  - module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs["1"]
+  - module.gocasso-demo_private_route53.aws_route53_record.this["private:apse2-sandbox-rds-01:CNAME"]
+  - module.gocasso-demo_public_route53.aws_route53_record.this["public:pgadmin:A"]
+  - module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"]
+  - module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr["0-cidr-0.0.0.0/0"]
+  - module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"]
+  - module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr["0-cidr-0.0.0.0/0"]
+  - module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"]
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"]
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["1-0.0.0.0/0"]
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["2-0.0.0.0/0"]
+  nodes_with_other_links:
+  - module.gocasso-demo_vpce_pl_sg.aws_security_group.this
+  - module.pgadmin_alb_sg.aws_security_group.this
+  - module.pgadmin_ecs_sg.aws_security_group.this
+  nodes_with_other_metadata:
+  - module.az1_aws_route_table_association["data-1"].aws_route_table_association.this
+  - module.az1_aws_route_table_association["data-2"].aws_route_table_association.this
+  - module.az1_aws_route_table_association["pub-1"].aws_route_table_association.this
+  - module.az1_aws_route_table_association["pub-2"].aws_route_table_association.this
+  - module.az1_aws_route_table_association["pvt-1"].aws_route_table_association.this
+  - module.az1_aws_route_table_association["pvt-2"].aws_route_table_association.this
+  - module.az1_aws_route_table_association["vpce-1"].aws_route_table_association.this
+  - module.az1_aws_route_table_association["vpce-2"].aws_route_table_association.this
+  - module.az1_subnets["data-1"].aws_subnet.this
+  - module.az1_subnets["data-2"].aws_subnet.this
+  - module.az1_subnets["pub-1"].aws_subnet.this
+  - module.az1_subnets["pub-2"].aws_subnet.this
+  - module.az1_subnets["pvt-1"].aws_subnet.this
+  - module.az1_subnets["pvt-2"].aws_subnet.this
+  - module.az1_subnets["vpce-1"].aws_subnet.this
+  - module.az1_subnets["vpce-2"].aws_subnet.this
+  - module.az2_aws_route_table_association["data-1"].aws_route_table_association.this
+  - module.az2_aws_route_table_association["data-2"].aws_route_table_association.this
+  - module.az2_aws_route_table_association["pub-1"].aws_route_table_association.this
+  - module.az2_aws_route_table_association["pub-2"].aws_route_table_association.this
+  - module.az2_aws_route_table_association["pvt-1"].aws_route_table_association.this
+  - module.az2_aws_route_table_association["pvt-2"].aws_route_table_association.this
+  - module.az2_aws_route_table_association["vpce-1"].aws_route_table_association.this
+  - module.az2_aws_route_table_association["vpce-2"].aws_route_table_association.this
+  - module.az2_subnets["data-1"].aws_subnet.this
+  - module.az2_subnets["data-2"].aws_subnet.this
+  - module.az2_subnets["pub-1"].aws_subnet.this
+  - module.az2_subnets["pub-2"].aws_subnet.this
+  - module.az2_subnets["pvt-1"].aws_subnet.this
+  - module.az2_subnets["pvt-2"].aws_subnet.this
+  - module.az2_subnets["vpce-1"].aws_subnet.this
+  - module.az2_subnets["vpce-2"].aws_subnet.this
+  - module.gocasso-demo_vpce_pl["ec2messages"].aws_vpc_endpoint.this
+  - module.gocasso-demo_vpce_pl["kms"].aws_vpc_endpoint.this
+  - module.gocasso-demo_vpce_pl["lambda"].aws_vpc_endpoint.this
+  - module.gocasso-demo_vpce_pl["secretsmanager"].aws_vpc_endpoint.this
+  - module.gocasso-demo_vpce_pl["ssm"].aws_vpc_endpoint.this
+  - module.gocasso-demo_vpce_pl["ssmmessages"].aws_vpc_endpoint.this
+recaptured:
+  base: base.recaptured.json
+  expected: expected.recaptured.json
+  final_changes_at_nodes:
+  - module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs["0"][0]~1
+  - module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs["0"]~1
+  - module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs["1"][1]~1
+  - module.gocasso-demo_aws_rds.aws_vpc_security_group_ingress_rule.source_sgs["1"]~1
+  - module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"][0-0.0.0.0/0]~1
+  - module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"]~1
+  - module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr["0-cidr-0.0.0.0/0"][0-cidr-0.0.0.0/0]~1
+  - module.gocasso-demo_vpce_pl_sg.aws_vpc_security_group_ingress_rule.cidr["0-cidr-0.0.0.0/0"]~1
+  - module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"][0-0.0.0.0/0]~1
+  - module.pgadmin_alb_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"]~1
+  - module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr["0-cidr-0.0.0.0/0"][0-cidr-0.0.0.0/0]~1
+  - module.pgadmin_alb_sg.aws_vpc_security_group_ingress_rule.cidr["0-cidr-0.0.0.0/0"]~1
+  - module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"][0-0.0.0.0/0]~1
+  - module.pgadmin_ecs_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"]~1
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"][0-0.0.0.0/0]~1
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["0-0.0.0.0/0"]~1
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["1-0.0.0.0/0"][1-0.0.0.0/0]~1
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["1-0.0.0.0/0"]~1
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["2-0.0.0.0/0"][2-0.0.0.0/0]~1
+  - module.ssm_bastion_sg.aws_vpc_security_group_egress_rule.this["2-0.0.0.0/0"]~1
+order_sensitivity:
+  seeds: 5
+  keys:
+    final_changed: 3
+    first_divergence:
+      16-match_resources: 3
+    final_nodes:
+    - module.az1_subnets["pub-1"].aws_subnet.this
+    - module.az1_subnets["pub-2"].aws_subnet.this
+    - module.az2_subnets["pub-1"].aws_subnet.this
+    - module.az2_subnets["pub-2"].aws_subnet.this
+  lists:
+    final_changed: 0
+    first_divergence: {}
+  graph:
+    final_changed: 3
+    first_divergence:
+      16-match_resources: 3
+    final_nodes:
+    - module.az1_subnets["pub-1"].aws_subnet.this
+    - module.az1_subnets["pub-2"].aws_subnet.this
+    - module.az2_subnets["pub-1"].aws_subnet.this
+    - module.az2_subnets["pub-2"].aws_subnet.this
+  meta:
+    final_changed: 0
+    first_divergence: {}
+  python_hash_seed:
+    steps_with_other_order:
+    - 05-add_relations
+    - 06-inject_agentcore_project
+    - 07-consolidate_nodes
+    - 08-add_annotations
+    - 09-detect_and_set_counts
+    - 10-handle_special_resources
+    - 11-handle_variants
+    - 12-create_multiple_resources
+    - 13-cleanup_cross_subnet_connections
+    - 14-reverse_relations
+    - 15-find_bidirectional_links
+    - 16-match_resources
+    - 17-group_repeated_types
+    - 18-place_annotation_groups
+    steps_with_other_content: []
+notes:
+- expected.json has unsorted lists (tv_ renaming after sorting)

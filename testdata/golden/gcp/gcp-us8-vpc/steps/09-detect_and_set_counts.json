@@ -1,0 +1,30 @@
+{
+ "step": "detect_and_set_counts",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_instance.app": [
+    "google_logging_project_sink.logging"
+   ],
+   "google_compute_instance.web": [
+    "google_logging_project_sink.logging"
+   ],
+   "google_compute_network.main": [
+    "google_compute_firewall.firewall",
+    "google_compute_subnetwork.app",
+    "google_compute_subnetwork.db",
+    "google_compute_subnetwork.web"
+   ],
+   "google_compute_subnetwork.app": [
+    "google_compute_instance.app"
+   ],
+   "google_compute_subnetwork.db": [],
+   "google_compute_subnetwork.web": [
+    "google_compute_instance.web"
+   ],
+   "google_compute_firewall.firewall": [],
+   "google_logging_project_sink.logging": []
+  }
+ }
+}

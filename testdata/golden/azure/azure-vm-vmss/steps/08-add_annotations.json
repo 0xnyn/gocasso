@@ -1,0 +1,192 @@
+{
+ "step": "add_annotations",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "azurerm_lb.main": [
+    "azurerm_lb_backend_address_pool.main"
+   ],
+   "azurerm_lb_backend_address_pool.main": [
+    "azurerm_linux_virtual_machine_scale_set.main",
+    "azurerm_lb.main"
+   ],
+   "azurerm_linux_virtual_machine.main": [
+    "azurerm_network_interface.vm"
+   ],
+   "azurerm_linux_virtual_machine_scale_set.main": [],
+   "azurerm_network_interface.vm": [
+    "azurerm_linux_virtual_machine.main"
+   ],
+   "azurerm_network_security_group.main": [
+    "azurerm_subnet_network_security_group_association.main"
+   ],
+   "azurerm_resource_group.main": [
+    "azurerm_network_security_group.main",
+    "azurerm_public_ip.public_ip",
+    "azurerm_virtual_network.main",
+    "azurerm_lb.main",
+    "azurerm_linux_virtual_machine.main",
+    "azurerm_linux_virtual_machine_scale_set.main",
+    "azurerm_network_interface.vm",
+    "azurerm_subnet.main"
+   ],
+   "azurerm_subnet.main": [
+    "azurerm_linux_virtual_machine_scale_set.main",
+    "azurerm_network_interface.vm",
+    "azurerm_subnet_network_security_group_association.main"
+   ],
+   "azurerm_subnet_network_security_group_association.main": [],
+   "azurerm_virtual_network.main": [
+    "azurerm_subnet.main"
+   ],
+   "azurerm_subscription.current": [],
+   "azurerm_public_ip.public_ip": [
+    "azurerm_lb.main",
+    "tv_azurerm_internet.internet"
+   ],
+   "tv_azurerm_internet.internet": [],
+   "tv_azurerm_users.users": [
+    "azurerm_public_ip.public_ip"
+   ]
+  },
+  "meta_data": {
+   "azurerm_lb.main": {
+    "frontend_ip_configuration": "[{'name': 'frontend', 'public_ip_address_id': '${azurerm_public_ip.lb.id}'}]",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "lb-terravision-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "sku": "Standard",
+    "sku_tier": "Regional",
+    "module": "main"
+   },
+   "azurerm_lb_backend_address_pool.main": {
+    "name": "vmss-backend-pool",
+    "loadbalancer_id": "${azurerm_lb.main.id}",
+    "module": "main"
+   },
+   "azurerm_linux_virtual_machine.main": {
+    "admin_ssh_key": "[{'username': 'adminuser', 'public_key': 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCyFrHcRkppkmMfc2CD7UJO0lzdwauQU5GRfI94aDbf12rsSvsGROLp38JCj/2DofcJhxfzyT9i8+TXpv2t6o25Ql3J9j8zphOxGvMzNa7ekjxZI50P9YPTSP2VY98wH6oPTi2grR1IaUG9vvOufCS8qnQLSiJXOLFHLf/1tl/whhOvBU2B46l5XwC8RXfFk82i/3uRU8Bn5Xv9f6fzxV2Wi+eLuJkDiMrhp/+fEThC/Fwdz0QL3nw1vR/krrQx4mPLh5GacaGzi1y3R3p+s8rJ7bFIYwpyZqKq0ECIzlE9OLWu3ZlfnWzQbpOXatwJ63O0PUU1p+0uDtkMFqvuujnt terravision-test'}]",
+    "admin_username": "adminuser",
+    "bypass_platform_safety_checks_on_user_schedule_enabled": "False",
+    "extensions_time_budget": "PT1H30M",
+    "location": "${azurerm_resource_group.main.location}",
+    "max_bid_price": "-1",
+    "name": "vm-terravision-test",
+    "os_disk": "[{'caching': 'ReadWrite', 'storage_account_type': 'Standard_LRS'}]",
+    "patch_assessment_mode": "ImageDefault",
+    "patch_mode": "ImageDefault",
+    "platform_fault_domain": "-1",
+    "priority": "Regular",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "size": "Standard_B1s",
+    "source_image_reference": "[{'publisher': 'Canonical', 'offer': 'UbuntuServer', 'sku': '18.04-LTS', 'version': 'latest'}]",
+    "vm_agent_platform_updates_enabled": "False",
+    "network_interface_ids": "['${azurerm_network_interface.vm.id}']",
+    "module": "main"
+   },
+   "azurerm_linux_virtual_machine_scale_set.main": {
+    "admin_ssh_key": "[{'username': 'adminuser', 'public_key': 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCyFrHcRkppkmMfc2CD7UJO0lzdwauQU5GRfI94aDbf12rsSvsGROLp38JCj/2DofcJhxfzyT9i8+TXpv2t6o25Ql3J9j8zphOxGvMzNa7ekjxZI50P9YPTSP2VY98wH6oPTi2grR1IaUG9vvOufCS8qnQLSiJXOLFHLf/1tl/whhOvBU2B46l5XwC8RXfFk82i/3uRU8Bn5Xv9f6fzxV2Wi+eLuJkDiMrhp/+fEThC/Fwdz0QL3nw1vR/krrQx4mPLh5GacaGzi1y3R3p+s8rJ7bFIYwpyZqKq0ECIzlE9OLWu3ZlfnWzQbpOXatwJ63O0PUU1p+0uDtkMFqvuujnt terravision-test'}]",
+    "admin_username": "adminuser",
+    "do_not_run_extensions_on_overprovisioned_machines": "False",
+    "extensions_time_budget": "PT1H30M",
+    "instances": "3",
+    "location": "${azurerm_resource_group.main.location}",
+    "max_bid_price": "-1",
+    "name": "vmss-terravision-test",
+    "network_interface": "[{'name': 'vmss-nic', 'primary': True, 'ip_configuration': [{'name': 'internal', 'primary': True, 'subnet_id': '${azurerm_subnet.main.id}', 'load_balancer_backend_address_pool_ids': ['${azurerm_lb_backend_address_pool.main.id}']}]}]",
+    "os_disk": "[{'storage_account_type': 'Standard_LRS', 'caching': 'ReadWrite'}]",
+    "priority": "Regular",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "sku": "Standard_B1s",
+    "source_image_reference": "[{'publisher': 'Canonical', 'offer': 'UbuntuServer', 'sku': '18.04-LTS', 'version': 'latest'}]",
+    "upgrade_mode": "Manual",
+    "zone_balance": "False",
+    "zones": "['1', '2', '3']",
+    "module": "main"
+   },
+   "azurerm_network_interface.vm": {
+    "ip_configuration": "[{'name': 'internal', 'subnet_id': '${azurerm_subnet.main.id}', 'private_ip_address_allocation': 'Dynamic'}]",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "nic-vm-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "module": "main"
+   },
+   "azurerm_network_security_group.main": {
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "nsg-terravision-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "security_rule": "[{'name': 'allow-ssh', 'priority': 100, 'direction': 'Inbound', 'access': 'Allow', 'protocol': 'Tcp', 'source_port_range': '*', 'destination_port_range': '22', 'source_address_prefix': '*', 'destination_address_prefix': '*'}]",
+    "module": "main"
+   },
+   "azurerm_public_ip.lb": {
+    "allocation_method": "Static",
+    "ddos_protection_mode": "VirtualNetworkInherited",
+    "idle_timeout_in_minutes": "4",
+    "ip_version": "IPv4",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "pip-lb-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "sku": "Standard",
+    "sku_tier": "Regional",
+    "module": "main"
+   },
+   "azurerm_resource_group.main": {
+    "location": "East US",
+    "name": "rg-terravision-test",
+    "tags": "{'Subscription': '\"UNKNOWN\" '}",
+    "module": "main"
+   },
+   "azurerm_subnet.main": {
+    "address_prefixes": "['10.0.1.0/24']",
+    "name": "subnet-main",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "virtual_network_name": "${azurerm_virtual_network.main.name}",
+    "module": "main"
+   },
+   "azurerm_subnet_network_security_group_association.main": {
+    "network_security_group_id": "${azurerm_network_security_group.main.id}",
+    "subnet_id": "${azurerm_subnet.main.id}",
+    "module": "main"
+   },
+   "azurerm_virtual_network.main": {
+    "address_space": "['10.0.0.0/16']",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "vnet-terravision-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "module": "main"
+   },
+   "azurerm_subscription.current": {
+    "display_name": "Azure subscription 1",
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000001",
+    "location_placement_id": "Public_2014-09-01",
+    "quota_id": "PayAsYouGo_2014-09-01",
+    "spending_limit": "Off",
+    "state": "Enabled",
+    "subscription_id": "00000000-0000-0000-0000-000000000001",
+    "tags": {},
+    "tenant_id": "00000000-0000-0000-0000-000000000002",
+    "timeouts": null,
+    "module": "main",
+    "_data_source": true
+   },
+   "azurerm_public_ip.public_ip": {
+    "allocation_method": "Static",
+    "ddos_protection_mode": "VirtualNetworkInherited",
+    "idle_timeout_in_minutes": "4",
+    "ip_version": "IPv4",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "pip-lb-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "sku": "Standard",
+    "sku_tier": "Regional",
+    "module": "main"
+   },
+   "tv_azurerm_internet.internet": {},
+   "tv_azurerm_users.users": {}
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "step": "find_bidirectional_links",
+ "changed": [
+  "bidirectional_edges"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "module.other_call.aws_s3_bucket.this": [
+    "module.other_call.aws_s3_bucket_versioning.this"
+   ],
+   "module.other_call.aws_s3_bucket_versioning.this": [
+    "module.other_call.aws_s3_bucket.this"
+   ],
+   "module.per_team[\"a\"].aws_s3_bucket.this": [],
+   "module.per_team[\"a\"].aws_s3_bucket_versioning.this": [
+    "module.per_team[\"a\"].aws_s3_bucket.this"
+   ],
+   "module.per_team[\"b\"].aws_s3_bucket.this": [],
+   "module.per_team[\"b\"].aws_s3_bucket_versioning.this": [
+    "module.per_team[\"b\"].aws_s3_bucket.this"
+   ],
+   "module.per_team[\"c\"].aws_s3_bucket.this": [],
+   "module.per_team[\"c\"].aws_s3_bucket_versioning.this": [
+    "module.per_team[\"c\"].aws_s3_bucket.this"
+   ],
+   "module.shared.aws_s3_bucket.this": [
+    "module.shared.aws_s3_bucket_versioning.this"
+   ],
+   "module.shared.aws_s3_bucket_versioning.this": [
+    "module.shared.aws_s3_bucket.this"
+   ],
+   "aws_group.shared_services": [
+    "aws_iam_group.of_services"
+   ]
+  },
+  "bidirectional_edges": {
+   "$set": [
+    {
+     "$set": [
+      "module.other_call.aws_s3_bucket.this",
+      "module.other_call.aws_s3_bucket_versioning.this"
+     ]
+    },
+    {
+     "$set": [
+      "module.shared.aws_s3_bucket.this",
+      "module.shared.aws_s3_bucket_versioning.this"
+     ]
+    }
+   ]
+  }
+ }
+}

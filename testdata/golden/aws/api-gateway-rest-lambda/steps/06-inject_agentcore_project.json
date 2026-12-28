@@ -1,0 +1,48 @@
+{
+ "step": "inject_agentcore_project",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_api_gateway_deployment.example": [
+    "aws_api_gateway_rest_api.example",
+    "aws_api_gateway_integration.lambda"
+   ],
+   "aws_api_gateway_integration.lambda": [
+    "aws_api_gateway_deployment.example",
+    "aws_api_gateway_method.get_users",
+    "aws_api_gateway_resource.users",
+    "aws_api_gateway_rest_api.example",
+    "aws_lambda_function.api_handler"
+   ],
+   "aws_api_gateway_method.get_users": [
+    "aws_api_gateway_integration.lambda",
+    "aws_api_gateway_resource.users",
+    "aws_api_gateway_rest_api.example"
+   ],
+   "aws_api_gateway_resource.users": [
+    "aws_api_gateway_method.get_users",
+    "aws_api_gateway_rest_api.example"
+   ],
+   "aws_api_gateway_rest_api.example": [
+    "aws_api_gateway_resource.users",
+    "aws_lambda_permission.api_gateway"
+   ],
+   "aws_cloudwatch_log_group.lambda_logs": [
+    "aws_lambda_function.api_handler"
+   ],
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.api_handler"
+   ],
+   "aws_lambda_function.api_handler": [
+    "aws_api_gateway_integration.lambda",
+    "aws_cloudwatch_log_group.lambda_logs",
+    "aws_lambda_permission.api_gateway"
+   ],
+   "aws_lambda_permission.api_gateway": [
+    "aws_lambda_function.api_handler",
+    "aws_api_gateway_rest_api.example"
+   ]
+  }
+ }
+}

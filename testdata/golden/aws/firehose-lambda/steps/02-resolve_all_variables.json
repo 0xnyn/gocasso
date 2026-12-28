@@ -1,0 +1,133 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "all_variable",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_cloudwatch_log_group.firehose_logs": [
+    "aws_cloudwatch_log_stream.firehose_stream",
+    "aws_kinesis_firehose_delivery_stream.main"
+   ],
+   "aws_cloudwatch_log_group.lambda_logs": [],
+   "aws_cloudwatch_log_stream.firehose_stream": [],
+   "aws_iam_role.firehose_role": [
+    "aws_iam_role_policy.firehose_lambda",
+    "aws_iam_role_policy.firehose_s3",
+    "aws_kinesis_firehose_delivery_stream.main"
+   ],
+   "aws_iam_role.lambda_role": [
+    "aws_iam_role_policy_attachment.lambda_basic",
+    "aws_lambda_function.transform"
+   ],
+   "aws_iam_role_policy.firehose_lambda": [],
+   "aws_iam_role_policy.firehose_s3": [],
+   "aws_iam_role_policy_attachment.lambda_basic": [],
+   "aws_kinesis_firehose_delivery_stream.main": [],
+   "aws_lambda_function.transform": [
+    "aws_cloudwatch_log_group.lambda_logs",
+    "aws_iam_role_policy.firehose_lambda",
+    "aws_kinesis_firehose_delivery_stream.main"
+   ],
+   "aws_s3_bucket.destination": [
+    "aws_iam_role_policy.firehose_s3",
+    "aws_kinesis_firehose_delivery_stream.main"
+   ],
+   "aws_s3_bucket.errors": [
+    "aws_iam_role_policy.firehose_s3"
+   ]
+  },
+  "meta_data": {
+   "aws_cloudwatch_log_group.firehose_logs": {
+    "name": "/aws/kinesisfirehose/analytics-delivery-stream",
+    "retention_in_days": "7",
+    "skip_destroy": "False",
+    "module": "main"
+   },
+   "aws_cloudwatch_log_group.lambda_logs": {
+    "name": "/aws/lambda/${aws_lambda_function.transform.function_name}",
+    "retention_in_days": "7",
+    "skip_destroy": "False",
+    "module": "main"
+   },
+   "aws_cloudwatch_log_stream.firehose_stream": {
+    "log_group_name": "${aws_cloudwatch_log_group.firehose_logs.name}",
+    "name": "S3Delivery",
+    "module": "main"
+   },
+   "aws_iam_role.firehose_role": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'firehose.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "firehose-delivery-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role.lambda_role": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'lambda.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "firehose-lambda-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role_policy.firehose_lambda": {
+    "name": "firehose-lambda-invoke",
+    "policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Action': ['lambda:InvokeFunction', 'lambda:GetFunctionConfiguration'], 'Resource': '${aws_lambda_function.transform.arn}'}]})}",
+    "role": "${aws_iam_role.firehose_role.id}",
+    "module": "main"
+   },
+   "aws_iam_role_policy.firehose_s3": {
+    "name": "firehose-s3-access",
+    "policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Action': ['s3:AbortMultipartUpload', 's3:GetBucketLocation', 's3:GetObject', 's3:ListBucket', 's3:ListBucketMultipartUploads', 's3:PutObject'], 'Resource': ['${aws_s3_bucket.destination.arn}', '${aws_s3_bucket.destination.arn}/*', '${aws_s3_bucket.errors.arn}', '${aws_s3_bucket.errors.arn}/*']}]})}",
+    "role": "${aws_iam_role.firehose_role.id}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.lambda_basic": {
+    "policy_arn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+    "role": "${aws_iam_role.lambda_role.name}",
+    "module": "main"
+   },
+   "aws_kinesis_firehose_delivery_stream.main": {
+    "destination": "extended_s3",
+    "extended_s3_configuration": "[{'role_arn': '${aws_iam_role.firehose_role.arn}', 'bucket_arn': '${aws_s3_bucket.destination.arn}', 'prefix': 'data/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/', 'error_output_prefix': 'errors/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/!{firehose:error-output-type}/', 'buffering_size': 5, 'buffering_interval': 300, 'compression_format': 'GZIP', 'processing_configuration': [{'enabled': True, 'processors': [{'type': 'Lambda', 'parameters': [{'parameter_name': 'LambdaArn', 'parameter_value': '${aws_lambda_function.transform.arn}:$LATEST'}, {'parameter_name': 'BufferSizeInMBs', 'parameter_value': '3'}, {'parameter_name': 'BufferIntervalInSeconds', 'parameter_value': '60'}]}]}], 'cloudwatch_logging_options': [{'enabled': True, 'log_group_name': '${aws_cloudwatch_log_group.firehose_logs.name}', 'log_stream_name': 'S3Delivery'}]}]",
+    "name": "analytics-delivery-stream",
+    "module": "main"
+   },
+   "aws_lambda_function.transform": {
+    "environment": "[{'variables': {'TRANSFORM_TYPE': 'json_to_parquet'}}]",
+    "filename": "lambda.zip",
+    "function_name": "firehose-data-transform",
+    "handler": "index.handler",
+    "memory_size": "128",
+    "package_type": "Zip",
+    "publish": "False",
+    "reserved_concurrent_executions": "-1",
+    "runtime": "python3.11",
+    "skip_destroy": "False",
+    "timeout": "60",
+    "role": "${aws_iam_role.lambda_role.arn}",
+    "module": "main"
+   },
+   "aws_s3_bucket.destination": {
+    "bucket": "firehose-delivery-destination",
+    "force_destroy": "False",
+    "module": "main"
+   },
+   "aws_s3_bucket.errors": {
+    "bucket": "firehose-delivery-errors",
+    "force_destroy": "False",
+    "module": "main"
+   }
+  },
+  "all_variable": {},
+  "variable_list": {},
+  "variable_map": {},
+  "all_locals": {}
+ }
+}

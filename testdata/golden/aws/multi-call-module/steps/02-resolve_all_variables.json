@@ -1,0 +1,169 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "module.other_call.aws_s3_bucket.this": [
+    "module.other_call.aws_s3_bucket_versioning.this"
+   ],
+   "module.other_call.aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"a\"].aws_s3_bucket.this": [],
+   "module.per_team[\"a\"].aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"b\"].aws_s3_bucket.this": [],
+   "module.per_team[\"b\"].aws_s3_bucket_versioning.this": [],
+   "module.per_team[\"c\"].aws_s3_bucket.this": [],
+   "module.per_team[\"c\"].aws_s3_bucket_versioning.this": [],
+   "module.shared.aws_s3_bucket.this": [
+    "module.shared.aws_s3_bucket_versioning.this"
+   ],
+   "module.shared.aws_s3_bucket_versioning.this": []
+  },
+  "meta_data": {
+   "module.other_call.aws_s3_bucket.this": {
+    "bucket": "\"other-i294-xyz\" ",
+    "force_destroy": "False",
+    "region": "us-east-1",
+    "module": "other_call"
+   },
+   "module.other_call.aws_s3_bucket_versioning.this": {
+    "region": "us-east-1",
+    "versioning_configuration": "[{'status': 'Enabled'}]",
+    "bucket": "${aws_s3_bucket.this.id}",
+    "module": "other_call"
+   },
+   "module.per_team[\"a\"].aws_s3_bucket.this": {
+    "bucket": "\"team-i294-${each.key}\" ",
+    "force_destroy": "False",
+    "region": "us-east-1",
+    "module": "per_team[\"a\"]"
+   },
+   "module.per_team[\"a\"].aws_s3_bucket_versioning.this": {
+    "region": "us-east-1",
+    "versioning_configuration": "[{'status': 'Enabled'}]",
+    "bucket": "${aws_s3_bucket.this.id}",
+    "module": "per_team[\"a\"]"
+   },
+   "module.per_team[\"b\"].aws_s3_bucket.this": {
+    "bucket": "\"team-i294-${each.key}\" ",
+    "force_destroy": "False",
+    "region": "us-east-1",
+    "module": "per_team[\"b\"]"
+   },
+   "module.per_team[\"b\"].aws_s3_bucket_versioning.this": {
+    "region": "us-east-1",
+    "versioning_configuration": "[{'status': 'Enabled'}]",
+    "bucket": "${aws_s3_bucket.this.id}",
+    "module": "per_team[\"b\"]"
+   },
+   "module.per_team[\"c\"].aws_s3_bucket.this": {
+    "bucket": "\"team-i294-${each.key}\" ",
+    "force_destroy": "False",
+    "region": "us-east-1",
+    "module": "per_team[\"c\"]"
+   },
+   "module.per_team[\"c\"].aws_s3_bucket_versioning.this": {
+    "region": "us-east-1",
+    "versioning_configuration": "[{'status': 'Enabled'}]",
+    "bucket": "${aws_s3_bucket.this.id}",
+    "module": "per_team[\"c\"]"
+   },
+   "module.shared.aws_s3_bucket.this": {
+    "bucket": "\"shared-i294-xyz\" ",
+    "force_destroy": "False",
+    "region": "us-east-1",
+    "module": "shared"
+   },
+   "module.shared.aws_s3_bucket_versioning.this": {
+    "region": "us-east-1",
+    "versioning_configuration": "[{'status': 'Enabled'}]",
+    "bucket": "${aws_s3_bucket.this.id}",
+    "module": "shared"
+   }
+  },
+  "variable_list": {
+   "name": "other-i294-xyz",
+   "source": "./modules/bucket",
+   "for_each": "${toset(['a', 'b', 'c'])}",
+   "variable": [
+    {
+     "name": {}
+    }
+   ],
+   "resource": [
+    {
+     "aws_s3_bucket": {
+      "this": {
+       "bucket": "${var.name}"
+      }
+     }
+    },
+    {
+     "aws_s3_bucket_versioning": {
+      "this": {
+       "bucket": "${aws_s3_bucket.this.id}",
+       "versioning_configuration": [
+        {
+         "status": "Enabled"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "variable_map": {
+   "per_team": {
+    "source_dir": "/project/modules/bucket",
+    "name": "team-i294-${each.key}",
+    "source": "./modules/bucket",
+    "for_each": "${toset(['a', 'b', 'c'])}"
+   },
+   "shared": {
+    "source_dir": "/project/modules/bucket",
+    "name": "shared-i294-xyz",
+    "source": "./modules/bucket"
+   },
+   "other_call": {
+    "source_dir": "/project/modules/bucket",
+    "name": "other-i294-xyz",
+    "source": "./modules/bucket"
+   },
+   "main": {
+    "variable": [
+     {
+      "name": {}
+     }
+    ],
+    "resource": [
+     {
+      "aws_s3_bucket": {
+       "this": {
+        "bucket": "${var.name}"
+       }
+      }
+     },
+     {
+      "aws_s3_bucket_versioning": {
+       "this": {
+        "bucket": "${aws_s3_bucket.this.id}",
+        "versioning_configuration": [
+         {
+          "status": "Enabled"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "source": "main"
+   }
+  },
+  "all_locals": {}
+ }
+}

@@ -1,0 +1,393 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "label": "",
+ "rankdir": "RL",
+ "_subgraph_cnt": 1,
+ "objects": [
+  {
+   "name": "cluster_module.sandbox",
+   "fontname": "sans-serif",
+   "label": "module.sandbox",
+   "rankdir": "RL",
+   "_gvid": 0,
+   "nodes": [
+    28,
+    29,
+    30,
+    31
+   ],
+   "edges": [
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "_gvid": 1,
+   "name": "data.aws_iam_policy_document.agentcore_assume",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.agentcore_assume",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "data.aws_iam_policy_document.lambda_assume",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.lambda_assume",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_bedrockagentcore_agent_runtime.agent",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_agent_runtime.agent",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_bedrockagentcore_agent_runtime_endpoint.live",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_agent_runtime_endpoint.live",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "aws_bedrockagentcore_api_key_credential_provider.search_api",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_api_key_credential_provider.search_api",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "aws_bedrockagentcore_browser.web",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_browser.web",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "aws_bedrockagentcore_code_interpreter.sandbox",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_code_interpreter.sandbox",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "aws_bedrockagentcore_evaluator.helpful",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_evaluator.helpful",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "aws_bedrockagentcore_gateway.tools",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_gateway.tools",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "aws_bedrockagentcore_gateway_target.orders",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_gateway_target.orders",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "aws_bedrockagentcore_gateway_target.search",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_gateway_target.search",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 12,
+   "name": "aws_bedrockagentcore_memory.chat",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_memory.chat",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 13,
+   "name": "aws_bedrockagentcore_memory_strategy.facts",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_memory_strategy.facts",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 14,
+   "name": "aws_bedrockagentcore_online_evaluation_config.live",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_online_evaluation_config.live",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 15,
+   "name": "aws_bedrockagentcore_token_vault_cmk.default",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_token_vault_cmk.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 16,
+   "name": "aws_bedrockagentcore_workload_identity.agent",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_workload_identity.agent",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 17,
+   "name": "aws_cloudwatch_log_group.agent",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_log_group.agent",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 18,
+   "name": "aws_dynamodb_table.sessions",
+   "fontname": "sans-serif",
+   "label": "aws_dynamodb_table.sessions",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 19,
+   "name": "aws_iam_role.evaluation",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.evaluation",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 20,
+   "name": "aws_iam_role.gateway",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.gateway",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 21,
+   "name": "aws_iam_role.runtime",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.runtime",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 22,
+   "name": "aws_iam_role.tools",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.tools",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 23,
+   "name": "aws_kms_key.token_vault",
+   "fontname": "sans-serif",
+   "label": "aws_kms_key.token_vault",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 24,
+   "name": "aws_lambda_function.orders",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.orders",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 25,
+   "name": "aws_lambda_function.search",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.search",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 26,
+   "name": "aws_s3vectors_index.documents",
+   "fontname": "sans-serif",
+   "label": "aws_s3vectors_index.documents",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 27,
+   "name": "aws_s3vectors_vector_bucket.knowledge",
+   "fontname": "sans-serif",
+   "label": "aws_s3vectors_vector_bucket.knowledge",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 28,
+   "name": "module.sandbox.aws_bedrockagentcore_code_interpreter.vpc",
+   "fontname": "sans-serif",
+   "label": "aws_bedrockagentcore_code_interpreter.vpc",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 29,
+   "name": "module.sandbox.aws_security_group.sandbox",
+   "fontname": "sans-serif",
+   "label": "aws_security_group.sandbox",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 30,
+   "name": "module.sandbox.aws_subnet.sandbox",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.sandbox",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 31,
+   "name": "module.sandbox.aws_vpc.sandbox",
+   "fontname": "sans-serif",
+   "label": "aws_vpc.sandbox",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 3,
+   "head": 6
+  },
+  {
+   "_gvid": 1,
+   "tail": 3,
+   "head": 7
+  },
+  {
+   "_gvid": 2,
+   "tail": 3,
+   "head": 9
+  },
+  {
+   "_gvid": 3,
+   "tail": 3,
+   "head": 12
+  },
+  {
+   "_gvid": 4,
+   "tail": 3,
+   "head": 18
+  },
+  {
+   "_gvid": 5,
+   "tail": 3,
+   "head": 21
+  },
+  {
+   "_gvid": 6,
+   "tail": 4,
+   "head": 3
+  },
+  {
+   "_gvid": 7,
+   "tail": 9,
+   "head": 20
+  },
+  {
+   "_gvid": 8,
+   "tail": 10,
+   "head": 9
+  },
+  {
+   "_gvid": 9,
+   "tail": 10,
+   "head": 24
+  },
+  {
+   "_gvid": 10,
+   "tail": 11,
+   "head": 9
+  },
+  {
+   "_gvid": 11,
+   "tail": 11,
+   "head": 25
+  },
+  {
+   "_gvid": 12,
+   "tail": 13,
+   "head": 12
+  },
+  {
+   "_gvid": 13,
+   "tail": 14,
+   "head": 8
+  },
+  {
+   "_gvid": 14,
+   "tail": 14,
+   "head": 17
+  },
+  {
+   "_gvid": 15,
+   "tail": 14,
+   "head": 19
+  },
+  {
+   "_gvid": 16,
+   "tail": 15,
+   "head": 23
+  },
+  {
+   "_gvid": 17,
+   "tail": 19,
+   "head": 1
+  },
+  {
+   "_gvid": 18,
+   "tail": 20,
+   "head": 1
+  },
+  {
+   "_gvid": 19,
+   "tail": 21,
+   "head": 1
+  },
+  {
+   "_gvid": 20,
+   "tail": 22,
+   "head": 2
+  },
+  {
+   "_gvid": 21,
+   "tail": 24,
+   "head": 18
+  },
+  {
+   "_gvid": 22,
+   "tail": 24,
+   "head": 22
+  },
+  {
+   "_gvid": 23,
+   "tail": 25,
+   "head": 22
+  },
+  {
+   "_gvid": 24,
+   "tail": 26,
+   "head": 27
+  },
+  {
+   "_gvid": 25,
+   "tail": 28,
+   "head": 29
+  },
+  {
+   "_gvid": 26,
+   "tail": 28,
+   "head": 30
+  },
+  {
+   "_gvid": 27,
+   "tail": 29,
+   "head": 31
+  },
+  {
+   "_gvid": 28,
+   "tail": 30,
+   "head": 31
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "graphdict": {
+  "google_compute_instance.web_server_a": [],
+  "google_compute_instance.web_server_b": [],
+  "google_compute_network.main_vpc": [
+   "google_compute_subnetwork.main_subnet"
+  ],
+  "google_compute_subnetwork.main_subnet": [
+   "google_compute_instance.web_server_a",
+   "google_compute_instance.web_server_b"
+  ]
+ },
+ "meta_data": {
+  "google_compute_instance.web_server_a": {
+   "advanced_machine_features": [],
+   "allow_stopping_for_update": null,
+   "attached_disk": [],
+   "boot_disk": [
+    {
+     "disk_encryption_key_raw": true,
+     "initialize_params": [
+      {
+       "labels": {}
+      }
+     ]
+    }
+   ],
+   "can_ip_forward": false,
+   "deletion_protection": false,
+   "description": null,
+   "desired_status": null,
+   "enable_display": null,
+   "hostname": null,
+   "labels": null,
+   "machine_type": "e2-medium",
+   "metadata": {},
+   "metadata_startup_script": null,
+   "name": "web-server-a",
+   "network_interface": [
+    {
+     "access_config": [],
+     "alias_ip_range": [],
+     "ipv6_access_config": []
+    }
+   ],
+   "network_performance_config": [],
+   "params": [],
+   "project": "terravision-test-project",
+   "resource_policies": null,
+   "scratch_disk": [],
+   "service_account": [],
+   "shielded_instance_config": [],
+   "tags": [
+    false,
+    false
+   ],
+   "timeouts": null,
+   "zone": "us-central1-a",
+   "confidential_instance_config": [],
+   "cpu_platform": true,
+   "current_status": true,
+   "effective_labels": {},
+   "guest_accelerator": [],
+   "id": true,
+   "instance_id": true,
+   "label_fingerprint": true,
+   "metadata_fingerprint": true,
+   "min_cpu_platform": true,
+   "reservation_affinity": [],
+   "scheduling": [],
+   "self_link": true,
+   "tags_fingerprint": true,
+   "terraform_labels": {},
+   "module": "main"
+  },
+  "google_compute_instance.web_server_b": {
+   "advanced_machine_features": [],
+   "allow_stopping_for_update": null,
+   "attached_disk": [],
+   "boot_disk": [
+    {
+     "disk_encryption_key_raw": true,
+     "initialize_params": [
+      {
+       "labels": {}
+      }
+     ]
+    }
+   ],
+   "can_ip_forward": false,
+   "deletion_protection": false,
+   "description": null,
+   "desired_status": null,
+   "enable_display": null,
+   "hostname": null,
+   "labels": null,
+   "machine_type": "e2-medium",
+   "metadata": {},
+   "metadata_startup_script": null,
+   "name": "web-server-b",
+   "network_interface": [
+    {
+     "access_config": [],
+     "alias_ip_range": [],
+     "ipv6_access_config": []
+    }
+   ],
+   "network_performance_config": [],
+   "params": [],
+   "project": "terravision-test-project",
+   "resource_policies": null,
+   "scratch_disk": [],
+   "service_account": [],
+   "shielded_instance_config": [],
+   "tags": [
+    false,
+    false
+   ],
+   "timeouts": null,
+   "zone": "us-central1-b",
+   "confidential_instance_config": [],
+   "cpu_platform": true,
+   "current_status": true,
+   "effective_labels": {},
+   "guest_accelerator": [],
+   "id": true,
+   "instance_id": true,
+   "label_fingerprint": true,
+   "metadata_fingerprint": true,
+   "min_cpu_platform": true,
+   "reservation_affinity": [],
+   "scheduling": [],
+   "self_link": true,
+   "tags_fingerprint": true,
+   "terraform_labels": {},
+   "module": "main"
+  },
+  "google_compute_network.main_vpc": {
+   "auto_create_subnetworks": false,
+   "delete_default_routes_on_create": false,
+   "description": null,
+   "enable_ula_internal_ipv6": null,
+   "name": "main-vpc",
+   "network_firewall_policy_enforcement_order": "AFTER_CLASSIC_FIREWALL",
+   "project": "terravision-test-project",
+   "timeouts": null,
+   "gateway_ipv4": true,
+   "id": true,
+   "internal_ipv6_range": true,
+   "mtu": true,
+   "numeric_id": true,
+   "routing_mode": true,
+   "self_link": true,
+   "module": "main"
+  },
+  "google_compute_subnetwork.main_subnet": {
+   "description": null,
+   "ip_cidr_range": "10.0.1.0/24",
+   "ipv6_access_type": null,
+   "log_config": [],
+   "name": "main-subnet",
+   "project": "terravision-test-project",
+   "region": "us-central1",
+   "role": null,
+   "send_secondary_ip_range_if_empty": null,
+   "timeouts": null,
+   "creation_timestamp": true,
+   "external_ipv6_prefix": true,
+   "fingerprint": true,
+   "gateway_address": true,
+   "id": true,
+   "internal_ipv6_prefix": true,
+   "ipv6_cidr_range": true,
+   "network": true,
+   "private_ip_google_access": true,
+   "private_ipv6_google_access": true,
+   "purpose": true,
+   "secondary_ip_range": [],
+   "self_link": true,
+   "stack_type": true,
+   "module": "main"
+  }
+ },
+ "node_list": [
+  "google_compute_instance.web_server_a",
+  "google_compute_instance.web_server_b",
+  "google_compute_network.main_vpc",
+  "google_compute_subnetwork.main_subnet"
+ ],
+ "hidden": []
+}

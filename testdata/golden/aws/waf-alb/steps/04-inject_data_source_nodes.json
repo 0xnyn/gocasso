@@ -1,0 +1,48 @@
+{
+ "step": "inject_data_source_nodes",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_internet_gateway.main": [
+    "aws_route_table.public"
+   ],
+   "aws_lb.main": [
+    "aws_lb_listener.http",
+    "aws_wafv2_web_acl_association.alb"
+   ],
+   "aws_lb_listener.http": [],
+   "aws_lb_target_group.main": [
+    "aws_lb_listener.http"
+   ],
+   "aws_route_table.public": [
+    "aws_route_table_association.public_a",
+    "aws_route_table_association.public_b"
+   ],
+   "aws_route_table_association.public_a": [],
+   "aws_route_table_association.public_b": [],
+   "aws_security_group.alb": [
+    "aws_lb.main"
+   ],
+   "aws_subnet.public_a": [
+    "aws_lb.main",
+    "aws_route_table_association.public_a"
+   ],
+   "aws_subnet.public_b": [
+    "aws_lb.main",
+    "aws_route_table_association.public_b"
+   ],
+   "aws_vpc.main": [
+    "aws_internet_gateway.main",
+    "aws_lb_target_group.main",
+    "aws_security_group.alb",
+    "aws_subnet.public_a",
+    "aws_subnet.public_b"
+   ],
+   "aws_wafv2_web_acl.alb": [
+    "aws_wafv2_web_acl_association.alb"
+   ],
+   "aws_wafv2_web_acl_association.alb": []
+  }
+ }
+}

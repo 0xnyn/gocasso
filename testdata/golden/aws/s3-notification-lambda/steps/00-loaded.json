@@ -1,0 +1,35 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.image_processor"
+   ],
+   "aws_lambda_function.image_processor": [
+    "aws_lambda_permission.allow_s3",
+    "aws_s3_bucket_notification.upload_notification"
+   ],
+   "aws_lambda_permission.allow_s3": [],
+   "aws_s3_bucket.uploads": [
+    "aws_lambda_permission.allow_s3",
+    "aws_s3_bucket_notification.upload_notification"
+   ],
+   "aws_s3_bucket_notification.upload_notification": []
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 5
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

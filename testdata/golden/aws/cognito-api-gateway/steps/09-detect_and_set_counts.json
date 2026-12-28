@@ -1,0 +1,41 @@
+{
+ "step": "detect_and_set_counts",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda": [
+    "aws_iam_role_policy_attachment.lambda_basic",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_iam_role_policy_attachment.lambda_basic": [],
+   "aws_lambda_function.get_users": [
+    "aws_api_gateway_integration.gateway",
+    "aws_lambda_permission.api_gateway",
+    "aws_cognito_user_pool.cognito",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_lambda_permission.api_gateway": [
+    "aws_lambda_function.get_users",
+    "aws_api_gateway_integration.gateway",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_api_gateway_integration.gateway": [
+    "aws_lambda_permission.api_gateway",
+    "aws_cognito_user_pool.cognito",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_cognito_user_pool.cognito": [
+    "aws_api_gateway_integration.gateway",
+    "aws_lambda_function.get_users"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": [],
+   "tv_aws_mobile_client.mobile": [
+    "aws_api_gateway_integration.gateway"
+   ],
+   "tv_aws_users.users": [
+    "aws_cognito_user_pool.cognito"
+   ]
+  }
+ }
+}

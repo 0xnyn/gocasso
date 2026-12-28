@@ -1,0 +1,395 @@
+{
+ "step": "create_multiple_resources",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_route_table.public": [
+    "aws_route_table_association.public_a",
+    "aws_route_table_association.public_b",
+    "aws_internet_gateway.igw"
+   ],
+   "aws_route_table_association.public_a": [
+    "aws_route_table.public"
+   ],
+   "aws_route_table_association.public_b": [
+    "aws_route_table.public"
+   ],
+   "aws_subnet.public_a": [
+    "aws_route_table_association.public_a",
+    "aws_security_group.alb_elb~1"
+   ],
+   "aws_subnet.public_b": [
+    "aws_route_table_association.public_b",
+    "aws_security_group.alb_elb~2"
+   ],
+   "aws_vpc.main": [
+    "aws_internet_gateway.igw",
+    "aws_lb.elb",
+    "aws_route_table.public",
+    "aws_az.availability_zone_us_west_2a~1",
+    "aws_az.availability_zone_us_west_2b~2"
+   ],
+   "aws_internet_gateway.igw": [
+    "aws_route_table.public",
+    "tv_aws_internet.internet"
+   ],
+   "aws_lb.elb": [
+    "aws_alb.elb~1",
+    "aws_alb.elb~2"
+   ],
+   "aws_wafv2_web_acl.waf": [],
+   "tv_aws_internet.internet": [],
+   "aws_az.availability_zone_us_west_2a~1": [
+    "aws_subnet.public_a"
+   ],
+   "aws_az.availability_zone_us_west_2b~2": [
+    "aws_subnet.public_b"
+   ],
+   "aws_group.shared_services": [
+    "aws_iam_group.of_services"
+   ],
+   "aws_security_group.alb_elb~1": [
+    "aws_alb.elb~1"
+   ],
+   "aws_security_group.alb_elb~2": [
+    "aws_alb.elb~2"
+   ],
+   "aws_alb.elb~1": [
+    "aws_wafv2_web_acl.waf"
+   ],
+   "aws_alb.elb~2": [
+    "aws_wafv2_web_acl.waf"
+   ]
+  },
+  "meta_data": {
+   "aws_internet_gateway.main": {
+    "tags": "{'Name': 'waf-alb-igw'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_lb.main": {
+    "client_keep_alive": "3600",
+    "desync_mitigation_mode": "defensive",
+    "drop_invalid_header_fields": "False",
+    "enable_deletion_protection": "False",
+    "enable_tls_version_and_cipher_suite_headers": "False",
+    "enable_waf_fail_open": "False",
+    "enable_xff_client_port": "False",
+    "enable_zonal_shift": "False",
+    "idle_timeout": "60",
+    "internal": "False",
+    "load_balancer_type": "application",
+    "name": "waf-protected-alb",
+    "preserve_host_header": "False",
+    "tags": "{'Name': 'waf-protected-alb'}",
+    "xff_header_processing_mode": "append",
+    "security_groups": "['${aws_security_group.alb.id}']",
+    "subnets": "['${aws_subnet.public_a.id}', '${aws_subnet.public_b.id}']",
+    "module": "main"
+   },
+   "aws_lb_listener.http": {
+    "default_action": "[{'type': 'forward', 'target_group_arn': '${aws_lb_target_group.main.arn}'}]",
+    "port": "80",
+    "protocol": "HTTP",
+    "load_balancer_arn": "${aws_lb.main.arn}",
+    "module": "main"
+   },
+   "aws_lb_target_group.main": {
+    "deregistration_delay": "300",
+    "health_check": "[{'enabled': True, 'healthy_threshold': 2, 'interval': 30, 'matcher': '200', 'path': '/', 'port': 'traffic-port', 'protocol': 'HTTP', 'timeout': 5, 'unhealthy_threshold': 2}]",
+    "lambda_multi_value_headers_enabled": "False",
+    "name": "waf-alb-targets",
+    "port": "80",
+    "protocol": "HTTP",
+    "proxy_protocol_v2": "False",
+    "slow_start": "0",
+    "tags": "{'Name': 'waf-alb-targets'}",
+    "target_type": "instance",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_route_table.public": {
+    "route": "[{'cidr_block': '0.0.0.0/0', 'gateway_id': '${aws_internet_gateway.main.id}'}]",
+    "tags": "{'Name': 'waf-alb-public-rt'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_route_table_association.public_a": {
+    "route_table_id": "${aws_route_table.public.id}",
+    "subnet_id": "${aws_subnet.public_a.id}",
+    "module": "main"
+   },
+   "aws_route_table_association.public_b": {
+    "route_table_id": "${aws_route_table.public.id}",
+    "subnet_id": "${aws_subnet.public_b.id}",
+    "module": "main"
+   },
+   "aws_security_group.alb": {
+    "description": "Security group for ALB with WAF",
+    "egress": "[{'description': 'All outbound traffic', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "ingress": "[{'description': 'HTTPS from anywhere', 'from_port': 443, 'to_port': 443, 'protocol': 'tcp', 'cidr_blocks': ['0.0.0.0/0']}, {'description': 'HTTP from anywhere', 'from_port': 80, 'to_port': 80, 'protocol': 'tcp', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "name": "waf-alb-sg",
+    "revoke_rules_on_delete": "False",
+    "tags": "{'Name': 'waf-alb-sg'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "count": 2
+   },
+   "aws_subnet.public_a": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-west-2a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "tags": "{'Name': 'waf-alb-public-a'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_subnet.public_b": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-west-2b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "tags": "{'Name': 'waf-alb-public-b'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_vpc.main": {
+    "cidr_block": "10.0.0.0/16",
+    "instance_tenancy": "default",
+    "tags": "{'Name': 'waf-alb-test-vpc'}",
+    "module": "main"
+   },
+   "aws_wafv2_web_acl.alb": {
+    "default_action": "[{'allow': [{}]}]",
+    "name": "alb-web-acl",
+    "rule": "[{'name': 'sql-injection-rule', 'priority': 1, 'override_action': [{'none': [{}]}], 'statement': [{'managed_rule_group_statement': [{'name': 'AWSManagedRulesSQLiRuleSet', 'vendor_name': 'AWS'}]}], 'visibility_config': [{'cloudwatch_metrics_enabled': True, 'metric_name': 'SQLInjectionRule', 'sampled_requests_enabled': True}]}, {'name': 'xss-protection-rule', 'priority': 2, 'override_action': [{'none': [{}]}], 'statement': [{'managed_rule_group_statement': [{'name': 'AWSManagedRulesKnownBadInputsRuleSet', 'vendor_name': 'AWS'}]}], 'visibility_config': [{'cloudwatch_metrics_enabled': True, 'metric_name': 'XSSProtectionRule', 'sampled_requests_enabled': True}]}, {'name': 'rate-limit-rule', 'priority': 3, 'action': [{'block': [{}]}], 'statement': [{'rate_based_statement': [{'limit': 1000, 'aggregate_key_type': 'IP'}]}], 'visibility_config': [{'cloudwatch_metrics_enabled': True, 'metric_name': 'RateLimitRule', 'sampled_requests_enabled': True}]}]",
+    "scope": "REGIONAL",
+    "tags": "{'Name': 'alb-web-acl'}",
+    "visibility_config": "[{'cloudwatch_metrics_enabled': True, 'metric_name': 'ALBWebACL', 'sampled_requests_enabled': True}]",
+    "module": "main"
+   },
+   "aws_wafv2_web_acl_association.alb": {
+    "resource_arn": "${aws_lb.main.arn}",
+    "web_acl_arn": "${aws_wafv2_web_acl.alb.arn}",
+    "module": "main"
+   },
+   "aws_internet_gateway.igw": {
+    "tags": "{'Name': 'waf-alb-igw'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_lb.elb": {
+    "client_keep_alive": "3600",
+    "desync_mitigation_mode": "defensive",
+    "drop_invalid_header_fields": "False",
+    "enable_deletion_protection": "False",
+    "enable_tls_version_and_cipher_suite_headers": "False",
+    "enable_waf_fail_open": "False",
+    "enable_xff_client_port": "False",
+    "enable_zonal_shift": "False",
+    "idle_timeout": "60",
+    "internal": "False",
+    "load_balancer_type": "application",
+    "name": "waf-alb-targets",
+    "preserve_host_header": "False",
+    "tags": "{'Name': 'waf-alb-targets'}",
+    "xff_header_processing_mode": "append",
+    "security_groups": "['${aws_security_group.alb.id}']",
+    "subnets": "['${aws_subnet.public_a.id}', '${aws_subnet.public_b.id}']",
+    "module": "main",
+    "default_action": "[{'type': 'forward', 'target_group_arn': '${aws_lb_target_group.main.arn}'}]",
+    "port": "80",
+    "protocol": "HTTP",
+    "load_balancer_arn": "${aws_lb.main.arn}",
+    "deregistration_delay": "300",
+    "health_check": "[{'enabled': True, 'healthy_threshold': 2, 'interval': 30, 'matcher': '200', 'path': '/', 'port': 'traffic-port', 'protocol': 'HTTP', 'timeout': 5, 'unhealthy_threshold': 2}]",
+    "lambda_multi_value_headers_enabled": "False",
+    "proxy_protocol_v2": "False",
+    "slow_start": "0",
+    "target_type": "instance",
+    "vpc_id": "${aws_vpc.main.id}",
+    "count": 2
+   },
+   "aws_wafv2_web_acl.waf": {
+    "default_action": "[{'allow': [{}]}]",
+    "name": "alb-web-acl",
+    "rule": "[{'name': 'sql-injection-rule', 'priority': 1, 'override_action': [{'none': [{}]}], 'statement': [{'managed_rule_group_statement': [{'name': 'AWSManagedRulesSQLiRuleSet', 'vendor_name': 'AWS'}]}], 'visibility_config': [{'cloudwatch_metrics_enabled': True, 'metric_name': 'SQLInjectionRule', 'sampled_requests_enabled': True}]}, {'name': 'xss-protection-rule', 'priority': 2, 'override_action': [{'none': [{}]}], 'statement': [{'managed_rule_group_statement': [{'name': 'AWSManagedRulesKnownBadInputsRuleSet', 'vendor_name': 'AWS'}]}], 'visibility_config': [{'cloudwatch_metrics_enabled': True, 'metric_name': 'XSSProtectionRule', 'sampled_requests_enabled': True}]}, {'name': 'rate-limit-rule', 'priority': 3, 'action': [{'block': [{}]}], 'statement': [{'rate_based_statement': [{'limit': 1000, 'aggregate_key_type': 'IP'}]}], 'visibility_config': [{'cloudwatch_metrics_enabled': True, 'metric_name': 'RateLimitRule', 'sampled_requests_enabled': True}]}]",
+    "scope": "REGIONAL",
+    "tags": "{'Name': 'alb-web-acl'}",
+    "visibility_config": "[{'cloudwatch_metrics_enabled': True, 'metric_name': 'ALBWebACL', 'sampled_requests_enabled': True}]",
+    "module": "main",
+    "resource_arn": "${aws_lb.main.arn}",
+    "web_acl_arn": "${aws_wafv2_web_acl.alb.arn}"
+   },
+   "tv_aws_internet.internet": {},
+   "aws_az.availability_zone_us_west_2a~1": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-west-2a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "tags": "{'Name': 'waf-alb-public-a'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_az.availability_zone_us_west_2b~2": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-west-2b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "tags": "{'Name': 'waf-alb-public-b'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_security_group.alb_elb": {
+    "description": "Security group for ALB with WAF",
+    "egress": "[{'description': 'All outbound traffic', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "ingress": "[{'description': 'HTTPS from anywhere', 'from_port': 443, 'to_port': 443, 'protocol': 'tcp', 'cidr_blocks': ['0.0.0.0/0']}, {'description': 'HTTP from anywhere', 'from_port': 80, 'to_port': 80, 'protocol': 'tcp', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "name": "waf-alb-sg",
+    "revoke_rules_on_delete": "False",
+    "tags": "{'Name': 'waf-alb-sg'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "count": 2
+   },
+   "aws_alb.elb": {
+    "client_keep_alive": "3600",
+    "desync_mitigation_mode": "defensive",
+    "drop_invalid_header_fields": "False",
+    "enable_deletion_protection": "False",
+    "enable_tls_version_and_cipher_suite_headers": "False",
+    "enable_waf_fail_open": "False",
+    "enable_xff_client_port": "False",
+    "enable_zonal_shift": "False",
+    "idle_timeout": "60",
+    "internal": "False",
+    "load_balancer_type": "application",
+    "name": "waf-alb-targets",
+    "preserve_host_header": "False",
+    "tags": "{'Name': 'waf-alb-targets'}",
+    "xff_header_processing_mode": "append",
+    "security_groups": "['${aws_security_group.alb.id}']",
+    "subnets": "['${aws_subnet.public_a.id}', '${aws_subnet.public_b.id}']",
+    "module": "main",
+    "default_action": "[{'type': 'forward', 'target_group_arn': '${aws_lb_target_group.main.arn}'}]",
+    "port": "80",
+    "protocol": "HTTP",
+    "load_balancer_arn": "${aws_lb.main.arn}",
+    "deregistration_delay": "300",
+    "health_check": "[{'enabled': True, 'healthy_threshold': 2, 'interval': 30, 'matcher': '200', 'path': '/', 'port': 'traffic-port', 'protocol': 'HTTP', 'timeout': 5, 'unhealthy_threshold': 2}]",
+    "lambda_multi_value_headers_enabled": "False",
+    "proxy_protocol_v2": "False",
+    "slow_start": "0",
+    "target_type": "instance",
+    "vpc_id": "${aws_vpc.main.id}",
+    "count": 2
+   },
+   "aws_group.shared_services": {},
+   "aws_security_group.alb_elb~1": {
+    "description": "Security group for ALB with WAF",
+    "egress": "[{'description': 'All outbound traffic', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "ingress": "[{'description': 'HTTPS from anywhere', 'from_port': 443, 'to_port': 443, 'protocol': 'tcp', 'cidr_blocks': ['0.0.0.0/0']}, {'description': 'HTTP from anywhere', 'from_port': 80, 'to_port': 80, 'protocol': 'tcp', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "name": "waf-alb-sg",
+    "revoke_rules_on_delete": "False",
+    "tags": "{'Name': 'waf-alb-sg'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "count": 2
+   },
+   "aws_security_group.alb_elb~2": {
+    "description": "Security group for ALB with WAF",
+    "egress": "[{'description': 'All outbound traffic', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "ingress": "[{'description': 'HTTPS from anywhere', 'from_port': 443, 'to_port': 443, 'protocol': 'tcp', 'cidr_blocks': ['0.0.0.0/0']}, {'description': 'HTTP from anywhere', 'from_port': 80, 'to_port': 80, 'protocol': 'tcp', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "name": "waf-alb-sg",
+    "revoke_rules_on_delete": "False",
+    "tags": "{'Name': 'waf-alb-sg'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "count": 2
+   },
+   "aws_alb.elb~1": {
+    "client_keep_alive": "3600",
+    "desync_mitigation_mode": "defensive",
+    "drop_invalid_header_fields": "False",
+    "enable_deletion_protection": "False",
+    "enable_tls_version_and_cipher_suite_headers": "False",
+    "enable_waf_fail_open": "False",
+    "enable_xff_client_port": "False",
+    "enable_zonal_shift": "False",
+    "idle_timeout": "60",
+    "internal": "False",
+    "load_balancer_type": "application",
+    "name": "waf-alb-targets",
+    "preserve_host_header": "False",
+    "tags": "{'Name': 'waf-alb-targets'}",
+    "xff_header_processing_mode": "append",
+    "security_groups": "['${aws_security_group.alb.id}']",
+    "subnets": "['${aws_subnet.public_a.id}', '${aws_subnet.public_b.id}']",
+    "module": "main",
+    "default_action": "[{'type': 'forward', 'target_group_arn': '${aws_lb_target_group.main.arn}'}]",
+    "port": "80",
+    "protocol": "HTTP",
+    "load_balancer_arn": "${aws_lb.main.arn}",
+    "deregistration_delay": "300",
+    "health_check": "[{'enabled': True, 'healthy_threshold': 2, 'interval': 30, 'matcher': '200', 'path': '/', 'port': 'traffic-port', 'protocol': 'HTTP', 'timeout': 5, 'unhealthy_threshold': 2}]",
+    "lambda_multi_value_headers_enabled": "False",
+    "proxy_protocol_v2": "False",
+    "slow_start": "0",
+    "target_type": "instance",
+    "vpc_id": "${aws_vpc.main.id}",
+    "count": 2
+   },
+   "aws_alb.elb~2": {
+    "client_keep_alive": "3600",
+    "desync_mitigation_mode": "defensive",
+    "drop_invalid_header_fields": "False",
+    "enable_deletion_protection": "False",
+    "enable_tls_version_and_cipher_suite_headers": "False",
+    "enable_waf_fail_open": "False",
+    "enable_xff_client_port": "False",
+    "enable_zonal_shift": "False",
+    "idle_timeout": "60",
+    "internal": "False",
+    "load_balancer_type": "application",
+    "name": "waf-alb-targets",
+    "preserve_host_header": "False",
+    "tags": "{'Name': 'waf-alb-targets'}",
+    "xff_header_processing_mode": "append",
+    "security_groups": "['${aws_security_group.alb.id}']",
+    "subnets": "['${aws_subnet.public_a.id}', '${aws_subnet.public_b.id}']",
+    "module": "main",
+    "default_action": "[{'type': 'forward', 'target_group_arn': '${aws_lb_target_group.main.arn}'}]",
+    "port": "80",
+    "protocol": "HTTP",
+    "load_balancer_arn": "${aws_lb.main.arn}",
+    "deregistration_delay": "300",
+    "health_check": "[{'enabled': True, 'healthy_threshold': 2, 'interval': 30, 'matcher': '200', 'path': '/', 'port': 'traffic-port', 'protocol': 'HTTP', 'timeout': 5, 'unhealthy_threshold': 2}]",
+    "lambda_multi_value_headers_enabled": "False",
+    "proxy_protocol_v2": "False",
+    "slow_start": "0",
+    "target_type": "instance",
+    "vpc_id": "${aws_vpc.main.id}",
+    "count": 2
+   }
+  }
+ }
+}

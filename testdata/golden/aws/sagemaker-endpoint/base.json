@@ -1,0 +1,231 @@
+{
+ "graphdict": {
+  "aws_iam_role.lambda_role": [
+   "aws_iam_role_policy.lambda_sagemaker_policy",
+   "aws_lambda_function.predictor"
+  ],
+  "aws_iam_role.sagemaker_role": [
+   "aws_iam_role_policy_attachment.sagemaker_full_access",
+   "aws_sagemaker_model.xgboost_model"
+  ],
+  "aws_iam_role_policy.lambda_sagemaker_policy": [],
+  "aws_iam_role_policy_attachment.sagemaker_full_access": [],
+  "aws_lambda_function.predictor": [],
+  "aws_s3_bucket.model_artifacts": [
+   "aws_sagemaker_model.xgboost_model"
+  ],
+  "aws_sagemaker_endpoint.xgboost_endpoint": [
+   "aws_iam_role_policy.lambda_sagemaker_policy",
+   "aws_lambda_function.predictor"
+  ],
+  "aws_sagemaker_endpoint_configuration.xgboost_config": [
+   "aws_sagemaker_endpoint.xgboost_endpoint"
+  ],
+  "aws_sagemaker_model.xgboost_model": [
+   "aws_sagemaker_endpoint_configuration.xgboost_config"
+  ]
+ },
+ "meta_data": {
+  "aws_iam_role.lambda_role": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "lambda-sagemaker-role",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": [],
+   "managed_policy_arns": [],
+   "name_prefix": true,
+   "tags_all": {},
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role.sagemaker_role": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"sagemaker.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "sagemaker-execution-role",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": [],
+   "managed_policy_arns": [],
+   "name_prefix": true,
+   "tags_all": {},
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role_policy.lambda_sagemaker_policy": {
+   "name": "lambda-sagemaker-policy",
+   "id": true,
+   "name_prefix": true,
+   "policy": true,
+   "role": true,
+   "module": "main"
+  },
+  "aws_iam_role_policy_attachment.sagemaker_full_access": {
+   "policy_arn": "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess",
+   "role": "sagemaker-execution-role",
+   "id": true,
+   "module": "main"
+  },
+  "aws_lambda_function.predictor": {
+   "code_signing_config_arn": null,
+   "dead_letter_config": [],
+   "description": null,
+   "environment": [
+    {
+     "variables": {}
+    }
+   ],
+   "file_system_config": [],
+   "filename": "lambda.zip",
+   "function_name": "ml-predictor",
+   "handler": "index.handler",
+   "image_config": [],
+   "image_uri": null,
+   "kms_key_arn": null,
+   "layers": null,
+   "memory_size": 128,
+   "package_type": "Zip",
+   "publish": false,
+   "replace_security_groups_on_destroy": null,
+   "replacement_security_group_ids": null,
+   "reserved_concurrent_executions": -1,
+   "runtime": "python3.11",
+   "s3_bucket": null,
+   "s3_key": null,
+   "s3_object_version": null,
+   "skip_destroy": false,
+   "snap_start": [],
+   "tags": null,
+   "timeout": 3,
+   "timeouts": null,
+   "vpc_config": [],
+   "architectures": [],
+   "arn": true,
+   "code_sha256": true,
+   "ephemeral_storage": [],
+   "id": true,
+   "invoke_arn": true,
+   "last_modified": true,
+   "logging_config": [],
+   "qualified_arn": true,
+   "qualified_invoke_arn": true,
+   "role": true,
+   "signing_job_arn": true,
+   "signing_profile_version_arn": true,
+   "source_code_hash": true,
+   "source_code_size": true,
+   "tags_all": {},
+   "tracing_config": [],
+   "version": true,
+   "module": "main"
+  },
+  "aws_s3_bucket.model_artifacts": {
+   "bucket": "ml-model-artifacts",
+   "force_destroy": false,
+   "tags": null,
+   "timeouts": null,
+   "acceleration_status": true,
+   "acl": true,
+   "arn": true,
+   "bucket_domain_name": true,
+   "bucket_prefix": true,
+   "bucket_regional_domain_name": true,
+   "cors_rule": [],
+   "grant": [],
+   "hosted_zone_id": true,
+   "id": true,
+   "lifecycle_rule": [],
+   "logging": [],
+   "object_lock_configuration": [],
+   "object_lock_enabled": true,
+   "policy": true,
+   "region": true,
+   "replication_configuration": [],
+   "request_payer": true,
+   "server_side_encryption_configuration": [],
+   "tags_all": {},
+   "versioning": [],
+   "website": [],
+   "website_domain": true,
+   "website_endpoint": true,
+   "module": "main"
+  },
+  "aws_sagemaker_endpoint.xgboost_endpoint": {
+   "deployment_config": [],
+   "endpoint_config_name": "xgboost-endpoint-config",
+   "name": "xgboost-endpoint",
+   "tags": null,
+   "arn": true,
+   "id": true,
+   "tags_all": {},
+   "module": "main"
+  },
+  "aws_sagemaker_endpoint_configuration.xgboost_config": {
+   "async_inference_config": [],
+   "data_capture_config": [],
+   "kms_key_arn": null,
+   "name": "xgboost-endpoint-config",
+   "production_variants": [
+    {
+     "core_dump_config": [],
+     "managed_instance_scaling": [],
+     "routing_config": [],
+     "serverless_config": []
+    }
+   ],
+   "shadow_production_variants": [],
+   "tags": null,
+   "arn": true,
+   "id": true,
+   "name_prefix": true,
+   "tags_all": {},
+   "module": "main"
+  },
+  "aws_sagemaker_model.xgboost_model": {
+   "container": [],
+   "enable_network_isolation": null,
+   "name": "xgboost-model",
+   "primary_container": [
+    {
+     "image_config": [],
+     "model_data_source": [],
+     "multi_model_config": []
+    }
+   ],
+   "tags": null,
+   "vpc_config": [],
+   "arn": true,
+   "execution_role_arn": true,
+   "id": true,
+   "inference_execution_config": [],
+   "tags_all": {},
+   "module": "main"
+  }
+ },
+ "node_list": [
+  "aws_iam_role.lambda_role",
+  "aws_iam_role.sagemaker_role",
+  "aws_iam_role_policy.lambda_sagemaker_policy",
+  "aws_iam_role_policy_attachment.sagemaker_full_access",
+  "aws_lambda_function.predictor",
+  "aws_s3_bucket.model_artifacts",
+  "aws_sagemaker_endpoint.xgboost_endpoint",
+  "aws_sagemaker_endpoint_configuration.xgboost_config",
+  "aws_sagemaker_model.xgboost_model"
+ ],
+ "hidden": [
+  "aws_security_group_rule"
+ ]
+}

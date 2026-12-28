@@ -1,0 +1,35 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_cloudwatch_event_rule.every_five_minutes": [
+    "aws_cloudwatch_event_target.lambda_target",
+    "aws_lambda_permission.allow_eventbridge"
+   ],
+   "aws_cloudwatch_event_target.lambda_target": [],
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.event_processor"
+   ],
+   "aws_lambda_function.event_processor": [
+    "aws_cloudwatch_event_target.lambda_target",
+    "aws_lambda_permission.allow_eventbridge"
+   ],
+   "aws_lambda_permission.allow_eventbridge": []
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 5
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

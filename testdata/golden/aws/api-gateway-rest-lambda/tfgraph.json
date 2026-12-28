@@ -1,0 +1,119 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "aws_api_gateway_deployment.example",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_deployment.example",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "aws_api_gateway_integration.lambda",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_integration.lambda",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "aws_api_gateway_method.get_users",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_method.get_users",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_api_gateway_resource.users",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_resource.users",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_api_gateway_rest_api.example",
+   "fontname": "sans-serif",
+   "label": "aws_api_gateway_rest_api.example",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "aws_cloudwatch_log_group.lambda_logs",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_log_group.lambda_logs",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "aws_iam_role.lambda_role",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.lambda_role",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "aws_lambda_function.api_handler",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.api_handler",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "aws_lambda_permission.api_gateway",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_permission.api_gateway",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 0,
+   "head": 1
+  },
+  {
+   "_gvid": 1,
+   "tail": 1,
+   "head": 2
+  },
+  {
+   "_gvid": 2,
+   "tail": 1,
+   "head": 7
+  },
+  {
+   "_gvid": 3,
+   "tail": 2,
+   "head": 3
+  },
+  {
+   "_gvid": 4,
+   "tail": 3,
+   "head": 4
+  },
+  {
+   "_gvid": 5,
+   "tail": 5,
+   "head": 7
+  },
+  {
+   "_gvid": 6,
+   "tail": 7,
+   "head": 6
+  },
+  {
+   "_gvid": 7,
+   "tail": 8,
+   "head": 4
+  },
+  {
+   "_gvid": 8,
+   "tail": 8,
+   "head": 7
+  }
+ ]
+}

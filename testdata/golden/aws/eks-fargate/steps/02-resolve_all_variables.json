@@ -1,0 +1,132 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "all_variable",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_eks_cluster.main": [
+    "aws_eks_fargate_profile.default",
+    "aws_eks_fargate_profile.kube_system"
+   ],
+   "aws_eks_fargate_profile.default": [],
+   "aws_eks_fargate_profile.kube_system": [],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.main",
+    "aws_iam_role_policy_attachment.cluster_policy"
+   ],
+   "aws_iam_role.fargate_pod": [
+    "aws_eks_fargate_profile.default",
+    "aws_eks_fargate_profile.kube_system",
+    "aws_iam_role_policy_attachment.fargate_pod_policy"
+   ],
+   "aws_iam_role_policy_attachment.cluster_policy": [],
+   "aws_iam_role_policy_attachment.fargate_pod_policy": [],
+   "aws_subnet.private_1": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_subnet.private_2": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_1",
+    "aws_subnet.private_2"
+   ]
+  },
+  "meta_data": {
+   "aws_eks_cluster.main": {
+    "name": "eks-fargate-cluster",
+    "region": "us-east-1",
+    "version": "1.28",
+    "vpc_config": "[{'subnet_ids': ['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}'], 'endpoint_private_access': True, 'endpoint_public_access': True}]",
+    "role_arn": "${aws_iam_role.cluster.arn}",
+    "module": "main"
+   },
+   "aws_eks_fargate_profile.default": {
+    "cluster_name": "${aws_eks_cluster.main.name}",
+    "fargate_profile_name": "default-profile",
+    "region": "us-east-1",
+    "selector": "[{'namespace': 'default'}]",
+    "pod_execution_role_arn": "${aws_iam_role.fargate_pod.arn}",
+    "subnet_ids": "['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}']",
+    "module": "main"
+   },
+   "aws_eks_fargate_profile.kube_system": {
+    "cluster_name": "${aws_eks_cluster.main.name}",
+    "fargate_profile_name": "kube-system-profile",
+    "region": "us-east-1",
+    "selector": "[{'namespace': 'kube-system'}]",
+    "pod_execution_role_arn": "${aws_iam_role.fargate_pod.arn}",
+    "subnet_ids": "['${aws_subnet.private_1.id}', '${aws_subnet.private_2.id}']",
+    "module": "main"
+   },
+   "aws_iam_role.cluster": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'eks.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-cluster-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role.fargate_pod": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'eks-fargate-pods.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "eks-fargate-pod-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.cluster_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+    "role": "${aws_iam_role.cluster.name}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.fargate_pod_policy": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy",
+    "role": "${aws_iam_role.fargate_pod.name}",
+    "module": "main"
+   },
+   "aws_subnet.private_1": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_subnet.private_2": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_vpc.main": {
+    "cidr_block": "10.0.0.0/16",
+    "instance_tenancy": "default",
+    "region": "us-east-1",
+    "module": "main"
+   }
+  },
+  "all_variable": {},
+  "variable_list": {},
+  "variable_map": {},
+  "all_locals": {}
+ }
+}

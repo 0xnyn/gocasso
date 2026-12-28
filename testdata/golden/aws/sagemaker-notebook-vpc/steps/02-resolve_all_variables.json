@@ -1,0 +1,93 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "all_variable",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.sagemaker_role": [
+    "aws_iam_role_policy_attachment.sagemaker_full_access",
+    "aws_sagemaker_notebook_instance.ml_notebook"
+   ],
+   "aws_iam_role_policy_attachment.sagemaker_full_access": [],
+   "aws_s3_bucket.notebook_storage": [],
+   "aws_sagemaker_notebook_instance.ml_notebook": [],
+   "aws_security_group.notebook_sg": [
+    "aws_sagemaker_notebook_instance.ml_notebook"
+   ],
+   "aws_subnet.private": [
+    "aws_sagemaker_notebook_instance.ml_notebook"
+   ],
+   "aws_vpc.main": [
+    "aws_security_group.notebook_sg",
+    "aws_subnet.private"
+   ]
+  },
+  "meta_data": {
+   "aws_iam_role.sagemaker_role": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'sagemaker.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "sagemaker-notebook-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.sagemaker_full_access": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess",
+    "role": "${aws_iam_role.sagemaker_role.name}",
+    "module": "main"
+   },
+   "aws_s3_bucket.notebook_storage": {
+    "bucket": "sagemaker-notebook-storage",
+    "force_destroy": "False",
+    "module": "main"
+   },
+   "aws_sagemaker_notebook_instance.ml_notebook": {
+    "default_code_repository": "https://github.com/example/ml-notebooks",
+    "direct_internet_access": "Disabled",
+    "instance_type": "ml.t3.medium",
+    "name": "ml-research-notebook",
+    "root_access": "Enabled",
+    "volume_size": "5",
+    "role_arn": "${aws_iam_role.sagemaker_role.arn}",
+    "security_groups": "['${aws_security_group.notebook_sg.id}']",
+    "subnet_id": "${aws_subnet.private.id}",
+    "module": "main"
+   },
+   "aws_security_group.notebook_sg": {
+    "description": "Managed by Terraform",
+    "egress": "[{'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "name": "sagemaker-notebook-sg",
+    "revoke_rules_on_delete": "False",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_subnet.private": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_vpc.main": {
+    "cidr_block": "10.0.0.0/16",
+    "instance_tenancy": "default",
+    "module": "main"
+   }
+  },
+  "all_variable": {},
+  "variable_list": {},
+  "variable_map": {},
+  "all_locals": {}
+ }
+}

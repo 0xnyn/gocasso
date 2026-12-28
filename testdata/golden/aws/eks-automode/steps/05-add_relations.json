@@ -1,0 +1,63 @@
+{
+ "step": "add_relations",
+ "changed": [
+  "original_graphdict_with_relations"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_eks_cluster.auto": [],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.auto",
+    "aws_iam_role_policy_attachment.cluster_policy"
+   ],
+   "aws_iam_role.node": [
+    "aws_eks_cluster.auto",
+    "aws_iam_role_policy_attachment.node_cni_policy",
+    "aws_iam_role_policy_attachment.node_policy",
+    "aws_iam_role_policy_attachment.node_registry_policy"
+   ],
+   "aws_iam_role_policy_attachment.cluster_policy": [],
+   "aws_iam_role_policy_attachment.node_cni_policy": [],
+   "aws_iam_role_policy_attachment.node_policy": [],
+   "aws_iam_role_policy_attachment.node_registry_policy": [],
+   "aws_subnet.private_1": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_subnet.private_2": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_1",
+    "aws_subnet.private_2"
+   ]
+  },
+  "original_graphdict_with_relations": {
+   "aws_eks_cluster.auto": [],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.auto",
+    "aws_iam_role_policy_attachment.cluster_policy"
+   ],
+   "aws_iam_role.node": [
+    "aws_eks_cluster.auto",
+    "aws_iam_role_policy_attachment.node_cni_policy",
+    "aws_iam_role_policy_attachment.node_policy",
+    "aws_iam_role_policy_attachment.node_registry_policy"
+   ],
+   "aws_iam_role_policy_attachment.cluster_policy": [],
+   "aws_iam_role_policy_attachment.node_cni_policy": [],
+   "aws_iam_role_policy_attachment.node_policy": [],
+   "aws_iam_role_policy_attachment.node_registry_policy": [],
+   "aws_subnet.private_1": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_subnet.private_2": [
+    "aws_eks_cluster.auto"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_1",
+    "aws_subnet.private_2"
+   ]
+  }
+ }
+}

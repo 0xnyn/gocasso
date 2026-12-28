@@ -1,0 +1,218 @@
+{
+ "step": "handle_variants",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_db_subnet_group.main": [
+    "aws_rds_postgres.postgres"
+   ],
+   "aws_iam_role.rotation_lambda": [
+    "aws_lambda_function.rotation"
+   ],
+   "aws_lambda_function.rotation": [
+    "aws_lambda_permission.allow_secretsmanager",
+    "aws_secretsmanager_secret.secretsmanager",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_lambda_permission.allow_secretsmanager": [
+    "aws_lambda_function.rotation",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_subnet.private_a": [],
+   "aws_subnet.private_b": [],
+   "aws_vpc.main": [
+    "aws_db_subnet_group.main",
+    "aws_az.availability_zone_us_east_1a~1",
+    "aws_az.availability_zone_us_east_1b~2"
+   ],
+   "aws_secretsmanager_secret.secretsmanager": [
+    "aws_lambda_function.rotation"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": [],
+   "aws_az.availability_zone_us_east_1a~1": [
+    "aws_subnet.private_a"
+   ],
+   "aws_az.availability_zone_us_east_1b~2": [
+    "aws_subnet.private_b"
+   ],
+   "aws_group.shared_services": [
+    "aws_cloudwatch_log_group.cloudwatch",
+    "aws_secretsmanager_secret.secretsmanager",
+    "aws_iam_group.of_services"
+   ],
+   "aws_group.iam_roles": [
+    "aws_iam_role.rotation_lambda"
+   ],
+   "aws_rds_postgres.postgres": [
+    "aws_db_subnet_group.main"
+   ]
+  },
+  "meta_data": {
+   "aws_db_instance.postgres": {
+    "allocated_storage": "20",
+    "apply_immediately": "False",
+    "copy_tags_to_snapshot": "False",
+    "db_name": "appdb",
+    "db_subnet_group_name": "${aws_db_subnet_group.main.name}",
+    "dedicated_log_volume": "False",
+    "engine": "postgres",
+    "engine_version": "15.3",
+    "identifier": "app-database",
+    "instance_class": "db.t3.micro",
+    "monitoring_interval": "0",
+    "password": "initial-password",
+    "performance_insights_enabled": "False",
+    "publicly_accessible": "False",
+    "username": "admin",
+    "module": "main"
+   },
+   "aws_db_subnet_group.main": {
+    "description": "Managed by Terraform",
+    "name": "rds-subnet-group",
+    "subnet_ids": "['${aws_subnet.private_a.id}', '${aws_subnet.private_b.id}']",
+    "module": "main"
+   },
+   "aws_iam_role.rotation_lambda": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'lambda.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "secretsmanager-rotation-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_lambda_function.rotation": {
+    "environment": "[{'variables': {'SECRETS_MANAGER_ENDPOINT': 'https://secretsmanager.us-east-1.amazonaws.com'}}]",
+    "filename": "rotation.zip",
+    "function_name": "rds-password-rotation",
+    "handler": "lambda_function.lambda_handler",
+    "memory_size": "128",
+    "package_type": "Zip",
+    "publish": "False",
+    "reserved_concurrent_executions": "-1",
+    "runtime": "python3.11",
+    "skip_destroy": "False",
+    "timeout": "3",
+    "role": "${aws_iam_role.rotation_lambda.arn}",
+    "module": "main"
+   },
+   "aws_lambda_permission.allow_secretsmanager": {
+    "action": "lambda:InvokeFunction",
+    "function_name": "${aws_lambda_function.rotation.function_name}",
+    "principal": "secretsmanager.amazonaws.com",
+    "statement_id": "AllowExecutionFromSecretsManager",
+    "module": "main"
+   },
+   "aws_secretsmanager_secret.rds_credentials": {
+    "description": "RDS PostgreSQL credentials with auto-rotation",
+    "force_overwrite_replica_secret": "False",
+    "name": "rds-database-credentials",
+    "recovery_window_in_days": "30",
+    "module": "main"
+   },
+   "aws_secretsmanager_secret_rotation.rds_credentials": {
+    "rotation_rules": "[{'automatically_after_days': 30}]",
+    "rotation_lambda_arn": "${aws_lambda_function.rotation.arn}",
+    "secret_id": "${aws_secretsmanager_secret.rds_credentials.id}",
+    "module": "main"
+   },
+   "aws_secretsmanager_secret_version.rds_credentials": {
+    "secret_string": "${jsonencode({'username': 'admin', 'password': 'initial-password', 'engine': 'postgres', 'host': 'app-database.us-east-1.rds.amazonaws.com', 'port': 5432, 'dbname': 'appdb'})}",
+    "secret_id": "${aws_secretsmanager_secret.rds_credentials.id}",
+    "module": "main"
+   },
+   "aws_subnet.private_a": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_subnet.private_b": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_vpc.main": {
+    "cidr_block": "10.0.0.0/16",
+    "instance_tenancy": "default",
+    "module": "main"
+   },
+   "aws_secretsmanager_secret.secretsmanager": {
+    "description": "RDS PostgreSQL credentials with auto-rotation",
+    "force_overwrite_replica_secret": "False",
+    "name": "rds-database-credentials",
+    "recovery_window_in_days": "30",
+    "module": "main",
+    "rotation_rules": "[{'automatically_after_days': 30}]",
+    "rotation_lambda_arn": "${aws_lambda_function.rotation.arn}",
+    "secret_id": "${aws_secretsmanager_secret.rds_credentials.id}",
+    "secret_string": "${jsonencode({'username': 'admin', 'password': 'initial-password', 'engine': 'postgres', 'host': 'app-database.us-east-1.rds.amazonaws.com', 'port': 5432, 'dbname': 'appdb'})}"
+   },
+   "aws_cloudwatch_log_group.cloudwatch": {},
+   "aws_az.availability_zone_us_east_1a~1": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_az.availability_zone_us_east_1b~2": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_group.shared_services": {},
+   "aws_group.iam_roles": {},
+   "aws_rds_postgres.postgres": {
+    "allocated_storage": "20",
+    "apply_immediately": "False",
+    "copy_tags_to_snapshot": "False",
+    "db_name": "appdb",
+    "db_subnet_group_name": "${aws_db_subnet_group.main.name}",
+    "dedicated_log_volume": "False",
+    "engine": "postgres",
+    "engine_version": "15.3",
+    "identifier": "app-database",
+    "instance_class": "db.t3.micro",
+    "monitoring_interval": "0",
+    "password": "initial-password",
+    "performance_insights_enabled": "False",
+    "publicly_accessible": "False",
+    "username": "admin",
+    "module": "main"
+   }
+  }
+ }
+}

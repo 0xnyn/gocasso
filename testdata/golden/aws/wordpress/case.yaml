@@ -1,0 +1,65 @@
+case: wordpress
+provider: aws
+reference: v0.60.0 (5294043ca489edf389c8f680ecc9d75632bf7396)
+upstream:
+  input: tests/json/wordpress-tfdata.json
+  expected: tests/json/expected-wordpress.json
+  terraform_source: null
+terraform_version: 1.13.3
+resources: 74
+actions:
+  create: 74
+expected_nodes: 76
+expected_edges: 152
+expected_dangling_targets:
+- aws_efs_mount_target.this
+- aws_iam_group.of_services
+oracle_equals_expected: true
+scrubbing_changes_result: false
+base_stale: false
+base_difference: null
+recaptured: null
+order_sensitivity:
+  seeds: 5
+  keys:
+    final_changed: 5
+    first_divergence:
+      16-match_resources: 5
+    final_nodes:
+    - module.vpc.aws_subnet.private[0]~1
+    - module.vpc.aws_subnet.private[1]~2
+    - module.vpc.aws_subnet.private[2]~3
+  lists:
+    final_changed: 0
+    first_divergence: {}
+  graph:
+    final_changed: 5
+    first_divergence:
+      16-match_resources: 5
+    final_nodes:
+    - module.vpc.aws_subnet.private[0]~1
+    - module.vpc.aws_subnet.private[1]~2
+    - module.vpc.aws_subnet.private[2]~3
+  meta:
+    final_changed: 0
+    first_divergence:
+      05-add_relations: 3
+  python_hash_seed:
+    steps_with_other_order:
+    - 05-add_relations
+    - 06-inject_agentcore_project
+    - 07-consolidate_nodes
+    - 08-add_annotations
+    - 09-detect_and_set_counts
+    - 10-handle_special_resources
+    - 11-handle_variants
+    - 12-create_multiple_resources
+    - 13-cleanup_cross_subnet_connections
+    - 14-reverse_relations
+    - 15-find_bidirectional_links
+    - 16-match_resources
+    - 17-group_repeated_types
+    - 18-place_annotation_groups
+    steps_with_other_content: []
+notes:
+- expected.json has unsorted lists (tv_ renaming after sorting)

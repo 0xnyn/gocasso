@@ -1,0 +1,53 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "azurerm_lb.main": [
+    "azurerm_lb_backend_address_pool.main"
+   ],
+   "azurerm_lb_backend_address_pool.main": [
+    "azurerm_linux_virtual_machine_scale_set.main"
+   ],
+   "azurerm_linux_virtual_machine.main": [],
+   "azurerm_linux_virtual_machine_scale_set.main": [],
+   "azurerm_network_interface.vm": [
+    "azurerm_linux_virtual_machine.main"
+   ],
+   "azurerm_network_security_group.main": [
+    "azurerm_subnet_network_security_group_association.main"
+   ],
+   "azurerm_public_ip.lb": [
+    "azurerm_lb.main"
+   ],
+   "azurerm_resource_group.main": [
+    "azurerm_network_security_group.main",
+    "azurerm_public_ip.lb",
+    "azurerm_virtual_network.main"
+   ],
+   "azurerm_subnet.main": [
+    "azurerm_linux_virtual_machine_scale_set.main",
+    "azurerm_network_interface.vm",
+    "azurerm_subnet_network_security_group_association.main"
+   ],
+   "azurerm_subnet_network_security_group_association.main": [],
+   "azurerm_virtual_network.main": [
+    "azurerm_subnet.main"
+   ]
+  },
+  "provider_detection": {
+   "providers": [
+    "azure"
+   ],
+   "primary_provider": "azure",
+   "resource_counts": {
+    "azure": 11
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "step": "add_annotations",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_iam_role_policy.lambda_sagemaker_policy",
+    "aws_lambda_function.predictor"
+   ],
+   "aws_iam_role.sagemaker_role": [
+    "aws_iam_role_policy_attachment.sagemaker_full_access",
+    "aws_sagemaker_model.xgboost_model"
+   ],
+   "aws_iam_role_policy.lambda_sagemaker_policy": [
+    "aws_sagemaker_endpoint.endpoint"
+   ],
+   "aws_iam_role_policy_attachment.sagemaker_full_access": [],
+   "aws_lambda_function.predictor": [
+    "aws_sagemaker_endpoint.endpoint",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_s3_bucket.model_artifacts": [
+    "aws_sagemaker_model.xgboost_model"
+   ],
+   "aws_sagemaker_model.xgboost_model": [
+    "aws_sagemaker_endpoint.endpoint",
+    "aws_s3_bucket.model_artifacts"
+   ],
+   "aws_sagemaker_endpoint.endpoint": [
+    "aws_iam_role_policy.lambda_sagemaker_policy",
+    "aws_sagemaker_model.xgboost_model",
+    "aws_lambda_function.predictor"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": []
+  },
+  "meta_data": {
+   "aws_iam_role.lambda_role": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'lambda.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "lambda-sagemaker-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role.sagemaker_role": {
+    "assume_role_policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': 'sts:AssumeRole', 'Effect': 'Allow', 'Principal': {'Service': 'sagemaker.amazonaws.com'}}]})}",
+    "force_detach_policies": "False",
+    "max_session_duration": "3600",
+    "name": "sagemaker-execution-role",
+    "path": "/",
+    "module": "main"
+   },
+   "aws_iam_role_policy.lambda_sagemaker_policy": {
+    "name": "lambda-sagemaker-policy",
+    "policy": "${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Action': ['sagemaker:InvokeEndpoint'], 'Resource': '${aws_sagemaker_endpoint.xgboost_endpoint.arn}'}]})}",
+    "role": "${aws_iam_role.lambda_role.id}",
+    "module": "main"
+   },
+   "aws_iam_role_policy_attachment.sagemaker_full_access": {
+    "policy_arn": "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess",
+    "role": "${aws_iam_role.sagemaker_role.name}",
+    "module": "main"
+   },
+   "aws_lambda_function.predictor": {
+    "environment": "[{'variables': {'SAGEMAKER_ENDPOINT': '${aws_sagemaker_endpoint.xgboost_endpoint.name}'}}]",
+    "filename": "lambda.zip",
+    "function_name": "ml-predictor",
+    "handler": "index.handler",
+    "memory_size": "128",
+    "package_type": "Zip",
+    "publish": "False",
+    "reserved_concurrent_executions": "-1",
+    "runtime": "python3.11",
+    "skip_destroy": "False",
+    "timeout": "3",
+    "role": "${aws_iam_role.lambda_role.arn}",
+    "module": "main"
+   },
+   "aws_s3_bucket.model_artifacts": {
+    "bucket": "ml-model-artifacts",
+    "force_destroy": "False",
+    "module": "main"
+   },
+   "aws_sagemaker_endpoint.xgboost_endpoint": {
+    "endpoint_config_name": "${aws_sagemaker_endpoint_configuration.xgboost_config.name}",
+    "name": "xgboost-endpoint",
+    "module": "main"
+   },
+   "aws_sagemaker_endpoint_configuration.xgboost_config": {
+    "name": "xgboost-endpoint-config",
+    "production_variants": "[{'variant_name': 'primary', 'model_name': '${aws_sagemaker_model.xgboost_model.name}', 'initial_instance_count': 1, 'instance_type': 'ml.m5.large'}]",
+    "module": "main"
+   },
+   "aws_sagemaker_model.xgboost_model": {
+    "name": "xgboost-model",
+    "primary_container": "[{'image': '100000000015.dkr.ecr.us-east-1.amazonaws.com/xgboost:latest', 'model_data_url': 's3://${aws_s3_bucket.model_artifacts.bucket}/model.tar.gz'}]",
+    "execution_role_arn": "${aws_iam_role.sagemaker_role.arn}",
+    "module": "main"
+   },
+   "aws_sagemaker_endpoint.endpoint": {
+    "endpoint_config_name": "${aws_sagemaker_endpoint_configuration.xgboost_config.name}",
+    "name": "xgboost-endpoint-config",
+    "module": "main",
+    "production_variants": "[{'variant_name': 'primary', 'model_name': '${aws_sagemaker_model.xgboost_model.name}', 'initial_instance_count': 1, 'instance_type': 'ml.m5.large'}]"
+   },
+   "aws_cloudwatch_log_group.cloudwatch": {}
+  }
+ }
+}

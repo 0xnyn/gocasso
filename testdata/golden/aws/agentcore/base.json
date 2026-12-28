@@ -1,0 +1,972 @@
+{
+ "graphdict": {
+  "aws_bedrockagentcore_agent_runtime.agent": [
+   "aws_bedrockagentcore_agent_runtime_endpoint.live"
+  ],
+  "aws_bedrockagentcore_agent_runtime_endpoint.live": [],
+  "aws_bedrockagentcore_api_key_credential_provider.search_api": [],
+  "aws_bedrockagentcore_browser.web": [
+   "aws_bedrockagentcore_agent_runtime.agent"
+  ],
+  "aws_bedrockagentcore_code_interpreter.sandbox": [
+   "aws_bedrockagentcore_agent_runtime.agent"
+  ],
+  "aws_bedrockagentcore_evaluator.helpful": [
+   "aws_bedrockagentcore_online_evaluation_config.live"
+  ],
+  "aws_bedrockagentcore_gateway.tools": [
+   "aws_bedrockagentcore_agent_runtime.agent",
+   "aws_bedrockagentcore_gateway_target.orders",
+   "aws_bedrockagentcore_gateway_target.search"
+  ],
+  "aws_bedrockagentcore_gateway_target.orders": [],
+  "aws_bedrockagentcore_gateway_target.search": [],
+  "aws_bedrockagentcore_memory.chat": [
+   "aws_bedrockagentcore_agent_runtime.agent",
+   "aws_bedrockagentcore_memory_strategy.facts"
+  ],
+  "aws_bedrockagentcore_memory_strategy.facts": [],
+  "aws_bedrockagentcore_online_evaluation_config.live": [],
+  "aws_bedrockagentcore_token_vault_cmk.default": [],
+  "aws_bedrockagentcore_workload_identity.agent": [],
+  "aws_cloudwatch_log_group.agent": [
+   "aws_bedrockagentcore_online_evaluation_config.live"
+  ],
+  "aws_dynamodb_table.sessions": [
+   "aws_bedrockagentcore_agent_runtime.agent",
+   "aws_lambda_function.orders"
+  ],
+  "aws_iam_role.evaluation": [
+   "aws_bedrockagentcore_online_evaluation_config.live"
+  ],
+  "aws_iam_role.gateway": [
+   "aws_bedrockagentcore_gateway.tools"
+  ],
+  "aws_iam_role.runtime": [
+   "aws_bedrockagentcore_agent_runtime.agent"
+  ],
+  "aws_iam_role.tools": [
+   "aws_lambda_function.orders",
+   "aws_lambda_function.search"
+  ],
+  "aws_kms_key.token_vault": [
+   "aws_bedrockagentcore_token_vault_cmk.default"
+  ],
+  "aws_lambda_function.orders": [
+   "aws_bedrockagentcore_gateway_target.orders"
+  ],
+  "aws_lambda_function.search": [
+   "aws_bedrockagentcore_gateway_target.search"
+  ],
+  "aws_s3vectors_index.documents": [],
+  "aws_s3vectors_vector_bucket.knowledge": [
+   "aws_s3vectors_index.documents"
+  ],
+  "module.sandbox.aws_bedrockagentcore_code_interpreter.vpc": [],
+  "module.sandbox.aws_security_group.sandbox": [
+   "module.sandbox.aws_bedrockagentcore_code_interpreter.vpc"
+  ],
+  "module.sandbox.aws_subnet.sandbox[\"euw1-az1\"]": [],
+  "module.sandbox.aws_subnet.sandbox[\"euw1-az2\"]": [],
+  "module.sandbox.aws_vpc.sandbox": [
+   "module.sandbox.aws_security_group.sandbox",
+   "module.sandbox.aws_subnet.sandbox",
+   "module.sandbox.aws_subnet.sandbox[\"euw1-az1\"]",
+   "module.sandbox.aws_subnet.sandbox[\"euw1-az2\"]"
+  ]
+ },
+ "meta_data": {
+  "aws_bedrockagentcore_agent_runtime.agent": {
+   "agent_runtime_artifact": [
+    {
+     "code_configuration": [],
+     "container_configuration": [
+      {
+       "container_uri": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/agent:latest"
+      }
+     ]
+    }
+   ],
+   "agent_runtime_name": "agent",
+   "authorizer_configuration": [],
+   "description": null,
+   "environment_variables": {
+    "SESSIONS_TABLE": "agent-sessions"
+   },
+   "filesystem_configuration": [],
+   "network_configuration": [
+    {
+     "network_mode": "PUBLIC",
+     "network_mode_config": []
+    }
+   ],
+   "protocol_configuration": [],
+   "region": "eu-west-1",
+   "request_header_configuration": [],
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "agent_runtime_arn": true,
+   "agent_runtime_id": true,
+   "agent_runtime_version": true,
+   "lifecycle_configuration": true,
+   "platform_version": true,
+   "role_arn": true,
+   "workload_identity_details": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_agent_runtime_endpoint.live": {
+   "description": null,
+   "name": "live",
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "agent_runtime_arn": true,
+   "agent_runtime_endpoint_arn": true,
+   "agent_runtime_id": true,
+   "agent_runtime_version": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_api_key_credential_provider.search_api": {
+   "api_key": null,
+   "api_key_secret_config": [],
+   "api_key_wo": null,
+   "api_key_wo_version": 1,
+   "name": "search-api",
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "api_key_secret_arn": true,
+   "api_key_secret_source": true,
+   "credential_provider_arn": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_browser.web": {
+   "browser_signing": [],
+   "certificate": [],
+   "description": null,
+   "enterprise_policy": [],
+   "execution_role_arn": null,
+   "name": "agent_browser",
+   "network_configuration": [
+    {
+     "network_mode": "PUBLIC",
+     "vpc_config": []
+    }
+   ],
+   "recording": [],
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "browser_arn": true,
+   "browser_id": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_code_interpreter.sandbox": {
+   "certificate": [],
+   "description": null,
+   "execution_role_arn": null,
+   "name": "agent_sandbox",
+   "network_configuration": [
+    {
+     "network_mode": "SANDBOX",
+     "vpc_config": []
+    }
+   ],
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "code_interpreter_arn": true,
+   "code_interpreter_id": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_evaluator.helpful": {
+   "description": null,
+   "evaluator_config": [
+    {
+     "code_based": [],
+     "llm_as_a_judge": [
+      {
+       "instructions": "Rate how helpful the answer is.",
+       "model_config": [
+        {
+         "bedrock_evaluator_model_config": [
+          {
+           "additional_model_request_fields": null,
+           "inference_config": [],
+           "model_id": "anthropic.claude-haiku-4-5-20251001-v1:0"
+          }
+         ]
+        }
+       ],
+       "rating_scale": [
+        {
+         "categorical": [],
+         "numerical": [
+          {
+           "definition": "Helpful",
+           "label": "good",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "evaluator_name": "helpful",
+   "kms_key_arn": null,
+   "level": "TRACE",
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "created_at": true,
+   "evaluator_arn": true,
+   "evaluator_id": true,
+   "locked_for_modification": true,
+   "status": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_gateway.tools": {
+   "authorizer_configuration": [],
+   "authorizer_type": "AWS_IAM",
+   "description": null,
+   "exception_level": null,
+   "interceptor_configuration": [],
+   "kms_key_arn": null,
+   "name": "agent-tools",
+   "policy_engine_configuration": [],
+   "protocol_configuration": [],
+   "protocol_type": "MCP",
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "gateway_arn": true,
+   "gateway_id": true,
+   "gateway_url": true,
+   "role_arn": true,
+   "workload_identity_details": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_gateway_target.orders": {
+   "credential_provider_configuration": [],
+   "description": null,
+   "metadata_configuration": [],
+   "name": "orders",
+   "private_endpoint": [],
+   "region": "eu-west-1",
+   "target_configuration": [
+    {
+     "http": [],
+     "inference": [],
+     "mcp": [
+      {
+       "api_gateway": [],
+       "connector": [],
+       "lambda": [
+        {
+         "tool_schema": [
+          {
+           "inline_payload": [
+            {
+             "description": "Look up an order",
+             "input_schema": [
+              {
+               "description": null,
+               "items": [],
+               "property": [],
+               "type": "object"
+              }
+             ],
+             "name": "orders",
+             "output_schema": []
+            }
+           ],
+           "s3": []
+          }
+         ]
+        }
+       ],
+       "mcp_server": [],
+       "open_api_schema": [],
+       "smithy_model": []
+      }
+     ]
+    }
+   ],
+   "timeouts": null,
+   "gateway_identifier": true,
+   "target_id": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_gateway_target.search": {
+   "credential_provider_configuration": [],
+   "description": null,
+   "metadata_configuration": [],
+   "name": "search",
+   "private_endpoint": [],
+   "region": "eu-west-1",
+   "target_configuration": [
+    {
+     "http": [],
+     "inference": [],
+     "mcp": [
+      {
+       "api_gateway": [],
+       "connector": [],
+       "lambda": [
+        {
+         "tool_schema": [
+          {
+           "inline_payload": [
+            {
+             "description": "Search the catalogue",
+             "input_schema": [
+              {
+               "description": null,
+               "items": [],
+               "property": [],
+               "type": "object"
+              }
+             ],
+             "name": "search",
+             "output_schema": []
+            }
+           ],
+           "s3": []
+          }
+         ]
+        }
+       ],
+       "mcp_server": [],
+       "open_api_schema": [],
+       "smithy_model": []
+      }
+     ]
+    }
+   ],
+   "timeouts": null,
+   "gateway_identifier": true,
+   "target_id": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_memory.chat": {
+   "description": null,
+   "encryption_key_arn": null,
+   "event_expiry_duration": 30,
+   "indexed_key": [],
+   "memory_execution_role_arn": null,
+   "name": "agent_memory",
+   "region": "eu-west-1",
+   "stream_delivery_resources": [],
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "arn": true,
+   "id": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_memory_strategy.facts": {
+   "configuration": [],
+   "memory_execution_role_arn": null,
+   "memory_record_schema": [],
+   "name": "facts",
+   "namespace_templates": [
+    "/facts/{actorId}"
+   ],
+   "namespaces": [
+    "/facts/{actorId}"
+   ],
+   "reflection_configuration": [],
+   "region": "eu-west-1",
+   "timeouts": null,
+   "type": "SEMANTIC",
+   "description": true,
+   "memory_id": true,
+   "memory_strategy_id": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_online_evaluation_config.live": {
+   "data_source_config": [
+    {
+     "cloudwatch_logs": [
+      {
+       "log_group_names": [
+        "/aws/bedrock-agentcore/runtimes/agent"
+       ],
+       "service_names": [
+        "agent"
+       ]
+      }
+     ]
+    }
+   ],
+   "description": null,
+   "enable_on_create": true,
+   "evaluator": [
+    {}
+   ],
+   "online_evaluation_config_name": "live",
+   "region": "eu-west-1",
+   "rule": [
+    {
+     "filter": [],
+     "sampling_config": [
+      {
+       "sampling_percentage": 10
+      }
+     ],
+     "session_config": []
+    }
+   ],
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "evaluation_execution_role_arn": true,
+   "execution_status": true,
+   "online_evaluation_config_arn": true,
+   "online_evaluation_config_id": true,
+   "output_config": true,
+   "module": "main"
+  },
+  "aws_bedrockagentcore_token_vault_cmk.default": {
+   "kms_configuration": [
+    {
+     "key_type": "CustomerManagedKey"
+    }
+   ],
+   "region": "eu-west-1",
+   "token_vault_id": "default",
+   "module": "main"
+  },
+  "aws_bedrockagentcore_workload_identity.agent": {
+   "allowed_resource_oauth2_return_urls": null,
+   "name": "agent-identity",
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "workload_identity_arn": true,
+   "module": "main"
+  },
+  "aws_cloudwatch_log_group.agent": {
+   "kms_key_id": null,
+   "name": "/aws/bedrock-agentcore/runtimes/agent",
+   "region": "eu-west-1",
+   "retention_in_days": 0,
+   "skip_destroy": false,
+   "tags": null,
+   "arn": true,
+   "deletion_protection_enabled": true,
+   "id": true,
+   "log_group_class": true,
+   "name_prefix": true,
+   "tags_all": true,
+   "module": "main"
+  },
+  "aws_dynamodb_table.sessions": {
+   "attribute": [
+    {
+     "name": "id",
+     "type": "S"
+    }
+   ],
+   "billing_mode": "PAY_PER_REQUEST",
+   "deletion_protection_enabled": null,
+   "hash_key": "id",
+   "import_table": [],
+   "local_secondary_index": [],
+   "name": "agent-sessions",
+   "on_demand_throughput": [],
+   "range_key": null,
+   "region": "eu-west-1",
+   "replica": [],
+   "restore_backup_arn": null,
+   "restore_date_time": null,
+   "restore_source_name": null,
+   "restore_source_table_arn": null,
+   "restore_to_latest_time": null,
+   "stream_enabled": null,
+   "table_class": null,
+   "tags": null,
+   "timeouts": null,
+   "arn": true,
+   "global_secondary_index": true,
+   "global_table_witness": true,
+   "id": true,
+   "point_in_time_recovery": true,
+   "read_capacity": true,
+   "server_side_encryption": true,
+   "stream_arn": true,
+   "stream_label": true,
+   "stream_view_type": true,
+   "tags_all": true,
+   "ttl": true,
+   "warm_throughput": true,
+   "write_capacity": true,
+   "module": "main"
+  },
+  "aws_iam_role.evaluation": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"bedrock-agentcore.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "agent-evaluation",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": true,
+   "managed_policy_arns": true,
+   "name_prefix": true,
+   "tags_all": true,
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role.gateway": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"bedrock-agentcore.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "agent-gateway",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": true,
+   "managed_policy_arns": true,
+   "name_prefix": true,
+   "tags_all": true,
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role.runtime": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"bedrock-agentcore.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "agent-runtime",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": true,
+   "managed_policy_arns": true,
+   "name_prefix": true,
+   "tags_all": true,
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_iam_role.tools": {
+   "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+   "description": null,
+   "force_detach_policies": false,
+   "max_session_duration": 3600,
+   "name": "agent-tools",
+   "path": "/",
+   "permissions_boundary": null,
+   "tags": null,
+   "arn": true,
+   "create_date": true,
+   "id": true,
+   "inline_policy": true,
+   "managed_policy_arns": true,
+   "name_prefix": true,
+   "tags_all": true,
+   "unique_id": true,
+   "module": "main"
+  },
+  "aws_kms_key.token_vault": {
+   "bypass_policy_lockout_safety_check": false,
+   "custom_key_store_id": null,
+   "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+   "deletion_window_in_days": null,
+   "description": "Token vault key",
+   "enable_key_rotation": false,
+   "is_enabled": true,
+   "key_usage": "ENCRYPT_DECRYPT",
+   "region": "eu-west-1",
+   "tags": null,
+   "timeouts": null,
+   "xks_key_id": null,
+   "arn": true,
+   "id": true,
+   "key_id": true,
+   "multi_region": true,
+   "policy": true,
+   "rotation_period_in_days": true,
+   "tags_all": true,
+   "module": "main"
+  },
+  "aws_lambda_function.orders": {
+   "accelerator_config": [],
+   "capacity_provider_config": [],
+   "code_signing_config_arn": null,
+   "dead_letter_config": [],
+   "description": null,
+   "durable_config": [],
+   "environment": [
+    {
+     "variables": {
+      "TABLE": "agent-sessions"
+     }
+    }
+   ],
+   "file_system_config": [],
+   "filename": "tools.zip",
+   "function_name": "agent-tool-orders",
+   "handler": "orders.handler",
+   "image_config": [],
+   "image_uri": null,
+   "kms_key_arn": null,
+   "layers": null,
+   "memory_size": 128,
+   "package_type": "Zip",
+   "publish": false,
+   "publish_to": null,
+   "region": "eu-west-1",
+   "replace_security_groups_on_destroy": null,
+   "replacement_security_group_ids": null,
+   "reserved_concurrent_executions": -1,
+   "runtime": "python3.13",
+   "s3_bucket": null,
+   "s3_key": null,
+   "s3_object_version": null,
+   "skip_destroy": false,
+   "snap_start": [],
+   "source_kms_key_arn": null,
+   "tags": null,
+   "tenancy_config": [],
+   "timeout": 3,
+   "timeouts": null,
+   "use_resource_timeout_for_propagation": null,
+   "vpc_config": [],
+   "architectures": true,
+   "arn": true,
+   "code_sha256": true,
+   "ephemeral_storage": true,
+   "id": true,
+   "invoke_arn": true,
+   "last_modified": true,
+   "logging_config": true,
+   "qualified_arn": true,
+   "qualified_invoke_arn": true,
+   "response_streaming_invoke_arn": true,
+   "role": true,
+   "signing_job_arn": true,
+   "signing_profile_version_arn": true,
+   "source_code_hash": true,
+   "source_code_size": true,
+   "tags_all": true,
+   "tracing_config": true,
+   "version": true,
+   "module": "main"
+  },
+  "aws_lambda_function.search": {
+   "accelerator_config": [],
+   "capacity_provider_config": [],
+   "code_signing_config_arn": null,
+   "dead_letter_config": [],
+   "description": null,
+   "durable_config": [],
+   "environment": [],
+   "file_system_config": [],
+   "filename": "tools.zip",
+   "function_name": "agent-tool-search",
+   "handler": "search.handler",
+   "image_config": [],
+   "image_uri": null,
+   "kms_key_arn": null,
+   "layers": null,
+   "memory_size": 128,
+   "package_type": "Zip",
+   "publish": false,
+   "publish_to": null,
+   "region": "eu-west-1",
+   "replace_security_groups_on_destroy": null,
+   "replacement_security_group_ids": null,
+   "reserved_concurrent_executions": -1,
+   "runtime": "python3.13",
+   "s3_bucket": null,
+   "s3_key": null,
+   "s3_object_version": null,
+   "skip_destroy": false,
+   "snap_start": [],
+   "source_kms_key_arn": null,
+   "tags": null,
+   "tenancy_config": [],
+   "timeout": 3,
+   "timeouts": null,
+   "use_resource_timeout_for_propagation": null,
+   "vpc_config": [],
+   "architectures": true,
+   "arn": true,
+   "code_sha256": true,
+   "ephemeral_storage": true,
+   "id": true,
+   "invoke_arn": true,
+   "last_modified": true,
+   "logging_config": true,
+   "qualified_arn": true,
+   "qualified_invoke_arn": true,
+   "response_streaming_invoke_arn": true,
+   "role": true,
+   "signing_job_arn": true,
+   "signing_profile_version_arn": true,
+   "source_code_hash": true,
+   "source_code_size": true,
+   "tags_all": true,
+   "tracing_config": true,
+   "version": true,
+   "module": "main"
+  },
+  "aws_s3vectors_index.documents": {
+   "data_type": "float32",
+   "dimension": 1024,
+   "distance_metric": "cosine",
+   "index_name": "documents",
+   "metadata_configuration": [],
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "vector_bucket_name": "agent-knowledge",
+   "creation_time": true,
+   "encryption_configuration": true,
+   "index_arn": true,
+   "module": "main"
+  },
+  "aws_s3vectors_vector_bucket.knowledge": {
+   "force_destroy": false,
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "vector_bucket_name": "agent-knowledge",
+   "creation_time": true,
+   "encryption_configuration": true,
+   "vector_bucket_arn": true,
+   "module": "main"
+  },
+  "module.sandbox.aws_bedrockagentcore_code_interpreter.vpc": {
+   "certificate": [],
+   "description": null,
+   "execution_role_arn": null,
+   "name": "agent_vpc_sandbox",
+   "network_configuration": [
+    {
+     "network_mode": "VPC",
+     "vpc_config": [
+      {
+       "security_groups": [
+        null
+       ],
+       "subnets": [
+        null,
+        null
+       ]
+      }
+     ]
+    }
+   ],
+   "region": "eu-west-1",
+   "tags": null,
+   "tags_all": {},
+   "timeouts": null,
+   "code_interpreter_arn": true,
+   "code_interpreter_id": true,
+   "module": "sandbox"
+  },
+  "module.sandbox.aws_security_group.sandbox": {
+   "description": "Managed by Terraform",
+   "name": "agent-sandbox",
+   "region": "eu-west-1",
+   "revoke_rules_on_delete": false,
+   "tags": null,
+   "timeouts": null,
+   "arn": true,
+   "egress": true,
+   "id": true,
+   "ingress": true,
+   "name_prefix": true,
+   "owner_id": true,
+   "tags_all": true,
+   "vpc_id": true,
+   "module": "sandbox"
+  },
+  "module.sandbox.aws_subnet.sandbox[\"euw1-az1\"]": {
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone_id": "euw1-az1",
+   "cidr_block": "10.77.0.0/26",
+   "customer_owned_ipv4_pool": null,
+   "enable_dns64": false,
+   "enable_lni_at_device_index": null,
+   "enable_resource_name_dns_a_record_on_launch": false,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": null,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": null,
+   "region": "eu-west-1",
+   "tags": null,
+   "timeouts": null,
+   "arn": true,
+   "availability_zone": true,
+   "id": true,
+   "ipv6_cidr_block": true,
+   "ipv6_cidr_block_association_id": true,
+   "network_firewall_connectivity_type": true,
+   "owner_id": true,
+   "private_dns_hostname_type_on_launch": true,
+   "tags_all": true,
+   "vpc_id": true,
+   "module": "sandbox"
+  },
+  "module.sandbox.aws_subnet.sandbox[\"euw1-az2\"]": {
+   "assign_ipv6_address_on_creation": false,
+   "availability_zone_id": "euw1-az2",
+   "cidr_block": "10.77.0.64/26",
+   "customer_owned_ipv4_pool": null,
+   "enable_dns64": false,
+   "enable_lni_at_device_index": null,
+   "enable_resource_name_dns_a_record_on_launch": false,
+   "enable_resource_name_dns_aaaa_record_on_launch": false,
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_ipam_pool_id": null,
+   "ipv6_native": false,
+   "ipv6_netmask_length": null,
+   "map_customer_owned_ip_on_launch": null,
+   "map_public_ip_on_launch": false,
+   "outpost_arn": null,
+   "region": "eu-west-1",
+   "tags": null,
+   "timeouts": null,
+   "arn": true,
+   "availability_zone": true,
+   "id": true,
+   "ipv6_cidr_block": true,
+   "ipv6_cidr_block_association_id": true,
+   "network_firewall_connectivity_type": true,
+   "owner_id": true,
+   "private_dns_hostname_type_on_launch": true,
+   "tags_all": true,
+   "vpc_id": true,
+   "module": "sandbox"
+  },
+  "module.sandbox.aws_vpc.sandbox": {
+   "assign_generated_ipv6_cidr_block": null,
+   "cidr_block": "10.77.0.0/24",
+   "enable_dns_support": true,
+   "instance_tenancy": "default",
+   "ipv4_ipam_pool_id": null,
+   "ipv4_netmask_length": null,
+   "ipv6_ipam_pool_id": null,
+   "ipv6_netmask_length": null,
+   "region": "eu-west-1",
+   "tags": null,
+   "arn": true,
+   "default_network_acl_id": true,
+   "default_route_table_id": true,
+   "default_security_group_id": true,
+   "dhcp_options_id": true,
+   "enable_dns_hostnames": true,
+   "enable_network_address_usage_metrics": true,
+   "id": true,
+   "ipv6_association_id": true,
+   "ipv6_cidr_block": true,
+   "ipv6_cidr_block_network_border_group": true,
+   "main_route_table_id": true,
+   "network_firewall_association": true,
+   "owner_id": true,
+   "tags_all": true,
+   "module": "sandbox"
+  }
+ },
+ "node_list": [
+  "aws_bedrockagentcore_agent_runtime.agent",
+  "aws_bedrockagentcore_agent_runtime_endpoint.live",
+  "aws_bedrockagentcore_api_key_credential_provider.search_api",
+  "aws_bedrockagentcore_browser.web",
+  "aws_bedrockagentcore_code_interpreter.sandbox",
+  "aws_bedrockagentcore_evaluator.helpful",
+  "aws_bedrockagentcore_gateway.tools",
+  "aws_bedrockagentcore_gateway_target.orders",
+  "aws_bedrockagentcore_gateway_target.search",
+  "aws_bedrockagentcore_memory.chat",
+  "aws_bedrockagentcore_memory_strategy.facts",
+  "aws_bedrockagentcore_online_evaluation_config.live",
+  "aws_bedrockagentcore_token_vault_cmk.default",
+  "aws_bedrockagentcore_workload_identity.agent",
+  "aws_cloudwatch_log_group.agent",
+  "aws_dynamodb_table.sessions",
+  "aws_iam_role.evaluation",
+  "aws_iam_role.gateway",
+  "aws_iam_role.runtime",
+  "aws_iam_role.tools",
+  "aws_kms_key.token_vault",
+  "aws_lambda_function.orders",
+  "aws_lambda_function.search",
+  "aws_s3vectors_index.documents",
+  "aws_s3vectors_vector_bucket.knowledge",
+  "module.sandbox.aws_bedrockagentcore_code_interpreter.vpc",
+  "module.sandbox.aws_security_group.sandbox",
+  "module.sandbox.aws_subnet.sandbox[\"euw1-az1\"]",
+  "module.sandbox.aws_subnet.sandbox[\"euw1-az2\"]",
+  "module.sandbox.aws_vpc.sandbox"
+ ],
+ "hidden": [
+  "aws_security_group_rule",
+  "aws_route",
+  "aws_route_table",
+  "aws_ec2_transit_gateway_route",
+  "aws_ec2_transit_gateway_route_table",
+  "aws_ec2_transit_gateway_route_table_association",
+  "aws_ec2_transit_gateway_route_table_propagation",
+  "aws_networkfirewall_firewall_policy",
+  "aws_networkfirewall_rule_group",
+  "aws_vpc_dhcp_options",
+  "aws_vpc_dhcp_options_association",
+  "aws_iam_instance_profile",
+  "aws_default_route_table",
+  "aws_default_network_acl",
+  "aws_default_security_group",
+  "aws_s3_bucket_lifecycle_configuration",
+  "aws_s3_bucket_logging",
+  "aws_s3_bucket_policy",
+  "aws_s3_bucket_server_side_encryption_configuration",
+  "aws_s3_bucket_versioning",
+  "aws_vpc_security_group_egress_rule",
+  "aws_vpc_security_group_ingress_rule",
+  "aws_appautoscaling_policy",
+  "aws_ecr_lifecycle_policy",
+  "random_password",
+  "aws_s3_bucket_public_access_block",
+  "aws_s3_bucket_website_configuration",
+  "aws_s3_bucket_acl",
+  "aws_s3_bucket_notification",
+  "aws_s3_bucket_replication_configuration",
+  "aws_lambda_permission",
+  "aws_sqs_queue_policy",
+  "aws_iam_group_policy_attachment",
+  "aws_db_subnet_group",
+  "aws_elasticache_subnet_group",
+  "aws_iam_account_password_policy",
+  "aws_iam_account_alias",
+  "aws_iam_access_key",
+  "aws_iam_user_login_profile"
+ ]
+}

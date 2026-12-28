@@ -1,0 +1,160 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "aws_cloudwatch_log_group.firehose_logs",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_log_group.firehose_logs",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "aws_cloudwatch_log_group.lambda_logs",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_log_group.lambda_logs",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "aws_cloudwatch_log_stream.firehose_stream",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_log_stream.firehose_stream",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "aws_iam_role.firehose_role",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.firehose_role",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "aws_iam_role.lambda_role",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.lambda_role",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "aws_iam_role_policy.firehose_lambda",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy.firehose_lambda",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "aws_iam_role_policy.firehose_s3",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy.firehose_s3",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "aws_iam_role_policy_attachment.lambda_basic",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy_attachment.lambda_basic",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "aws_kinesis_firehose_delivery_stream.main",
+   "fontname": "sans-serif",
+   "label": "aws_kinesis_firehose_delivery_stream.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "aws_lambda_function.transform",
+   "fontname": "sans-serif",
+   "label": "aws_lambda_function.transform",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "aws_s3_bucket.destination",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.destination",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "aws_s3_bucket.errors",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.errors",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 1,
+   "head": 9
+  },
+  {
+   "_gvid": 1,
+   "tail": 2,
+   "head": 0
+  },
+  {
+   "_gvid": 2,
+   "tail": 5,
+   "head": 3
+  },
+  {
+   "_gvid": 3,
+   "tail": 5,
+   "head": 9
+  },
+  {
+   "_gvid": 4,
+   "tail": 6,
+   "head": 3
+  },
+  {
+   "_gvid": 5,
+   "tail": 6,
+   "head": 10
+  },
+  {
+   "_gvid": 6,
+   "tail": 6,
+   "head": 11
+  },
+  {
+   "_gvid": 7,
+   "tail": 7,
+   "head": 4
+  },
+  {
+   "_gvid": 8,
+   "tail": 8,
+   "head": 0
+  },
+  {
+   "_gvid": 9,
+   "tail": 8,
+   "head": 3
+  },
+  {
+   "_gvid": 10,
+   "tail": 8,
+   "head": 9
+  },
+  {
+   "_gvid": 11,
+   "tail": 8,
+   "head": 10
+  },
+  {
+   "_gvid": 12,
+   "tail": 9,
+   "head": 4
+  }
+ ]
+}

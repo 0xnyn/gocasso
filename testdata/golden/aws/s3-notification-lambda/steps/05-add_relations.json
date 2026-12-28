@@ -1,0 +1,52 @@
+{
+ "step": "add_relations",
+ "changed": [
+  "graphdict",
+  "original_graphdict_with_relations"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.image_processor"
+   ],
+   "aws_lambda_function.image_processor": [
+    "aws_lambda_permission.allow_s3",
+    "aws_s3_bucket_notification.upload_notification"
+   ],
+   "aws_lambda_permission.allow_s3": [
+    "aws_lambda_function.image_processor",
+    "aws_s3_bucket.uploads"
+   ],
+   "aws_s3_bucket.uploads": [
+    "aws_lambda_permission.allow_s3",
+    "aws_s3_bucket_notification.upload_notification"
+   ],
+   "aws_s3_bucket_notification.upload_notification": [
+    "aws_lambda_function.image_processor",
+    "aws_s3_bucket.uploads"
+   ]
+  },
+  "original_graphdict_with_relations": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.image_processor"
+   ],
+   "aws_lambda_function.image_processor": [
+    "aws_lambda_permission.allow_s3",
+    "aws_s3_bucket_notification.upload_notification"
+   ],
+   "aws_lambda_permission.allow_s3": [
+    "aws_lambda_function.image_processor",
+    "aws_s3_bucket.uploads"
+   ],
+   "aws_s3_bucket.uploads": [
+    "aws_lambda_permission.allow_s3",
+    "aws_s3_bucket_notification.upload_notification"
+   ],
+   "aws_s3_bucket_notification.upload_notification": [
+    "aws_lambda_function.image_processor",
+    "aws_s3_bucket.uploads"
+   ]
+  }
+ }
+}

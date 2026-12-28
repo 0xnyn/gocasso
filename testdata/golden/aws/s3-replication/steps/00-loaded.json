@@ -1,0 +1,42 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.replication": [
+    "aws_iam_role_policy.replication",
+    "aws_s3_bucket_replication_configuration.replication"
+   ],
+   "aws_iam_role_policy.replication": [],
+   "aws_s3_bucket.destination": [
+    "aws_iam_role_policy.replication",
+    "aws_s3_bucket_versioning.destination"
+   ],
+   "aws_s3_bucket.source": [
+    "aws_iam_role_policy.replication",
+    "aws_s3_bucket_versioning.source"
+   ],
+   "aws_s3_bucket_replication_configuration.replication": [],
+   "aws_s3_bucket_versioning.destination": [
+    "aws_s3_bucket_replication_configuration.replication"
+   ],
+   "aws_s3_bucket_versioning.source": [
+    "aws_s3_bucket_replication_configuration.replication"
+   ]
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 7
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

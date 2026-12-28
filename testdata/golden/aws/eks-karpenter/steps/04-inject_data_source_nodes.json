@@ -1,0 +1,55 @@
+{
+ "step": "inject_data_source_nodes",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_cloudwatch_event_rule.spot_interruption": [],
+   "aws_cloudwatch_event_target.spot_interruption": [
+    "aws_cloudwatch_event_rule.spot_interruption",
+    "aws_sqs_queue.karpenter_interruption"
+   ],
+   "aws_eks_cluster.main": [
+    "aws_iam_openid_connect_provider.eks"
+   ],
+   "aws_iam_instance_profile.karpenter_node": [],
+   "aws_iam_openid_connect_provider.eks": [
+    "aws_iam_role.karpenter_controller"
+   ],
+   "aws_iam_policy.karpenter_controller": [
+    "aws_iam_role_policy_attachment.karpenter_controller"
+   ],
+   "aws_iam_role.cluster": [
+    "aws_eks_cluster.main",
+    "aws_iam_role_policy_attachment.cluster_policy"
+   ],
+   "aws_iam_role.karpenter_controller": [
+    "aws_iam_role_policy_attachment.karpenter_controller"
+   ],
+   "aws_iam_role.karpenter_node": [
+    "aws_iam_instance_profile.karpenter_node",
+    "aws_iam_role_policy_attachment.karpenter_node_cni_policy",
+    "aws_iam_role_policy_attachment.karpenter_node_policy",
+    "aws_iam_role_policy_attachment.karpenter_node_registry_policy"
+   ],
+   "aws_iam_role_policy_attachment.cluster_policy": [],
+   "aws_iam_role_policy_attachment.karpenter_controller": [],
+   "aws_iam_role_policy_attachment.karpenter_node_cni_policy": [],
+   "aws_iam_role_policy_attachment.karpenter_node_policy": [],
+   "aws_iam_role_policy_attachment.karpenter_node_registry_policy": [],
+   "aws_security_group.karpenter_node": [],
+   "aws_sqs_queue.karpenter_interruption": [],
+   "aws_subnet.private_1": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_subnet.private_2": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_vpc.main": [
+    "aws_security_group.karpenter_node",
+    "aws_subnet.private_1",
+    "aws_subnet.private_2"
+   ]
+  }
+ }
+}

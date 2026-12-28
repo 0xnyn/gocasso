@@ -1,0 +1,29 @@
+{
+ "step": "handle_special_cases",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_instance_group_manager.backend": [
+    "module.gce-lb-http.google_compute_firewall.default-hc[0]~1",
+    "module.gce-lb-http.google_compute_health_check.default[\"default\"][default]"
+   ],
+   "google_compute_instance_template.backend": [
+    "google_compute_instance_group_manager.backend"
+   ],
+   "google_compute_network.vpc": [
+    "google_compute_subnetwork.subnet"
+   ],
+   "google_compute_subnetwork.subnet": [
+    "google_compute_instance_template.backend"
+   ],
+   "module.gce-lb-http.google_compute_backend_service.default[\"default\"][default]": [],
+   "module.gce-lb-http.google_compute_firewall.default-hc[0]~1": [],
+   "module.gce-lb-http.google_compute_global_address.default[0]~1": [],
+   "module.gce-lb-http.google_compute_global_forwarding_rule.http[0]~1": [],
+   "module.gce-lb-http.google_compute_health_check.default[\"default\"][default]": [],
+   "module.gce-lb-http.google_compute_target_http_proxy.default[0]~1": [],
+   "module.gce-lb-http.google_compute_url_map.default[0]~1": []
+  }
+ }
+}

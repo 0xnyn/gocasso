@@ -1,0 +1,50 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_db_instance.postgres": [],
+   "aws_db_subnet_group.main": [
+    "aws_db_instance.postgres"
+   ],
+   "aws_iam_role.rotation_lambda": [
+    "aws_lambda_function.rotation"
+   ],
+   "aws_lambda_function.rotation": [
+    "aws_lambda_permission.allow_secretsmanager",
+    "aws_secretsmanager_secret_rotation.rds_credentials"
+   ],
+   "aws_lambda_permission.allow_secretsmanager": [],
+   "aws_secretsmanager_secret.rds_credentials": [
+    "aws_secretsmanager_secret_rotation.rds_credentials",
+    "aws_secretsmanager_secret_version.rds_credentials"
+   ],
+   "aws_secretsmanager_secret_rotation.rds_credentials": [],
+   "aws_secretsmanager_secret_version.rds_credentials": [],
+   "aws_subnet.private_a": [
+    "aws_db_subnet_group.main"
+   ],
+   "aws_subnet.private_b": [
+    "aws_db_subnet_group.main"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_a",
+    "aws_subnet.private_b"
+   ]
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 11
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

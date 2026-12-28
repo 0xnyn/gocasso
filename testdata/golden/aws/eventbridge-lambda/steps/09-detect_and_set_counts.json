@@ -1,0 +1,26 @@
+{
+ "step": "detect_and_set_counts",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.event_processor"
+   ],
+   "aws_lambda_function.event_processor": [
+    "aws_cloudwatch_event_rule.eventbridge",
+    "aws_lambda_permission.allow_eventbridge",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_lambda_permission.allow_eventbridge": [
+    "aws_lambda_function.event_processor",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_cloudwatch_event_rule.eventbridge": [
+    "aws_lambda_permission.allow_eventbridge",
+    "aws_lambda_function.event_processor"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": []
+  }
+ }
+}

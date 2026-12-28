@@ -1,0 +1,667 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.13.3",
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_cloudwatch_event_rule.every_five_minutes",
+     "mode": "managed",
+     "type": "aws_cloudwatch_event_rule",
+     "name": "every_five_minutes",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "values": {
+      "description": "Fires every five minutes",
+      "event_bus_name": "default",
+      "event_pattern": null,
+      "force_destroy": false,
+      "is_enabled": null,
+      "name": "every-five-minutes",
+      "role_arn": null,
+      "schedule_expression": "rate(5 minutes)",
+      "state": null,
+      "tags": null
+     },
+     "sensitive_values": {
+      "tags_all": {}
+     }
+    },
+    {
+     "address": "aws_cloudwatch_event_target.lambda_target",
+     "mode": "managed",
+     "type": "aws_cloudwatch_event_target",
+     "name": "lambda_target",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "values": {
+      "appsync_target": [],
+      "batch_target": [],
+      "dead_letter_config": [],
+      "ecs_target": [],
+      "event_bus_name": "default",
+      "force_destroy": false,
+      "http_target": [],
+      "input": null,
+      "input_path": null,
+      "input_transformer": [],
+      "kinesis_target": [],
+      "redshift_target": [],
+      "retry_policy": [],
+      "role_arn": null,
+      "rule": "every-five-minutes",
+      "run_command_targets": [],
+      "sagemaker_pipeline_target": [],
+      "sqs_target": [],
+      "target_id": "SendToLambda"
+     },
+     "sensitive_values": {
+      "appsync_target": [],
+      "batch_target": [],
+      "dead_letter_config": [],
+      "ecs_target": [],
+      "http_target": [],
+      "input_transformer": [],
+      "kinesis_target": [],
+      "redshift_target": [],
+      "retry_policy": [],
+      "run_command_targets": [],
+      "sagemaker_pipeline_target": [],
+      "sqs_target": []
+     }
+    },
+    {
+     "address": "aws_iam_role.lambda_role",
+     "mode": "managed",
+     "type": "aws_iam_role",
+     "name": "lambda_role",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "event-processor-role",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null
+     },
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     }
+    },
+    {
+     "address": "aws_lambda_function.event_processor",
+     "mode": "managed",
+     "type": "aws_lambda_function",
+     "name": "event_processor",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "code_signing_config_arn": null,
+      "dead_letter_config": [],
+      "description": null,
+      "environment": [
+       {
+        "variables": {
+         "ENVIRONMENT": "test"
+        }
+       }
+      ],
+      "file_system_config": [],
+      "filename": "lambda.zip",
+      "function_name": "event-processor",
+      "handler": "index.handler",
+      "image_config": [],
+      "image_uri": null,
+      "kms_key_arn": null,
+      "layers": null,
+      "memory_size": 128,
+      "package_type": "Zip",
+      "publish": false,
+      "replace_security_groups_on_destroy": null,
+      "replacement_security_group_ids": null,
+      "reserved_concurrent_executions": -1,
+      "runtime": "nodejs18.x",
+      "s3_bucket": null,
+      "s3_key": null,
+      "s3_object_version": null,
+      "skip_destroy": false,
+      "snap_start": [],
+      "tags": null,
+      "timeout": 3,
+      "timeouts": null,
+      "vpc_config": []
+     },
+     "sensitive_values": {
+      "architectures": [],
+      "dead_letter_config": [],
+      "environment": [
+       {
+        "variables": {}
+       }
+      ],
+      "ephemeral_storage": [],
+      "file_system_config": [],
+      "image_config": [],
+      "logging_config": [],
+      "snap_start": [],
+      "tags_all": {},
+      "tracing_config": [],
+      "vpc_config": []
+     }
+    },
+    {
+     "address": "aws_lambda_permission.allow_eventbridge",
+     "mode": "managed",
+     "type": "aws_lambda_permission",
+     "name": "allow_eventbridge",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "action": "lambda:InvokeFunction",
+      "event_source_token": null,
+      "function_name": "event-processor",
+      "function_url_auth_type": null,
+      "principal": "events.amazonaws.com",
+      "principal_org_id": null,
+      "qualifier": null,
+      "source_account": null,
+      "statement_id": "AllowExecutionFromEventBridge"
+     },
+     "sensitive_values": {}
+    }
+   ]
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "aws_cloudwatch_event_rule.every_five_minutes",
+   "mode": "managed",
+   "type": "aws_cloudwatch_event_rule",
+   "name": "every_five_minutes",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "description": "Fires every five minutes",
+     "event_bus_name": "default",
+     "event_pattern": null,
+     "force_destroy": false,
+     "is_enabled": null,
+     "name": "every-five-minutes",
+     "role_arn": null,
+     "schedule_expression": "rate(5 minutes)",
+     "state": null,
+     "tags": null,
+     "arn": true,
+     "id": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "module": "main"
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "name_prefix": true,
+     "tags_all": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_event_target.lambda_target",
+   "mode": "managed",
+   "type": "aws_cloudwatch_event_target",
+   "name": "lambda_target",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "appsync_target": [],
+     "batch_target": [],
+     "dead_letter_config": [],
+     "ecs_target": [],
+     "event_bus_name": "default",
+     "force_destroy": false,
+     "http_target": [],
+     "input": null,
+     "input_path": null,
+     "input_transformer": [],
+     "kinesis_target": [],
+     "redshift_target": [],
+     "retry_policy": [],
+     "role_arn": null,
+     "rule": "every-five-minutes",
+     "run_command_targets": [],
+     "sagemaker_pipeline_target": [],
+     "sqs_target": [],
+     "target_id": "SendToLambda",
+     "arn": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "appsync_target": [],
+     "arn": true,
+     "batch_target": [],
+     "dead_letter_config": [],
+     "ecs_target": [],
+     "http_target": [],
+     "id": true,
+     "input_transformer": [],
+     "kinesis_target": [],
+     "redshift_target": [],
+     "retry_policy": [],
+     "run_command_targets": [],
+     "sagemaker_pipeline_target": [],
+     "sqs_target": []
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "appsync_target": [],
+     "batch_target": [],
+     "dead_letter_config": [],
+     "ecs_target": [],
+     "http_target": [],
+     "input_transformer": [],
+     "kinesis_target": [],
+     "redshift_target": [],
+     "retry_policy": [],
+     "run_command_targets": [],
+     "sagemaker_pipeline_target": [],
+     "sqs_target": []
+    }
+   }
+  },
+  {
+   "address": "aws_iam_role.lambda_role",
+   "mode": "managed",
+   "type": "aws_iam_role",
+   "name": "lambda_role",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "event-processor-role",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": true,
+     "unique_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_lambda_function.event_processor",
+   "mode": "managed",
+   "type": "aws_lambda_function",
+   "name": "event_processor",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "code_signing_config_arn": null,
+     "dead_letter_config": [],
+     "description": null,
+     "environment": [
+      {
+       "variables": {}
+      }
+     ],
+     "file_system_config": [],
+     "filename": "lambda.zip",
+     "function_name": "event-processor",
+     "handler": "index.handler",
+     "image_config": [],
+     "image_uri": null,
+     "kms_key_arn": null,
+     "layers": null,
+     "memory_size": 128,
+     "package_type": "Zip",
+     "publish": false,
+     "replace_security_groups_on_destroy": null,
+     "replacement_security_group_ids": null,
+     "reserved_concurrent_executions": -1,
+     "runtime": "nodejs18.x",
+     "s3_bucket": null,
+     "s3_key": null,
+     "s3_object_version": null,
+     "skip_destroy": false,
+     "snap_start": [],
+     "tags": null,
+     "timeout": 3,
+     "timeouts": null,
+     "vpc_config": [],
+     "architectures": [],
+     "arn": true,
+     "code_sha256": true,
+     "ephemeral_storage": [],
+     "id": true,
+     "invoke_arn": true,
+     "last_modified": true,
+     "logging_config": [],
+     "qualified_arn": true,
+     "qualified_invoke_arn": true,
+     "role": true,
+     "signing_job_arn": true,
+     "signing_profile_version_arn": true,
+     "source_code_hash": true,
+     "source_code_size": true,
+     "tags_all": {},
+     "tracing_config": [],
+     "version": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "architectures": true,
+     "arn": true,
+     "code_sha256": true,
+     "dead_letter_config": [],
+     "environment": [
+      {
+       "variables": {}
+      }
+     ],
+     "ephemeral_storage": true,
+     "file_system_config": [],
+     "id": true,
+     "image_config": [],
+     "invoke_arn": true,
+     "last_modified": true,
+     "logging_config": true,
+     "qualified_arn": true,
+     "qualified_invoke_arn": true,
+     "role": true,
+     "signing_job_arn": true,
+     "signing_profile_version_arn": true,
+     "snap_start": [],
+     "source_code_hash": true,
+     "source_code_size": true,
+     "tags_all": true,
+     "tracing_config": true,
+     "version": true,
+     "vpc_config": []
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "architectures": [],
+     "dead_letter_config": [],
+     "environment": [
+      {
+       "variables": {}
+      }
+     ],
+     "ephemeral_storage": [],
+     "file_system_config": [],
+     "image_config": [],
+     "logging_config": [],
+     "snap_start": [],
+     "tags_all": {},
+     "tracing_config": [],
+     "vpc_config": []
+    }
+   }
+  },
+  {
+   "address": "aws_lambda_permission.allow_eventbridge",
+   "mode": "managed",
+   "type": "aws_lambda_permission",
+   "name": "allow_eventbridge",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "action": "lambda:InvokeFunction",
+     "event_source_token": null,
+     "function_name": "event-processor",
+     "function_url_auth_type": null,
+     "principal": "events.amazonaws.com",
+     "principal_org_id": null,
+     "qualifier": null,
+     "source_account": null,
+     "statement_id": "AllowExecutionFromEventBridge",
+     "id": true,
+     "source_arn": true,
+     "statement_id_prefix": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "id": true,
+     "source_arn": true,
+     "statement_id_prefix": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  }
+ ],
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "name": "aws",
+    "full_name": "registry.terraform.io/hashicorp/aws",
+    "version_constraint": "~> 5.0",
+    "expressions": {
+     "region": {
+      "constant_value": "us-east-1"
+     }
+    }
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_cloudwatch_event_rule.every_five_minutes",
+     "mode": "managed",
+     "type": "aws_cloudwatch_event_rule",
+     "name": "every_five_minutes",
+     "provider_config_key": "aws",
+     "expressions": {
+      "description": {
+       "constant_value": "Fires every five minutes"
+      },
+      "name": {
+       "constant_value": "every-five-minutes"
+      },
+      "schedule_expression": {
+       "constant_value": "rate(5 minutes)"
+      }
+     },
+     "schema_version": 1
+    },
+    {
+     "address": "aws_cloudwatch_event_target.lambda_target",
+     "mode": "managed",
+     "type": "aws_cloudwatch_event_target",
+     "name": "lambda_target",
+     "provider_config_key": "aws",
+     "expressions": {
+      "arn": {
+       "references": [
+        "aws_lambda_function.event_processor.arn",
+        "aws_lambda_function.event_processor"
+       ]
+      },
+      "rule": {
+       "references": [
+        "aws_cloudwatch_event_rule.every_five_minutes.name",
+        "aws_cloudwatch_event_rule.every_five_minutes"
+       ]
+      },
+      "target_id": {
+       "constant_value": "SendToLambda"
+      }
+     },
+     "schema_version": 1
+    },
+    {
+     "address": "aws_iam_role.lambda_role",
+     "mode": "managed",
+     "type": "aws_iam_role",
+     "name": "lambda_role",
+     "provider_config_key": "aws",
+     "expressions": {
+      "assume_role_policy": {},
+      "name": {
+       "constant_value": "event-processor-role"
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "aws_lambda_function.event_processor",
+     "mode": "managed",
+     "type": "aws_lambda_function",
+     "name": "event_processor",
+     "provider_config_key": "aws",
+     "expressions": {
+      "environment": [
+       {
+        "variables": {
+         "constant_value": {
+          "ENVIRONMENT": "test"
+         }
+        }
+       }
+      ],
+      "filename": {
+       "constant_value": "lambda.zip"
+      },
+      "function_name": {
+       "constant_value": "event-processor"
+      },
+      "handler": {
+       "constant_value": "index.handler"
+      },
+      "role": {
+       "references": [
+        "aws_iam_role.lambda_role.arn",
+        "aws_iam_role.lambda_role"
+       ]
+      },
+      "runtime": {
+       "constant_value": "nodejs18.x"
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "aws_lambda_permission.allow_eventbridge",
+     "mode": "managed",
+     "type": "aws_lambda_permission",
+     "name": "allow_eventbridge",
+     "provider_config_key": "aws",
+     "expressions": {
+      "action": {
+       "constant_value": "lambda:InvokeFunction"
+      },
+      "function_name": {
+       "references": [
+        "aws_lambda_function.event_processor.function_name",
+        "aws_lambda_function.event_processor"
+       ]
+      },
+      "principal": {
+       "constant_value": "events.amazonaws.com"
+      },
+      "source_arn": {
+       "references": [
+        "aws_cloudwatch_event_rule.every_five_minutes.arn",
+        "aws_cloudwatch_event_rule.every_five_minutes"
+       ]
+      },
+      "statement_id": {
+       "constant_value": "AllowExecutionFromEventBridge"
+      }
+     },
+     "schema_version": 0
+    }
+   ]
+  }
+ },
+ "relevant_attributes": [
+  {
+   "resource": "aws_iam_role.lambda_role",
+   "attribute": [
+    "arn"
+   ]
+  },
+  {
+   "resource": "aws_cloudwatch_event_rule.every_five_minutes",
+   "attribute": [
+    "arn"
+   ]
+  },
+  {
+   "resource": "aws_lambda_function.event_processor",
+   "attribute": [
+    "function_name"
+   ]
+  },
+  {
+   "resource": "aws_cloudwatch_event_rule.every_five_minutes",
+   "attribute": [
+    "name"
+   ]
+  },
+  {
+   "resource": "aws_lambda_function.event_processor",
+   "attribute": [
+    "arn"
+   ]
+  }
+ ],
+ "timestamp": "2025-12-28T18:20:27Z",
+ "applyable": true,
+ "complete": true,
+ "errored": false
+}

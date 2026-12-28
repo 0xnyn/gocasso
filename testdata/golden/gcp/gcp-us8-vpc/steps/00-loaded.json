@@ -1,0 +1,44 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_firewall.allow_app_to_db": [],
+   "google_compute_firewall.allow_http": [],
+   "google_compute_firewall.allow_internal": [],
+   "google_compute_firewall.allow_ssh": [],
+   "google_compute_instance.app": [],
+   "google_compute_instance.web": [],
+   "google_compute_network.main": [
+    "google_compute_firewall.allow_app_to_db",
+    "google_compute_firewall.allow_http",
+    "google_compute_firewall.allow_internal",
+    "google_compute_firewall.allow_ssh",
+    "google_compute_subnetwork.app",
+    "google_compute_subnetwork.db",
+    "google_compute_subnetwork.web"
+   ],
+   "google_compute_subnetwork.app": [
+    "google_compute_instance.app"
+   ],
+   "google_compute_subnetwork.db": [],
+   "google_compute_subnetwork.web": [
+    "google_compute_instance.web"
+   ]
+  },
+  "provider_detection": {
+   "providers": [
+    "gcp"
+   ],
+   "primary_provider": "gcp",
+   "resource_counts": {
+    "gcp": 10
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

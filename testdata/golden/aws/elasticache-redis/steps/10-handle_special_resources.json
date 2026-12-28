@@ -1,0 +1,256 @@
+{
+ "step": "handle_special_resources",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_elasticache_subnet_group.redis": [
+    "aws_elasticache_cluster.redis"
+   ],
+   "aws_subnet.private_a": [
+    "aws_elasticache_subnet_group.redis",
+    "aws_ecs_service.ecs",
+    "aws_elasticache_cluster.redis~1"
+   ],
+   "aws_subnet.private_b": [
+    "aws_elasticache_subnet_group.redis",
+    "aws_ecs_service.ecs",
+    "aws_elasticache_cluster.redis~2"
+   ],
+   "aws_vpc.main": [
+    "aws_az.availability_zone_us_east_1a~1",
+    "aws_az.availability_zone_us_east_1b~2"
+   ],
+   "aws_vpc.default": [],
+   "aws_ecs_service.ecs": [
+    "aws_elasticache_cluster.redis",
+    "aws_ecr_repository.ecr",
+    "aws_ecs_cluster.ecs"
+   ],
+   "aws_ecr_repository.ecr": [],
+   "aws_ecs_cluster.ecs": [],
+   "aws_az.availability_zone_us_east_1a~1": [
+    "aws_subnet.private_a"
+   ],
+   "aws_az.availability_zone_us_east_1b~2": [
+    "aws_subnet.private_b"
+   ],
+   "aws_elasticache_cluster.redis~1": [],
+   "aws_elasticache_cluster.redis~2": [],
+   "aws_group.shared_services": [
+    "aws_ecr_repository.ecr",
+    "aws_iam_group.of_services"
+   ]
+  },
+  "meta_data": {
+   "aws_ecs_cluster.app": {
+    "name": "app-cluster",
+    "tags": "{'Name': 'Application Cluster'}",
+    "module": "main"
+   },
+   "aws_ecs_service.app": {
+    "availability_zone_rebalancing": "DISABLED",
+    "deployment_maximum_percent": "200",
+    "deployment_minimum_healthy_percent": "100",
+    "desired_count": "2",
+    "enable_ecs_managed_tags": "False",
+    "enable_execute_command": "False",
+    "launch_type": "FARGATE",
+    "name": "app-service",
+    "network_configuration": "[{'subnets': ['${aws_subnet.private_a.id}', '${aws_subnet.private_b.id}'], 'security_groups': ['${aws_security_group.redis.id}'], 'assign_public_ip': False}]",
+    "scheduling_strategy": "REPLICA",
+    "wait_for_steady_state": "False",
+    "cluster": "${aws_ecs_cluster.app.id}",
+    "task_definition": "${aws_ecs_task_definition.app.arn}",
+    "module": "main"
+   },
+   "aws_ecs_task_definition.app": {
+    "cpu": "256",
+    "family": "app-task",
+    "memory": "512",
+    "network_mode": "awsvpc",
+    "requires_compatibilities": "['FARGATE']",
+    "skip_destroy": "False",
+    "track_latest": "False",
+    "container_definitions": "jsonencode([{'name': 'app', 'image': 'nginx:latest', 'environment': [{'name': 'REDIS_HOST', 'value': 'aws_elasticache_cluster.redis.cache_nodes[0].address '}, {'name': 'DEFAULT_VPC_CIDR', 'value': '\"UNKNOWN\" '}], 'portMappings': [{'containerPort': 80, 'protocol': 'tcp'}]}]) ",
+    "module": "main"
+   },
+   "aws_elasticache_subnet_group.redis": {
+    "description": "Managed by Terraform",
+    "name": "redis-subnet-group",
+    "tags": "{'Name': 'Redis Subnet Group'}",
+    "subnet_ids": "['${aws_subnet.private_a.id}', '${aws_subnet.private_b.id}']",
+    "module": "main"
+   },
+   "aws_security_group.redis": {
+    "description": "Security group for Redis cluster",
+    "egress": "[{'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "ingress": "[{'from_port': 6379, 'to_port': 6379, 'protocol': 'tcp', 'cidr_blocks': ['10.0.0.0/16']}]",
+    "name": "redis-sg",
+    "revoke_rules_on_delete": "False",
+    "tags": "{'Name': 'redis-security-group'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_subnet.private_a": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "tags": "{'Name': 'private-subnet-a'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_subnet.private_b": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "tags": "{'Name': 'private-subnet-b'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_vpc.main": {
+    "cidr_block": "10.0.0.0/16",
+    "instance_tenancy": "default",
+    "tags": "{'Name': 'elasticache-vpc'}",
+    "module": "main"
+   },
+   "aws_vpc.default": {
+    "arn": "arn:aws:ec2:us-east-1:100000000008:vpc/vpc-05b33e71824ec8084",
+    "cidr_block": "172.31.0.0/16",
+    "cidr_block_associations": [
+     {
+      "association_id": "vpc-cidr-assoc-0bcc50e3dcdcb1bbf",
+      "cidr_block": "172.31.0.0/16",
+      "state": "associated"
+     }
+    ],
+    "default": true,
+    "dhcp_options_id": "dopt-09f333d85339d9c0f",
+    "enable_dns_hostnames": true,
+    "enable_dns_support": true,
+    "enable_network_address_usage_metrics": false,
+    "filter": null,
+    "id": "vpc-05b33e71824ec8084",
+    "instance_tenancy": "default",
+    "ipv6_association_id": "",
+    "ipv6_cidr_block": "",
+    "main_route_table_id": "rtb-0a0f6f4cbce1f5e3c",
+    "owner_id": "100000000008",
+    "state": null,
+    "tags": {},
+    "timeouts": null,
+    "module": "main",
+    "_data_source": true
+   },
+   "aws_ecs_service.ecs": {
+    "name": "app-service",
+    "tags": "{'Name': 'Application Cluster'}",
+    "module": "main",
+    "availability_zone_rebalancing": "DISABLED",
+    "deployment_maximum_percent": "200",
+    "deployment_minimum_healthy_percent": "100",
+    "desired_count": "2",
+    "enable_ecs_managed_tags": "False",
+    "enable_execute_command": "False",
+    "launch_type": "FARGATE",
+    "network_configuration": "[{'subnets': ['${aws_subnet.private_a.id}', '${aws_subnet.private_b.id}'], 'security_groups': ['${aws_security_group.redis.id}'], 'assign_public_ip': False}]",
+    "scheduling_strategy": "REPLICA",
+    "wait_for_steady_state": "False",
+    "cluster": "${aws_ecs_cluster.app.id}",
+    "task_definition": "${aws_ecs_task_definition.app.arn}",
+    "cpu": "256",
+    "family": "app-task",
+    "memory": "512",
+    "network_mode": "awsvpc",
+    "requires_compatibilities": "['FARGATE']",
+    "skip_destroy": "False",
+    "track_latest": "False",
+    "container_definitions": "jsonencode([{'name': 'app', 'image': 'nginx:latest', 'environment': [{'name': 'REDIS_HOST', 'value': 'aws_elasticache_cluster.redis.cache_nodes[0].address '}, {'name': 'DEFAULT_VPC_CIDR', 'value': '\"UNKNOWN\" '}], 'portMappings': [{'containerPort': 80, 'protocol': 'tcp'}]}]) "
+   },
+   "aws_ecr_repository.ecr": {},
+   "aws_ecs_cluster.ecs": {},
+   "aws_az.availability_zone_us_east_1a~1": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1a",
+    "cidr_block": "10.0.1.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "tags": "{'Name': 'private-subnet-a'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_az.availability_zone_us_east_1b~2": {
+    "assign_ipv6_address_on_creation": "False",
+    "availability_zone": "us-east-1b",
+    "cidr_block": "10.0.2.0/24",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "tags": "{'Name': 'private-subnet-b'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main",
+    "availability_zone_id": true
+   },
+   "aws_security_group.redis_redis": {
+    "description": "Security group for Redis cluster",
+    "egress": "[{'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_blocks': ['0.0.0.0/0']}]",
+    "ingress": "[{'from_port': 6379, 'to_port': 6379, 'protocol': 'tcp', 'cidr_blocks': ['10.0.0.0/16']}]",
+    "name": "redis-sg",
+    "revoke_rules_on_delete": "False",
+    "tags": "{'Name': 'redis-security-group'}",
+    "vpc_id": "${aws_vpc.main.id}",
+    "module": "main"
+   },
+   "aws_elasticache_cluster.redis~1": {
+    "auto_minor_version_upgrade": "true",
+    "cluster_id": "redis-cluster",
+    "engine": "redis",
+    "engine_version": "7.0",
+    "node_type": "cache.t3.micro",
+    "num_cache_nodes": "1",
+    "parameter_group_name": "default.redis7",
+    "port": "6379",
+    "subnet_group_name": "${aws_elasticache_subnet_group.redis.name}",
+    "tags": "{'Name': 'Redis Cache Cluster'}",
+    "security_group_ids": "['${aws_security_group.redis.id}']",
+    "module": "main"
+   },
+   "aws_elasticache_cluster.redis~2": {
+    "auto_minor_version_upgrade": "true",
+    "cluster_id": "redis-cluster",
+    "engine": "redis",
+    "engine_version": "7.0",
+    "node_type": "cache.t3.micro",
+    "num_cache_nodes": "1",
+    "parameter_group_name": "default.redis7",
+    "port": "6379",
+    "subnet_group_name": "${aws_elasticache_subnet_group.redis.name}",
+    "tags": "{'Name': 'Redis Cache Cluster'}",
+    "security_group_ids": "['${aws_security_group.redis.id}']",
+    "module": "main"
+   },
+   "aws_group.shared_services": {}
+  }
+ }
+}

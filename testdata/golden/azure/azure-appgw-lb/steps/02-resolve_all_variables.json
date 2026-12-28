@@ -1,0 +1,287 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "all_variable",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "azurerm_application_gateway.main": [],
+   "azurerm_lb.main": [
+    "azurerm_lb_backend_address_pool.main",
+    "azurerm_lb_probe.main"
+   ],
+   "azurerm_lb_backend_address_pool.main": [
+    "azurerm_lb_rule.main",
+    "azurerm_network_interface_backend_address_pool_association.main"
+   ],
+   "azurerm_lb_probe.main": [
+    "azurerm_lb_rule.main"
+   ],
+   "azurerm_lb_rule.main": [],
+   "azurerm_linux_virtual_machine.backend[0]~1": [],
+   "azurerm_linux_virtual_machine.backend[1]~2": [],
+   "azurerm_linux_virtual_machine.backend[2]~3": [],
+   "azurerm_network_interface.backend[0]~1": [],
+   "azurerm_network_interface.backend[1]~2": [],
+   "azurerm_network_interface.backend[2]~3": [],
+   "azurerm_network_interface_backend_address_pool_association.main[0]~1": [],
+   "azurerm_network_interface_backend_address_pool_association.main[1]~2": [],
+   "azurerm_network_interface_backend_address_pool_association.main[2]~3": [],
+   "azurerm_public_ip.appgw": [
+    "azurerm_application_gateway.main"
+   ],
+   "azurerm_public_ip.lb": [
+    "azurerm_lb.main"
+   ],
+   "azurerm_resource_group.main": [
+    "azurerm_public_ip.appgw",
+    "azurerm_public_ip.lb",
+    "azurerm_virtual_network.main"
+   ],
+   "azurerm_subnet.appgw": [
+    "azurerm_application_gateway.main"
+   ],
+   "azurerm_subnet.backend": [
+    "azurerm_network_interface.backend"
+   ],
+   "azurerm_virtual_network.main": [
+    "azurerm_subnet.appgw",
+    "azurerm_subnet.backend"
+   ]
+  },
+  "meta_data": {
+   "azurerm_application_gateway.main": {
+    "backend_address_pool": "[{'name': 'backend-pool', 'ip_addresses': ['${azurerm_network_interface.backend[0].private_ip_address}', '${azurerm_network_interface.backend[1].private_ip_address}', '${azurerm_network_interface.backend[2].private_ip_address}']}]",
+    "backend_http_settings": "[{'name': 'backend-http-settings', 'cookie_based_affinity': 'Disabled', 'port': 80, 'protocol': 'Http', 'request_timeout': 60}]",
+    "frontend_ip_configuration": "[{'name': 'frontend-ip-config', 'public_ip_address_id': '${azurerm_public_ip.appgw.id}'}]",
+    "frontend_port": "[{'name': 'frontend-port', 'port': 80}]",
+    "gateway_ip_configuration": "[{'name': 'gateway-ip-config', 'subnet_id': '${azurerm_subnet.appgw.id}'}]",
+    "http_listener": "[{'name': 'http-listener', 'frontend_ip_configuration_name': 'frontend-ip-config', 'frontend_port_name': 'frontend-port', 'protocol': 'Http'}]",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "appgw-terravision-test",
+    "request_routing_rule": "[{'name': 'routing-rule', 'rule_type': 'Basic', 'http_listener_name': 'http-listener', 'backend_address_pool_name': 'backend-pool', 'backend_http_settings_name': 'backend-http-settings', 'priority': 100}]",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "sku": "[{'name': 'Standard_v2', 'tier': 'Standard_v2', 'capacity': 2}]",
+    "module": "main"
+   },
+   "azurerm_lb.main": {
+    "frontend_ip_configuration": "[{'name': 'frontend', 'public_ip_address_id': '${azurerm_public_ip.lb.id}'}]",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "lb-terravision-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "sku": "Standard",
+    "sku_tier": "Regional",
+    "module": "main"
+   },
+   "azurerm_lb_backend_address_pool.main": {
+    "name": "backend-pool",
+    "loadbalancer_id": "${azurerm_lb.main.id}",
+    "module": "main"
+   },
+   "azurerm_lb_probe.main": {
+    "interval_in_seconds": "15",
+    "name": "http-probe",
+    "number_of_probes": "2",
+    "port": "80",
+    "probe_threshold": "1",
+    "protocol": "Http",
+    "request_path": "/",
+    "loadbalancer_id": "${azurerm_lb.main.id}",
+    "module": "main"
+   },
+   "azurerm_lb_rule.main": {
+    "backend_port": "80",
+    "disable_outbound_snat": "False",
+    "enable_floating_ip": "False",
+    "frontend_ip_configuration_name": "frontend",
+    "frontend_port": "80",
+    "name": "http-rule",
+    "protocol": "Tcp",
+    "backend_address_pool_ids": "['${azurerm_lb_backend_address_pool.main.id}']",
+    "loadbalancer_id": "${azurerm_lb.main.id}",
+    "probe_id": "${azurerm_lb_probe.main.id}",
+    "module": "main"
+   },
+   "azurerm_linux_virtual_machine.backend[0]~1": {
+    "admin_ssh_key": "[{'username': 'adminuser', 'public_key': 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCyFrHcRkppkmMfc2CD7UJO0lzdwauQU5GRfI94aDbf12rsSvsGROLp38JCj/2DofcJhxfzyT9i8+TXpv2t6o25Ql3J9j8zphOxGvMzNa7ekjxZI50P9YPTSP2VY98wH6oPTi2grR1IaUG9vvOufCS8qnQLSiJXOLFHLf/1tl/whhOvBU2B46l5XwC8RXfFk82i/3uRU8Bn5Xv9f6fzxV2Wi+eLuJkDiMrhp/+fEThC/Fwdz0QL3nw1vR/krrQx4mPLh5GacaGzi1y3R3p+s8rJ7bFIYwpyZqKq0ECIzlE9OLWu3ZlfnWzQbpOXatwJ63O0PUU1p+0uDtkMFqvuujnt terravision-test'}]",
+    "admin_username": "adminuser",
+    "bypass_platform_safety_checks_on_user_schedule_enabled": "False",
+    "extensions_time_budget": "PT1H30M",
+    "location": "${azurerm_resource_group.main.location}",
+    "max_bid_price": "-1",
+    "name": "vm-backend-${count.index + 1}",
+    "os_disk": "[{'caching': 'ReadWrite', 'storage_account_type': 'Standard_LRS'}]",
+    "patch_assessment_mode": "ImageDefault",
+    "patch_mode": "ImageDefault",
+    "platform_fault_domain": "-1",
+    "priority": "Regular",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "size": "Standard_B1s",
+    "source_image_reference": "[{'publisher': 'Canonical', 'offer': 'UbuntuServer', 'sku': '18.04-LTS', 'version': 'latest'}]",
+    "vm_agent_platform_updates_enabled": "False",
+    "zone": "${tostring(count.index + 1)}",
+    "network_interface_ids": "['${azurerm_network_interface.backend[count.index].id}']",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_linux_virtual_machine.backend[1]~2": {
+    "admin_ssh_key": "[{'username': 'adminuser', 'public_key': 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCyFrHcRkppkmMfc2CD7UJO0lzdwauQU5GRfI94aDbf12rsSvsGROLp38JCj/2DofcJhxfzyT9i8+TXpv2t6o25Ql3J9j8zphOxGvMzNa7ekjxZI50P9YPTSP2VY98wH6oPTi2grR1IaUG9vvOufCS8qnQLSiJXOLFHLf/1tl/whhOvBU2B46l5XwC8RXfFk82i/3uRU8Bn5Xv9f6fzxV2Wi+eLuJkDiMrhp/+fEThC/Fwdz0QL3nw1vR/krrQx4mPLh5GacaGzi1y3R3p+s8rJ7bFIYwpyZqKq0ECIzlE9OLWu3ZlfnWzQbpOXatwJ63O0PUU1p+0uDtkMFqvuujnt terravision-test'}]",
+    "admin_username": "adminuser",
+    "bypass_platform_safety_checks_on_user_schedule_enabled": "False",
+    "extensions_time_budget": "PT1H30M",
+    "location": "${azurerm_resource_group.main.location}",
+    "max_bid_price": "-1",
+    "name": "vm-backend-${count.index + 1}",
+    "os_disk": "[{'caching': 'ReadWrite', 'storage_account_type': 'Standard_LRS'}]",
+    "patch_assessment_mode": "ImageDefault",
+    "patch_mode": "ImageDefault",
+    "platform_fault_domain": "-1",
+    "priority": "Regular",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "size": "Standard_B1s",
+    "source_image_reference": "[{'publisher': 'Canonical', 'offer': 'UbuntuServer', 'sku': '18.04-LTS', 'version': 'latest'}]",
+    "vm_agent_platform_updates_enabled": "False",
+    "zone": "${tostring(count.index + 1)}",
+    "network_interface_ids": "['${azurerm_network_interface.backend[count.index].id}']",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_linux_virtual_machine.backend[2]~3": {
+    "admin_ssh_key": "[{'username': 'adminuser', 'public_key': 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCyFrHcRkppkmMfc2CD7UJO0lzdwauQU5GRfI94aDbf12rsSvsGROLp38JCj/2DofcJhxfzyT9i8+TXpv2t6o25Ql3J9j8zphOxGvMzNa7ekjxZI50P9YPTSP2VY98wH6oPTi2grR1IaUG9vvOufCS8qnQLSiJXOLFHLf/1tl/whhOvBU2B46l5XwC8RXfFk82i/3uRU8Bn5Xv9f6fzxV2Wi+eLuJkDiMrhp/+fEThC/Fwdz0QL3nw1vR/krrQx4mPLh5GacaGzi1y3R3p+s8rJ7bFIYwpyZqKq0ECIzlE9OLWu3ZlfnWzQbpOXatwJ63O0PUU1p+0uDtkMFqvuujnt terravision-test'}]",
+    "admin_username": "adminuser",
+    "bypass_platform_safety_checks_on_user_schedule_enabled": "False",
+    "extensions_time_budget": "PT1H30M",
+    "location": "${azurerm_resource_group.main.location}",
+    "max_bid_price": "-1",
+    "name": "vm-backend-${count.index + 1}",
+    "os_disk": "[{'caching': 'ReadWrite', 'storage_account_type': 'Standard_LRS'}]",
+    "patch_assessment_mode": "ImageDefault",
+    "patch_mode": "ImageDefault",
+    "platform_fault_domain": "-1",
+    "priority": "Regular",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "size": "Standard_B1s",
+    "source_image_reference": "[{'publisher': 'Canonical', 'offer': 'UbuntuServer', 'sku': '18.04-LTS', 'version': 'latest'}]",
+    "vm_agent_platform_updates_enabled": "False",
+    "zone": "${tostring(count.index + 1)}",
+    "network_interface_ids": "['${azurerm_network_interface.backend[count.index].id}']",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_network_interface.backend[0]~1": {
+    "ip_configuration": "[{'name': 'internal', 'subnet_id': '${azurerm_subnet.backend.id}', 'private_ip_address_allocation': 'Dynamic'}]",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "nic-backend-${count.index + 1}",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_network_interface.backend[1]~2": {
+    "ip_configuration": "[{'name': 'internal', 'subnet_id': '${azurerm_subnet.backend.id}', 'private_ip_address_allocation': 'Dynamic'}]",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "nic-backend-${count.index + 1}",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_network_interface.backend[2]~3": {
+    "ip_configuration": "[{'name': 'internal', 'subnet_id': '${azurerm_subnet.backend.id}', 'private_ip_address_allocation': 'Dynamic'}]",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "nic-backend-${count.index + 1}",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_network_interface_backend_address_pool_association.main[0]~1": {
+    "ip_configuration_name": "internal",
+    "backend_address_pool_id": "${azurerm_lb_backend_address_pool.main.id}",
+    "network_interface_id": "${azurerm_network_interface.backend[count.index].id}",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_network_interface_backend_address_pool_association.main[1]~2": {
+    "ip_configuration_name": "internal",
+    "backend_address_pool_id": "${azurerm_lb_backend_address_pool.main.id}",
+    "network_interface_id": "${azurerm_network_interface.backend[count.index].id}",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_network_interface_backend_address_pool_association.main[2]~3": {
+    "ip_configuration_name": "internal",
+    "backend_address_pool_id": "${azurerm_lb_backend_address_pool.main.id}",
+    "network_interface_id": "${azurerm_network_interface.backend[count.index].id}",
+    "module": "main",
+    "count": "3",
+    "original_count": "3"
+   },
+   "azurerm_public_ip.appgw": {
+    "allocation_method": "Static",
+    "ddos_protection_mode": "VirtualNetworkInherited",
+    "idle_timeout_in_minutes": "4",
+    "ip_version": "IPv4",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "pip-appgw-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "sku": "Standard",
+    "sku_tier": "Regional",
+    "module": "main"
+   },
+   "azurerm_public_ip.lb": {
+    "allocation_method": "Static",
+    "ddos_protection_mode": "VirtualNetworkInherited",
+    "idle_timeout_in_minutes": "4",
+    "ip_version": "IPv4",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "pip-lb-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "sku": "Standard",
+    "sku_tier": "Regional",
+    "zones": "['1', '2', '3']",
+    "module": "main"
+   },
+   "azurerm_resource_group.main": {
+    "location": "East US",
+    "name": "rg-terravision-lb-test",
+    "module": "main"
+   },
+   "azurerm_subnet.appgw": {
+    "address_prefixes": "['10.0.2.0/24']",
+    "name": "subnet-appgw",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "virtual_network_name": "${azurerm_virtual_network.main.name}",
+    "module": "main"
+   },
+   "azurerm_subnet.backend": {
+    "address_prefixes": "['10.0.1.0/24']",
+    "name": "subnet-backend",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "virtual_network_name": "${azurerm_virtual_network.main.name}",
+    "module": "main"
+   },
+   "azurerm_virtual_network.main": {
+    "address_space": "['10.0.0.0/16']",
+    "location": "${azurerm_resource_group.main.location}",
+    "name": "vnet-terravision-lb-test",
+    "resource_group_name": "${azurerm_resource_group.main.name}",
+    "module": "main"
+   }
+  },
+  "all_variable": {},
+  "variable_list": {},
+  "variable_map": {},
+  "all_locals": {}
+ }
+}

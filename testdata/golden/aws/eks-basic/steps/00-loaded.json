@@ -1,0 +1,81 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_cloudwatch_log_group.eks": [],
+   "aws_eip.nat": [
+    "aws_nat_gateway.main"
+   ],
+   "aws_eks_cluster.main": [
+    "aws_eks_node_group.main"
+   ],
+   "aws_eks_node_group.main": [],
+   "aws_iam_role.eks_cluster": [
+    "aws_iam_role_policy_attachment.eks_cluster_policy"
+   ],
+   "aws_iam_role.eks_nodes": [
+    "aws_iam_role_policy_attachment.eks_cni_policy",
+    "aws_iam_role_policy_attachment.eks_container_registry_policy",
+    "aws_iam_role_policy_attachment.eks_worker_node_policy"
+   ],
+   "aws_iam_role_policy_attachment.eks_cluster_policy": [
+    "aws_eks_cluster.main"
+   ],
+   "aws_iam_role_policy_attachment.eks_cni_policy": [
+    "aws_eks_node_group.main"
+   ],
+   "aws_iam_role_policy_attachment.eks_container_registry_policy": [
+    "aws_eks_node_group.main"
+   ],
+   "aws_iam_role_policy_attachment.eks_worker_node_policy": [
+    "aws_eks_node_group.main"
+   ],
+   "aws_internet_gateway.main": [
+    "aws_route_table.public"
+   ],
+   "aws_nat_gateway.main": [
+    "aws_route_table.private"
+   ],
+   "aws_route_table.private": [
+    "aws_route_table_association.private"
+   ],
+   "aws_route_table.public": [
+    "aws_route_table_association.public"
+   ],
+   "aws_route_table_association.private[0]~1": [],
+   "aws_route_table_association.private[1]~2": [],
+   "aws_route_table_association.public[0]~1": [],
+   "aws_route_table_association.public[1]~2": [],
+   "aws_security_group.eks_cluster": [],
+   "aws_subnet.private[0]~1": [],
+   "aws_subnet.private[1]~2": [],
+   "aws_subnet.public[0]~1": [],
+   "aws_subnet.public[1]~2": [],
+   "aws_vpc.main": [
+    "aws_internet_gateway.main",
+    "aws_security_group.eks_cluster",
+    "aws_subnet.private",
+    "aws_subnet.public",
+    "aws_subnet.private[0]~1",
+    "aws_subnet.private[1]~2",
+    "aws_subnet.public[0]~1",
+    "aws_subnet.public[1]~2"
+   ]
+  },
+  "provider_detection": {
+   "providers": [
+    "aws"
+   ],
+   "primary_provider": "aws",
+   "resource_counts": {
+    "aws": 20
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}

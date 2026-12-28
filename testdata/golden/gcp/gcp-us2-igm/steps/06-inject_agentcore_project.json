@@ -1,0 +1,21 @@
+{
+ "step": "inject_agentcore_project",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_instance_group_manager.igm": [
+    "google_compute_instance_template.web"
+   ],
+   "google_compute_instance_template.web": [
+    "google_compute_instance_group_manager.igm"
+   ],
+   "google_compute_network.vpc": [
+    "google_compute_subnetwork.subnet"
+   ],
+   "google_compute_subnetwork.subnet": [
+    "google_compute_instance_template.web"
+   ]
+  }
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "rankdir": "RL",
+ "_subgraph_cnt": 0,
+ "objects": [
+  {
+   "_gvid": 0,
+   "name": "azurerm_application_gateway.main",
+   "fontname": "sans-serif",
+   "label": "azurerm_application_gateway.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 1,
+   "name": "azurerm_lb.main",
+   "fontname": "sans-serif",
+   "label": "azurerm_lb.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 2,
+   "name": "azurerm_lb_backend_address_pool.main",
+   "fontname": "sans-serif",
+   "label": "azurerm_lb_backend_address_pool.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 3,
+   "name": "azurerm_lb_probe.main",
+   "fontname": "sans-serif",
+   "label": "azurerm_lb_probe.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "azurerm_lb_rule.main",
+   "fontname": "sans-serif",
+   "label": "azurerm_lb_rule.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "azurerm_linux_virtual_machine.backend",
+   "fontname": "sans-serif",
+   "label": "azurerm_linux_virtual_machine.backend",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "azurerm_network_interface.backend",
+   "fontname": "sans-serif",
+   "label": "azurerm_network_interface.backend",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "azurerm_network_interface_backend_address_pool_association.main",
+   "fontname": "sans-serif",
+   "label": "azurerm_network_interface_backend_address_pool_association.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "azurerm_public_ip.appgw",
+   "fontname": "sans-serif",
+   "label": "azurerm_public_ip.appgw",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "azurerm_public_ip.lb",
+   "fontname": "sans-serif",
+   "label": "azurerm_public_ip.lb",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "azurerm_resource_group.main",
+   "fontname": "sans-serif",
+   "label": "azurerm_resource_group.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "azurerm_subnet.appgw",
+   "fontname": "sans-serif",
+   "label": "azurerm_subnet.appgw",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 12,
+   "name": "azurerm_subnet.backend",
+   "fontname": "sans-serif",
+   "label": "azurerm_subnet.backend",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 13,
+   "name": "azurerm_virtual_network.main",
+   "fontname": "sans-serif",
+   "label": "azurerm_virtual_network.main",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 0,
+   "head": 6
+  },
+  {
+   "_gvid": 1,
+   "tail": 0,
+   "head": 8
+  },
+  {
+   "_gvid": 2,
+   "tail": 0,
+   "head": 11
+  },
+  {
+   "_gvid": 3,
+   "tail": 1,
+   "head": 9
+  },
+  {
+   "_gvid": 4,
+   "tail": 2,
+   "head": 1
+  },
+  {
+   "_gvid": 5,
+   "tail": 3,
+   "head": 1
+  },
+  {
+   "_gvid": 6,
+   "tail": 4,
+   "head": 2
+  },
+  {
+   "_gvid": 7,
+   "tail": 4,
+   "head": 3
+  },
+  {
+   "_gvid": 8,
+   "tail": 5,
+   "head": 6
+  },
+  {
+   "_gvid": 9,
+   "tail": 6,
+   "head": 12
+  },
+  {
+   "_gvid": 10,
+   "tail": 7,
+   "head": 2
+  },
+  {
+   "_gvid": 11,
+   "tail": 7,
+   "head": 6
+  },
+  {
+   "_gvid": 12,
+   "tail": 8,
+   "head": 10
+  },
+  {
+   "_gvid": 13,
+   "tail": 9,
+   "head": 10
+  },
+  {
+   "_gvid": 14,
+   "tail": 11,
+   "head": 13
+  },
+  {
+   "_gvid": 15,
+   "tail": 12,
+   "head": 13
+  },
+  {
+   "_gvid": 16,
+   "tail": 13,
+   "head": 10
+  }
+ ]
+}

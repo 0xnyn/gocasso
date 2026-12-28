@@ -1,0 +1,261 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "label": "",
+ "rankdir": "RL",
+ "_subgraph_cnt": 3,
+ "objects": [
+  {
+   "name": "cluster_module.per_team",
+   "fontname": "sans-serif",
+   "label": "module.per_team",
+   "rankdir": "RL",
+   "_gvid": 0,
+   "nodes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "cluster_module.platform",
+   "fontname": "sans-serif",
+   "label": "module.platform",
+   "rankdir": "RL",
+   "_gvid": 1,
+   "nodes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "edges": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "cluster_module.shared",
+   "fontname": "sans-serif",
+   "label": "module.shared",
+   "rankdir": "RL",
+   "_gvid": 2,
+   "nodes": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "edges": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "_gvid": 3,
+   "name": "module.per_team.aws_dynamodb_table.terraform_state_lock",
+   "fontname": "sans-serif",
+   "label": "aws_dynamodb_table.terraform_state_lock",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 4,
+   "name": "module.per_team.aws_s3_bucket.tfstate_bucket",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.tfstate_bucket",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "module.per_team.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "module.per_team.aws_s3_bucket_public_access_block.tfstate_bucket_public_access",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_public_access_block.tfstate_bucket_public_access",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "module.per_team.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "module.per_team.aws_s3_bucket_versioning.tfstate_bucket_versioning",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.tfstate_bucket_versioning",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "module.platform.aws_dynamodb_table.terraform_state_lock",
+   "fontname": "sans-serif",
+   "label": "aws_dynamodb_table.terraform_state_lock",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "module.platform.aws_s3_bucket.tfstate_bucket",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.tfstate_bucket",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "module.platform.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 12,
+   "name": "module.platform.aws_s3_bucket_public_access_block.tfstate_bucket_public_access",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_public_access_block.tfstate_bucket_public_access",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 13,
+   "name": "module.platform.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 14,
+   "name": "module.platform.aws_s3_bucket_versioning.tfstate_bucket_versioning",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.tfstate_bucket_versioning",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 15,
+   "name": "module.shared.aws_dynamodb_table.terraform_state_lock",
+   "fontname": "sans-serif",
+   "label": "aws_dynamodb_table.terraform_state_lock",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 16,
+   "name": "module.shared.aws_s3_bucket.tfstate_bucket",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket.tfstate_bucket",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 17,
+   "name": "module.shared.aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_lifecycle_configuration.tfstate_bucket_lifecycle",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 18,
+   "name": "module.shared.aws_s3_bucket_public_access_block.tfstate_bucket_public_access",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_public_access_block.tfstate_bucket_public_access",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 19,
+   "name": "module.shared.aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_server_side_encryption_configuration.tfstate_bucket_encryption",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 20,
+   "name": "module.shared.aws_s3_bucket_versioning.tfstate_bucket_versioning",
+   "fontname": "sans-serif",
+   "label": "aws_s3_bucket_versioning.tfstate_bucket_versioning",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 5,
+   "head": 4
+  },
+  {
+   "_gvid": 1,
+   "tail": 6,
+   "head": 4
+  },
+  {
+   "_gvid": 2,
+   "tail": 7,
+   "head": 4
+  },
+  {
+   "_gvid": 3,
+   "tail": 8,
+   "head": 4
+  },
+  {
+   "_gvid": 4,
+   "tail": 11,
+   "head": 10
+  },
+  {
+   "_gvid": 5,
+   "tail": 12,
+   "head": 10
+  },
+  {
+   "_gvid": 6,
+   "tail": 13,
+   "head": 10
+  },
+  {
+   "_gvid": 7,
+   "tail": 14,
+   "head": 10
+  },
+  {
+   "_gvid": 8,
+   "tail": 17,
+   "head": 16
+  },
+  {
+   "_gvid": 9,
+   "tail": 18,
+   "head": 16
+  },
+  {
+   "_gvid": 10,
+   "tail": 19,
+   "head": 16
+  },
+  {
+   "_gvid": 11,
+   "tail": 20,
+   "head": 16
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+case: module-count-in-foreach
+provider: aws
+reference: v0.60.0 (5294043ca489edf389c8f680ecc9d75632bf7396)
+upstream:
+  input: tests/json/module-count-in-foreach-tfdata.json
+  expected: tests/json/expected-module-count-in-foreach.json
+  terraform_source: null
+terraform_version: 1.15.1
+resources: 30
+actions:
+  create: 30
+expected_nodes: 32
+expected_edges: 34
+expected_dangling_targets:
+- aws_iam_group.of_services
+oracle_equals_expected: true
+scrubbing_changes_result: false
+base_stale: true
+base_difference:
+  nodes_only_recorded: []
+  nodes_only_rebuilt: []
+  nodes_with_other_links:
+  - module.per_team["alpha"].aws_s3_bucket.tfstate_bucket
+  - module.per_team["beta"].aws_s3_bucket.tfstate_bucket
+  - module.per_team["gamma"].aws_s3_bucket.tfstate_bucket
+recaptured:
+  base: base.recaptured.json
+  expected: expected.recaptured.json
+  final_changes_at_nodes:
+  - module.per_team["alpha"].aws_s3_bucket.tfstate_bucket
+  - module.per_team["beta"].aws_s3_bucket.tfstate_bucket
+  - module.per_team["gamma"].aws_s3_bucket.tfstate_bucket
+order_sensitivity:
+  seeds: 5
+  keys:
+    final_changed: 0
+    first_divergence: {}
+  lists:
+    final_changed: 0
+    first_divergence: {}
+  graph:
+    final_changed: 0
+    first_divergence: {}
+  meta:
+    final_changed: 0
+    first_divergence: {}
+  python_hash_seed:
+    steps_with_other_order: []
+    steps_with_other_content: []
+notes: []

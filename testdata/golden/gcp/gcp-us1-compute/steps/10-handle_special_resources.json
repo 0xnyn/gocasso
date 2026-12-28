@@ -1,0 +1,114 @@
+{
+ "step": "handle_special_resources",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_instance.web_server_a": [
+    "google_logging_project_sink.logging"
+   ],
+   "google_compute_instance.web_server_b": [
+    "google_logging_project_sink.logging"
+   ],
+   "google_compute_network.main_vpc": [
+    "tv_gcp_region.us_central1"
+   ],
+   "google_compute_subnetwork.main_subnet": [
+    "tv_gcp_zone.us_central1_a",
+    "tv_gcp_zone.us_central1_b"
+   ],
+   "google_logging_project_sink.logging": [],
+   "tv_gcp_region.us_central1": [
+    "google_compute_subnetwork.main_subnet"
+   ],
+   "tv_gcp_zone.us_central1_a": [
+    "google_compute_instance.web_server_a"
+   ],
+   "tv_gcp_zone.us_central1_b": [
+    "google_compute_instance.web_server_b"
+   ]
+  },
+  "meta_data": {
+   "google_compute_instance.web_server_a": {
+    "boot_disk": "[{'initialize_params': [{'image': 'debian-cloud/debian-11'}]}]",
+    "can_ip_forward": "False",
+    "deletion_protection": "False",
+    "machine_type": "e2-medium",
+    "metadata": "{'startup-script': \"#!/bin/bash\\\\necho 'Web Server A' > /var/www/html/index.html\"}",
+    "name": "web-server-a",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.main_subnet.id}'}]",
+    "project": "terravision-test-project",
+    "tags": "['web', 'zone-a']",
+    "zone": "us-central1-a",
+    "module": "main"
+   },
+   "google_compute_instance.web_server_b": {
+    "boot_disk": "[{'initialize_params': [{'image': 'debian-cloud/debian-11'}]}]",
+    "can_ip_forward": "False",
+    "deletion_protection": "False",
+    "machine_type": "e2-medium",
+    "metadata": "{'startup-script': \"#!/bin/bash\\\\necho 'Web Server B' > /var/www/html/index.html\"}",
+    "name": "web-server-b",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.main_subnet.id}'}]",
+    "project": "terravision-test-project",
+    "tags": "['web', 'zone-b']",
+    "zone": "us-central1-b",
+    "module": "main"
+   },
+   "google_compute_network.main_vpc": {
+    "auto_create_subnetworks": "False",
+    "delete_default_routes_on_create": "False",
+    "name": "main-vpc",
+    "network_firewall_policy_enforcement_order": "AFTER_CLASSIC_FIREWALL",
+    "project": "terravision-test-project",
+    "module": "main"
+   },
+   "google_compute_subnetwork.main_subnet": {
+    "ip_cidr_range": "10.0.1.0/24",
+    "name": "main-subnet",
+    "project": "terravision-test-project",
+    "region": "us-central1",
+    "network": "${google_compute_network.main_vpc.id}",
+    "module": "main"
+   },
+   "google_logging_project_sink.logging": {},
+   "tv_gcp_region.us_central1": {
+    "ip_cidr_range": "10.0.1.0/24",
+    "name": "main-subnet",
+    "project": "terravision-test-project",
+    "region": "us-central1",
+    "network": "${google_compute_network.main_vpc.id}",
+    "module": "main"
+   },
+   "tv_gcp_zone.us_central1_a": {
+    "boot_disk": "[{'initialize_params': [{'image': 'debian-cloud/debian-11'}]}]",
+    "can_ip_forward": "False",
+    "deletion_protection": "False",
+    "machine_type": "e2-medium",
+    "metadata": "{'startup-script': \"#!/bin/bash\\\\necho 'Web Server A' > /var/www/html/index.html\"}",
+    "name": "web-server-a",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.main_subnet.id}'}]",
+    "project": "terravision-test-project",
+    "tags": "['web', 'zone-a']",
+    "zone": "us-central1-a",
+    "module": "main"
+   },
+   "tv_gcp_zone.us_central1_b": {
+    "boot_disk": "[{'initialize_params': [{'image': 'debian-cloud/debian-11'}]}]",
+    "can_ip_forward": "False",
+    "deletion_protection": "False",
+    "machine_type": "e2-medium",
+    "metadata": "{'startup-script': \"#!/bin/bash\\\\necho 'Web Server B' > /var/www/html/index.html\"}",
+    "name": "web-server-b",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.main_subnet.id}'}]",
+    "project": "terravision-test-project",
+    "tags": "['web', 'zone-b']",
+    "zone": "us-central1-b",
+    "module": "main"
+   }
+  }
+ }
+}

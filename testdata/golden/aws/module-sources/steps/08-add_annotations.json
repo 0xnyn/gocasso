@@ -1,0 +1,858 @@
+{
+ "step": "add_annotations",
+ "changed": [
+  "graphdict",
+  "meta_data"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "module.git_https_alb.aws_security_group.this[0]~1": [],
+   "module.git_https_iam_account_ref.aws_iam_account_alias.this": [],
+   "module.git_https_iam_account_ref.aws_iam_account_password_policy.this[0]~1": [],
+   "module.git_https_iam_group.aws_iam_group.this[0]~1": [],
+   "module.git_https_iam_group.aws_iam_group_policy_attachment.this[0]~1": [
+    "module.git_https_iam_group.aws_iam_group.this[0]~1",
+    "module.git_https_iam_group.aws_iam_policy.this[0]~1"
+   ],
+   "module.git_https_iam_group.aws_iam_policy.this[0]~1": [],
+   "module.git_https_iam_policy.aws_iam_policy.policy[0]~1": [],
+   "module.git_https_readonly_ref.aws_iam_policy.policy[0]~1": [],
+   "module.git_https_sg.aws_security_group.this_name_prefix[0]~1": [],
+   "module.git_https_vpc_ref.aws_default_network_acl.this[0]~1": [],
+   "module.git_https_vpc_ref.aws_default_route_table.default[0]~1": [],
+   "module.git_https_vpc_ref.aws_default_security_group.this[0]~1": [],
+   "module.git_https_vpc_ref.aws_vpc.this[0]~1": [
+    "module.git_https_vpc_ref.aws_default_network_acl.this[0]~1",
+    "module.git_https_vpc_ref.aws_default_route_table.default[0]~1",
+    "module.git_https_vpc_ref.aws_default_security_group.this[0]~1"
+   ],
+   "module.git_https_vpc_ref_v5.aws_default_network_acl.this[0]~1": [],
+   "module.git_https_vpc_ref_v5.aws_default_route_table.default[0]~1": [],
+   "module.git_https_vpc_ref_v5.aws_default_security_group.this[0]~1": [],
+   "module.git_https_vpc_ref_v5.aws_vpc.this[0]~1": [
+    "module.git_https_vpc_ref_v5.aws_default_network_acl.this[0]~1",
+    "module.git_https_vpc_ref_v5.aws_default_route_table.default[0]~1",
+    "module.git_https_vpc_ref_v5.aws_default_security_group.this[0]~1"
+   ],
+   "module.github_short.aws_s3_bucket.this[0]~1": [],
+   "module.github_short.aws_s3_bucket_public_access_block.this[0]~1": [
+    "module.github_short.aws_s3_bucket.this[0]~1"
+   ],
+   "module.github_short_path.aws_iam_role.this[0]~1": [],
+   "module.github_short_ref.aws_default_network_acl.this[0]~1": [],
+   "module.github_short_ref.aws_default_route_table.default[0]~1": [],
+   "module.github_short_ref.aws_default_security_group.this[0]~1": [],
+   "module.github_short_ref.aws_vpc.this[0]~1": [
+    "module.github_short_ref.aws_default_network_acl.this[0]~1",
+    "module.github_short_ref.aws_default_route_table.default[0]~1",
+    "module.github_short_ref.aws_default_security_group.this[0]~1"
+   ],
+   "module.github_short_subfolder.aws_iam_access_key.this[0]~1": [
+    "module.github_short_subfolder.aws_iam_user.this[0]~1"
+   ],
+   "module.github_short_subfolder.aws_iam_user.this[0]~1": [],
+   "module.github_short_subfolder.aws_iam_user_login_profile.this[0]~1": [
+    "module.github_short_subfolder.aws_iam_user.this[0]~1"
+   ],
+   "module.gitlab_s3.aws_s3_bucket.standard_bucket": [
+    "module.gitlab_s3.aws_s3_bucket_public_access_block.public_access",
+    "aws_kms_key.kms"
+   ],
+   "module.gitlab_s3.aws_s3_bucket_public_access_block.public_access": [
+    "module.gitlab_s3.aws_s3_bucket.standard_bucket"
+   ],
+   "module.gitlab_vpc.aws_route.public_internet_gateway": [],
+   "module.gitlab_vpc.aws_route_table.private[0]~1": [],
+   "module.gitlab_vpc.aws_route_table.public": [
+    "module.gitlab_vpc.aws_route.public_internet_gateway",
+    "module.gitlab_vpc.aws_route_table_association.public[0]~1"
+   ],
+   "module.gitlab_vpc.aws_route_table_association.private[0]~1": [
+    "module.gitlab_vpc.aws_route_table.private[0]~1"
+   ],
+   "module.gitlab_vpc.aws_route_table_association.public[0]~1": [],
+   "module.gitlab_vpc.aws_subnet.private[0]~1": [
+    "module.gitlab_vpc.aws_route_table_association.private[0]~1"
+   ],
+   "module.gitlab_vpc.aws_subnet.public[0]~1": [
+    "aws_lb.elb",
+    "module.gitlab_vpc.aws_route_table_association.public[0]~1"
+   ],
+   "module.gitlab_vpc.aws_vpc.vpc": [
+    "aws_internet_gateway.igw",
+    "module.gitlab_vpc.aws_route_table.private[0]~1",
+    "module.gitlab_vpc.aws_route_table.public",
+    "module.gitlab_vpc.aws_subnet.private[0]~1",
+    "module.gitlab_vpc.aws_subnet.public[0]~1",
+    "module.gitlab_vpc.aws_vpc_dhcp_options_association.vpc_dhcp"
+   ],
+   "module.gitlab_vpc.aws_vpc_dhcp_options.vpc": [
+    "module.gitlab_vpc.aws_vpc_dhcp_options_association.vpc_dhcp"
+   ],
+   "module.gitlab_vpc.aws_vpc_dhcp_options_association.vpc_dhcp": [
+    "module.gitlab_vpc.aws_vpc_dhcp_options.vpc"
+   ],
+   "module.iam-group.aws_iam_group.this[0]~1": [],
+   "module.iam-group.aws_iam_group_policy_attachment.this[0]~1": [
+    "module.iam-group.aws_iam_group.this[0]~1",
+    "module.iam-group.aws_iam_policy.this[0]~1"
+   ],
+   "module.iam-group.aws_iam_policy.this[0]~1": [],
+   "module.iam-policy.aws_iam_policy.policy[0]~1": [],
+   "module.iam-user.aws_iam_access_key.this[0]~1": [
+    "module.iam-user.aws_iam_user.this[0]~1"
+   ],
+   "module.iam-user.aws_iam_user.this[0]~1": [],
+   "module.iam-user.aws_iam_user_login_profile.this[0]~1": [
+    "module.iam-user.aws_iam_user.this[0]~1"
+   ],
+   "module.local_vpc.aws_subnet.local": [],
+   "module.local_vpc.aws_vpc.local": [
+    "module.local_vpc.aws_subnet.local"
+   ],
+   "module.registry_subfolder.aws_iam_access_key.this[0]~1": [
+    "module.registry_subfolder.aws_iam_user.this[0]~1"
+   ],
+   "module.registry_subfolder.aws_iam_user.this[0]~1": [],
+   "module.registry_subfolder.aws_iam_user_login_profile.this[0]~1": [
+    "module.registry_subfolder.aws_iam_user.this[0]~1"
+   ],
+   "module.registry_vpc.aws_default_network_acl.this[0]~1": [],
+   "module.registry_vpc.aws_default_route_table.default[0]~1": [],
+   "module.registry_vpc.aws_default_security_group.this[0]~1": [],
+   "module.registry_vpc.aws_vpc.this[0]~1": [
+    "module.registry_vpc.aws_default_network_acl.this[0]~1",
+    "module.registry_vpc.aws_default_route_table.default[0]~1",
+    "module.registry_vpc.aws_default_security_group.this[0]~1"
+   ],
+   "module.tfc_test.aws_s3_bucket.this": [],
+   "aws_lb.elb": [
+    "module.git_https_alb.aws_security_group.this[0]~1"
+   ],
+   "aws_kms_key.kms": [
+    "module.gitlab_s3.aws_s3_bucket.standard_bucket"
+   ],
+   "aws_internet_gateway.igw": [
+    "module.gitlab_vpc.aws_route.public_internet_gateway",
+    "tv_aws_internet.internet"
+   ],
+   "tv_aws_internet.internet": []
+  },
+  "meta_data": {
+   "module.git_https_alb.aws_lb.this[0]~1": {
+    "client_keep_alive": "None ",
+    "customer_owned_ipv4_pool": "None ",
+    "desync_mitigation_mode": "None ",
+    "dns_record_client_routing_policy": "None ",
+    "drop_invalid_header_fields": "True ",
+    "enable_cross_zone_load_balancing": "True ",
+    "enable_deletion_protection": "True ",
+    "enable_http2": "None ",
+    "enable_tls_version_and_cipher_suite_headers": "None ",
+    "enable_waf_fail_open": "None ",
+    "enable_xff_client_port": "None ",
+    "enable_zonal_shift": "None ",
+    "idle_timeout": "None ",
+    "load_balancer_type": "\"application\" ",
+    "name": "\"git-https-alb\" ",
+    "preserve_host_header": "None ",
+    "region": " ",
+    "tags": "{} ",
+    "xff_header_processing_mode": "None ",
+    "enforce_security_group_inbound_rules_on_private_link_traffic": "None ",
+    "internal": "None ",
+    "ip_address_type": "None ",
+    "name_prefix": "None ",
+    "security_groups": "True ? concat(['aws_security_group.this[0] '], ['module.git_https_sg.aws_security_group.this[0].id '] ) : ['module.git_https_sg.aws_security_group.this[0].id ']",
+    "subnets": "\"module.registry_vpc.aws_subnet.public[*].id \"",
+    "module": "git_https_alb",
+    "count": "1",
+    "dynamic": "[{'access_logs': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'bucket': 'access_logs.value.bucket ', 'enabled': 'access_logs.value.enabled ', 'prefix': 'access_logs.value.prefix '}]}}, {'connection_logs': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'bucket': 'connection_logs.value.bucket ', 'enabled': 'connection_logs.value.enabled ', 'prefix': 'connection_logs.value.prefix '}]}}, {'health_check_logs': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'bucket': 'health_check_logs.value.bucket ', 'enabled': 'health_check_logs.value.enabled ', 'prefix': 'health_check_logs.value.prefix '}]}}, {'ipam_pools': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'ipv4_ipam_pool_id': 'ipam_pools.value.ipv4_ipam_pool_id '}]}}, {'minimum_load_balancer_capacity': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'capacity_units': 'minimum_load_balancer_capacity.value.capacity_units '}]}}, {'subnet_mapping': {'for_each': 'None != None ? None : [] ', 'content': [{'allocation_id': 'subnet_mapping.value.allocation_id ', 'ipv6_address': 'subnet_mapping.value.ipv6_address ', 'private_ipv4_address': 'subnet_mapping.value.private_ipv4_address ', 'subnet_id': 'subnet_mapping.value.subnet_id '}]}}, {'timeouts': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'create': 'timeouts.value.create ', 'update': 'timeouts.value.update ', 'delete': 'timeouts.value.delete '}]}}]",
+    "lifecycle": "[{'ignore_changes': ['${tags[\"elasticbeanstalk:shared-elb-environment-count\"]}']}]",
+    "original_count": "${local.create ? 1 : 0}"
+   },
+   "module.git_https_alb.aws_security_group.this[0]~1": {
+    "description": "None ",
+    "name_prefix": "git-https-alb-",
+    "region": "us-east-1",
+    "revoke_rules_on_delete": "False ",
+    "tags": "merge({'Name': 'format(\"%s\", \"git-https-alb\") '}, {}) ",
+    "timeouts": "[{'create': '\"10m\" ', 'delete': '\"15m\" '}]",
+    "name": "\"git-https-alb\" ",
+    "vpc_id": "\"module.registry_vpc.aws_vpc.this[0].id \"",
+    "module": "git_https_alb",
+    "count": "1",
+    "original_count": "${local.create && var.create_sg && !var.use_name_prefix ? 1 : 0}"
+   },
+   "module.git_https_iam_account_ref.aws_iam_account_alias.this": {
+    "account_alias": "\"test-account-alias\" ",
+    "module": "git_https_iam_account_ref"
+   },
+   "module.git_https_iam_account_ref.aws_iam_account_password_policy.this[0]~1": {
+    "allow_users_to_change_password": "True ",
+    "hard_expiry": "False ",
+    "max_password_age": "0 ",
+    "minimum_password_length": "8 ",
+    "require_lowercase_characters": "True ",
+    "require_numbers": "True ",
+    "require_symbols": "True ",
+    "require_uppercase_characters": "True ",
+    "password_reuse_prevention": "None ",
+    "module": "git_https_iam_account_ref",
+    "count": "1",
+    "original_count": "${var.create_account_password_policy ? 1 : 0}"
+   },
+   "module.git_https_iam_group.aws_iam_group.this[0]~1": {
+    "name": "\"git-https-admin-group\" ",
+    "path": "None ",
+    "module": "git_https_iam_group",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.git_https_iam_group.aws_iam_group_policy_attachment.this[0]~1": {
+    "group": "${aws_iam_group.this[0].id}",
+    "policy_arn": "${aws_iam_policy.this[0].arn}",
+    "module": "git_https_iam_group",
+    "count": "1",
+    "original_count": "${local.create_policy ? 1 : 0}"
+   },
+   "module.git_https_iam_group.aws_iam_policy.this[0]~1": {
+    "description": "None ",
+    "name_prefix": "None ",
+    "path": "None ",
+    "policy": "\"\" ",
+    "tags": "{} ",
+    "name": "\"git-https-admin-group\" ",
+    "module": "git_https_iam_group",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.git_https_iam_policy.aws_iam_policy.policy[0]~1": {
+    "description": "None ",
+    "name": "\"git-https-subfolder-policy\" ",
+    "path": "None ",
+    "policy": "\"${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Action': ['s3:GetObject'], 'Resource': ['*']}]})}\" ",
+    "tags": "{} ",
+    "name_prefix": "None ",
+    "module": "git_https_iam_policy",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.git_https_readonly_ref.aws_iam_policy.policy[0]~1": {
+    "description": "None ",
+    "path": "None ",
+    "policy": "None ",
+    "tags": "{} ",
+    "name": "\"\" ",
+    "name_prefix": "None ",
+    "module": "git_https_readonly_ref",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.git_https_sg.aws_security_group.this_name_prefix[0]~1": {
+    "description": "None ",
+    "name_prefix": "git-https-sg-",
+    "region": "us-east-1",
+    "revoke_rules_on_delete": "False ",
+    "tags": "merge({'Name': 'format(\"%s\", \"git-https-sg\") '}, {}) ",
+    "timeouts": "[{'create': '\"10m\" ', 'delete': '\"15m\" '}]",
+    "name": "\"git-https-sg\" ",
+    "vpc_id": "\"module.registry_vpc.aws_vpc.this[0].id \"",
+    "module": "git_https_sg",
+    "count": "1",
+    "original_count": "${local.create && var.create_sg && !var.use_name_prefix ? 1 : 0}"
+   },
+   "module.git_https_vpc_ref.aws_default_network_acl.this[0]~1": {
+    "egress": "[{}, {}]",
+    "ingress": "[{}, {}]",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'coalesce(None, \"\"git-https-ref-vpc\" -default\") '}, {}, {}) ",
+    "default_network_acl_id": "${aws_vpc.this[0].default_network_acl_id}",
+    "module": "git_https_vpc_ref",
+    "count": "1",
+    "dynamic": "[{'ingress': {'for_each': '[{'rule_no': 100, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_block': '0.0.0.0/0'}, {'rule_no': 101, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'ipv6_cidr_block': '::/0'}] ', 'content': [{'action': 'ingress.value.action ', 'cidr_block': 'lookup(ingress.value, \"cidr_block\", None) ', 'from_port': 'ingress.value.from_port ', 'icmp_code': 'lookup(ingress.value, \"icmp_code\", None) ', 'icmp_type': 'lookup(ingress.value, \"icmp_type\", None) ', 'ipv6_cidr_block': 'lookup(ingress.value, \"ipv6_cidr_block\", None) ', 'protocol': 'ingress.value.protocol ', 'rule_no': 'ingress.value.rule_no ', 'to_port': 'ingress.value.to_port '}]}}, {'egress': {'for_each': '[{'rule_no': 100, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_block': '0.0.0.0/0'}, {'rule_no': 101, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'ipv6_cidr_block': '::/0'}] ', 'content': [{'action': 'egress.value.action ', 'cidr_block': 'lookup(egress.value, \"cidr_block\", None) ', 'from_port': 'egress.value.from_port ', 'icmp_code': 'lookup(egress.value, \"icmp_code\", None) ', 'icmp_type': 'lookup(egress.value, \"icmp_type\", None) ', 'ipv6_cidr_block': 'lookup(egress.value, \"ipv6_cidr_block\", None) ', 'protocol': 'egress.value.protocol ', 'rule_no': 'egress.value.rule_no ', 'to_port': 'egress.value.to_port '}]}}]",
+    "lifecycle": "[{'ignore_changes': ['${subnet_ids}']}]",
+    "original_count": "${local.create_vpc && var.manage_default_network_acl ? 1 : 0}"
+   },
+   "module.git_https_vpc_ref.aws_default_route_table.default[0]~1": {
+    "propagating_vgws": "[] ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'coalesce(None, \"\"git-https-ref-vpc\" -default\") '}, {}, {}) ",
+    "timeouts": "[{'create': '5m', 'update': '5m'}]",
+    "default_route_table_id": "${aws_vpc.this[0].default_route_table_id}",
+    "module": "git_https_vpc_ref",
+    "count": "1",
+    "dynamic": "[{'route': {'for_each': '[] ', 'content': [{'cidr_block': 'route.value.cidr_block ', 'ipv6_cidr_block': 'lookup(route.value, \"ipv6_cidr_block\", None) ', 'egress_only_gateway_id': 'lookup(route.value, \"egress_only_gateway_id\", None) ', 'gateway_id': 'lookup(route.value, \"gateway_id\", None) ', 'instance_id': 'lookup(route.value, \"instance_id\", None) ', 'nat_gateway_id': 'lookup(route.value, \"nat_gateway_id\", None) ', 'network_interface_id': 'lookup(route.value, \"network_interface_id\", None) ', 'transit_gateway_id': 'lookup(route.value, \"transit_gateway_id\", None) ', 'vpc_endpoint_id': 'lookup(route.value, \"vpc_endpoint_id\", None) ', 'vpc_peering_connection_id': 'lookup(route.value, \"vpc_peering_connection_id\", None) '}]}}]",
+    "original_count": "${local.create_vpc && var.manage_default_route_table ? 1 : 0}"
+   },
+   "module.git_https_vpc_ref.aws_default_security_group.this[0]~1": {
+    "region": "us-east-1",
+    "revoke_rules_on_delete": "False",
+    "tags": "merge({'Name': 'coalesce(None, \"\"git-https-ref-vpc\" -default\") '}, {}, {}) ",
+    "vpc_id": "${aws_vpc.this[0].id}",
+    "module": "git_https_vpc_ref",
+    "count": "1",
+    "dynamic": "[{'ingress': {'for_each': '[] ', 'content': [{'self': 'lookup(ingress.value, \"self\", None) ', 'cidr_blocks': 'compact(split(\",\", lookup(ingress.value, \"cidr_blocks\", \"\"))) ', 'ipv6_cidr_blocks': 'compact(split(\",\", lookup(ingress.value, \"ipv6_cidr_blocks\", \"\"))) ', 'prefix_list_ids': 'compact(split(\",\", lookup(ingress.value, \"prefix_list_ids\", \"\"))) ', 'security_groups': 'compact(split(\",\", lookup(ingress.value, \"security_groups\", \"\"))) ', 'description': 'lookup(ingress.value, \"description\", None) ', 'from_port': 'lookup(ingress.value, \"from_port\", 0) ', 'to_port': 'lookup(ingress.value, \"to_port\", 0) ', 'protocol': 'lookup(ingress.value, \"protocol\", \"-1\") '}]}}, {'egress': {'for_each': '[] ', 'content': [{'self': 'lookup(egress.value, \"self\", None) ', 'cidr_blocks': 'compact(split(\",\", lookup(egress.value, \"cidr_blocks\", \"\"))) ', 'ipv6_cidr_blocks': 'compact(split(\",\", lookup(egress.value, \"ipv6_cidr_blocks\", \"\"))) ', 'prefix_list_ids': 'compact(split(\",\", lookup(egress.value, \"prefix_list_ids\", \"\"))) ', 'security_groups': 'compact(split(\",\", lookup(egress.value, \"security_groups\", \"\"))) ', 'description': 'lookup(egress.value, \"description\", None) ', 'from_port': 'lookup(egress.value, \"from_port\", 0) ', 'to_port': 'lookup(egress.value, \"to_port\", 0) ', 'protocol': 'lookup(egress.value, \"protocol\", \"-1\") '}]}}]",
+    "original_count": "${local.create_vpc && var.manage_default_security_group ? 1 : 0}"
+   },
+   "module.git_https_vpc_ref.aws_vpc.this[0]~1": {
+    "assign_generated_ipv6_cidr_block": "False && !False ? True : None ",
+    "cidr_block": "False ? None : \"None \" ",
+    "enable_dns_hostnames": "False ",
+    "enable_dns_support": "True ",
+    "instance_tenancy": "\"default\" ",
+    "ipv4_ipam_pool_id": "None ",
+    "ipv4_netmask_length": "None ",
+    "ipv6_ipam_pool_id": "None ",
+    "ipv6_netmask_length": "None ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': '\"git-https-ref-vpc\" '}, {}, {}) ",
+    "enable_network_address_usage_metrics": "None ",
+    "ipv6_cidr_block": "None ",
+    "ipv6_cidr_block_network_border_group": "None ",
+    "module": "git_https_vpc_ref",
+    "count": "1",
+    "original_count": "${local.create_vpc ? 1 : 0}"
+   },
+   "module.git_https_vpc_ref_v5.aws_default_network_acl.this[0]~1": {
+    "egress": "[{}, {}]",
+    "ingress": "[{}, {}]",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'coalesce(None, \"\"git-https-ref-v5-vpc\" -default\") '}, {}, {}) ",
+    "default_network_acl_id": "${aws_vpc.this[0].default_network_acl_id}",
+    "module": "git_https_vpc_ref_v5",
+    "count": "1",
+    "dynamic": "[{'ingress': {'for_each': '[{'rule_no': 100, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_block': '0.0.0.0/0'}, {'rule_no': 101, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'ipv6_cidr_block': '::/0'}] ', 'content': [{'action': 'ingress.value.action ', 'cidr_block': 'lookup(ingress.value, \"cidr_block\", None) ', 'from_port': 'ingress.value.from_port ', 'icmp_code': 'lookup(ingress.value, \"icmp_code\", None) ', 'icmp_type': 'lookup(ingress.value, \"icmp_type\", None) ', 'ipv6_cidr_block': 'lookup(ingress.value, \"ipv6_cidr_block\", None) ', 'protocol': 'ingress.value.protocol ', 'rule_no': 'ingress.value.rule_no ', 'to_port': 'ingress.value.to_port '}]}}, {'egress': {'for_each': '[{'rule_no': 100, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_block': '0.0.0.0/0'}, {'rule_no': 101, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'ipv6_cidr_block': '::/0'}] ', 'content': [{'action': 'egress.value.action ', 'cidr_block': 'lookup(egress.value, \"cidr_block\", None) ', 'from_port': 'egress.value.from_port ', 'icmp_code': 'lookup(egress.value, \"icmp_code\", None) ', 'icmp_type': 'lookup(egress.value, \"icmp_type\", None) ', 'ipv6_cidr_block': 'lookup(egress.value, \"ipv6_cidr_block\", None) ', 'protocol': 'egress.value.protocol ', 'rule_no': 'egress.value.rule_no ', 'to_port': 'egress.value.to_port '}]}}]",
+    "lifecycle": "[{'ignore_changes': ['${subnet_ids}']}]",
+    "original_count": "${local.create_vpc && var.manage_default_network_acl ? 1 : 0}"
+   },
+   "module.git_https_vpc_ref_v5.aws_default_route_table.default[0]~1": {
+    "propagating_vgws": "[] ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'coalesce(None, \"\"git-https-ref-v5-vpc\" -default\") '}, {}, {}) ",
+    "timeouts": "[{'create': '5m', 'update': '5m'}]",
+    "default_route_table_id": "${aws_vpc.this[0].default_route_table_id}",
+    "module": "git_https_vpc_ref_v5",
+    "count": "1",
+    "dynamic": "[{'route': {'for_each': '[] ', 'content': [{'cidr_block': 'route.value.cidr_block ', 'ipv6_cidr_block': 'lookup(route.value, \"ipv6_cidr_block\", None) ', 'egress_only_gateway_id': 'lookup(route.value, \"egress_only_gateway_id\", None) ', 'gateway_id': 'lookup(route.value, \"gateway_id\", None) ', 'instance_id': 'lookup(route.value, \"instance_id\", None) ', 'nat_gateway_id': 'lookup(route.value, \"nat_gateway_id\", None) ', 'network_interface_id': 'lookup(route.value, \"network_interface_id\", None) ', 'transit_gateway_id': 'lookup(route.value, \"transit_gateway_id\", None) ', 'vpc_endpoint_id': 'lookup(route.value, \"vpc_endpoint_id\", None) ', 'vpc_peering_connection_id': 'lookup(route.value, \"vpc_peering_connection_id\", None) '}]}}]",
+    "original_count": "${local.create_vpc && var.manage_default_route_table ? 1 : 0}"
+   },
+   "module.git_https_vpc_ref_v5.aws_default_security_group.this[0]~1": {
+    "region": "us-east-1",
+    "revoke_rules_on_delete": "False",
+    "tags": "merge({'Name': 'coalesce(None, \"\"git-https-ref-v5-vpc\" -default\") '}, {}, {}) ",
+    "vpc_id": "${aws_vpc.this[0].id}",
+    "module": "git_https_vpc_ref_v5",
+    "count": "1",
+    "dynamic": "[{'ingress': {'for_each': '[] ', 'content': [{'self': 'lookup(ingress.value, \"self\", None) ', 'cidr_blocks': 'compact(split(\",\", lookup(ingress.value, \"cidr_blocks\", \"\"))) ', 'ipv6_cidr_blocks': 'compact(split(\",\", lookup(ingress.value, \"ipv6_cidr_blocks\", \"\"))) ', 'prefix_list_ids': 'compact(split(\",\", lookup(ingress.value, \"prefix_list_ids\", \"\"))) ', 'security_groups': 'compact(split(\",\", lookup(ingress.value, \"security_groups\", \"\"))) ', 'description': 'lookup(ingress.value, \"description\", None) ', 'from_port': 'lookup(ingress.value, \"from_port\", 0) ', 'to_port': 'lookup(ingress.value, \"to_port\", 0) ', 'protocol': 'lookup(ingress.value, \"protocol\", \"-1\") '}]}}, {'egress': {'for_each': '[] ', 'content': [{'self': 'lookup(egress.value, \"self\", None) ', 'cidr_blocks': 'compact(split(\",\", lookup(egress.value, \"cidr_blocks\", \"\"))) ', 'ipv6_cidr_blocks': 'compact(split(\",\", lookup(egress.value, \"ipv6_cidr_blocks\", \"\"))) ', 'prefix_list_ids': 'compact(split(\",\", lookup(egress.value, \"prefix_list_ids\", \"\"))) ', 'security_groups': 'compact(split(\",\", lookup(egress.value, \"security_groups\", \"\"))) ', 'description': 'lookup(egress.value, \"description\", None) ', 'from_port': 'lookup(egress.value, \"from_port\", 0) ', 'to_port': 'lookup(egress.value, \"to_port\", 0) ', 'protocol': 'lookup(egress.value, \"protocol\", \"-1\") '}]}}]",
+    "original_count": "${local.create_vpc && var.manage_default_security_group ? 1 : 0}"
+   },
+   "module.git_https_vpc_ref_v5.aws_vpc.this[0]~1": {
+    "assign_generated_ipv6_cidr_block": "False && !False ? True : None ",
+    "cidr_block": "False ? None : \"None \" ",
+    "enable_dns_hostnames": "False ",
+    "enable_dns_support": "True ",
+    "instance_tenancy": "\"default\" ",
+    "ipv4_ipam_pool_id": "None ",
+    "ipv4_netmask_length": "None ",
+    "ipv6_ipam_pool_id": "None ",
+    "ipv6_netmask_length": "None ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': '\"git-https-ref-v5-vpc\" '}, {}, {}) ",
+    "enable_network_address_usage_metrics": "None ",
+    "ipv6_cidr_block": "None ",
+    "ipv6_cidr_block_network_border_group": "None ",
+    "module": "git_https_vpc_ref_v5",
+    "count": "1",
+    "original_count": "${local.create_vpc ? 1 : 0}"
+   },
+   "module.github_short.aws_s3_bucket.this[0]~1": {
+    "bucket": "\"github-short-test-bucket\" ",
+    "force_destroy": "False ",
+    "object_lock_enabled": "False ",
+    "region": " ",
+    "tags": "{} ",
+    "bucket_prefix": "None ",
+    "module": "github_short",
+    "count": "1",
+    "original_count": "${local.create_bucket && !var.is_directory_bucket ? 1 : 0}"
+   },
+   "module.github_short.aws_s3_bucket_public_access_block.this[0]~1": {
+    "block_public_acls": "True ",
+    "block_public_policy": "True ",
+    "ignore_public_acls": "True ",
+    "region": " ",
+    "restrict_public_buckets": "True ",
+    "skip_destroy": "True ",
+    "bucket": "${aws_s3_bucket.this[0].id}",
+    "module": "github_short",
+    "count": "1",
+    "original_count": "${local.create_bucket && var.attach_public_policy && !var.is_directory_bucket ? 1 : 0}"
+   },
+   "module.github_short_path.aws_iam_role.this[0]~1": {
+    "assume_role_policy": "\"UNKNOWN\" ",
+    "description": "None ",
+    "max_session_duration": "None ",
+    "name_prefix": "True ? \"\"github-short-role\" -\" : None ",
+    "path": "None ",
+    "permissions_boundary": "None ",
+    "tags": "{} ",
+    "name": "True ? None : \"github-short-role\" ",
+    "module": "github_short_path",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.github_short_ref.aws_default_network_acl.this[0]~1": {
+    "egress": "[{}, {}]",
+    "ingress": "[{}, {}]",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'coalesce(None, \"\"github-short-ref-vpc\" -default\") '}, {}, {}) ",
+    "default_network_acl_id": "${aws_vpc.this[0].default_network_acl_id}",
+    "module": "github_short_ref",
+    "count": "1",
+    "dynamic": "[{'ingress': {'for_each': '[{'rule_no': 100, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_block': '0.0.0.0/0'}, {'rule_no': 101, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'ipv6_cidr_block': '::/0'}] ', 'content': [{'action': 'ingress.value.action ', 'cidr_block': 'lookup(ingress.value, \"cidr_block\", None) ', 'from_port': 'ingress.value.from_port ', 'icmp_code': 'lookup(ingress.value, \"icmp_code\", None) ', 'icmp_type': 'lookup(ingress.value, \"icmp_type\", None) ', 'ipv6_cidr_block': 'lookup(ingress.value, \"ipv6_cidr_block\", None) ', 'protocol': 'ingress.value.protocol ', 'rule_no': 'ingress.value.rule_no ', 'to_port': 'ingress.value.to_port '}]}}, {'egress': {'for_each': '[{'rule_no': 100, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_block': '0.0.0.0/0'}, {'rule_no': 101, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'ipv6_cidr_block': '::/0'}] ', 'content': [{'action': 'egress.value.action ', 'cidr_block': 'lookup(egress.value, \"cidr_block\", None) ', 'from_port': 'egress.value.from_port ', 'icmp_code': 'lookup(egress.value, \"icmp_code\", None) ', 'icmp_type': 'lookup(egress.value, \"icmp_type\", None) ', 'ipv6_cidr_block': 'lookup(egress.value, \"ipv6_cidr_block\", None) ', 'protocol': 'egress.value.protocol ', 'rule_no': 'egress.value.rule_no ', 'to_port': 'egress.value.to_port '}]}}]",
+    "lifecycle": "[{'ignore_changes': ['${subnet_ids}']}]",
+    "original_count": "${local.create_vpc && var.manage_default_network_acl ? 1 : 0}"
+   },
+   "module.github_short_ref.aws_default_route_table.default[0]~1": {
+    "propagating_vgws": "[] ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'coalesce(None, \"\"github-short-ref-vpc\" -default\") '}, {}, {}) ",
+    "timeouts": "[{'create': '5m', 'update': '5m'}]",
+    "default_route_table_id": "${aws_vpc.this[0].default_route_table_id}",
+    "module": "github_short_ref",
+    "count": "1",
+    "dynamic": "[{'route': {'for_each': '[] ', 'content': [{'cidr_block': 'route.value.cidr_block ', 'ipv6_cidr_block': 'lookup(route.value, \"ipv6_cidr_block\", None) ', 'egress_only_gateway_id': 'lookup(route.value, \"egress_only_gateway_id\", None) ', 'gateway_id': 'lookup(route.value, \"gateway_id\", None) ', 'instance_id': 'lookup(route.value, \"instance_id\", None) ', 'nat_gateway_id': 'lookup(route.value, \"nat_gateway_id\", None) ', 'network_interface_id': 'lookup(route.value, \"network_interface_id\", None) ', 'transit_gateway_id': 'lookup(route.value, \"transit_gateway_id\", None) ', 'vpc_endpoint_id': 'lookup(route.value, \"vpc_endpoint_id\", None) ', 'vpc_peering_connection_id': 'lookup(route.value, \"vpc_peering_connection_id\", None) '}]}}]",
+    "original_count": "${local.create_vpc && var.manage_default_route_table ? 1 : 0}"
+   },
+   "module.github_short_ref.aws_default_security_group.this[0]~1": {
+    "region": "us-east-1",
+    "revoke_rules_on_delete": "False",
+    "tags": "merge({'Name': 'coalesce(None, \"\"github-short-ref-vpc\" -default\") '}, {}, {}) ",
+    "vpc_id": "${aws_vpc.this[0].id}",
+    "module": "github_short_ref",
+    "count": "1",
+    "dynamic": "[{'ingress': {'for_each': '[] ', 'content': [{'self': 'lookup(ingress.value, \"self\", None) ', 'cidr_blocks': 'compact(split(\",\", lookup(ingress.value, \"cidr_blocks\", \"\"))) ', 'ipv6_cidr_blocks': 'compact(split(\",\", lookup(ingress.value, \"ipv6_cidr_blocks\", \"\"))) ', 'prefix_list_ids': 'compact(split(\",\", lookup(ingress.value, \"prefix_list_ids\", \"\"))) ', 'security_groups': 'compact(split(\",\", lookup(ingress.value, \"security_groups\", \"\"))) ', 'description': 'lookup(ingress.value, \"description\", None) ', 'from_port': 'lookup(ingress.value, \"from_port\", 0) ', 'to_port': 'lookup(ingress.value, \"to_port\", 0) ', 'protocol': 'lookup(ingress.value, \"protocol\", \"-1\") '}]}}, {'egress': {'for_each': '[] ', 'content': [{'self': 'lookup(egress.value, \"self\", None) ', 'cidr_blocks': 'compact(split(\",\", lookup(egress.value, \"cidr_blocks\", \"\"))) ', 'ipv6_cidr_blocks': 'compact(split(\",\", lookup(egress.value, \"ipv6_cidr_blocks\", \"\"))) ', 'prefix_list_ids': 'compact(split(\",\", lookup(egress.value, \"prefix_list_ids\", \"\"))) ', 'security_groups': 'compact(split(\",\", lookup(egress.value, \"security_groups\", \"\"))) ', 'description': 'lookup(egress.value, \"description\", None) ', 'from_port': 'lookup(egress.value, \"from_port\", 0) ', 'to_port': 'lookup(egress.value, \"to_port\", 0) ', 'protocol': 'lookup(egress.value, \"protocol\", \"-1\") '}]}}]",
+    "original_count": "${local.create_vpc && var.manage_default_security_group ? 1 : 0}"
+   },
+   "module.github_short_ref.aws_vpc.this[0]~1": {
+    "assign_generated_ipv6_cidr_block": "False && !False ? True : None ",
+    "cidr_block": "False ? None : \"None \" ",
+    "enable_dns_hostnames": "False ",
+    "enable_dns_support": "True ",
+    "instance_tenancy": "\"default\" ",
+    "ipv4_ipam_pool_id": "None ",
+    "ipv4_netmask_length": "None ",
+    "ipv6_ipam_pool_id": "None ",
+    "ipv6_netmask_length": "None ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': '\"github-short-ref-vpc\" '}, {}, {}) ",
+    "enable_network_address_usage_metrics": "None ",
+    "ipv6_cidr_block": "None ",
+    "ipv6_cidr_block_network_border_group": "None ",
+    "module": "github_short_ref",
+    "count": "1",
+    "original_count": "${local.create_vpc ? 1 : 0}"
+   },
+   "module.github_short_subfolder.aws_iam_access_key.this[0]~1": {
+    "pgp_key": "None ",
+    "status": "None ",
+    "user": "${aws_iam_user.this[0].name}",
+    "module": "github_short_subfolder",
+    "count": "1",
+    "original_count": "${var.create && var.create_access_key ? 1 : 0}"
+   },
+   "module.github_short_subfolder.aws_iam_user.this[0]~1": {
+    "force_destroy": "False ",
+    "name": "\"github-short-iam-user\" ",
+    "path": "None ",
+    "permissions_boundary": "None ",
+    "tags": "{} ",
+    "module": "github_short_subfolder",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.github_short_subfolder.aws_iam_user_login_profile.this[0]~1": {
+    "password_length": "None ",
+    "password_reset_required": "True ",
+    "pgp_key": "None ",
+    "user": "${aws_iam_user.this[0].name}",
+    "module": "github_short_subfolder",
+    "count": "1",
+    "original_count": "${var.create && var.create_login_profile ? 1 : 0}"
+   },
+   "module.gitlab_s3.aws_kms_alias.bucket_kms_alias": {
+    "name": "alias/\"gitlab-s3-test-bucket\" ",
+    "region": "us-east-1",
+    "target_key_id": "${aws_kms_key.bucket_kms_key.key_id}",
+    "module": "gitlab_s3"
+   },
+   "module.gitlab_s3.aws_kms_key.bucket_kms_key": {
+    "bypass_policy_lockout_safety_check": "False",
+    "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+    "deletion_window_in_days": "7",
+    "description": "KMS Key used to encrypt provisioned bucket",
+    "enable_key_rotation": "False",
+    "key_usage": "ENCRYPT_DECRYPT",
+    "region": "us-east-1",
+    "module": "gitlab_s3"
+   },
+   "module.gitlab_s3.aws_s3_bucket.standard_bucket": {
+    "acl": "\"private\" ",
+    "bucket": "\"gitlab-s3-test-bucket\" ",
+    "force_destroy": "False",
+    "region": "\"None \" ",
+    "server_side_encryption_configuration": "[{'rule': [{'apply_server_side_encryption_by_default': [{'sse_algorithm': 'aws:kms', 'kms_master_key_id': '${aws_kms_key.bucket_kms_key.arn}'}]}]}]",
+    "tags": "merge({}, {'Name': '\"gitlab-s3-test-bucket\" ', 'Environment': 'None '})  ",
+    "versioning": "[{'enabled': '\"True\" '}]",
+    "module": "gitlab_s3",
+    "dynamic": "[{'website': {'for_each': \"length(keys({})) == 0 ? [] : ['{} '] \", 'content': [{'index_document': 'lookup(website.value, \"index_document\", None) ', 'error_document': 'lookup(website.value, \"error_document\", None) ', 'redirect_all_requests_to': 'lookup(website.value, \"redirect_all_requests_to\", None) ', 'routing_rules': 'lookup(website.value, \"routing_rules\", None) '}]}}, {'logging': {'for_each': \"length(keys({})) == 0 ? [] : ['{} '] \", 'content': [{'target_bucket': 'logging.value.target_bucket ', 'target_prefix': 'lookup(logging.value, \"target_prefix\") '}]}}]"
+   },
+   "module.gitlab_s3.aws_s3_bucket_public_access_block.public_access": {
+    "block_public_acls": "True ",
+    "block_public_policy": "True ",
+    "ignore_public_acls": "True ",
+    "region": "us-east-1",
+    "restrict_public_buckets": "True ",
+    "bucket": "${aws_s3_bucket.standard_bucket.id}",
+    "module": "gitlab_s3"
+   },
+   "module.gitlab_vpc.aws_internet_gateway.igw": {
+    "region": "us-east-1",
+    "tags": "{'Name': '\"test\" -dev  ', 'Environment': '\"dev\" ', 'EnvType': '\"\" '}",
+    "vpc_id": "${aws_vpc.vpc.id}",
+    "module": "gitlab_vpc"
+   },
+   "module.gitlab_vpc.aws_route.public_internet_gateway": {
+    "destination_cidr_block": "0.0.0.0/0",
+    "region": "us-east-1",
+    "timeouts": "[{'create': '5m'}]",
+    "gateway_id": "${aws_internet_gateway.this[0].id}",
+    "route_table_id": "${aws_route_table.public[0].id}",
+    "module": "gitlab_vpc",
+    "count": "local.create_public_subnets && True ? 1 : 0 ",
+    "original_count": "${local.create_public_subnets && var.create_igw ? 1 : 0}"
+   },
+   "module.gitlab_vpc.aws_route_table.private[0]~1": {
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'False ? \"None -\"private\" \" : format(\"None -\"private\" -%s\", element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index)) '}, {}, {}) ",
+    "vpc_id": "local.vpc_id ",
+    "module": "gitlab_vpc",
+    "count": "1",
+    "original_count": "${local.create_private_subnets && local.max_subnet_length > 0 ? local.nat_gateway_count : 0}"
+   },
+   "module.gitlab_vpc.aws_route_table.public": {
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'None -\"public\" '}, {}, {}) ",
+    "vpc_id": "local.vpc_id ",
+    "module": "gitlab_vpc",
+    "count": "local.create_public_subnets ? 1 : 0 ",
+    "original_count": "${local.create_public_subnets ? 1 : 0}"
+   },
+   "module.gitlab_vpc.aws_route_table_association.private[0]~1": {
+    "region": "us-east-1",
+    "route_table_id": "element(aws_route_table.private[*].id, False ? 0 : count.index) ",
+    "subnet_id": "${element(aws_subnet.private[*].id, count.index)}",
+    "module": "gitlab_vpc",
+    "count": "1",
+    "original_count": "${local.create_private_subnets ? local.len_private_subnets : 0}"
+   },
+   "module.gitlab_vpc.aws_route_table_association.public[0]~1": {
+    "region": "us-east-1",
+    "route_table_id": "${aws_route_table.public[0].id}",
+    "subnet_id": "${element(aws_subnet.public[*].id, count.index)}",
+    "module": "gitlab_vpc",
+    "count": "1",
+    "original_count": "${local.create_public_subnets ? local.len_public_subnets : 0}"
+   },
+   "module.gitlab_vpc.aws_subnet.private[0]~1": {
+    "assign_ipv6_address_on_creation": "False && False ? True : False ",
+    "availability_zone": "length(regexall(\"^[a-z]{2}-\", element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index))) > 0 ? element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index) : None ",
+    "cidr_block": "False ? None : element(concat(['10.0.1.0/24'], ['']), count.index) ",
+    "enable_dns64": "False && True ",
+    "enable_resource_name_dns_a_record_on_launch": "!False && False ",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False && True ",
+    "ipv6_native": "False && False ",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'try([][count.index], format(\"None -\"private\" -%s\", element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index))) '}, {}, {}, lookup({}, element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index), {})) ",
+    "availability_zone_id": "length(regexall(\"^[a-z]{2}-\", element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index))) == 0 ? element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index) : None ",
+    "ipv6_cidr_block": "False && length([]) > 0 ? cidrsubnet(aws_vpc.this[0].ipv6_cidr_block, 8, [][count.index]) : None ",
+    "private_dns_hostname_type_on_launch": "None ",
+    "vpc_id": "local.vpc_id ",
+    "module": "gitlab_vpc",
+    "count": "1",
+    "original_count": "${local.create_private_subnets ? local.len_private_subnets : 0}"
+   },
+   "module.gitlab_vpc.aws_subnet.public[0]~1": {
+    "assign_ipv6_address_on_creation": "False && False ? True : False ",
+    "availability_zone": "length(regexall(\"^[a-z]{2}-\", element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index))) > 0 ? element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index) : None ",
+    "cidr_block": "False ? None : element(concat(['10.0.2.0/24'], ['']), count.index) ",
+    "enable_dns64": "False && True ",
+    "enable_resource_name_dns_a_record_on_launch": "!False && False ",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False && True ",
+    "ipv6_native": "False && False ",
+    "map_public_ip_on_launch": "True ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'try([][count.index], format(\"None -\"public\" -%s\", element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index))) '}, {}, {}, lookup({}, element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index), {})) ",
+    "availability_zone_id": "length(regexall(\"^[a-z]{2}-\", element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index))) == 0 ? element(['eu-west-1a', 'eu-west-1b', 'eu-west-1c'], count.index) : None ",
+    "ipv6_cidr_block": "False && length([]) > 0 ? cidrsubnet(aws_vpc.this[0].ipv6_cidr_block, 8, [][count.index]) : None ",
+    "private_dns_hostname_type_on_launch": "None ",
+    "vpc_id": "local.vpc_id ",
+    "module": "gitlab_vpc",
+    "count": "1",
+    "original_count": "${local.create_public_subnets && !var.one_nat_gateway_per_az || local.len_public_subnets >= length(var.azs) ? local.len_public_subnets : 0}"
+   },
+   "module.gitlab_vpc.aws_vpc.vpc": {
+    "cidr_block": "\"UNKNOWN\" ",
+    "enable_dns_hostnames": "False ",
+    "enable_dns_support": "True ",
+    "instance_tenancy": "default",
+    "region": "us-east-1",
+    "tags": "{'Name': '\"test\" -dev  ', 'Environment': '\"dev\" ', 'EnvType': '\"\" '}",
+    "module": "gitlab_vpc"
+   },
+   "module.gitlab_vpc.aws_vpc_dhcp_options.vpc": {
+    "domain_name": "\"test.local\" ",
+    "domain_name_servers": "['127.0.0.1', 'AmazonProvidedDNS'] ",
+    "netbios_name_servers": "[] ",
+    "netbios_node_type": "2 ",
+    "ntp_servers": "[] ",
+    "region": "us-east-1",
+    "tags": "{'Name': '\"test\" -dev  ', 'Environment': '\"dev\" ', 'EnvType': '\"\" '}",
+    "module": "gitlab_vpc"
+   },
+   "module.gitlab_vpc.aws_vpc_dhcp_options_association.vpc_dhcp": {
+    "region": "us-east-1",
+    "dhcp_options_id": "${aws_vpc_dhcp_options.vpc.id}",
+    "vpc_id": "${aws_vpc.vpc.id}",
+    "module": "gitlab_vpc"
+   },
+   "module.iam-group.aws_iam_group.this[0]~1": {
+    "name": "\"cache-bug-admin-group\" ",
+    "path": "None ",
+    "module": "iam-group",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.iam-group.aws_iam_group_policy_attachment.this[0]~1": {
+    "group": "${aws_iam_group.this[0].id}",
+    "policy_arn": "${aws_iam_policy.this[0].arn}",
+    "module": "iam-group",
+    "count": "1",
+    "original_count": "${local.create_policy ? 1 : 0}"
+   },
+   "module.iam-group.aws_iam_policy.this[0]~1": {
+    "description": "None ",
+    "name_prefix": "None ",
+    "path": "None ",
+    "policy": "\"\" ",
+    "tags": "{} ",
+    "name": "\"cache-bug-admin-group\" ",
+    "module": "iam-group",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.iam-policy.aws_iam_policy.policy[0]~1": {
+    "description": "None ",
+    "name": "\"cache-bug-policy\" ",
+    "path": "None ",
+    "policy": "\"${jsonencode({'Version': '2012-10-17', 'Statement': [{'Effect': 'Allow', 'Action': ['logs:CreateLogGroup'], 'Resource': ['*']}]})}\" ",
+    "tags": "{} ",
+    "name_prefix": "None ",
+    "module": "iam-policy",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.iam-user.aws_iam_access_key.this[0]~1": {
+    "pgp_key": "None ",
+    "status": "None ",
+    "user": "${aws_iam_user.this[0].name}",
+    "module": "iam-user",
+    "count": "1",
+    "original_count": "${var.create && var.create_access_key ? 1 : 0}"
+   },
+   "module.iam-user.aws_iam_user.this[0]~1": {
+    "force_destroy": "False ",
+    "name": "\"cache-bug-iam-user\" ",
+    "path": "None ",
+    "permissions_boundary": "None ",
+    "tags": "{} ",
+    "module": "iam-user",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.iam-user.aws_iam_user_login_profile.this[0]~1": {
+    "password_length": "None ",
+    "password_reset_required": "True ",
+    "pgp_key": "None ",
+    "user": "${aws_iam_user.this[0].name}",
+    "module": "iam-user",
+    "count": "1",
+    "original_count": "${var.create && var.create_login_profile ? 1 : 0}"
+   },
+   "module.local_vpc.aws_subnet.local": {
+    "assign_ipv6_address_on_creation": "False",
+    "cidr_block": "\"10.0.1.0/24\" ",
+    "enable_dns64": "False",
+    "enable_resource_name_dns_a_record_on_launch": "False",
+    "enable_resource_name_dns_aaaa_record_on_launch": "False",
+    "ipv6_native": "False",
+    "map_public_ip_on_launch": "False",
+    "region": "us-east-1",
+    "tags": "{'Name': '\"local-vpc\" -subnet'}",
+    "vpc_id": "aws_vpc.local ",
+    "module": "local_vpc"
+   },
+   "module.local_vpc.aws_vpc.local": {
+    "cidr_block": "\"None \" ",
+    "instance_tenancy": "default",
+    "region": "us-east-1",
+    "tags": "{'Name': '\"local-vpc\" '}",
+    "module": "local_vpc"
+   },
+   "module.registry_subfolder.aws_iam_access_key.this[0]~1": {
+    "pgp_key": "None ",
+    "status": "None ",
+    "user": "${aws_iam_user.this[0].name}",
+    "module": "registry_subfolder",
+    "count": "1",
+    "original_count": "${var.create && var.create_access_key ? 1 : 0}"
+   },
+   "module.registry_subfolder.aws_iam_user.this[0]~1": {
+    "force_destroy": "False ",
+    "name": "\"registry-iam-user\" ",
+    "path": "None ",
+    "permissions_boundary": "None ",
+    "tags": "{} ",
+    "module": "registry_subfolder",
+    "count": "1",
+    "original_count": "${var.create ? 1 : 0}"
+   },
+   "module.registry_subfolder.aws_iam_user_login_profile.this[0]~1": {
+    "password_length": "None ",
+    "password_reset_required": "True ",
+    "pgp_key": "None ",
+    "user": "${aws_iam_user.this[0].name}",
+    "module": "registry_subfolder",
+    "count": "1",
+    "original_count": "${var.create && var.create_login_profile ? 1 : 0}"
+   },
+   "module.registry_vpc.aws_default_network_acl.this[0]~1": {
+    "egress": "[{}, {}]",
+    "ingress": "[{}, {}]",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'coalesce(None, \"\"registry-vpc\" -default\") '}, {}, {}) ",
+    "default_network_acl_id": "${aws_vpc.this[0].default_network_acl_id}",
+    "module": "registry_vpc",
+    "count": "1",
+    "dynamic": "[{'ingress': {'for_each': '[{'rule_no': 100, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_block': '0.0.0.0/0'}, {'rule_no': 101, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'ipv6_cidr_block': '::/0'}] ', 'content': [{'action': 'ingress.value.action ', 'cidr_block': 'lookup(ingress.value, \"cidr_block\", None) ', 'from_port': 'ingress.value.from_port ', 'icmp_code': 'lookup(ingress.value, \"icmp_code\", None) ', 'icmp_type': 'lookup(ingress.value, \"icmp_type\", None) ', 'ipv6_cidr_block': 'lookup(ingress.value, \"ipv6_cidr_block\", None) ', 'protocol': 'ingress.value.protocol ', 'rule_no': 'ingress.value.rule_no ', 'to_port': 'ingress.value.to_port '}]}}, {'egress': {'for_each': '[{'rule_no': 100, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'cidr_block': '0.0.0.0/0'}, {'rule_no': 101, 'action': 'allow', 'from_port': 0, 'to_port': 0, 'protocol': '-1', 'ipv6_cidr_block': '::/0'}] ', 'content': [{'action': 'egress.value.action ', 'cidr_block': 'lookup(egress.value, \"cidr_block\", None) ', 'from_port': 'egress.value.from_port ', 'icmp_code': 'lookup(egress.value, \"icmp_code\", None) ', 'icmp_type': 'lookup(egress.value, \"icmp_type\", None) ', 'ipv6_cidr_block': 'lookup(egress.value, \"ipv6_cidr_block\", None) ', 'protocol': 'egress.value.protocol ', 'rule_no': 'egress.value.rule_no ', 'to_port': 'egress.value.to_port '}]}}]",
+    "lifecycle": "[{'ignore_changes': ['${subnet_ids}']}]",
+    "original_count": "${local.create_vpc && var.manage_default_network_acl ? 1 : 0}"
+   },
+   "module.registry_vpc.aws_default_route_table.default[0]~1": {
+    "propagating_vgws": "[] ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': 'coalesce(None, \"\"registry-vpc\" -default\") '}, {}, {}) ",
+    "timeouts": "[{'create': '5m', 'update': '5m'}]",
+    "default_route_table_id": "${aws_vpc.this[0].default_route_table_id}",
+    "module": "registry_vpc",
+    "count": "1",
+    "dynamic": "[{'route': {'for_each': '[] ', 'content': [{'cidr_block': 'route.value.cidr_block ', 'ipv6_cidr_block': 'lookup(route.value, \"ipv6_cidr_block\", None) ', 'egress_only_gateway_id': 'lookup(route.value, \"egress_only_gateway_id\", None) ', 'gateway_id': 'lookup(route.value, \"gateway_id\", None) ', 'instance_id': 'lookup(route.value, \"instance_id\", None) ', 'nat_gateway_id': 'lookup(route.value, \"nat_gateway_id\", None) ', 'network_interface_id': 'lookup(route.value, \"network_interface_id\", None) ', 'transit_gateway_id': 'lookup(route.value, \"transit_gateway_id\", None) ', 'vpc_endpoint_id': 'lookup(route.value, \"vpc_endpoint_id\", None) ', 'vpc_peering_connection_id': 'lookup(route.value, \"vpc_peering_connection_id\", None) '}]}}]",
+    "original_count": "${local.create_vpc && var.manage_default_route_table ? 1 : 0}"
+   },
+   "module.registry_vpc.aws_default_security_group.this[0]~1": {
+    "region": "us-east-1",
+    "revoke_rules_on_delete": "False",
+    "tags": "merge({'Name': 'coalesce(None, \"\"registry-vpc\" -default\") '}, {}, {}) ",
+    "vpc_id": "${aws_vpc.this[0].id}",
+    "module": "registry_vpc",
+    "count": "1",
+    "dynamic": "[{'ingress': {'for_each': '[] ', 'content': [{'self': 'lookup(ingress.value, \"self\", None) ', 'cidr_blocks': 'compact(split(\",\", lookup(ingress.value, \"cidr_blocks\", \"\"))) ', 'ipv6_cidr_blocks': 'compact(split(\",\", lookup(ingress.value, \"ipv6_cidr_blocks\", \"\"))) ', 'prefix_list_ids': 'compact(split(\",\", lookup(ingress.value, \"prefix_list_ids\", \"\"))) ', 'security_groups': 'compact(split(\",\", lookup(ingress.value, \"security_groups\", \"\"))) ', 'description': 'lookup(ingress.value, \"description\", None) ', 'from_port': 'lookup(ingress.value, \"from_port\", 0) ', 'to_port': 'lookup(ingress.value, \"to_port\", 0) ', 'protocol': 'lookup(ingress.value, \"protocol\", \"-1\") '}]}}, {'egress': {'for_each': '[] ', 'content': [{'self': 'lookup(egress.value, \"self\", None) ', 'cidr_blocks': 'compact(split(\",\", lookup(egress.value, \"cidr_blocks\", \"\"))) ', 'ipv6_cidr_blocks': 'compact(split(\",\", lookup(egress.value, \"ipv6_cidr_blocks\", \"\"))) ', 'prefix_list_ids': 'compact(split(\",\", lookup(egress.value, \"prefix_list_ids\", \"\"))) ', 'security_groups': 'compact(split(\",\", lookup(egress.value, \"security_groups\", \"\"))) ', 'description': 'lookup(egress.value, \"description\", None) ', 'from_port': 'lookup(egress.value, \"from_port\", 0) ', 'to_port': 'lookup(egress.value, \"to_port\", 0) ', 'protocol': 'lookup(egress.value, \"protocol\", \"-1\") '}]}}]",
+    "original_count": "${local.create_vpc && var.manage_default_security_group ? 1 : 0}"
+   },
+   "module.registry_vpc.aws_vpc.this[0]~1": {
+    "assign_generated_ipv6_cidr_block": "False && !False ? True : None ",
+    "cidr_block": "False ? None : \"None \" ",
+    "enable_dns_hostnames": "False ",
+    "enable_dns_support": "True ",
+    "instance_tenancy": "\"default\" ",
+    "ipv4_ipam_pool_id": "None ",
+    "ipv4_netmask_length": "None ",
+    "ipv6_ipam_pool_id": "None ",
+    "ipv6_netmask_length": "None ",
+    "region": "us-east-1",
+    "tags": "merge({'Name': '\"registry-vpc\" '}, {}, {}) ",
+    "enable_network_address_usage_metrics": "None ",
+    "ipv6_cidr_block": "None ",
+    "ipv6_cidr_block_network_border_group": "None ",
+    "module": "registry_vpc",
+    "count": "1",
+    "original_count": "${local.create_vpc ? 1 : 0}"
+   },
+   "module.tfc_test.aws_s3_bucket.this": {
+    "bucket": "None ",
+    "force_destroy": "False ",
+    "region": " ",
+    "tags": "{} ",
+    "bucket_prefix": "None ",
+    "object_lock_enabled": "False ",
+    "module": "tfc_test",
+    "count": "local.create_bucket && !False ? 1 : 0 ",
+    "original_count": "${local.create_bucket && !var.is_directory_bucket ? 1 : 0}"
+   },
+   "aws_lb.elb": {
+    "client_keep_alive": "None ",
+    "customer_owned_ipv4_pool": "None ",
+    "desync_mitigation_mode": "None ",
+    "dns_record_client_routing_policy": "None ",
+    "drop_invalid_header_fields": "True ",
+    "enable_cross_zone_load_balancing": "True ",
+    "enable_deletion_protection": "True ",
+    "enable_http2": "None ",
+    "enable_tls_version_and_cipher_suite_headers": "None ",
+    "enable_waf_fail_open": "None ",
+    "enable_xff_client_port": "None ",
+    "enable_zonal_shift": "None ",
+    "idle_timeout": "None ",
+    "load_balancer_type": "\"application\" ",
+    "name": "\"git-https-alb\" ",
+    "preserve_host_header": "None ",
+    "region": " ",
+    "tags": "{} ",
+    "xff_header_processing_mode": "None ",
+    "enforce_security_group_inbound_rules_on_private_link_traffic": "None ",
+    "internal": "None ",
+    "ip_address_type": "None ",
+    "name_prefix": "None ",
+    "security_groups": "True ? concat(['aws_security_group.this[0] '], ['module.git_https_sg.aws_security_group.this[0].id '] ) : ['module.git_https_sg.aws_security_group.this[0].id ']",
+    "subnets": "\"module.registry_vpc.aws_subnet.public[*].id \"",
+    "module": "git_https_alb",
+    "count": "1",
+    "dynamic": "[{'access_logs': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'bucket': 'access_logs.value.bucket ', 'enabled': 'access_logs.value.enabled ', 'prefix': 'access_logs.value.prefix '}]}}, {'connection_logs': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'bucket': 'connection_logs.value.bucket ', 'enabled': 'connection_logs.value.enabled ', 'prefix': 'connection_logs.value.prefix '}]}}, {'health_check_logs': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'bucket': 'health_check_logs.value.bucket ', 'enabled': 'health_check_logs.value.enabled ', 'prefix': 'health_check_logs.value.prefix '}]}}, {'ipam_pools': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'ipv4_ipam_pool_id': 'ipam_pools.value.ipv4_ipam_pool_id '}]}}, {'minimum_load_balancer_capacity': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'capacity_units': 'minimum_load_balancer_capacity.value.capacity_units '}]}}, {'subnet_mapping': {'for_each': 'None != None ? None : [] ', 'content': [{'allocation_id': 'subnet_mapping.value.allocation_id ', 'ipv6_address': 'subnet_mapping.value.ipv6_address ', 'private_ipv4_address': 'subnet_mapping.value.private_ipv4_address ', 'subnet_id': 'subnet_mapping.value.subnet_id '}]}}, {'timeouts': {'for_each': \"None != None ? ['None '] : [] \", 'content': [{'create': 'timeouts.value.create ', 'update': 'timeouts.value.update ', 'delete': 'timeouts.value.delete '}]}}]",
+    "lifecycle": "[{'ignore_changes': ['${tags[\"elasticbeanstalk:shared-elb-environment-count\"]}']}]",
+    "original_count": "${local.create ? 1 : 0}"
+   },
+   "aws_kms_key.kms": {
+    "name": "alias/\"gitlab-s3-test-bucket\" ",
+    "region": "us-east-1",
+    "target_key_id": "${aws_kms_key.bucket_kms_key.key_id}",
+    "module": "gitlab_s3",
+    "bypass_policy_lockout_safety_check": "False",
+    "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+    "deletion_window_in_days": "7",
+    "description": "KMS Key used to encrypt provisioned bucket",
+    "enable_key_rotation": "False",
+    "key_usage": "ENCRYPT_DECRYPT"
+   },
+   "aws_internet_gateway.igw": {
+    "region": "us-east-1",
+    "tags": "{'Name': '\"test\" -dev  ', 'Environment': '\"dev\" ', 'EnvType': '\"\" '}",
+    "vpc_id": "${aws_vpc.vpc.id}",
+    "module": "gitlab_vpc"
+   },
+   "tv_aws_internet.internet": {}
+  }
+ }
+}

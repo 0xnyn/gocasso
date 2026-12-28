@@ -1,0 +1,2013 @@
+{
+ "name": "G",
+ "directed": true,
+ "strict": false,
+ "label": "",
+ "rankdir": "RL",
+ "_subgraph_cnt": 4,
+ "objects": [
+  {
+   "name": "cluster_module.acm",
+   "fontname": "sans-serif",
+   "label": "module.acm",
+   "rankdir": "RL",
+   "_gvid": 0,
+   "nodes": [
+    40,
+    41,
+    42
+   ],
+   "edges": [
+    43,
+    45
+   ]
+  },
+  {
+   "name": "cluster_module.acm_alb",
+   "fontname": "sans-serif",
+   "label": "module.acm_alb",
+   "rankdir": "RL",
+   "_gvid": 1,
+   "nodes": [
+    43,
+    44,
+    45
+   ],
+   "edges": [
+    46,
+    48
+   ]
+  },
+  {
+   "name": "cluster_module.alb",
+   "fontname": "sans-serif",
+   "label": "module.alb",
+   "rankdir": "RL",
+   "_gvid": 2,
+   "nodes": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "edges": [
+    51,
+    53,
+    54,
+    55,
+    56,
+    57
+   ]
+  },
+  {
+   "name": "cluster_module.vpc",
+   "fontname": "sans-serif",
+   "label": "module.vpc",
+   "rankdir": "RL",
+   "_gvid": 3,
+   "nodes": [
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131
+   ],
+   "edges": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    117,
+    118,
+    119,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    145,
+    147,
+    149,
+    150,
+    152,
+    154,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170
+   ]
+  },
+  {
+   "_gvid": 4,
+   "name": "data.aws_availability_zones.this",
+   "fontname": "sans-serif",
+   "label": "data.aws_availability_zones.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 5,
+   "name": "data.aws_caller_identity.current",
+   "fontname": "sans-serif",
+   "label": "data.aws_caller_identity.current",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 6,
+   "name": "data.aws_region.current",
+   "fontname": "sans-serif",
+   "label": "data.aws_region.current",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 7,
+   "name": "data.aws_route53_zone.this",
+   "fontname": "sans-serif",
+   "label": "data.aws_route53_zone.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 8,
+   "name": "aws_appautoscaling_policy.scale_down",
+   "fontname": "sans-serif",
+   "label": "aws_appautoscaling_policy.scale_down",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 9,
+   "name": "aws_appautoscaling_policy.scale_up",
+   "fontname": "sans-serif",
+   "label": "aws_appautoscaling_policy.scale_up",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 10,
+   "name": "aws_appautoscaling_target.this",
+   "fontname": "sans-serif",
+   "label": "aws_appautoscaling_target.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 11,
+   "name": "aws_cloudfront_distribution.this",
+   "fontname": "sans-serif",
+   "label": "aws_cloudfront_distribution.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 12,
+   "name": "aws_cloudwatch_log_group.wordpress",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_log_group.wordpress",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 13,
+   "name": "aws_cloudwatch_metric_alarm.cpu_utilization_high",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_metric_alarm.cpu_utilization_high",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 14,
+   "name": "aws_cloudwatch_metric_alarm.cpu_utilization_low",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_metric_alarm.cpu_utilization_low",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 15,
+   "name": "aws_db_subnet_group.this",
+   "fontname": "sans-serif",
+   "label": "aws_db_subnet_group.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 16,
+   "name": "aws_ecs_cluster.this",
+   "fontname": "sans-serif",
+   "label": "aws_ecs_cluster.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 17,
+   "name": "aws_ecs_service.this",
+   "fontname": "sans-serif",
+   "label": "aws_ecs_service.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 18,
+   "name": "aws_ecs_task_definition.this",
+   "fontname": "sans-serif",
+   "label": "aws_ecs_task_definition.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 19,
+   "name": "aws_efs_file_system.this",
+   "fontname": "sans-serif",
+   "label": "aws_efs_file_system.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 20,
+   "name": "aws_efs_mount_target.this",
+   "fontname": "sans-serif",
+   "label": "aws_efs_mount_target.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 21,
+   "name": "aws_iam_policy.task_execution_policy",
+   "fontname": "sans-serif",
+   "label": "aws_iam_policy.task_execution_policy",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 22,
+   "name": "aws_iam_policy.task_policy",
+   "fontname": "sans-serif",
+   "label": "aws_iam_policy.task_policy",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 23,
+   "name": "aws_iam_role.task_execution_role",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.task_execution_role",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 24,
+   "name": "aws_iam_role.task_role",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.task_role",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 25,
+   "name": "aws_iam_role_policy_attachment.task_execution_policy_attach",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy_attachment.task_execution_policy_attach",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 26,
+   "name": "aws_iam_role_policy_attachment.task_policy_attach",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy_attachment.task_policy_attach",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 27,
+   "name": "aws_lb_listener_rule.wordpress",
+   "fontname": "sans-serif",
+   "label": "aws_lb_listener_rule.wordpress",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 28,
+   "name": "aws_lb_target_group.this",
+   "fontname": "sans-serif",
+   "label": "aws_lb_target_group.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 29,
+   "name": "aws_rds_cluster.this",
+   "fontname": "sans-serif",
+   "label": "aws_rds_cluster.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 30,
+   "name": "aws_route53_record.ipv4",
+   "fontname": "sans-serif",
+   "label": "aws_route53_record.ipv4",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 31,
+   "name": "aws_route53_record.ipv6",
+   "fontname": "sans-serif",
+   "label": "aws_route53_record.ipv6",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 32,
+   "name": "aws_route53_record.wordpress",
+   "fontname": "sans-serif",
+   "label": "aws_route53_record.wordpress",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 33,
+   "name": "aws_security_group.alb",
+   "fontname": "sans-serif",
+   "label": "aws_security_group.alb",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 34,
+   "name": "aws_security_group.db",
+   "fontname": "sans-serif",
+   "label": "aws_security_group.db",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 35,
+   "name": "aws_security_group.efs",
+   "fontname": "sans-serif",
+   "label": "aws_security_group.efs",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 36,
+   "name": "aws_security_group.wordpress",
+   "fontname": "sans-serif",
+   "label": "aws_security_group.wordpress",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 37,
+   "name": "aws_ssm_parameter.db_master_password",
+   "fontname": "sans-serif",
+   "label": "aws_ssm_parameter.db_master_password",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 38,
+   "name": "aws_ssm_parameter.db_master_user",
+   "fontname": "sans-serif",
+   "label": "aws_ssm_parameter.db_master_user",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 39,
+   "name": "random_string.snapshot_suffix",
+   "fontname": "sans-serif",
+   "label": "random_string.snapshot_suffix",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 40,
+   "name": "module.acm.aws_acm_certificate.this",
+   "fontname": "sans-serif",
+   "label": "aws_acm_certificate.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 41,
+   "name": "module.acm.aws_acm_certificate_validation.this",
+   "fontname": "sans-serif",
+   "label": "aws_acm_certificate_validation.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 42,
+   "name": "module.acm.aws_route53_record.validation",
+   "fontname": "sans-serif",
+   "label": "aws_route53_record.validation",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 43,
+   "name": "module.acm_alb.aws_acm_certificate.this",
+   "fontname": "sans-serif",
+   "label": "aws_acm_certificate.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 44,
+   "name": "module.acm_alb.aws_acm_certificate_validation.this",
+   "fontname": "sans-serif",
+   "label": "aws_acm_certificate_validation.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 45,
+   "name": "module.acm_alb.aws_route53_record.validation",
+   "fontname": "sans-serif",
+   "label": "aws_route53_record.validation",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 46,
+   "name": "module.alb.aws_lb.this",
+   "fontname": "sans-serif",
+   "label": "aws_lb.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 47,
+   "name": "module.alb.aws_lb_listener.frontend_http_tcp",
+   "fontname": "sans-serif",
+   "label": "aws_lb_listener.frontend_http_tcp",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 48,
+   "name": "module.alb.aws_lb_listener.frontend_https",
+   "fontname": "sans-serif",
+   "label": "aws_lb_listener.frontend_https",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 49,
+   "name": "module.alb.aws_lb_listener_certificate.https_listener",
+   "fontname": "sans-serif",
+   "label": "aws_lb_listener_certificate.https_listener",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 50,
+   "name": "module.alb.aws_lb_listener_rule.https_listener_rule",
+   "fontname": "sans-serif",
+   "label": "aws_lb_listener_rule.https_listener_rule",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 51,
+   "name": "module.alb.aws_lb_target_group.main",
+   "fontname": "sans-serif",
+   "label": "aws_lb_target_group.main",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 52,
+   "name": "module.alb.aws_lb_target_group_attachment.this",
+   "fontname": "sans-serif",
+   "label": "aws_lb_target_group_attachment.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 53,
+   "name": "module.vpc.data.aws_iam_policy_document.flow_log_cloudwatch_assume_role",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.flow_log_cloudwatch_assume_role",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 54,
+   "name": "module.vpc.data.aws_iam_policy_document.vpc_flow_log_cloudwatch",
+   "fontname": "sans-serif",
+   "label": "data.aws_iam_policy_document.vpc_flow_log_cloudwatch",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 55,
+   "name": "module.vpc.aws_cloudwatch_log_group.flow_log",
+   "fontname": "sans-serif",
+   "label": "aws_cloudwatch_log_group.flow_log",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 56,
+   "name": "module.vpc.aws_customer_gateway.this",
+   "fontname": "sans-serif",
+   "label": "aws_customer_gateway.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 57,
+   "name": "module.vpc.aws_db_subnet_group.database",
+   "fontname": "sans-serif",
+   "label": "aws_db_subnet_group.database",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 58,
+   "name": "module.vpc.aws_default_network_acl.this",
+   "fontname": "sans-serif",
+   "label": "aws_default_network_acl.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 59,
+   "name": "module.vpc.aws_default_route_table.default",
+   "fontname": "sans-serif",
+   "label": "aws_default_route_table.default",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 60,
+   "name": "module.vpc.aws_default_security_group.this",
+   "fontname": "sans-serif",
+   "label": "aws_default_security_group.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 61,
+   "name": "module.vpc.aws_default_vpc.this",
+   "fontname": "sans-serif",
+   "label": "aws_default_vpc.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 62,
+   "name": "module.vpc.aws_egress_only_internet_gateway.this",
+   "fontname": "sans-serif",
+   "label": "aws_egress_only_internet_gateway.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 63,
+   "name": "module.vpc.aws_eip.nat",
+   "fontname": "sans-serif",
+   "label": "aws_eip.nat",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 64,
+   "name": "module.vpc.aws_elasticache_subnet_group.elasticache",
+   "fontname": "sans-serif",
+   "label": "aws_elasticache_subnet_group.elasticache",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 65,
+   "name": "module.vpc.aws_flow_log.this",
+   "fontname": "sans-serif",
+   "label": "aws_flow_log.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 66,
+   "name": "module.vpc.aws_iam_policy.vpc_flow_log_cloudwatch",
+   "fontname": "sans-serif",
+   "label": "aws_iam_policy.vpc_flow_log_cloudwatch",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 67,
+   "name": "module.vpc.aws_iam_role.vpc_flow_log_cloudwatch",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role.vpc_flow_log_cloudwatch",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 68,
+   "name": "module.vpc.aws_iam_role_policy_attachment.vpc_flow_log_cloudwatch",
+   "fontname": "sans-serif",
+   "label": "aws_iam_role_policy_attachment.vpc_flow_log_cloudwatch",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 69,
+   "name": "module.vpc.aws_internet_gateway.this",
+   "fontname": "sans-serif",
+   "label": "aws_internet_gateway.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 70,
+   "name": "module.vpc.aws_nat_gateway.this",
+   "fontname": "sans-serif",
+   "label": "aws_nat_gateway.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 71,
+   "name": "module.vpc.aws_network_acl.database",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl.database",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 72,
+   "name": "module.vpc.aws_network_acl.elasticache",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl.elasticache",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 73,
+   "name": "module.vpc.aws_network_acl.intra",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl.intra",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 74,
+   "name": "module.vpc.aws_network_acl.outpost",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl.outpost",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 75,
+   "name": "module.vpc.aws_network_acl.private",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl.private",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 76,
+   "name": "module.vpc.aws_network_acl.public",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl.public",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 77,
+   "name": "module.vpc.aws_network_acl.redshift",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl.redshift",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 78,
+   "name": "module.vpc.aws_network_acl_rule.database_inbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.database_inbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 79,
+   "name": "module.vpc.aws_network_acl_rule.database_outbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.database_outbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 80,
+   "name": "module.vpc.aws_network_acl_rule.elasticache_inbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.elasticache_inbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 81,
+   "name": "module.vpc.aws_network_acl_rule.elasticache_outbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.elasticache_outbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 82,
+   "name": "module.vpc.aws_network_acl_rule.intra_inbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.intra_inbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 83,
+   "name": "module.vpc.aws_network_acl_rule.intra_outbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.intra_outbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 84,
+   "name": "module.vpc.aws_network_acl_rule.outpost_inbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.outpost_inbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 85,
+   "name": "module.vpc.aws_network_acl_rule.outpost_outbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.outpost_outbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 86,
+   "name": "module.vpc.aws_network_acl_rule.private_inbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.private_inbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 87,
+   "name": "module.vpc.aws_network_acl_rule.private_outbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.private_outbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 88,
+   "name": "module.vpc.aws_network_acl_rule.public_inbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.public_inbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 89,
+   "name": "module.vpc.aws_network_acl_rule.public_outbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.public_outbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 90,
+   "name": "module.vpc.aws_network_acl_rule.redshift_inbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.redshift_inbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 91,
+   "name": "module.vpc.aws_network_acl_rule.redshift_outbound",
+   "fontname": "sans-serif",
+   "label": "aws_network_acl_rule.redshift_outbound",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 92,
+   "name": "module.vpc.aws_redshift_subnet_group.redshift",
+   "fontname": "sans-serif",
+   "label": "aws_redshift_subnet_group.redshift",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 93,
+   "name": "module.vpc.aws_route.database_dns64_nat_gateway",
+   "fontname": "sans-serif",
+   "label": "aws_route.database_dns64_nat_gateway",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 94,
+   "name": "module.vpc.aws_route.database_internet_gateway",
+   "fontname": "sans-serif",
+   "label": "aws_route.database_internet_gateway",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 95,
+   "name": "module.vpc.aws_route.database_ipv6_egress",
+   "fontname": "sans-serif",
+   "label": "aws_route.database_ipv6_egress",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 96,
+   "name": "module.vpc.aws_route.database_nat_gateway",
+   "fontname": "sans-serif",
+   "label": "aws_route.database_nat_gateway",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 97,
+   "name": "module.vpc.aws_route.private_dns64_nat_gateway",
+   "fontname": "sans-serif",
+   "label": "aws_route.private_dns64_nat_gateway",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 98,
+   "name": "module.vpc.aws_route.private_ipv6_egress",
+   "fontname": "sans-serif",
+   "label": "aws_route.private_ipv6_egress",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 99,
+   "name": "module.vpc.aws_route.private_nat_gateway",
+   "fontname": "sans-serif",
+   "label": "aws_route.private_nat_gateway",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 100,
+   "name": "module.vpc.aws_route.public_internet_gateway",
+   "fontname": "sans-serif",
+   "label": "aws_route.public_internet_gateway",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 101,
+   "name": "module.vpc.aws_route.public_internet_gateway_ipv6",
+   "fontname": "sans-serif",
+   "label": "aws_route.public_internet_gateway_ipv6",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 102,
+   "name": "module.vpc.aws_route_table.database",
+   "fontname": "sans-serif",
+   "label": "aws_route_table.database",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 103,
+   "name": "module.vpc.aws_route_table.elasticache",
+   "fontname": "sans-serif",
+   "label": "aws_route_table.elasticache",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 104,
+   "name": "module.vpc.aws_route_table.intra",
+   "fontname": "sans-serif",
+   "label": "aws_route_table.intra",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 105,
+   "name": "module.vpc.aws_route_table.private",
+   "fontname": "sans-serif",
+   "label": "aws_route_table.private",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 106,
+   "name": "module.vpc.aws_route_table.public",
+   "fontname": "sans-serif",
+   "label": "aws_route_table.public",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 107,
+   "name": "module.vpc.aws_route_table.redshift",
+   "fontname": "sans-serif",
+   "label": "aws_route_table.redshift",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 108,
+   "name": "module.vpc.aws_route_table_association.database",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.database",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 109,
+   "name": "module.vpc.aws_route_table_association.elasticache",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.elasticache",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 110,
+   "name": "module.vpc.aws_route_table_association.intra",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.intra",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 111,
+   "name": "module.vpc.aws_route_table_association.outpost",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.outpost",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 112,
+   "name": "module.vpc.aws_route_table_association.private",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.private",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 113,
+   "name": "module.vpc.aws_route_table_association.public",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.public",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 114,
+   "name": "module.vpc.aws_route_table_association.redshift",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.redshift",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 115,
+   "name": "module.vpc.aws_route_table_association.redshift_public",
+   "fontname": "sans-serif",
+   "label": "aws_route_table_association.redshift_public",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 116,
+   "name": "module.vpc.aws_subnet.database",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.database",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 117,
+   "name": "module.vpc.aws_subnet.elasticache",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.elasticache",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 118,
+   "name": "module.vpc.aws_subnet.intra",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.intra",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 119,
+   "name": "module.vpc.aws_subnet.outpost",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.outpost",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 120,
+   "name": "module.vpc.aws_subnet.private",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.private",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 121,
+   "name": "module.vpc.aws_subnet.public",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.public",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 122,
+   "name": "module.vpc.aws_subnet.redshift",
+   "fontname": "sans-serif",
+   "label": "aws_subnet.redshift",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 123,
+   "name": "module.vpc.aws_vpc.this",
+   "fontname": "sans-serif",
+   "label": "aws_vpc.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 124,
+   "name": "module.vpc.aws_vpc_dhcp_options.this",
+   "fontname": "sans-serif",
+   "label": "aws_vpc_dhcp_options.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 125,
+   "name": "module.vpc.aws_vpc_dhcp_options_association.this",
+   "fontname": "sans-serif",
+   "label": "aws_vpc_dhcp_options_association.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 126,
+   "name": "module.vpc.aws_vpc_ipv4_cidr_block_association.this",
+   "fontname": "sans-serif",
+   "label": "aws_vpc_ipv4_cidr_block_association.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 127,
+   "name": "module.vpc.aws_vpn_gateway.this",
+   "fontname": "sans-serif",
+   "label": "aws_vpn_gateway.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 128,
+   "name": "module.vpc.aws_vpn_gateway_attachment.this",
+   "fontname": "sans-serif",
+   "label": "aws_vpn_gateway_attachment.this",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 129,
+   "name": "module.vpc.aws_vpn_gateway_route_propagation.intra",
+   "fontname": "sans-serif",
+   "label": "aws_vpn_gateway_route_propagation.intra",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 130,
+   "name": "module.vpc.aws_vpn_gateway_route_propagation.private",
+   "fontname": "sans-serif",
+   "label": "aws_vpn_gateway_route_propagation.private",
+   "shape": "rect"
+  },
+  {
+   "_gvid": 131,
+   "name": "module.vpc.aws_vpn_gateway_route_propagation.public",
+   "fontname": "sans-serif",
+   "label": "aws_vpn_gateway_route_propagation.public",
+   "shape": "rect"
+  }
+ ],
+ "edges": [
+  {
+   "_gvid": 0,
+   "tail": 8,
+   "head": 10
+  },
+  {
+   "_gvid": 1,
+   "tail": 9,
+   "head": 10
+  },
+  {
+   "_gvid": 2,
+   "tail": 10,
+   "head": 17
+  },
+  {
+   "_gvid": 3,
+   "tail": 11,
+   "head": 41
+  },
+  {
+   "_gvid": 4,
+   "tail": 11,
+   "head": 46
+  },
+  {
+   "_gvid": 5,
+   "tail": 13,
+   "head": 9
+  },
+  {
+   "_gvid": 6,
+   "tail": 14,
+   "head": 8
+  },
+  {
+   "_gvid": 7,
+   "tail": 15,
+   "head": 120
+  },
+  {
+   "_gvid": 8,
+   "tail": 17,
+   "head": 16
+  },
+  {
+   "_gvid": 9,
+   "tail": 17,
+   "head": 18
+  },
+  {
+   "_gvid": 10,
+   "tail": 17,
+   "head": 28
+  },
+  {
+   "_gvid": 11,
+   "tail": 17,
+   "head": 33
+  },
+  {
+   "_gvid": 12,
+   "tail": 17,
+   "head": 35
+  },
+  {
+   "_gvid": 13,
+   "tail": 18,
+   "head": 6
+  },
+  {
+   "_gvid": 14,
+   "tail": 18,
+   "head": 12
+  },
+  {
+   "_gvid": 15,
+   "tail": 18,
+   "head": 19
+  },
+  {
+   "_gvid": 16,
+   "tail": 18,
+   "head": 23
+  },
+  {
+   "_gvid": 17,
+   "tail": 18,
+   "head": 24
+  },
+  {
+   "_gvid": 18,
+   "tail": 18,
+   "head": 29
+  },
+  {
+   "_gvid": 19,
+   "tail": 18,
+   "head": 37
+  },
+  {
+   "_gvid": 20,
+   "tail": 18,
+   "head": 38
+  },
+  {
+   "_gvid": 21,
+   "tail": 20,
+   "head": 19
+  },
+  {
+   "_gvid": 22,
+   "tail": 20,
+   "head": 35
+  },
+  {
+   "_gvid": 23,
+   "tail": 20,
+   "head": 120
+  },
+  {
+   "_gvid": 24,
+   "tail": 25,
+   "head": 21
+  },
+  {
+   "_gvid": 25,
+   "tail": 25,
+   "head": 23
+  },
+  {
+   "_gvid": 26,
+   "tail": 26,
+   "head": 22
+  },
+  {
+   "_gvid": 27,
+   "tail": 26,
+   "head": 24
+  },
+  {
+   "_gvid": 28,
+   "tail": 27,
+   "head": 28
+  },
+  {
+   "_gvid": 29,
+   "tail": 27,
+   "head": 48
+  },
+  {
+   "_gvid": 30,
+   "tail": 28,
+   "head": 123
+  },
+  {
+   "_gvid": 31,
+   "tail": 29,
+   "head": 15
+  },
+  {
+   "_gvid": 32,
+   "tail": 29,
+   "head": 34
+  },
+  {
+   "_gvid": 33,
+   "tail": 29,
+   "head": 39
+  },
+  {
+   "_gvid": 34,
+   "tail": 30,
+   "head": 11
+  },
+  {
+   "_gvid": 35,
+   "tail": 31,
+   "head": 11
+  },
+  {
+   "_gvid": 36,
+   "tail": 32,
+   "head": 7
+  },
+  {
+   "_gvid": 37,
+   "tail": 32,
+   "head": 46
+  },
+  {
+   "_gvid": 38,
+   "tail": 33,
+   "head": 123
+  },
+  {
+   "_gvid": 39,
+   "tail": 34,
+   "head": 123
+  },
+  {
+   "_gvid": 40,
+   "tail": 35,
+   "head": 123
+  },
+  {
+   "_gvid": 41,
+   "tail": 36,
+   "head": 33
+  },
+  {
+   "_gvid": 42,
+   "tail": 36,
+   "head": 35
+  },
+  {
+   "_gvid": 43,
+   "tail": 41,
+   "head": 42
+  },
+  {
+   "_gvid": 44,
+   "tail": 42,
+   "head": 7
+  },
+  {
+   "_gvid": 45,
+   "tail": 42,
+   "head": 40
+  },
+  {
+   "_gvid": 46,
+   "tail": 44,
+   "head": 45
+  },
+  {
+   "_gvid": 47,
+   "tail": 45,
+   "head": 7
+  },
+  {
+   "_gvid": 48,
+   "tail": 45,
+   "head": 43
+  },
+  {
+   "_gvid": 49,
+   "tail": 46,
+   "head": 33
+  },
+  {
+   "_gvid": 50,
+   "tail": 46,
+   "head": 121
+  },
+  {
+   "_gvid": 51,
+   "tail": 47,
+   "head": 51
+  },
+  {
+   "_gvid": 52,
+   "tail": 48,
+   "head": 44
+  },
+  {
+   "_gvid": 53,
+   "tail": 48,
+   "head": 51
+  },
+  {
+   "_gvid": 54,
+   "tail": 49,
+   "head": 48
+  },
+  {
+   "_gvid": 55,
+   "tail": 50,
+   "head": 48
+  },
+  {
+   "_gvid": 56,
+   "tail": 51,
+   "head": 46
+  },
+  {
+   "_gvid": 57,
+   "tail": 52,
+   "head": 51
+  },
+  {
+   "_gvid": 58,
+   "tail": 55,
+   "head": 126
+  },
+  {
+   "_gvid": 59,
+   "tail": 57,
+   "head": 116
+  },
+  {
+   "_gvid": 60,
+   "tail": 58,
+   "head": 123
+  },
+  {
+   "_gvid": 61,
+   "tail": 59,
+   "head": 123
+  },
+  {
+   "_gvid": 62,
+   "tail": 60,
+   "head": 123
+  },
+  {
+   "_gvid": 63,
+   "tail": 62,
+   "head": 126
+  },
+  {
+   "_gvid": 64,
+   "tail": 63,
+   "head": 4
+  },
+  {
+   "_gvid": 65,
+   "tail": 63,
+   "head": 69
+  },
+  {
+   "_gvid": 66,
+   "tail": 64,
+   "head": 117
+  },
+  {
+   "_gvid": 67,
+   "tail": 65,
+   "head": 55
+  },
+  {
+   "_gvid": 68,
+   "tail": 65,
+   "head": 67
+  },
+  {
+   "_gvid": 69,
+   "tail": 66,
+   "head": 54
+  },
+  {
+   "_gvid": 70,
+   "tail": 67,
+   "head": 53
+  },
+  {
+   "_gvid": 71,
+   "tail": 68,
+   "head": 66
+  },
+  {
+   "_gvid": 72,
+   "tail": 68,
+   "head": 67
+  },
+  {
+   "_gvid": 73,
+   "tail": 69,
+   "head": 126
+  },
+  {
+   "_gvid": 74,
+   "tail": 70,
+   "head": 63
+  },
+  {
+   "_gvid": 75,
+   "tail": 70,
+   "head": 121
+  },
+  {
+   "_gvid": 76,
+   "tail": 71,
+   "head": 116
+  },
+  {
+   "_gvid": 77,
+   "tail": 72,
+   "head": 117
+  },
+  {
+   "_gvid": 78,
+   "tail": 73,
+   "head": 118
+  },
+  {
+   "_gvid": 79,
+   "tail": 74,
+   "head": 119
+  },
+  {
+   "_gvid": 80,
+   "tail": 75,
+   "head": 120
+  },
+  {
+   "_gvid": 81,
+   "tail": 76,
+   "head": 121
+  },
+  {
+   "_gvid": 82,
+   "tail": 77,
+   "head": 122
+  },
+  {
+   "_gvid": 83,
+   "tail": 78,
+   "head": 71
+  },
+  {
+   "_gvid": 84,
+   "tail": 79,
+   "head": 71
+  },
+  {
+   "_gvid": 85,
+   "tail": 80,
+   "head": 72
+  },
+  {
+   "_gvid": 86,
+   "tail": 81,
+   "head": 72
+  },
+  {
+   "_gvid": 87,
+   "tail": 82,
+   "head": 73
+  },
+  {
+   "_gvid": 88,
+   "tail": 83,
+   "head": 73
+  },
+  {
+   "_gvid": 89,
+   "tail": 84,
+   "head": 74
+  },
+  {
+   "_gvid": 90,
+   "tail": 85,
+   "head": 74
+  },
+  {
+   "_gvid": 91,
+   "tail": 86,
+   "head": 75
+  },
+  {
+   "_gvid": 92,
+   "tail": 87,
+   "head": 75
+  },
+  {
+   "_gvid": 93,
+   "tail": 88,
+   "head": 76
+  },
+  {
+   "_gvid": 94,
+   "tail": 89,
+   "head": 76
+  },
+  {
+   "_gvid": 95,
+   "tail": 90,
+   "head": 77
+  },
+  {
+   "_gvid": 96,
+   "tail": 91,
+   "head": 77
+  },
+  {
+   "_gvid": 97,
+   "tail": 92,
+   "head": 122
+  },
+  {
+   "_gvid": 98,
+   "tail": 93,
+   "head": 70
+  },
+  {
+   "_gvid": 99,
+   "tail": 93,
+   "head": 102
+  },
+  {
+   "_gvid": 100,
+   "tail": 94,
+   "head": 69
+  },
+  {
+   "_gvid": 101,
+   "tail": 94,
+   "head": 102
+  },
+  {
+   "_gvid": 102,
+   "tail": 95,
+   "head": 62
+  },
+  {
+   "_gvid": 103,
+   "tail": 95,
+   "head": 102
+  },
+  {
+   "_gvid": 104,
+   "tail": 96,
+   "head": 70
+  },
+  {
+   "_gvid": 105,
+   "tail": 96,
+   "head": 102
+  },
+  {
+   "_gvid": 106,
+   "tail": 97,
+   "head": 70
+  },
+  {
+   "_gvid": 107,
+   "tail": 97,
+   "head": 105
+  },
+  {
+   "_gvid": 108,
+   "tail": 98,
+   "head": 62
+  },
+  {
+   "_gvid": 109,
+   "tail": 98,
+   "head": 105
+  },
+  {
+   "_gvid": 110,
+   "tail": 99,
+   "head": 70
+  },
+  {
+   "_gvid": 111,
+   "tail": 99,
+   "head": 105
+  },
+  {
+   "_gvid": 112,
+   "tail": 100,
+   "head": 69
+  },
+  {
+   "_gvid": 113,
+   "tail": 100,
+   "head": 106
+  },
+  {
+   "_gvid": 114,
+   "tail": 101,
+   "head": 69
+  },
+  {
+   "_gvid": 115,
+   "tail": 101,
+   "head": 106
+  },
+  {
+   "_gvid": 116,
+   "tail": 102,
+   "head": 4
+  },
+  {
+   "_gvid": 117,
+   "tail": 102,
+   "head": 126
+  },
+  {
+   "_gvid": 118,
+   "tail": 103,
+   "head": 126
+  },
+  {
+   "_gvid": 119,
+   "tail": 104,
+   "head": 126
+  },
+  {
+   "_gvid": 120,
+   "tail": 105,
+   "head": 4
+  },
+  {
+   "_gvid": 121,
+   "tail": 105,
+   "head": 126
+  },
+  {
+   "_gvid": 122,
+   "tail": 106,
+   "head": 126
+  },
+  {
+   "_gvid": 123,
+   "tail": 107,
+   "head": 126
+  },
+  {
+   "_gvid": 124,
+   "tail": 108,
+   "head": 102
+  },
+  {
+   "_gvid": 125,
+   "tail": 108,
+   "head": 105
+  },
+  {
+   "_gvid": 126,
+   "tail": 108,
+   "head": 116
+  },
+  {
+   "_gvid": 127,
+   "tail": 109,
+   "head": 103
+  },
+  {
+   "_gvid": 128,
+   "tail": 109,
+   "head": 105
+  },
+  {
+   "_gvid": 129,
+   "tail": 109,
+   "head": 117
+  },
+  {
+   "_gvid": 130,
+   "tail": 110,
+   "head": 104
+  },
+  {
+   "_gvid": 131,
+   "tail": 110,
+   "head": 118
+  },
+  {
+   "_gvid": 132,
+   "tail": 111,
+   "head": 105
+  },
+  {
+   "_gvid": 133,
+   "tail": 111,
+   "head": 119
+  },
+  {
+   "_gvid": 134,
+   "tail": 112,
+   "head": 105
+  },
+  {
+   "_gvid": 135,
+   "tail": 112,
+   "head": 120
+  },
+  {
+   "_gvid": 136,
+   "tail": 113,
+   "head": 106
+  },
+  {
+   "_gvid": 137,
+   "tail": 113,
+   "head": 121
+  },
+  {
+   "_gvid": 138,
+   "tail": 114,
+   "head": 105
+  },
+  {
+   "_gvid": 139,
+   "tail": 114,
+   "head": 107
+  },
+  {
+   "_gvid": 140,
+   "tail": 114,
+   "head": 122
+  },
+  {
+   "_gvid": 141,
+   "tail": 115,
+   "head": 106
+  },
+  {
+   "_gvid": 142,
+   "tail": 115,
+   "head": 107
+  },
+  {
+   "_gvid": 143,
+   "tail": 115,
+   "head": 122
+  },
+  {
+   "_gvid": 144,
+   "tail": 116,
+   "head": 4
+  },
+  {
+   "_gvid": 145,
+   "tail": 116,
+   "head": 126
+  },
+  {
+   "_gvid": 146,
+   "tail": 117,
+   "head": 4
+  },
+  {
+   "_gvid": 147,
+   "tail": 117,
+   "head": 126
+  },
+  {
+   "_gvid": 148,
+   "tail": 118,
+   "head": 4
+  },
+  {
+   "_gvid": 149,
+   "tail": 118,
+   "head": 126
+  },
+  {
+   "_gvid": 150,
+   "tail": 119,
+   "head": 126
+  },
+  {
+   "_gvid": 151,
+   "tail": 120,
+   "head": 4
+  },
+  {
+   "_gvid": 152,
+   "tail": 120,
+   "head": 126
+  },
+  {
+   "_gvid": 153,
+   "tail": 121,
+   "head": 4
+  },
+  {
+   "_gvid": 154,
+   "tail": 121,
+   "head": 126
+  },
+  {
+   "_gvid": 155,
+   "tail": 122,
+   "head": 4
+  },
+  {
+   "_gvid": 156,
+   "tail": 122,
+   "head": 126
+  },
+  {
+   "_gvid": 157,
+   "tail": 125,
+   "head": 124
+  },
+  {
+   "_gvid": 158,
+   "tail": 125,
+   "head": 126
+  },
+  {
+   "_gvid": 159,
+   "tail": 126,
+   "head": 123
+  },
+  {
+   "_gvid": 160,
+   "tail": 127,
+   "head": 126
+  },
+  {
+   "_gvid": 161,
+   "tail": 128,
+   "head": 126
+  },
+  {
+   "_gvid": 162,
+   "tail": 129,
+   "head": 104
+  },
+  {
+   "_gvid": 163,
+   "tail": 129,
+   "head": 127
+  },
+  {
+   "_gvid": 164,
+   "tail": 129,
+   "head": 128
+  },
+  {
+   "_gvid": 165,
+   "tail": 130,
+   "head": 105
+  },
+  {
+   "_gvid": 166,
+   "tail": 130,
+   "head": 127
+  },
+  {
+   "_gvid": 167,
+   "tail": 130,
+   "head": 128
+  },
+  {
+   "_gvid": 168,
+   "tail": 131,
+   "head": 106
+  },
+  {
+   "_gvid": 169,
+   "tail": 131,
+   "head": 127
+  },
+  {
+   "_gvid": 170,
+   "tail": 131,
+   "head": 128
+  }
+ ]
+}

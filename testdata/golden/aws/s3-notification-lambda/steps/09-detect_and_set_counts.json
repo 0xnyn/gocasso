@@ -1,0 +1,31 @@
+{
+ "step": "detect_and_set_counts",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_iam_role.lambda_role": [
+    "aws_lambda_function.image_processor"
+   ],
+   "aws_lambda_function.image_processor": [
+    "aws_lambda_permission.allow_s3",
+    "aws_s3_bucket_notification.upload_notification",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_lambda_permission.allow_s3": [
+    "aws_lambda_function.image_processor",
+    "aws_s3_bucket.uploads",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_s3_bucket.uploads": [
+    "aws_lambda_permission.allow_s3",
+    "aws_s3_bucket_notification.upload_notification"
+   ],
+   "aws_s3_bucket_notification.upload_notification": [
+    "aws_lambda_function.image_processor",
+    "aws_s3_bucket.uploads"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": []
+  }
+ }
+}

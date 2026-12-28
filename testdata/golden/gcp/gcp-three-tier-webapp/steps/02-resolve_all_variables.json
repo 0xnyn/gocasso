@@ -1,0 +1,355 @@
+{
+ "step": "resolve_all_variables",
+ "changed": [
+  "meta_data",
+  "variable_list",
+  "variable_map",
+  "all_locals"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_backend_bucket.static": [],
+   "google_compute_backend_service.web": [
+    "google_compute_url_map.web"
+   ],
+   "google_compute_firewall.allow_app": [],
+   "google_compute_firewall.allow_db": [],
+   "google_compute_firewall.allow_http": [],
+   "google_compute_firewall.allow_ssh": [],
+   "google_compute_global_address.lb": [
+    "google_compute_global_forwarding_rule.http",
+    "google_monitoring_uptime_check_config.http"
+   ],
+   "google_compute_global_forwarding_rule.http": [],
+   "google_compute_health_check.http": [
+    "google_compute_backend_service.web"
+   ],
+   "google_compute_instance_group_manager.app": [],
+   "google_compute_instance_group_manager.web": [
+    "google_compute_backend_service.web"
+   ],
+   "google_compute_instance_template.app": [
+    "google_compute_instance_group_manager.app"
+   ],
+   "google_compute_instance_template.web": [
+    "google_compute_instance_group_manager.web"
+   ],
+   "google_compute_network.main": [
+    "google_compute_firewall.allow_app",
+    "google_compute_firewall.allow_db",
+    "google_compute_firewall.allow_http",
+    "google_compute_firewall.allow_ssh",
+    "google_compute_subnetwork.app",
+    "google_compute_subnetwork.db",
+    "google_compute_subnetwork.web",
+    "google_redis_instance.cache",
+    "google_sql_database_instance.main"
+   ],
+   "google_compute_subnetwork.app": [
+    "google_compute_instance_template.app"
+   ],
+   "google_compute_subnetwork.db": [],
+   "google_compute_subnetwork.web": [
+    "google_compute_instance_template.web"
+   ],
+   "google_compute_target_http_proxy.web": [
+    "google_compute_global_forwarding_rule.http"
+   ],
+   "google_compute_url_map.web": [
+    "google_compute_target_http_proxy.web"
+   ],
+   "google_logging_project_sink.audit_logs": [
+    "google_storage_bucket_iam_member.logs_writer"
+   ],
+   "google_monitoring_uptime_check_config.http": [],
+   "google_redis_instance.cache": [],
+   "google_sql_database.app_db": [],
+   "google_sql_database_instance.main": [
+    "google_sql_database.app_db",
+    "google_sql_user.app_user"
+   ],
+   "google_sql_user.app_user": [],
+   "google_storage_bucket.logs": [
+    "google_logging_project_sink.audit_logs"
+   ],
+   "google_storage_bucket.static_assets": [
+    "google_compute_backend_bucket.static"
+   ],
+   "google_storage_bucket_iam_member.logs_writer": []
+  },
+  "meta_data": {
+   "google_compute_backend_bucket.static": {
+    "bucket_name": "${google_storage_bucket.static_assets.name}",
+    "name": "static-backend-bucket",
+    "project": "my-gcp-project",
+    "module": "main"
+   },
+   "google_compute_backend_service.web": {
+    "backend": "[{'group': '${google_compute_instance_group_manager.web.instance_group}', 'balancing_mode': 'UTILIZATION', 'max_utilization': 0.8}]",
+    "connection_draining_timeout_sec": "300",
+    "load_balancing_scheme": "EXTERNAL",
+    "name": "web-backend-service",
+    "port_name": "http",
+    "project": "my-gcp-project",
+    "protocol": "HTTP",
+    "timeout_sec": "30",
+    "health_checks": "['${google_compute_health_check.http.id}']",
+    "module": "main"
+   },
+   "google_compute_firewall.allow_app": {
+    "allow": "[{'protocol': 'tcp', 'ports': ['8080']}]",
+    "name": "allow-app",
+    "network": "${google_compute_network.main.name}",
+    "priority": "1000",
+    "project": "my-gcp-project",
+    "source_tags": "['web-server']",
+    "target_tags": "['app-server']",
+    "module": "main"
+   },
+   "google_compute_firewall.allow_db": {
+    "allow": "[{'protocol': 'tcp', 'ports': ['5432']}]",
+    "name": "allow-db",
+    "network": "${google_compute_network.main.name}",
+    "priority": "1000",
+    "project": "my-gcp-project",
+    "source_tags": "['app-server']",
+    "target_tags": "['db-server']",
+    "module": "main"
+   },
+   "google_compute_firewall.allow_http": {
+    "allow": "[{'protocol': 'tcp', 'ports': ['80', '443']}]",
+    "name": "allow-http",
+    "network": "${google_compute_network.main.name}",
+    "priority": "1000",
+    "project": "my-gcp-project",
+    "source_ranges": "['0.0.0.0/0']",
+    "target_tags": "['web-server']",
+    "module": "main"
+   },
+   "google_compute_firewall.allow_ssh": {
+    "allow": "[{'protocol': 'tcp', 'ports': ['22']}]",
+    "name": "allow-ssh",
+    "network": "${google_compute_network.main.name}",
+    "priority": "1000",
+    "project": "my-gcp-project",
+    "source_ranges": "['35.235.240.0/20']",
+    "target_tags": "['ssh-enabled']",
+    "module": "main"
+   },
+   "google_compute_global_address.lb": {
+    "name": "lb-static-ip",
+    "project": "my-gcp-project",
+    "module": "main"
+   },
+   "google_compute_global_forwarding_rule.http": {
+    "ip_protocol": "TCP",
+    "load_balancing_scheme": "EXTERNAL",
+    "name": "http-forwarding-rule",
+    "port_range": "80",
+    "project": "my-gcp-project",
+    "ip_address": "${google_compute_global_address.lb.id}",
+    "target": "${google_compute_target_http_proxy.web.id}",
+    "module": "main"
+   },
+   "google_compute_health_check.http": {
+    "check_interval_sec": "10",
+    "healthy_threshold": "2",
+    "http_health_check": "[{'port': 80}]",
+    "name": "http-health-check",
+    "project": "my-gcp-project",
+    "timeout_sec": "5",
+    "unhealthy_threshold": "2",
+    "module": "main"
+   },
+   "google_compute_instance_group_manager.app": {
+    "base_instance_name": "app",
+    "list_managed_instances_results": "PAGELESS",
+    "name": "app-instance-group",
+    "named_port": "[{'name': 'app', 'port': 8080}]",
+    "project": "my-gcp-project",
+    "target_size": "2",
+    "version": "[{'instance_template': '${google_compute_instance_template.app.id}'}]",
+    "wait_for_instances": "False",
+    "wait_for_instances_status": "STABLE",
+    "zone": "\"us-central1\" -a",
+    "module": "main"
+   },
+   "google_compute_instance_group_manager.web": {
+    "base_instance_name": "web",
+    "list_managed_instances_results": "PAGELESS",
+    "name": "web-instance-group",
+    "named_port": "[{'name': 'http', 'port': 80}]",
+    "project": "my-gcp-project",
+    "target_size": "2",
+    "version": "[{'instance_template': '${google_compute_instance_template.web.id}'}]",
+    "wait_for_instances": "False",
+    "wait_for_instances_status": "STABLE",
+    "zone": "\"us-central1\" -a",
+    "module": "main"
+   },
+   "google_compute_instance_template.app": {
+    "can_ip_forward": "False",
+    "disk": "[{'source_image': 'debian-cloud/debian-11', 'auto_delete': True, 'boot': True}]",
+    "machine_type": "e2-medium",
+    "metadata_startup_script": "#!/bin/bash\napt-get update\napt-get install -y openjdk-11-jre",
+    "name_prefix": "app-template-",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.app.id}'}]",
+    "project": "my-gcp-project",
+    "region": "\"us-central1\" ",
+    "tags": "['app-server', 'ssh-enabled']",
+    "module": "main",
+    "lifecycle": "[{'create_before_destroy': True}]"
+   },
+   "google_compute_instance_template.web": {
+    "can_ip_forward": "False",
+    "disk": "[{'source_image': 'debian-cloud/debian-11', 'auto_delete': True, 'boot': True}]",
+    "machine_type": "e2-medium",
+    "metadata_startup_script": "#!/bin/bash\napt-get update\napt-get install -y nginx\nsystemctl start nginx",
+    "name_prefix": "web-template-",
+    "network_interface": "[{'subnetwork': '${google_compute_subnetwork.web.id}', 'access_config': [{}]}]",
+    "project": "my-gcp-project",
+    "region": "\"us-central1\" ",
+    "tags": "['web-server', 'ssh-enabled']",
+    "module": "main",
+    "lifecycle": "[{'create_before_destroy': True}]"
+   },
+   "google_compute_network.main": {
+    "auto_create_subnetworks": "False",
+    "delete_default_routes_on_create": "False",
+    "description": "VPC for three-tier web application",
+    "name": "three-tier-vpc",
+    "network_firewall_policy_enforcement_order": "AFTER_CLASSIC_FIREWALL",
+    "project": "my-gcp-project",
+    "module": "main"
+   },
+   "google_compute_subnetwork.app": {
+    "description": "Subnet for application tier",
+    "ip_cidr_range": "10.0.2.0/24",
+    "name": "app-subnet",
+    "project": "my-gcp-project",
+    "region": "\"us-central1\" ",
+    "network": "${google_compute_network.main.id}",
+    "module": "main"
+   },
+   "google_compute_subnetwork.db": {
+    "description": "Subnet for database tier",
+    "ip_cidr_range": "10.0.3.0/24",
+    "name": "db-subnet",
+    "project": "my-gcp-project",
+    "region": "\"us-central1\" ",
+    "network": "${google_compute_network.main.id}",
+    "module": "main"
+   },
+   "google_compute_subnetwork.web": {
+    "description": "Subnet for web tier",
+    "ip_cidr_range": "10.0.1.0/24",
+    "name": "web-subnet",
+    "project": "my-gcp-project",
+    "region": "\"us-central1\" ",
+    "network": "${google_compute_network.main.id}",
+    "module": "main"
+   },
+   "google_compute_target_http_proxy.web": {
+    "name": "web-http-proxy",
+    "project": "my-gcp-project",
+    "url_map": "${google_compute_url_map.web.id}",
+    "module": "main"
+   },
+   "google_compute_url_map.web": {
+    "name": "web-url-map",
+    "project": "my-gcp-project",
+    "default_service": "${google_compute_backend_service.web.id}",
+    "module": "main"
+   },
+   "google_logging_project_sink.audit_logs": {
+    "destination": "storage.googleapis.com/${google_storage_bucket.logs.name}",
+    "filter": "logName:\\\"logs/cloudaudit.googleapis.com\\\"",
+    "name": "audit-logs-sink",
+    "module": "main"
+   },
+   "google_monitoring_uptime_check_config.http": {
+    "display_name": "HTTP Uptime Check",
+    "http_check": "[{'path': '/', 'port': 80, 'use_ssl': False, 'validate_ssl': False}]",
+    "monitored_resource": "[{'type': 'uptime_url', 'labels': {'project_id': '\"my-gcp-project\"  ', 'host': 'google_compute_global_address.lb.address '}}]",
+    "period": "60s",
+    "project": "my-gcp-project",
+    "timeout": "10s",
+    "module": "main"
+   },
+   "google_redis_instance.cache": {
+    "auth_enabled": "False",
+    "connect_mode": "DIRECT_PEERING",
+    "display_name": "Application Cache",
+    "memory_size_gb": "1",
+    "name": "app-cache",
+    "project": "my-gcp-project",
+    "redis_version": "REDIS_6_X",
+    "region": "\"us-central1\" ",
+    "tier": "STANDARD_HA",
+    "transit_encryption_mode": "DISABLED",
+    "authorized_network": "${google_compute_network.main.id}",
+    "module": "main"
+   },
+   "google_sql_database.app_db": {
+    "deletion_policy": "DELETE",
+    "instance": "${google_sql_database_instance.main.name}",
+    "name": "app_database",
+    "project": "my-gcp-project",
+    "module": "main"
+   },
+   "google_sql_database_instance.main": {
+    "database_version": "POSTGRES_14",
+    "deletion_protection": "False",
+    "name": "main-db-instance",
+    "project": "my-gcp-project",
+    "region": "\"us-central1\" ",
+    "settings": "[{'tier': 'db-custom-2-4096', 'ip_configuration': [{'ipv4_enabled': False, 'private_network': '${google_compute_network.main.id}'}], 'backup_configuration': [{'enabled': True, 'start_time': '03:00'}], 'availability_type': 'REGIONAL'}]",
+    "module": "main"
+   },
+   "google_sql_user.app_user": {
+    "instance": "${google_sql_database_instance.main.name}",
+    "name": "app_user",
+    "password": "\"changeme123!\" ",
+    "project": "my-gcp-project",
+    "module": "main"
+   },
+   "google_storage_bucket.logs": {
+    "lifecycle_rule": "[{'condition': [{'age': 90}], 'action': [{'type': 'Delete'}]}]",
+    "location": "\"us-central1\" ",
+    "name": "\"my-gcp-project\" -audit-logs",
+    "storage_class": "STANDARD",
+    "module": "main"
+   },
+   "google_storage_bucket.static_assets": {
+    "cors": "[{'origin': ['*'], 'method': ['GET', 'HEAD'], 'response_header': ['*'], 'max_age_seconds': 3600}]",
+    "location": "\"us-central1\" ",
+    "name": "\"my-gcp-project\" -static-assets",
+    "storage_class": "STANDARD",
+    "website": "[{'main_page_suffix': 'index.html', 'not_found_page': '404.html'}]",
+    "module": "main"
+   },
+   "google_storage_bucket_iam_member.logs_writer": {
+    "bucket": "${google_storage_bucket.logs.name}",
+    "role": "roles/storage.objectCreator",
+    "member": "${google_logging_project_sink.audit_logs.writer_identity}",
+    "module": "main"
+   }
+  },
+  "variable_list": {
+   "project_id": "\"my-gcp-project\"",
+   "region": "\"us-central1\"",
+   "db_password": "\"changeme123!\""
+  },
+  "variable_map": {
+   "main": {
+    "source_dir": "/Users/dev/git/terravision/tests/fixtures/gcp_terraform/three_tier_webapp",
+    "project_id": "\"my-gcp-project\"",
+    "region": "\"us-central1\"",
+    "db_password": "\"changeme123!\"",
+    "source": "main"
+   }
+  },
+  "all_locals": {}
+ }
+}

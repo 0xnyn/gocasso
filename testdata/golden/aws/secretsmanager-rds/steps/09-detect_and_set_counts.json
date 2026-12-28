@@ -1,0 +1,41 @@
+{
+ "step": "detect_and_set_counts",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "aws_db_instance.postgres": [
+    "aws_db_subnet_group.main"
+   ],
+   "aws_db_subnet_group.main": [
+    "aws_db_instance.postgres"
+   ],
+   "aws_iam_role.rotation_lambda": [
+    "aws_lambda_function.rotation"
+   ],
+   "aws_lambda_function.rotation": [
+    "aws_lambda_permission.allow_secretsmanager",
+    "aws_secretsmanager_secret.secretsmanager",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_lambda_permission.allow_secretsmanager": [
+    "aws_lambda_function.rotation",
+    "aws_cloudwatch_log_group.cloudwatch"
+   ],
+   "aws_subnet.private_a": [
+    "aws_db_subnet_group.main"
+   ],
+   "aws_subnet.private_b": [
+    "aws_db_subnet_group.main"
+   ],
+   "aws_vpc.main": [
+    "aws_subnet.private_a",
+    "aws_subnet.private_b"
+   ],
+   "aws_secretsmanager_secret.secretsmanager": [
+    "aws_lambda_function.rotation"
+   ],
+   "aws_cloudwatch_log_group.cloudwatch": []
+  }
+ }
+}

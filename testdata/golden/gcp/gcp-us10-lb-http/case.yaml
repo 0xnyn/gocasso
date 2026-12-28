@@ -1,0 +1,53 @@
+case: gcp-us10-lb-http
+provider: gcp
+reference: v0.60.0 (5294043ca489edf389c8f680ecc9d75632bf7396)
+upstream:
+  input: tests/json/gcp-us10-lb-http-tfdata.json
+  expected: tests/json/expected-gcp-us10-lb-http.json
+  terraform_source: tests/fixtures/gcp_terraform/us10_registry_lb_http
+terraform_version: 1.13.3
+resources: 11
+actions:
+  create: 11
+expected_nodes: 18
+expected_edges: 30
+expected_dangling_targets: []
+oracle_equals_expected: true
+scrubbing_changes_result: false
+base_stale: true
+base_difference:
+  nodes_only_recorded:
+  - module.gce-lb-http.google_compute_backend_service.default["default"][default]
+  - module.gce-lb-http.google_compute_health_check.default["default"][default]
+  nodes_only_rebuilt:
+  - module.gce-lb-http.google_compute_backend_service.default["default"]
+  - module.gce-lb-http.google_compute_health_check.default["default"]
+  nodes_with_other_links:
+  - google_compute_instance_group_manager.backend
+recaptured:
+  base: base.recaptured.json
+  expected: expected.recaptured.json
+  final_changes_at_nodes:
+  - module.gce-lb-http.google_compute_backend_service.default["default"][default]~1
+  - module.gce-lb-http.google_compute_backend_service.default["default"]~1
+  - module.gce-lb-http.google_compute_health_check.default["default"][default]~1
+  - module.gce-lb-http.google_compute_health_check.default["default"]~1
+  - tv_gcp_load_balancer.http_load_balancer
+order_sensitivity:
+  seeds: 5
+  keys:
+    final_changed: 0
+    first_divergence: {}
+  lists:
+    final_changed: 0
+    first_divergence: {}
+  graph:
+    final_changed: 0
+    first_divergence: {}
+  meta:
+    final_changed: 0
+    first_divergence: {}
+  python_hash_seed:
+    steps_with_other_order: []
+    steps_with_other_content: []
+notes: []

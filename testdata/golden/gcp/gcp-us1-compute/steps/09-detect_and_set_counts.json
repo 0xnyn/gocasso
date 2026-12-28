@@ -1,0 +1,23 @@
+{
+ "step": "detect_and_set_counts",
+ "changed": [],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_instance.web_server_a": [
+    "google_logging_project_sink.logging"
+   ],
+   "google_compute_instance.web_server_b": [
+    "google_logging_project_sink.logging"
+   ],
+   "google_compute_network.main_vpc": [
+    "google_compute_subnetwork.main_subnet"
+   ],
+   "google_compute_subnetwork.main_subnet": [
+    "google_compute_instance.web_server_a",
+    "google_compute_instance.web_server_b"
+   ],
+   "google_logging_project_sink.logging": []
+  }
+ }
+}

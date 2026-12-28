@@ -1,0 +1,65 @@
+case: gcp-three-tier-webapp
+provider: gcp
+reference: v0.60.0 (5294043ca489edf389c8f680ecc9d75632bf7396)
+upstream:
+  input: tests/json/gcp-three-tier-webapp-tfdata.json
+  expected: tests/json/expected-gcp-three-tier-webapp.json
+  terraform_source: tests/fixtures/gcp_terraform/three_tier_webapp
+terraform_version: 1.13.3
+resources: 28
+actions:
+  create: 28
+expected_nodes: 34
+expected_edges: 52
+expected_dangling_targets: []
+oracle_equals_expected: true
+scrubbing_changes_result: false
+base_stale: false
+base_difference: null
+recaptured: null
+order_sensitivity:
+  seeds: 5
+  keys:
+    final_changed: 5
+    first_divergence:
+      10-handle_special_resources: 5
+    final_nodes:
+    - google_compute_subnetwork.app
+    - google_compute_subnetwork.web
+    - google_storage_bucket.logs
+    - google_storage_bucket_iam_member.logs_writer
+    - tv_gcp_zone.us_central1_a
+    - tv_gcp_zone.us_central1_a~2
+  lists:
+    final_changed: 0
+    first_divergence: {}
+  graph:
+    final_changed: 5
+    first_divergence:
+      10-handle_special_resources: 5
+    final_nodes:
+    - google_compute_subnetwork.app
+    - google_compute_subnetwork.web
+    - google_storage_bucket.logs
+    - google_storage_bucket_iam_member.logs_writer
+    - tv_gcp_zone.us_central1_a
+    - tv_gcp_zone.us_central1_a~2
+  meta:
+    final_changed: 0
+    first_divergence: {}
+  python_hash_seed:
+    steps_with_other_order:
+    - 07-consolidate_nodes
+    - 08-add_annotations
+    - 09-detect_and_set_counts
+    - 10-handle_special_resources
+    - 11-handle_variants
+    - 12-create_multiple_resources
+    - 13-cleanup_cross_subnet_connections
+    - 14-reverse_relations
+    - 15-find_bidirectional_links
+    - 16-match_resources
+    - 17-group_repeated_types
+    - 18-place_annotation_groups
+    steps_with_other_content: []
+notes: []

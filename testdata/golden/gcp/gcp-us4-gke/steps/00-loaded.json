@@ -1,0 +1,35 @@
+{
+ "step": "loaded",
+ "changed": [
+  "provider_detection"
+ ],
+ "removed": [],
+ "state": {
+  "graphdict": {
+   "google_compute_network.vpc": [
+    "google_compute_subnetwork.gke_subnet"
+   ],
+   "google_compute_subnetwork.gke_subnet": [
+    "google_container_cluster.primary"
+   ],
+   "google_container_cluster.primary": [
+    "google_container_node_pool.general",
+    "google_container_node_pool.highmem"
+   ],
+   "google_container_node_pool.general": [],
+   "google_container_node_pool.highmem": [],
+   "google_container_registry.gcr": []
+  },
+  "provider_detection": {
+   "providers": [
+    "gcp"
+   ],
+   "primary_provider": "gcp",
+   "resource_counts": {
+    "gcp": 6
+   },
+   "detection_method": "resource_prefix",
+   "confidence": 1.0
+  }
+ }
+}
