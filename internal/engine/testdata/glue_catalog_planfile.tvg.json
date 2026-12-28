@@ -1,0 +1,16 @@
+{
+    "aws_glue_catalog_database.analytics": [
+        "aws_glue_catalog_table.report"
+    ],
+    "aws_glue_catalog_table.report": [
+        "aws_glue_catalog_database.analytics",
+        "aws_s3_bucket",
+        "aws_s3_bucket.reports"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_s3_bucket.reports": [
+        "aws_glue_catalog_table.report"
+    ]
+}
