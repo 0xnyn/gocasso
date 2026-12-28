@@ -1,0 +1,909 @@
+{
+ "web": {
+  "GET https://registry.terraform.io/v1/modules/tam/vpc/aws": [
+   200,
+   {},
+   {
+    "source": "https://github.com/tam/terraform-aws-vpc",
+    "versions": [
+     "4.0.0",
+     "5.0.0",
+     "5.1.2",
+     "5.1.10",
+     "6.0.0",
+     "7.0.0-beta1"
+    ]
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/vpc/aws/4.0.0": [
+   200,
+   {},
+   {
+    "tag": "v4.0.0"
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/vpc/aws/5.0.0": [
+   200,
+   {},
+   {
+    "tag": "v5.0.0"
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/vpc/aws/5.1.2": [
+   200,
+   {},
+   {
+    "tag": "v5.1.2"
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/vpc/aws/5.1.10": [
+   200,
+   {},
+   {
+    "tag": "v5.1.10"
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/vpc/aws/6.0.0": [
+   200,
+   {},
+   {
+    "tag": "v6.0.0"
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/vpc/aws/7.0.0-beta1": [
+   200,
+   {},
+   {
+    "tag": "v7.0.0-beta1"
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/notag/aws": [
+   200,
+   {},
+   {
+    "source": "https://github.com/tam/terraform-aws-vpc",
+    "versions": [
+     "4.0.0",
+     "5.0.0",
+     "5.1.2",
+     "5.1.10",
+     "6.0.0",
+     "7.0.0-beta1"
+    ]
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/notag/aws/6.0.0": [
+   200,
+   {},
+   {}
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/archive/aws": [
+   200,
+   {},
+   {
+    "source": "https://dl.example.com/m.zip",
+    "versions": []
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/gone/aws": [
+   404,
+   {},
+   {
+    "errors": [
+     "Not Found"
+    ]
+   }
+  ],
+  "GET https://registry.terraform.io/v1/modules/tam/html/aws": [
+   200,
+   {},
+   null
+  ],
+  "GET https://tf.corp.io/.well-known/terraform.json": [
+   200,
+   {},
+   {
+    "modules.v1": "/api/v1/"
+   }
+  ],
+  "GET https://other.corp.io/.well-known/terraform.json": [
+   200,
+   {},
+   {
+    "modules.v1": "https://tf.corp.io/api/v1/"
+   }
+  ],
+  "GET https://plain.corp.io/.well-known/terraform.json": [
+   200,
+   {},
+   {
+    "modules.v1": "http://plain.corp.io/v1"
+   }
+  ],
+  "GET http://plain.corp.io/v1/o/a/aws": [
+   200,
+   {},
+   {
+    "source": "https://github.com/o/a"
+   }
+  ],
+  "GET https://empty.corp.io/.well-known/terraform.json": [
+   200,
+   {},
+   {}
+  ],
+  "GET https://broken.corp.io/.well-known/terraform.json": [
+   500,
+   {},
+   {
+    "modules.v1": "/x/"
+   }
+  ],
+  "GET https://tf.corp.io/api/v1/o/full/aws": [
+   200,
+   {},
+   {
+    "source": "https://git.corp.io/o/full.git",
+    "versions": [
+     "1.0.0"
+    ]
+   }
+  ],
+  "GET https://tf.corp.io/api/v1/o/full/aws/1.0.0": [
+   200,
+   {},
+   {
+    "tag": "1.0.0"
+   }
+  ],
+  "GET https://tf.corp.io/api/v1/o/art/aws": [
+   404,
+   {},
+   null
+  ],
+  "GET https://tf.corp.io/api/v1/o/art/aws/versions": [
+   200,
+   {},
+   {
+    "modules": [
+     {
+      "versions": [
+       {
+        "version": "1.0.0"
+       },
+       {
+        "version": "1.2.0"
+       },
+       {
+        "version": "2.0.0-rc1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "HEAD https://tf.corp.io/api/v1/o/art/aws/1.2.0/download": [
+   204,
+   {
+    "X-Terraform-Get": "https://dl.corp.io/art-1.2.0.tgz"
+   },
+   null
+  ],
+  "HEAD https://tf.corp.io/api/v1/o/art/aws/1.0.0/download": [
+   302,
+   {
+    "Location": "https://dl.corp.io/art-1.0.0.zip?sig=1"
+   },
+   null
+  ],
+  "GET https://tf.corp.io/api/v1/o/get/aws": [
+   404,
+   {},
+   null
+  ],
+  "GET https://tf.corp.io/api/v1/o/get/aws/versions": [
+   200,
+   {},
+   {
+    "versions": [
+     "0.1.0",
+     "0.2.0"
+    ]
+   }
+  ],
+  "GET https://tf.corp.io/api/v1/o/get/aws/0.2.0/download": [
+   200,
+   {},
+   {
+    "download_url": "https://dl.corp.io/get.tar.gz"
+   }
+  ],
+  "GET https://tf.corp.io/api/v1/o/git/aws": [
+   404,
+   {},
+   null
+  ],
+  "GET https://tf.corp.io/api/v1/o/git/aws/versions": [
+   200,
+   {},
+   {
+    "versions": [
+     "1.0.0"
+    ]
+   }
+  ],
+  "HEAD https://tf.corp.io/api/v1/o/git/aws/1.0.0/download": [
+   204,
+   {
+    "X-Terraform-Get": "git::https://git.corp.io/o/git.git?ref=v1"
+   },
+   null
+  ],
+  "GET https://tf.corp.io/api/v1/o/none/aws": [
+   200,
+   {},
+   {}
+  ],
+  "GET https://tf.corp.io/api/v1/o/none/aws/versions": [
+   200,
+   {},
+   {
+    "versions": []
+   }
+  ]
+ },
+ "cases": [
+  {
+   "source": "github.com/o/r",
+   "version": "",
+   "path": "github.com_o_r;call;",
+   "clone": "https://github.com/o/r",
+   "ref": ""
+  },
+  {
+   "source": "github.com/o/r/",
+   "version": "",
+   "path": "github.com_o_r_;call;",
+   "clone": "https://github.com/o/r/",
+   "ref": ""
+  },
+  {
+   "source": "github.com/o/r.git",
+   "version": "",
+   "path": "github.com_o_r.git;call;",
+   "clone": "https://github.com/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "github.com/o/r/a/b",
+   "version": "",
+   "path": "github.com_o_r_a_b;call;/a/b",
+   "clone": "https://github.com/o/r",
+   "ref": ""
+  },
+  {
+   "source": "github.com/o/r//a/b",
+   "version": "",
+   "path": "github.com_o_r;call;/a/b",
+   "clone": "https://github.com/o/r",
+   "ref": ""
+  },
+  {
+   "source": "github.com/o/r//a/b?ref=v1",
+   "version": "",
+   "path": "github.com_o_r;call;/a/b",
+   "clone": "https://github.com/o/r",
+   "ref": "v1"
+  },
+  {
+   "source": "github.com/o/r?ref=v1",
+   "version": "",
+   "path": "github.com_o_r_ref_v1;call;",
+   "clone": "https://github.com/o/r",
+   "ref": "v1"
+  },
+  {
+   "source": "github.com/o/r?ref=v1&depth=1",
+   "version": "",
+   "path": "github.com_o_r_ref_v1&depth_1;call;",
+   "clone": "https://github.com/o/r",
+   "ref": "v1&depth=1"
+  },
+  {
+   "source": "github.com/o/r?depth=1&ref=v1",
+   "version": "",
+   "path": "github.com_o_r_depth_1&ref_v1;call;",
+   "clone": "https://github.com/o/r?depth=1&ref=v1",
+   "ref": ""
+  },
+  {
+   "source": "github.com/o/r//a//b",
+   "version": "",
+   "path": "github.com_o_r;call;/a/b",
+   "clone": "github.com/o/r",
+   "ref": ""
+  },
+  {
+   "source": "https://github.com/o/r",
+   "version": "",
+   "path": "https___github.com_o_r;call;",
+   "clone": "https://github.com/o/r",
+   "ref": ""
+  },
+  {
+   "source": "https://github.com/o/r.git",
+   "version": "",
+   "path": "https___github.com_o_r.git;call;",
+   "clone": "https://github.com/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "https://github.com/o/r/tree/main",
+   "version": "",
+   "path": "https___github.com_o_r_tree_main;call;/tree/main",
+   "clone": "https://github.com/o/r",
+   "ref": ""
+  },
+  {
+   "source": "https://github.com/o/r/a/b?ref=v1",
+   "version": "",
+   "path": "https___github.com_o_r_a_b_ref_v1;call;/a/b",
+   "clone": "https://github.com/o/r",
+   "ref": "v1"
+  },
+  {
+   "source": "https://github.com/o/r//a/b?ref=v1",
+   "version": "",
+   "path": "https___github.com_o_r;call;/a/b",
+   "clone": "https://github.com/o/r",
+   "ref": "v1"
+  },
+  {
+   "source": "https://github.com/o/r//a?x=1",
+   "version": "",
+   "path": "https___github.com_o_r;call;/a",
+   "clone": "https://github.com/o/r",
+   "ref": ""
+  },
+  {
+   "source": "http://gitlab.com/o/r//a",
+   "version": "",
+   "path": "http___gitlab.com_o_r;call;/a",
+   "clone": "http://gitlab.com/o/r",
+   "ref": ""
+  },
+  {
+   "source": "bitbucket.org/o/r//a",
+   "version": "",
+   "path": "bitbucket.org_o_r;call;/a",
+   "clone": "https://bitbucket.org/o/r",
+   "ref": ""
+  },
+  {
+   "source": "gitlab.com/g/s/r",
+   "version": "",
+   "path": "gitlab.com_g_s_r;call;/r",
+   "clone": "https://gitlab.com/g/s",
+   "ref": ""
+  },
+  {
+   "source": "https://github.com/o/r/archive/v1.zip",
+   "version": "",
+   "path": "https___github.com_o_r_archive_v1.zip;call;",
+   "download": "https://github.com/o/r/archive/v1.zip"
+  },
+  {
+   "source": "https://github.com/o/r/archive/v1.tar.gz//r-1/sub",
+   "version": "",
+   "path": "https___github.com_o_r_archive_v1.tar.gz;call;/r-1/sub",
+   "download": "https://github.com/o/r/archive/v1.tar.gz"
+  },
+  {
+   "source": "git::https://github.com/o/r.git",
+   "version": "",
+   "path": "git__https___github.com_o_r.git;call;",
+   "clone": "https://github.com/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::https://github.com/o/r.git?ref=v1",
+   "version": "",
+   "path": "git__https___github.com_o_r.git_ref_v1;call;",
+   "clone": "https://github.com/o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git::https://github.com/o/r.git//a/b",
+   "version": "",
+   "path": "git__https___github.com_o_r.git;call;/a/b",
+   "clone": "https://github.com/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::https://github.com/o/r.git//a/b?ref=v1",
+   "version": "",
+   "path": "git__https___github.com_o_r.git;call;/a/b",
+   "clone": "https://github.com/o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git::https://github.com/o/r.git//a/b/?ref=feature/x",
+   "version": "",
+   "path": "git__https___github.com_o_r.git;call;/a/b",
+   "clone": "https://github.com/o/r.git",
+   "ref": "feature/x"
+  },
+  {
+   "source": "git::https://github.com/o/r.git//a//b?ref=v1",
+   "version": "",
+   "path": "git__https___github.com_o_r.git;call;/a/b",
+   "clone": "https://github.com/o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git::https://user@bitbucket.org/o/r.git?ref=v1",
+   "version": "",
+   "path": "git__https___user@bitbucket.org_o_r.git_ref_v1;call;",
+   "clone": "https://user@bitbucket.org/o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git::http://git.example.com/r.git//a",
+   "version": "",
+   "path": "git__http___git.example.com_r.git;call;/a",
+   "clone": "http://git.example.com/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::ssh://git@github.com/o/r.git",
+   "version": "",
+   "path": "git__ssh___git@github.com_o_r.git;call;",
+   "clone": "ssh://git@github.com/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::ssh://git@github.com/o/r.git//a?ref=v1",
+   "version": "",
+   "path": "git__ssh___git@github.com_o_r.git;call;/a",
+   "clone": "ssh://git@github.com/o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git::ssh://git@git.example.com:22/o/r.git//a",
+   "version": "",
+   "path": "git__ssh___git@git.example.com_22_o_r.git;call;/a",
+   "clone": "ssh://git@git.example.com:22/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::git@github.com:o/r.git",
+   "version": "",
+   "path": "git__git@github.com_o_r.git;call;",
+   "clone": "git@github.com:o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::git@github.com/o/r.git//a?ref=v1",
+   "version": "",
+   "path": "git__git@github.com_o_r.git;call;/a",
+   "clone": "git@github.com:o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git::git@gitlab.com/o/r.git?ref=v1",
+   "version": "",
+   "path": "git__git@gitlab.com_o_r.git_ref_v1;call;",
+   "clone": "git@gitlab.com:o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git@github.com:o/r.git",
+   "version": "",
+   "path": "git@github.com_o_r.git;call;",
+   "clone": "git@github.com:o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git@github.com:o/r.git//a",
+   "version": "",
+   "path": "git@github.com_o_r.git;call;/a",
+   "clone": "git@github.com:o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git@github.com:o/r.git//a?ref=v1",
+   "version": "",
+   "path": "git@github.com_o_r.git;call;/a",
+   "clone": "git@github.com:o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git@github.com:o/r.git?ref=v1",
+   "version": "",
+   "path": "git@github.com_o_r.git_ref_v1;call;",
+   "clone": "git@github.com:o/r.git",
+   "ref": "v1"
+  },
+  {
+   "source": "git@gitlab.com/o/r.git",
+   "version": "",
+   "path": "git@gitlab.com_o_r.git;call;",
+   "clone": "git@gitlab.com:o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::https://github.com/o/r.git//../x",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "git::https://github.com/o/r.git//a/../../x",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "git::https://github.com/o/r.git//./a/../b",
+   "version": "",
+   "path": "git__https___github.com_o_r.git;call;/b",
+   "clone": "https://github.com/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::https://github.com/o/r.git//.",
+   "version": "",
+   "path": "git__https___github.com_o_r.git;call;",
+   "clone": "https://github.com/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::https://github.com/o/r.git///etc",
+   "version": "",
+   "path": "git__https___github.com_o_r.git;call;/etc",
+   "clone": "https://github.com/o/r.git",
+   "ref": ""
+  },
+  {
+   "source": "git::https://github.com/o/r.git?ref=--upload-pack=x",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "git::https://github.com/o/r.git?ref=v1 --x",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "https://dl.example.com/m.zip",
+   "version": "",
+   "path": "https___dl.example.com_m.zip;call;",
+   "download": "https://dl.example.com/m.zip"
+  },
+  {
+   "source": "https://dl.example.com/m.zip?x=1",
+   "version": "",
+   "path": "https___dl.example.com_m.zip_x_1;call;",
+   "download": "https://dl.example.com/m.zip"
+  },
+  {
+   "source": "https://dl.example.com/m.zip//sub",
+   "version": "",
+   "path": "https___dl.example.com_m.zip;call;/sub",
+   "download": "https://dl.example.com/m.zip"
+  },
+  {
+   "source": "https://dl.example.com/m.tgz//sub?archive=tgz",
+   "version": "",
+   "path": "https___dl.example.com_m.tgz;call;/sub",
+   "download": "https://dl.example.com/m.tgz"
+  },
+  {
+   "source": "http://dl.example.com/m.tar.xz",
+   "version": "",
+   "path": "http___dl.example.com_m.tar.xz;call;",
+   "download": "http://dl.example.com/m.tar.xz"
+  },
+  {
+   "source": "s3::https://s3.amazonaws.com/b/m.zip",
+   "version": "",
+   "path": "s3__https___s3.amazonaws.com_b_m.zip;call;",
+   "download": "https://s3.amazonaws.com/b/m.zip"
+  },
+  {
+   "source": "s3::https://s3.amazonaws.com/b/m.zip//sub",
+   "version": "",
+   "path": "s3__https___s3.amazonaws.com_b_m.zip;call;/sub",
+   "download": "https://s3.amazonaws.com/b/m.zip"
+  },
+  {
+   "source": "gcs::https://www.googleapis.com/storage/v1/b/m.tar.gz//sub",
+   "version": "",
+   "path": "gcs__https___www.googleapis.com_storage_v1_b_m.tar.gz;call;/sub",
+   "download": "https://www.googleapis.com/storage/v1/b/m.tar.gz"
+  },
+  {
+   "source": "s3::https://s3.amazonaws.com/b/m",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "dl.example.com/m.zip",
+   "version": "",
+   "path": "dl.example.com_m.zip;call;",
+   "download": "dl.example.com/m.zip"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": ""
+  },
+  {
+   "source": "tam/vpc/aws//modules/x",
+   "version": "",
+   "path": "tam_vpc_aws;call;/modules/x",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": ""
+  },
+  {
+   "source": "tam/vpc/aws//../x",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "5.0.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.0.0"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "= 5.0.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.0.0"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "~> 5.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.1.10"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "~> 5.1.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.1.10"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "~> 5",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.1.10"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": ">= 4.0, < 6.0.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.1.10"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": ">= 4.0,<5.1.10",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.1.2"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "> 5.1.10",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v6.0.0"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "<= 5.0.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.0.0"
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "!= 7.0.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": ""
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "5.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": ""
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "~> 9.0",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": ""
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "7.0.0-beta1",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": ""
+  },
+  {
+   "source": "tam/vpc/aws",
+   "version": "nonsense",
+   "path": "tam_vpc_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": ""
+  },
+  {
+   "source": "tam/vpc/aws//modules/x",
+   "version": "~> 5.0",
+   "path": "tam_vpc_aws;call;/modules/x",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": "v5.1.10"
+  },
+  {
+   "source": "tam/notag/aws",
+   "version": "6.0.0",
+   "path": "tam_notag_aws;call;",
+   "clone": "https://github.com/tam/terraform-aws-vpc",
+   "ref": ""
+  },
+  {
+   "source": "tam/archive/aws",
+   "version": "",
+   "path": "tam_archive_aws;call;",
+   "download": "https://dl.example.com/m.zip"
+  },
+  {
+   "source": "tam/gone/aws",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "tam/html/aws",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "tam/unknown/aws",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "tf.corp.io/o/full/aws",
+   "version": "",
+   "path": "tf.corp.io_o_full_aws;call;",
+   "token_to": [
+    "tf.corp.io"
+   ],
+   "clone": "https://git.corp.io/o/full.git",
+   "ref": ""
+  },
+  {
+   "source": "tf.corp.io/o/full/aws",
+   "version": "1.0.0",
+   "path": "tf.corp.io_o_full_aws;call;",
+   "token_to": [
+    "tf.corp.io"
+   ],
+   "clone": "https://git.corp.io/o/full.git",
+   "ref": "1.0.0"
+  },
+  {
+   "source": "tf.corp.io/o/art/aws",
+   "version": "",
+   "path": "tf.corp.io_o_art_aws;call;",
+   "token_to": [
+    "tf.corp.io"
+   ],
+   "download": "https://dl.corp.io/art-1.2.0.tgz"
+  },
+  {
+   "source": "tf.corp.io/o/art/aws",
+   "version": "1.0.0",
+   "path": "tf.corp.io_o_art_aws;call;",
+   "token_to": [
+    "tf.corp.io"
+   ],
+   "download": "https://dl.corp.io/art-1.0.0.zip"
+  },
+  {
+   "source": "tf.corp.io/o/art/aws",
+   "version": "~> 1.1",
+   "path": "tf.corp.io_o_art_aws;call;",
+   "token_to": [
+    "tf.corp.io"
+   ],
+   "download": "https://dl.corp.io/art-1.2.0.tgz"
+  },
+  {
+   "source": "tf.corp.io/o/art/aws",
+   "version": "3.0.0",
+   "exit": true,
+   "token_to": [
+    "tf.corp.io"
+   ]
+  },
+  {
+   "source": "tf.corp.io/o/get/aws",
+   "version": "",
+   "path": "tf.corp.io_o_get_aws;call;",
+   "token_to": [
+    "tf.corp.io"
+   ],
+   "download": "https://dl.corp.io/get.tar.gz"
+  },
+  {
+   "source": "tf.corp.io/o/none/aws",
+   "version": "",
+   "exit": true,
+   "token_to": [
+    "tf.corp.io"
+   ]
+  },
+  {
+   "source": "other.corp.io/o/full/aws",
+   "version": "",
+   "path": "other.corp.io_o_full_aws;call;",
+   "clone": "https://git.corp.io/o/full.git",
+   "ref": ""
+  },
+  {
+   "source": "plain.corp.io/o/a/aws",
+   "version": "",
+   "path": "plain.corp.io_o_a_aws;call;",
+   "clone": "https://github.com/o/a",
+   "ref": ""
+  },
+  {
+   "source": "empty.corp.io/o/full/aws",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "broken.corp.io/o/full/aws",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "down.corp.io/o/full/aws",
+   "version": "",
+   "exit": true
+  },
+  {
+   "source": "tf.corp.io/o/full/aws//sub",
+   "version": "",
+   "exit": true,
+   "token_to": [
+    "tf.corp.io"
+   ]
+  },
+  {
+   "source": "tf.corp.io/o/git/aws",
+   "version": "",
+   "exit": true,
+   "token_to": [
+    "tf.corp.io"
+   ]
+  },
+  {
+   "source": "git::https://git.corp.internal/o/r.git//a?ref=v1",
+   "version": "",
+   "exit": true
+  }
+ ]
+}
