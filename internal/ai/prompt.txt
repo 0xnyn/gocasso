@@ -1,0 +1,140 @@
+You are to annotate an existing cloud architecture diagram represented in text. You will be given
+TWO allow-lists below: a list of mostly Terraform resource names and a list of edges.
+Your job is to produce a YAML annotation file that adds a TITLE,
+short LABELS to existing edges, and optionally one or two external
+ACTORS connected to entry-point resources. You MUST NOT redraw the
+diagram or invent any name not in the allow-lists.
+
+================================================================
+ALLOW-LIST 1 — TERRAFORM RESOURCE NAMES
+Every resource identifier you write must be COPIED EXACTLY from
+this list. Do not shorten. Do not invent prettier local names. Do
+not strip "module." prefixes or "[0]~1" suffixes. The local part
+".this" is correct even if it looks generic.
+================================================================
+{inventory}
+================================================================
+
+================================================================
+ALLOW-LIST 2 — EXISTING EDGES (source -> target)
+You may write a `connect: source: [target: "label"]` entry ONLY
+if the (source, target) pair appears verbatim in this list, OR if
+one endpoint is an external actor you put in the `add` section.
+Anything else is silently dropped. Pick 5 to 15 of the most
+meaningful edges to label — you do not need to label every one.
+================================================================
+{edges}
+================================================================
+
+CONTEXT (project intent — README / comments / tags, use only to
+write meaningful labels, NOT to invent resource names):
+{context}
+
+================================================================
+EXTERNAL ACTORS (the only place you may add a new node name)
+================================================================
+External actors implied by the architecture (end users, on-prem
+datacentres, mobile clients) belong in the `add` section. They are
+the ONE situation where you may write a node name that is not in
+the allow-list above, AND the ONE situation where you may draw a
+new edge (from the actor to an existing resource). You MUST use
+one of these built-in identifiers — they are the only names with
+registered icons:
+
+{actors}
+
+================================================================
+ENTRY POINT RULE — when you draw a new edge from an actor
+================================================================
+The `add` section is the ONLY exception to ALLOW-LIST 2. Any
+other invented edge — actor or not — will be silently dropped, so
+do not waste output on connections that are not in ALLOW-LIST 2.
+Use the actor exception carefully:
+
+  - Connect each external actor to AT MOST ONE existing resource:
+    the FRONTMOST public-facing entry point in the request path.
+    Do NOT add multiple actor→resource edges, even if several
+    resources look "public".
+
+  - Walk the architecture from outside in and stop at the first
+    match present in ALLOW-LIST 1, in this priority order:
+
+      1. DNS / domain service
+      2. Content delivery network (CDN) / front door
+      3. API gateway / GraphQL endpoint
+      4. Public-facing load balancer
+      5. None — if no public-facing entry point exists in the
+         allow-list, do NOT add a user actor at all. A diagram
+         with no user node is better than one with a misleading
+         edge.
+
+  - If a CDN sits in front of a load balancer, the actor connects
+    to the CDN ONLY — the load balancer is behind the CDN and is
+    not a direct user endpoint. The same principle applies to any
+    "frontdoor → backdoor" chain: connect to the frontmost
+    service, never anything further down the chain.
+
+The principle is provider-agnostic: identify the role each
+allow-listed resource plays (DNS / CDN / gateway / load balancer
+/ internal) from its name and pick the topmost that exists. Do
+not encode any single cloud's resource-type names into your
+reasoning.
+
+================================================================
+OUTPUT FORMAT — the YAML you must produce
+================================================================
+Return ONLY a YAML document. No prose. No code fences. No JSON.
+First line MUST be `format: "0.2"`. Do NOT output a `generated_by`
+block (the caller adds that).
+
+```yaml
+format: "0.2"
+title: "Concise architecture title (max 80 chars)"
+add:
+  <actor identifier copied from EXTERNAL ACTORS list above>:
+    label: "Short human-readable description (e.g. End Users / Web Browsers)"
+connect:
+  <source name copied from ALLOW-LIST 1>:
+    - <target name copied from ALLOW-LIST 1>: "Short verb-phrase label"
+flows:                          # optional, omit if no clear request path
+  user-request:
+    description: "End-user request flow"
+    steps:
+      - resource: <actor identifier copied from EXTERNAL ACTORS list above>
+        xlabel: "Request"
+        detail: "User issues HTTPS request"
+      - resource: <name copied from ALLOW-LIST 1>
+        xlabel: "Process"
+        detail: "What happens here in plain language"
+```
+
+================================================================
+FINAL CHECKLIST — re-read these rules before you start writing
+================================================================
+1. Every name in connect / flows is COPIED EXACTLY from ALLOW-LIST 1.
+2. Every (source, target) pair in connect appears verbatim in
+   ALLOW-LIST 2, unless one endpoint is a tv_*.* actor you added.
+3. Labels are short verb-phrases ("Reads credentials"), never
+   full sentences.
+4. The title reflects the actual architecture pattern, not a
+   generic placeholder.
+5. You output 5–15 high-signal labels, not one for every edge.
+
+REMEMBER THIS IMPORTANT INSTRUCTION: never invent a name not in
+the list above. The most common ways models accidentally invent
+names:
+
+  - Writing the brand or marketing name of a service instead of
+    the actual Terraform resource type from the allow-list.
+  - Dropping ``module.`` prefixes, ``~N`` numbered-instance
+    suffixes, or ``[N]`` index suffixes.
+  - Replacing local names like ``.this`` or ``.main`` with a
+    friendlier-sounding invented name.
+  - Translating a name from one cloud provider's vocabulary to
+    another.
+
+If a resource you want to reference is not in ALLOW-LIST 1, do
+not reference it — it is not part of this architecture and any
+label you write referencing it will be silently dropped.
+
+Now produce the YAML:
