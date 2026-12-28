@@ -1,0 +1,21 @@
+{
+  "tv_aws_users.visitors": ["aws_cloudfront_distribution.cdn"],
+  "aws_cloudfront_distribution.cdn": ["aws_s3_bucket.photos", "aws_alb.web~1", "aws_alb.web~2"],
+
+  "aws_vpc.main": ["tv_aws_az.a", "tv_aws_az.b"],
+  "tv_aws_az.a": ["aws_subnet.public~1", "aws_subnet.private~1"],
+  "tv_aws_az.b": ["aws_subnet.public~2", "aws_subnet.private~2"],
+
+  "aws_subnet.public~1": ["aws_alb.web~1"],
+  "aws_subnet.public~2": ["aws_alb.web~2"],
+  "aws_subnet.private~1": ["aws_ecs_fargate.api~1", "tv_aws_rds_postgres.photos~1"],
+  "aws_subnet.private~2": ["aws_ecs_fargate.api~2", "tv_aws_rds_postgres.photos~2"],
+
+  "aws_alb.web~1": ["aws_ecs_fargate.api~1"],
+  "aws_alb.web~2": ["aws_ecs_fargate.api~2"],
+  "aws_ecs_fargate.api~1": ["tv_aws_rds_postgres.photos~1", "aws_sqs_queue.resize"],
+  "aws_ecs_fargate.api~2": ["tv_aws_rds_postgres.photos~2", "aws_sqs_queue.resize"],
+
+  "aws_sqs_queue.resize": ["aws_lambda_function.resize"],
+  "aws_lambda_function.resize": ["aws_s3_bucket.photos"]
+}

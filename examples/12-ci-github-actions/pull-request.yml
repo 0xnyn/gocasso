@@ -1,0 +1,71 @@
+# NOT YET USABLE: gocasso has no release, so neither the action nor a version to
+# install exists. local-build.yml works without one.
+#
+# Two jobs. The first plans, with your credentials, and saves two files. The
+# second draws from them, with neither credentials nor Terraform, and shows
+# before and after in a comment on the pull request.
+name: Architecture diagram
+
+on:
+  pull_request:
+    paths: ["infra/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # signs in to the cloud
+    strategy:
+      matrix:
+        include:
+          - { name: head, ref: "" }
+          - { name: base, ref: "${{ github.event.pull_request.base.sha }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+      # Sign in to your cloud here.
+      - working-directory: infra
+        run: |
+          terraform init -input=false
+          terraform plan -input=false -lock=false -out=tfplan
+          terraform show -json tfplan >plan.json
+          terraform graph >graph.dot
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          # A plan can contain secrets: keep it for as short as possible.
+          name: plan-${{ matrix.name }}
+          path: |
+            infra/plan.json
+            infra/graph.dot
+          retention-days: 1
+
+  diagram:
+    needs: plan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # commits the pictures to the branch gocasso-diagrams
+      pull-requests: write # comments
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: plan-*
+          path: plans
+      # After the first release: replace main by the commit of a release.
+      - uses: 0xnyn/gocasso/integrations/github-action@main
+        with:
+          version: 0.1.0-alpha.1
+          source: infra
+          planfile: plans/plan-head/plan.json
+          graphfile: plans/plan-head/graph.dot
+          base-planfile: plans/plan-base/plan.json
+          base-graphfile: plans/plan-base/graph.dot

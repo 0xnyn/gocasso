@@ -1,0 +1,5 @@
+{
+  "aws_alb.web": ["aws_lamda_function.api"],
+  "aws_lamda_function.api": ["azurerm_cosmosdb_account.photos", "aws_subnet.data"],
+  "aws_subnet.data": "aws_s3_bucket.photos"
+}

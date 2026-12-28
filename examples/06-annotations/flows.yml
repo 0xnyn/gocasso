@@ -1,0 +1,29 @@
+format: 0.3
+title: How an order is taken, step by step
+
+flows:
+  order:
+    description: A customer places an order
+    steps:
+      - resource: tv_aws_users.customers -> aws_apigatewayv2_api.orders
+        xlabel: Order
+        detail: The shop's page sends the order to the API
+      - resource: aws_lambda_function.intake
+        xlabel: Check
+        detail: The intake function checks it and answers at once
+      - resource: aws_sqs_queue.orders
+        xlabel: Wait
+        detail: The order waits in the queue
+      - resource: aws_lambda_function.worker
+        xlabel: Work
+        detail: The worker takes it from the queue
+      - resource: aws_dynamodb_table.orders
+        xlabel: Store
+        detail: and stores it
+  trouble:
+    description: Something goes wrong
+    color: "#1F6FB2"
+    steps:
+      - resource: aws_sqs_queue.orders -> aws_sqs_queue.failed
+        xlabel: Give up
+        detail: What fails five times is put aside for a person to look at

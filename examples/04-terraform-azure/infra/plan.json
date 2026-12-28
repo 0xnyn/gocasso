@@ -1,0 +1,907 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "azurerm_lb.web",
+      "mode": "managed",
+      "type": "azurerm_lb",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "edge_zone": null,
+          "frontend_ip_configuration": [
+            {
+              "name": "public",
+              "subnet_id": null,
+              "zones": null
+            }
+          ],
+          "location": "westeurope",
+          "name": "lb-web",
+          "resource_group_name": "rg-bookings",
+          "sku": "Standard",
+          "sku_tier": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "frontend_ip_configuration": [
+            {
+              "gateway_load_balancer_frontend_ip_configuration_id": true,
+              "id": true,
+              "inbound_nat_rules": true,
+              "load_balancer_rules": true,
+              "outbound_rules": true,
+              "private_ip_address": true,
+              "private_ip_address_allocation": true,
+              "private_ip_address_version": true,
+              "public_ip_address_id": true,
+              "public_ip_prefix_id": true
+            }
+          ],
+          "id": true,
+          "private_ip_address": true,
+          "private_ip_addresses": true,
+          "public_ip_address_id": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "frontend_ip_configuration": [
+            {
+              "inbound_nat_rules": [],
+              "load_balancer_rules": [],
+              "outbound_rules": []
+            }
+          ],
+          "private_ip_addresses": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_lb_backend_address_pool.web",
+      "mode": "managed",
+      "type": "azurerm_lb_backend_address_pool",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "web",
+          "synchronous_mode": null,
+          "timeouts": null,
+          "tunnel_interface": [],
+          "virtual_network_id": null
+        },
+        "after_unknown": {
+          "backend_ip_configurations": true,
+          "id": true,
+          "inbound_nat_rules": true,
+          "load_balancing_rules": true,
+          "loadbalancer_id": true,
+          "outbound_rules": true,
+          "tunnel_interface": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "backend_ip_configurations": [],
+          "inbound_nat_rules": [],
+          "load_balancing_rules": [],
+          "outbound_rules": [],
+          "tunnel_interface": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_linux_virtual_machine_scale_set.web",
+      "mode": "managed",
+      "type": "azurerm_linux_virtual_machine_scale_set",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "additional_capabilities": [],
+          "admin_password": null,
+          "admin_ssh_key": [
+            {
+              "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDoCNbWvOWA6OAuVs9t6uYz4VMgotLTgGzNt4OfdW4xTEbnIYicPwo3bZrrTIgX7IEk9jzD1cwts4233TBgRg554oPDjqJmgLWAjVH7jcfTnDx6ui9AZ3Jap+GahW+a2k/wN++A5K3yJu5GzXoS58GISiiXKYamJcAMu2r4Nnk5CMk6g6NzO2oxul2mBsmh4ipvUHBUbvqkchngBdZ+4n2tfb4NLusAKq91Qb0sVgE97jl/slxinZyMcCWjKnS54mVfGkZ2cWfi4/eYuiSVxwN6s4xTDc+LltqhUy4s2cG0f8vWCtpg//WdpjihunjnPhuhtp9hVtQFSvC1jZCg8AUJ example",
+              "username": "azureuser"
+            }
+          ],
+          "admin_username": "azureuser",
+          "automatic_instance_repair": [],
+          "automatic_os_upgrade_policy": [],
+          "boot_diagnostics": [],
+          "capacity_reservation_group_id": null,
+          "custom_data": null,
+          "data_disk": [],
+          "disable_password_authentication": null,
+          "do_not_run_extensions_on_overprovisioned_machines": null,
+          "edge_zone": null,
+          "encryption_at_host_enabled": null,
+          "eviction_policy": null,
+          "extension": [],
+          "extension_operations_enabled": null,
+          "extensions_time_budget": null,
+          "gallery_application": [],
+          "health_probe_id": null,
+          "host_group_id": null,
+          "identity": [
+            {
+              "identity_ids": null,
+              "type": "SystemAssigned"
+            }
+          ],
+          "instances": 2,
+          "location": "westeurope",
+          "max_bid_price": null,
+          "name": "vmss-web",
+          "network_interface": [
+            {
+              "auxiliary_mode": null,
+              "auxiliary_sku": null,
+              "dns_servers": null,
+              "enable_accelerated_networking": null,
+              "enable_ip_forwarding": null,
+              "ip_configuration": [
+                {
+                  "application_gateway_backend_address_pool_ids": null,
+                  "application_security_group_ids": null,
+                  "load_balancer_backend_address_pool_ids": [
+                    null
+                  ],
+                  "load_balancer_inbound_nat_rules_ids": null,
+                  "name": "web",
+                  "primary": true,
+                  "public_ip_address": [],
+                  "version": null
+                }
+              ],
+              "name": "web",
+              "network_security_group_id": null,
+              "primary": true
+            }
+          ],
+          "os_disk": [
+            {
+              "caching": "ReadWrite",
+              "diff_disk_settings": [],
+              "disk_encryption_set_id": null,
+              "secure_vm_disk_encryption_set_id": null,
+              "security_encryption_type": null,
+              "storage_account_type": "Premium_LRS",
+              "write_accelerator_enabled": null
+            }
+          ],
+          "overprovision": null,
+          "plan": [],
+          "priority": null,
+          "provision_vm_agent": null,
+          "proximity_placement_group_id": null,
+          "resilient_vm_creation_enabled": null,
+          "resilient_vm_deletion_enabled": null,
+          "resource_group_name": "rg-bookings",
+          "rolling_upgrade_policy": [],
+          "scale_in": [],
+          "secret": [],
+          "secure_boot_enabled": null,
+          "single_placement_group": null,
+          "sku": "Standard_D2s_v5",
+          "source_image_id": null,
+          "source_image_reference": [
+            {
+              "offer": "ubuntu-24_04-lts",
+              "publisher": "Canonical",
+              "sku": "server",
+              "version": "latest"
+            }
+          ],
+          "spot_restore": [],
+          "tags": null,
+          "termination_notification": [],
+          "timeouts": null,
+          "upgrade_mode": null,
+          "user_data": null,
+          "vtpm_enabled": null,
+          "zone_balance": null,
+          "zones": [
+            "1",
+            "2"
+          ]
+        },
+        "after_unknown": {
+          "additional_capabilities": [],
+          "admin_ssh_key": [
+            {}
+          ],
+          "automatic_instance_repair": [],
+          "automatic_os_upgrade_policy": [],
+          "boot_diagnostics": [],
+          "computer_name_prefix": true,
+          "data_disk": [],
+          "extension": [],
+          "gallery_application": [],
+          "id": true,
+          "identity": [
+            {
+              "principal_id": true,
+              "tenant_id": true
+            }
+          ],
+          "network_interface": [
+            {
+              "ip_configuration": [
+                {
+                  "load_balancer_backend_address_pool_ids": [
+                    true
+                  ],
+                  "public_ip_address": [],
+                  "subnet_id": true
+                }
+              ]
+            }
+          ],
+          "os_disk": [
+            {
+              "diff_disk_settings": [],
+              "disk_size_gb": true
+            }
+          ],
+          "plan": [],
+          "platform_fault_domain_count": true,
+          "rolling_upgrade_policy": [],
+          "scale_in": [],
+          "secret": [],
+          "source_image_reference": [
+            {}
+          ],
+          "spot_restore": [],
+          "termination_notification": [],
+          "unique_id": true,
+          "zones": [
+            false,
+            false
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "additional_capabilities": [],
+          "admin_password": true,
+          "admin_ssh_key": [
+            {}
+          ],
+          "automatic_instance_repair": [],
+          "automatic_os_upgrade_policy": [],
+          "boot_diagnostics": [],
+          "custom_data": true,
+          "data_disk": [],
+          "extension": [],
+          "gallery_application": [],
+          "identity": [
+            {}
+          ],
+          "network_interface": [
+            {
+              "ip_configuration": [
+                {
+                  "load_balancer_backend_address_pool_ids": [
+                    false
+                  ],
+                  "public_ip_address": []
+                }
+              ]
+            }
+          ],
+          "os_disk": [
+            {
+              "diff_disk_settings": []
+            }
+          ],
+          "plan": [],
+          "rolling_upgrade_policy": [],
+          "scale_in": [],
+          "secret": [],
+          "source_image_reference": [
+            {}
+          ],
+          "spot_restore": [],
+          "termination_notification": [],
+          "zones": [
+            false,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_network_security_group.web",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "westeurope",
+          "name": "nsg-web",
+          "resource_group_name": "rg-bookings",
+          "security_rule": [
+            {
+              "access": "Allow",
+              "description": null,
+              "destination_address_prefix": "*",
+              "destination_address_prefixes": null,
+              "destination_application_security_group_ids": null,
+              "destination_port_range": "80",
+              "destination_port_ranges": null,
+              "direction": "Inbound",
+              "name": "http",
+              "priority": 100,
+              "protocol": "Tcp",
+              "source_address_prefix": "Internet",
+              "source_address_prefixes": null,
+              "source_application_security_group_ids": null,
+              "source_port_range": "*",
+              "source_port_ranges": null
+            }
+          ],
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "security_rule": [
+            {}
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "security_rule": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_private_endpoint.sessions",
+      "mode": "managed",
+      "type": "azurerm_private_endpoint",
+      "name": "sessions",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "custom_network_interface_name": null,
+          "edge_zone": null,
+          "ip_configuration": [],
+          "location": "westeurope",
+          "name": "pe-redis",
+          "private_dns_zone_group": [],
+          "private_service_connection": [
+            {
+              "is_manual_connection": false,
+              "name": "redis",
+              "private_connection_resource_alias": null,
+              "request_message": null,
+              "subresource_names": [
+                "redisCache"
+              ]
+            }
+          ],
+          "resource_group_name": "rg-bookings",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "custom_dns_configs": true,
+          "id": true,
+          "ip_configuration": [],
+          "network_interface": true,
+          "private_dns_zone_configs": true,
+          "private_dns_zone_group": [],
+          "private_service_connection": [
+            {
+              "private_connection_resource_id": true,
+              "private_ip_address": true,
+              "subresource_names": [
+                false
+              ]
+            }
+          ],
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "custom_dns_configs": [],
+          "ip_configuration": [],
+          "network_interface": [],
+          "private_dns_zone_configs": [],
+          "private_dns_zone_group": [],
+          "private_service_connection": [
+            {
+              "subresource_names": [
+                false
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "azurerm_public_ip.web",
+      "mode": "managed",
+      "type": "azurerm_public_ip",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "allocation_method": "Static",
+          "ddos_protection_mode": null,
+          "ddos_protection_plan_id": null,
+          "domain_name_label": null,
+          "domain_name_label_scope": null,
+          "edge_zone": null,
+          "idle_timeout_in_minutes": null,
+          "ip_tags": null,
+          "ip_version": null,
+          "location": "westeurope",
+          "name": "pip-web",
+          "public_ip_prefix_id": null,
+          "resource_group_name": "rg-bookings",
+          "reverse_fqdn": null,
+          "sku": "Standard",
+          "sku_tier": null,
+          "tags": null,
+          "timeouts": null,
+          "zones": null
+        },
+        "after_unknown": {
+          "fqdn": true,
+          "id": true,
+          "ip_address": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_redis_cache.sessions",
+      "mode": "managed",
+      "type": "azurerm_redis_cache",
+      "name": "sessions",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "access_keys_authentication_enabled": null,
+          "capacity": 1,
+          "family": "C",
+          "identity": [],
+          "location": "westeurope",
+          "minimum_tls_version": null,
+          "name": "redis-bookings",
+          "non_ssl_port_enabled": null,
+          "patch_schedule": [],
+          "public_network_access_enabled": null,
+          "redis_configuration": [],
+          "redis_version": null,
+          "resource_group_name": "rg-bookings",
+          "shard_count": null,
+          "sku_name": "Standard",
+          "subnet_id": null,
+          "tags": null,
+          "tenant_settings": null,
+          "timeouts": null,
+          "zones": null
+        },
+        "after_unknown": {
+          "hostname": true,
+          "id": true,
+          "identity": [],
+          "patch_schedule": [],
+          "port": true,
+          "primary_access_key": true,
+          "primary_connection_string": true,
+          "private_static_ip_address": true,
+          "redis_configuration": [],
+          "replicas_per_master": true,
+          "replicas_per_primary": true,
+          "secondary_access_key": true,
+          "secondary_connection_string": true,
+          "ssl_port": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "identity": [],
+          "patch_schedule": [],
+          "primary_access_key": true,
+          "primary_connection_string": true,
+          "redis_configuration": [],
+          "secondary_access_key": true,
+          "secondary_connection_string": true
+        }
+      }
+    },
+    {
+      "address": "azurerm_resource_group.main",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "location": "westeurope",
+          "managed_by": null,
+          "name": "rg-bookings",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_storage_account.tickets",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "tickets",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "account_kind": null,
+          "account_replication_type": "ZRS",
+          "account_tier": "Standard",
+          "allow_nested_items_to_be_public": null,
+          "allowed_copy_scope": null,
+          "azure_files_authentication": [],
+          "blob_properties": [],
+          "cross_tenant_replication_enabled": null,
+          "custom_domain": [],
+          "customer_managed_key": [],
+          "default_to_oauth_authentication": null,
+          "dns_endpoint_type": null,
+          "edge_zone": null,
+          "https_traffic_only_enabled": null,
+          "identity": [],
+          "immutability_policy": [],
+          "infrastructure_encryption_enabled": null,
+          "is_hns_enabled": null,
+          "local_user_enabled": null,
+          "location": "westeurope",
+          "min_tls_version": null,
+          "name": "stbookingstickets",
+          "network_rules": [],
+          "nfsv3_enabled": null,
+          "provisioned_billing_model_version": null,
+          "public_network_access_enabled": null,
+          "queue_encryption_key_type": null,
+          "queue_properties": [],
+          "resource_group_name": "rg-bookings",
+          "routing": [],
+          "sas_policy": [],
+          "sftp_enabled": null,
+          "share_properties": [],
+          "shared_access_key_enabled": null,
+          "static_website": [],
+          "table_encryption_key_type": null,
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "access_tier": true,
+          "azure_files_authentication": [],
+          "blob_properties": [],
+          "custom_domain": [],
+          "customer_managed_key": [],
+          "id": true,
+          "identity": [],
+          "immutability_policy": [],
+          "large_file_share_enabled": true,
+          "network_rules": [],
+          "primary_access_key": true,
+          "primary_blob_connection_string": true,
+          "primary_blob_endpoint": true,
+          "primary_blob_host": true,
+          "primary_blob_internet_endpoint": true,
+          "primary_blob_internet_host": true,
+          "primary_blob_microsoft_endpoint": true,
+          "primary_blob_microsoft_host": true,
+          "primary_connection_string": true,
+          "primary_dfs_endpoint": true,
+          "primary_dfs_host": true,
+          "primary_dfs_internet_endpoint": true,
+          "primary_dfs_internet_host": true,
+          "primary_dfs_microsoft_endpoint": true,
+          "primary_dfs_microsoft_host": true,
+          "primary_file_endpoint": true,
+          "primary_file_host": true,
+          "primary_file_internet_endpoint": true,
+          "primary_file_internet_host": true,
+          "primary_file_microsoft_endpoint": true,
+          "primary_file_microsoft_host": true,
+          "primary_location": true,
+          "primary_queue_endpoint": true,
+          "primary_queue_host": true,
+          "primary_queue_microsoft_endpoint": true,
+          "primary_queue_microsoft_host": true,
+          "primary_table_endpoint": true,
+          "primary_table_host": true,
+          "primary_table_microsoft_endpoint": true,
+          "primary_table_microsoft_host": true,
+          "primary_web_endpoint": true,
+          "primary_web_host": true,
+          "primary_web_internet_endpoint": true,
+          "primary_web_internet_host": true,
+          "primary_web_microsoft_endpoint": true,
+          "primary_web_microsoft_host": true,
+          "queue_properties": [],
+          "routing": [],
+          "sas_policy": [],
+          "secondary_access_key": true,
+          "secondary_blob_connection_string": true,
+          "secondary_blob_endpoint": true,
+          "secondary_blob_host": true,
+          "secondary_blob_internet_endpoint": true,
+          "secondary_blob_internet_host": true,
+          "secondary_blob_microsoft_endpoint": true,
+          "secondary_blob_microsoft_host": true,
+          "secondary_connection_string": true,
+          "secondary_dfs_endpoint": true,
+          "secondary_dfs_host": true,
+          "secondary_dfs_internet_endpoint": true,
+          "secondary_dfs_internet_host": true,
+          "secondary_dfs_microsoft_endpoint": true,
+          "secondary_dfs_microsoft_host": true,
+          "secondary_file_endpoint": true,
+          "secondary_file_host": true,
+          "secondary_file_internet_endpoint": true,
+          "secondary_file_internet_host": true,
+          "secondary_file_microsoft_endpoint": true,
+          "secondary_file_microsoft_host": true,
+          "secondary_location": true,
+          "secondary_queue_endpoint": true,
+          "secondary_queue_host": true,
+          "secondary_queue_microsoft_endpoint": true,
+          "secondary_queue_microsoft_host": true,
+          "secondary_table_endpoint": true,
+          "secondary_table_host": true,
+          "secondary_table_microsoft_endpoint": true,
+          "secondary_table_microsoft_host": true,
+          "secondary_web_endpoint": true,
+          "secondary_web_host": true,
+          "secondary_web_internet_endpoint": true,
+          "secondary_web_internet_host": true,
+          "secondary_web_microsoft_endpoint": true,
+          "secondary_web_microsoft_host": true,
+          "share_properties": [],
+          "static_website": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "azure_files_authentication": [],
+          "blob_properties": [],
+          "custom_domain": [],
+          "customer_managed_key": [],
+          "identity": [],
+          "immutability_policy": [],
+          "network_rules": [],
+          "primary_access_key": true,
+          "primary_blob_connection_string": true,
+          "primary_connection_string": true,
+          "queue_properties": [],
+          "routing": [],
+          "sas_policy": [],
+          "secondary_access_key": true,
+          "secondary_blob_connection_string": true,
+          "secondary_connection_string": true,
+          "share_properties": [],
+          "static_website": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.data",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "data",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.40.2.0/24"
+          ],
+          "default_outbound_access_enabled": null,
+          "delegation": [],
+          "ip_address_pool": [],
+          "name": "data",
+          "private_endpoint_network_policies": null,
+          "private_link_service_network_policies_enabled": null,
+          "resource_group_name": "rg-bookings",
+          "service_endpoint_policy_ids": null,
+          "service_endpoints": null,
+          "sharing_scope": null,
+          "timeouts": null,
+          "virtual_network_name": "vnet-bookings"
+        },
+        "after_unknown": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": [],
+          "id": true,
+          "ip_address_pool": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": [],
+          "ip_address_pool": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.web",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.40.1.0/24"
+          ],
+          "default_outbound_access_enabled": null,
+          "delegation": [],
+          "ip_address_pool": [],
+          "name": "web",
+          "private_endpoint_network_policies": null,
+          "private_link_service_network_policies_enabled": null,
+          "resource_group_name": "rg-bookings",
+          "service_endpoint_policy_ids": null,
+          "service_endpoints": null,
+          "sharing_scope": null,
+          "timeouts": null,
+          "virtual_network_name": "vnet-bookings"
+        },
+        "after_unknown": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": [],
+          "id": true,
+          "ip_address_pool": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": [],
+          "ip_address_pool": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet_network_security_group_association.web",
+      "mode": "managed",
+      "type": "azurerm_subnet_network_security_group_association",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "network_security_group_id": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "azurerm_virtual_network.main",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_space": [
+            "10.40.0.0/16"
+          ],
+          "bgp_community": null,
+          "ddos_protection_plan": [],
+          "edge_zone": null,
+          "encryption": [],
+          "flow_timeout_in_minutes": null,
+          "ip_address_pool": [],
+          "location": "westeurope",
+          "name": "vnet-bookings",
+          "private_endpoint_vnet_policies": null,
+          "resource_group_name": "rg-bookings",
+          "tags": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "address_space": [
+            false
+          ],
+          "ddos_protection_plan": [],
+          "dns_servers": true,
+          "encryption": [],
+          "guid": true,
+          "id": true,
+          "ip_address_pool": [],
+          "subnet": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_space": [
+            false
+          ],
+          "ddos_protection_plan": [],
+          "dns_servers": [],
+          "encryption": [],
+          "ip_address_pool": [],
+          "subnet": []
+        }
+      }
+    }
+  ]
+}

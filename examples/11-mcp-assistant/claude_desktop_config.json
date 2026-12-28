@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gocasso": {
+      "command": "/full/path/to/gocasso",
+      "args": ["mcp", "--output-dir", "/full/path/to/diagrams"]
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "example-scanner",
+          "rules": [
+            {
+              "id": "EX-SSH",
+              "shortDescription": {
+                "text": "SSH is open to the internet"
+              },
+              "properties": {
+                "security-severity": "9.1"
+              }
+            },
+            {
+              "id": "EX-S3-VERSIONS",
+              "shortDescription": {
+                "text": "The bucket keeps no old versions"
+              },
+              "properties": {
+                "security-severity": "4.0"
+              }
+            },
+            {
+              "id": "EX-IMDS",
+              "shortDescription": {
+                "text": "The instance accepts version 1 of the metadata service"
+              },
+              "properties": {
+                "security-severity": "7.5"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "EX-SSH",
+          "level": "error",
+          "message": {
+            "text": "Port 22 is open to 0.0.0.0/0"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "aws_security_group.reports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "EX-IMDS",
+          "level": "error",
+          "message": {
+            "text": "http_tokens is not \"required\""
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "aws_instance.reports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "EX-IMDS",
+          "level": "error",
+          "message": {
+            "text": "http_tokens is not \"required\""
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "aws_instance.worker[0]",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "EX-S3-VERSIONS",
+          "level": "error",
+          "message": {
+            "text": "Versioning is off"
+          },
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "aws_s3_bucket.exports",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

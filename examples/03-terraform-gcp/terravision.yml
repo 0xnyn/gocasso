@@ -1,0 +1,13 @@
+format: 0.3
+title: Ticketing on Google Cloud
+
+# An instance group is a box in the diagram, and an arrow to a box is not drawn.
+# So the group is left out, and the load balancer points at its machines.
+remove:
+  - google_compute_instance_group.*
+  - google_logging_project_sink.*
+
+connect:
+  google_compute_backend_service.web:
+    - google_compute_instance.web["b"]
+    - google_compute_instance.web["c"]

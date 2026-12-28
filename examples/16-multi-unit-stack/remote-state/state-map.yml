@@ -1,0 +1,6 @@
+# Whose state does a terraform_remote_state data source read? Here the code does
+# not say: the bucket is a variable, and the backend is set on the command line.
+remote_state:
+  - data: base     # data.terraform_remote_state.base
+    from: network  # is the state of this unit
+    unit: app

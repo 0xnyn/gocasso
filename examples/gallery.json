@@ -1,0 +1,298 @@
+{
+  "examples": [
+    {
+      "dir": "01-quickstart-graph-file",
+      "title": "A diagram from a graph file",
+      "summary": "No Terraform, no account: 21 lines of JSON",
+      "cloud": "aws",
+      "topics": [
+        "sources"
+      ],
+      "picture": "output/photos.png",
+      "needs": [],
+      "level": "beginner",
+      "next": [
+        "guide/inputs/graph-file",
+        "reference/graph-format"
+      ],
+      "start": true
+    },
+    {
+      "dir": "02-terraform-aws",
+      "title": "A web shop on AWS",
+      "summary": "A Terraform project of the usual size, planned without an account",
+      "cloud": "aws",
+      "topics": [
+        "sources"
+      ],
+      "picture": "output/shop.png",
+      "needs": [
+        "Terraform"
+      ],
+      "level": "beginner",
+      "next": [
+        "guide/inputs/terraform-folder",
+        "guide/inputs/mockcreds",
+        "guide/output/html"
+      ],
+      "start": true,
+      "about": "Drawn from Terraform code. The zones, subnets and copies come from the plan."
+    },
+    {
+      "dir": "03-terraform-gcp",
+      "title": "Ticket sales on Google Cloud",
+      "summary": "The same for Google Cloud",
+      "cloud": "gcp",
+      "topics": [
+        "sources"
+      ],
+      "picture": "output/ticketing.png",
+      "needs": [
+        "Terraform"
+      ],
+      "level": "beginner",
+      "next": [
+        "guide/inputs/terraform-folder",
+        "guide/shape/annotations",
+        "guide/shape/corrections"
+      ],
+      "about": "Zones are inside the subnetwork, as Google Cloud has them."
+    },
+    {
+      "dir": "04-terraform-azure",
+      "title": "Bookings on Azure",
+      "summary": "From plan files, or planned without an account",
+      "cloud": "azure",
+      "topics": [
+        "sources"
+      ],
+      "picture": "output/bookings.png",
+      "needs": [],
+      "level": "beginner",
+      "next": [
+        "guide/inputs/plan-file",
+        "guide/inputs/mockcreds"
+      ],
+      "about": "Drawn from plan files; `--mockcreds` plans it without an account."
+    },
+    {
+      "dir": "05-plan-file-ci",
+      "title": "From plan files, as in CI",
+      "summary": "Plan in one place, draw in another, without credentials",
+      "cloud": "aws",
+      "topics": [
+        "ci",
+        "sources"
+      ],
+      "picture": "output/orders.png",
+      "needs": [],
+      "level": "beginner",
+      "next": [
+        "guide/inputs/plan-file",
+        "workflows/ci/index"
+      ],
+      "start": true
+    },
+    {
+      "dir": "06-annotations",
+      "title": "Annotations",
+      "summary": "Title, labels, people, boxes of your own, numbered steps",
+      "cloud": "aws",
+      "topics": [
+        "annotations"
+      ],
+      "picture": "output/with-flows.png",
+      "needs": [],
+      "level": "intermediate",
+      "next": [
+        "guide/shape/annotations",
+        "reference/annotation-format",
+        "guide/shape/labels"
+      ],
+      "about": "A file beside the code adds the customers, a box and the steps of an order."
+    },
+    {
+      "dir": "07-modules-count-foreach",
+      "title": "Modules, count and for_each",
+      "summary": "How instances and copies are drawn, and `explain`",
+      "cloud": "aws",
+      "topics": [
+        "sources"
+      ],
+      "picture": "output/services.png",
+      "needs": [],
+      "level": "intermediate",
+      "next": [
+        "guide/shape/explain",
+        "guide/shape/labels"
+      ]
+    },
+    {
+      "dir": "08-interactive-html-overlays",
+      "title": "Changes, drift, costs, findings",
+      "summary": "The interactive page, and signs on a picture",
+      "cloud": "aws",
+      "topics": [
+        "overlays"
+      ],
+      "picture": "output/changes.png",
+      "needs": [],
+      "level": "intermediate",
+      "next": [
+        "guide/output/html",
+        "guide/overlays/plan-changes",
+        "guide/overlays/drift",
+        "guide/overlays/costs",
+        "guide/overlays/security",
+        "guide/overlays/secrets"
+      ],
+      "about": "What a plan creates (`+`), updates (`~`), replaces (`±`) and deletes (`-`). The page has the details, costs and findings too."
+    },
+    {
+      "dir": "09-drawio-roundtrip",
+      "title": "Edit in draw.io",
+      "summary": "Export, edit, update, and keep the edits",
+      "cloud": "aws",
+      "topics": [
+        "drawio"
+      ],
+      "picture": "output/before.png",
+      "needs": [
+        "Python"
+      ],
+      "level": "intermediate",
+      "next": [
+        "workflows/drawio/index",
+        "workflows/drawio/editing",
+        "workflows/drawio/team"
+      ]
+    },
+    {
+      "dir": "10-corrections-and-compat",
+      "title": "Corrections and TerraVision",
+      "summary": "The same plan by default, as TerraVision, and with one correction less",
+      "cloud": "aws",
+      "topics": [
+        "annotations"
+      ],
+      "picture": "output/default.png",
+      "needs": [],
+      "level": "intermediate",
+      "next": [
+        "guide/shape/corrections",
+        "reference/corrections",
+        "guide/help/terravision"
+      ]
+    },
+    {
+      "dir": "11-mcp-assistant",
+      "title": "With an AI assistant",
+      "summary": "Set-up for three apps, and a session that you can run",
+      "cloud": "aws",
+      "topics": [
+        "ai"
+      ],
+      "picture": "output/orders.png",
+      "needs": [
+        "Python"
+      ],
+      "level": "intermediate",
+      "next": [
+        "workflows/ai/index",
+        "workflows/ai/mcp-server"
+      ]
+    },
+    {
+      "dir": "12-ci-github-actions",
+      "title": "GitHub Actions and pre-commit",
+      "summary": "Before and after on a pull request",
+      "cloud": "aws",
+      "topics": [
+        "ci"
+      ],
+      "picture": "output/after.png",
+      "needs": [
+        "Git",
+        "jq"
+      ],
+      "level": "advanced",
+      "next": [
+        "workflows/ci/index",
+        "tutorials/from-terraform-to-pr-comment"
+      ]
+    },
+    {
+      "dir": "13-terragrunt",
+      "title": "Terragrunt",
+      "summary": "One unit, planned through Terragrunt",
+      "cloud": "aws",
+      "topics": [
+        "sources",
+        "stacks"
+      ],
+      "picture": "output/events.png",
+      "needs": [
+        "Terragrunt",
+        "Terraform"
+      ],
+      "level": "intermediate",
+      "next": [
+        "guide/inputs/terragrunt",
+        "guide/inputs/mockcreds"
+      ]
+    },
+    {
+      "dir": "14-opentofu",
+      "title": "OpenTofu",
+      "summary": "The web shop again, with the same graph",
+      "cloud": "aws",
+      "topics": [
+        "sources"
+      ],
+      "picture": "output/shop-tofu.png",
+      "needs": [
+        "OpenTofu"
+      ],
+      "level": "beginner",
+      "next": [
+        "guide/inputs/opentofu",
+        "guide/inputs/variables"
+      ]
+    },
+    {
+      "dir": "15-large-diagrams",
+      "title": "Large diagrams",
+      "summary": "97 resources at three levels of detail",
+      "cloud": "aws",
+      "topics": [
+        "large"
+      ],
+      "picture": "output/services.png",
+      "needs": [],
+      "level": "intermediate",
+      "next": [
+        "guide/shape/detail",
+        "guide/shape/layout"
+      ],
+      "about": "A project with 97 resources, each service once: `--detail services`."
+    },
+    {
+      "dir": "16-multi-unit-stack",
+      "title": "Several units, one diagram",
+      "summary": "Five Terragrunt units with exact links, a box for each unit, remote state",
+      "cloud": "aws",
+      "topics": [
+        "stacks",
+        "large"
+      ],
+      "picture": "output/orders.png",
+      "needs": [],
+      "level": "advanced",
+      "next": [
+        "guide/inputs/stacks",
+        "reference/stack-manifest"
+      ],
+      "about": "Five Terragrunt units: the database of one is in the subnets of another."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "aws_elasticache_replication_group.sessions" [label="aws_elasticache_replication_group.sessions"];
+  "aws_elasticache_subnet_group.sessions" [label="aws_elasticache_subnet_group.sessions"];
+  "aws_instance.reports" [label="aws_instance.reports"];
+  "aws_instance.worker" [label="aws_instance.worker"];
+  "aws_s3_bucket.archive" [label="aws_s3_bucket.archive"];
+  "aws_s3_bucket.exports" [label="aws_s3_bucket.exports"];
+  "aws_security_group.reports" [label="aws_security_group.reports"];
+  "aws_sqs_queue.jobs" [label="aws_sqs_queue.jobs"];
+  "aws_subnet.app" [label="aws_subnet.app"];
+  "aws_subnet.data" [label="aws_subnet.data"];
+  "aws_vpc.main" [label="aws_vpc.main"];
+  "aws_elasticache_replication_group.sessions" -> "aws_elasticache_subnet_group.sessions";
+  "aws_elasticache_subnet_group.sessions" -> "aws_subnet.data";
+  "aws_instance.reports" -> "aws_elasticache_replication_group.sessions";
+  "aws_instance.reports" -> "aws_s3_bucket.exports";
+  "aws_instance.reports" -> "aws_security_group.reports";
+  "aws_instance.reports" -> "aws_sqs_queue.jobs";
+  "aws_instance.reports" -> "aws_subnet.app";
+  "aws_instance.worker" -> "aws_sqs_queue.jobs";
+  "aws_instance.worker" -> "aws_subnet.app";
+  "aws_security_group.reports" -> "aws_vpc.main";
+  "aws_subnet.app" -> "aws_vpc.main";
+  "aws_subnet.data" -> "aws_vpc.main";
+}

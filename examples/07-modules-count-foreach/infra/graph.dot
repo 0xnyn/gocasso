@@ -1,0 +1,20 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "aws_s3_bucket.store" [label="aws_s3_bucket.store"];
+  subgraph "cluster_module.network" {
+    label = "module.network"
+    fontname = "sans-serif"
+    "module.network.aws_subnet.private" [label="aws_subnet.private"];
+    "module.network.aws_vpc.this" [label="aws_vpc.this"];
+  }
+  subgraph "cluster_module.service" {
+    label = "module.service"
+    fontname = "sans-serif"
+    "module.service.aws_instance.app" [label="aws_instance.app"];
+    "module.service.aws_sqs_queue.jobs" [label="aws_sqs_queue.jobs"];
+  }
+  "module.network.aws_subnet.private" -> "module.network.aws_vpc.this";
+  "module.service.aws_instance.app" -> "module.network.aws_subnet.private";
+  "module.service.aws_instance.app" -> "module.service.aws_sqs_queue.jobs";
+}

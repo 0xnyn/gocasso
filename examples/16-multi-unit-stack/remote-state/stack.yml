@@ -1,0 +1,8 @@
+# The root modules of the stack. Paths start from this file.
+units:
+  - id: network
+    plan: network/plan.json
+    source: network
+  - id: app
+    plan: app/plan.json
+    source: app

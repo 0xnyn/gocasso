@@ -1,0 +1,8 @@
+{
+  "tv_aws_users.customers": ["aws_alb.web"],
+  "aws_vpc.main": ["aws_subnet.public", "aws_subnet.private"],
+  "aws_subnet.public": ["aws_alb.web"],
+  "aws_subnet.private": ["aws_instance.api", "tv_aws_rds_postgres.orders", "aws_elasticache_cluster.sessions"],
+  "aws_alb.web": ["aws_instance.api"],
+  "aws_instance.api": ["tv_aws_rds_postgres.orders", "aws_s3_bucket.invoices", "aws_elasticache_cluster.sessions"]
+}

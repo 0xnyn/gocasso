@@ -1,0 +1,25 @@
+# Copy to .pre-commit-config.yaml at the top of your repository.
+# This runs the gocasso on your PATH, so it works with one that you built.
+repos:
+  - repo: local
+    hooks:
+      - id: gocasso
+        name: gocasso diagram
+        language: system
+        entry: env SOURCE_DATE_EPOCH=0 gocasso draw
+        args:
+          - --source=infra
+          - --planfile=infra/plan.json
+          - --graphfile=infra/graph.dot
+          - --format=svg
+          - --outfile=docs/architecture.svg
+        files: ^infra/
+        pass_filenames: false
+
+  # After the first release, instead of the above:
+  # - repo: https://github.com/0xnyn/gocasso
+  #   rev: v0.1.0-alpha.1
+  #   hooks:
+  #     - id: gocasso
+  #       args: [--source, infra, --outfile, docs/architecture.svg, --format, svg]
+  #       files: ^infra/

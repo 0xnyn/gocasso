@@ -1,0 +1,108 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "infracostCommand": "breakdown"
+  },
+  "currency": "USD",
+  "projects": [
+    {
+      "name": "reports",
+      "metadata": {
+        "path": "plan.json",
+        "type": "terraform_plan_json"
+      },
+      "breakdown": {
+        "resources": [
+          {
+            "name": "aws_instance.reports",
+            "resourceType": "aws_instance",
+            "metadata": {},
+            "monthlyCost": "78.11",
+            "costComponents": [
+              {
+                "name": "Instance usage (Linux/UNIX, on-demand, m6i.large)",
+                "unit": "hours",
+                "monthlyQuantity": "730",
+                "price": "0.107",
+                "monthlyCost": "78.11",
+                "usageBased": false,
+                "priceNotFound": false
+              }
+            ]
+          },
+          {
+            "name": "aws_instance.worker[0]",
+            "resourceType": "aws_instance",
+            "metadata": {},
+            "monthlyCost": "69.642",
+            "costComponents": [
+              {
+                "name": "Instance usage (Linux/UNIX, on-demand, c7i.large)",
+                "unit": "hours",
+                "monthlyQuantity": "730",
+                "price": "0.0954",
+                "monthlyCost": "69.642",
+                "usageBased": false,
+                "priceNotFound": false
+              }
+            ]
+          },
+          {
+            "name": "aws_elasticache_replication_group.sessions",
+            "resourceType": "aws_elasticache_replication_group",
+            "metadata": {},
+            "monthlyCost": "25.55",
+            "costComponents": [
+              {
+                "name": "ElastiCache (on-demand, cache.t4g.small)",
+                "unit": "hours",
+                "monthlyQuantity": "730",
+                "price": "0.035",
+                "monthlyCost": "25.55",
+                "usageBased": false,
+                "priceNotFound": false
+              }
+            ]
+          },
+          {
+            "name": "aws_s3_bucket.exports",
+            "resourceType": "aws_s3_bucket",
+            "metadata": {},
+            "monthlyCost": null,
+            "costComponents": [
+              {
+                "name": "Storage",
+                "unit": "GB",
+                "monthlyQuantity": null,
+                "price": "0.023",
+                "monthlyCost": null,
+                "usageBased": true,
+                "priceNotFound": false
+              }
+            ]
+          },
+          {
+            "name": "aws_sqs_queue.jobs",
+            "resourceType": "aws_sqs_queue",
+            "metadata": {},
+            "monthlyCost": "0.4",
+            "costComponents": [
+              {
+                "name": "Requests",
+                "unit": "1M requests",
+                "monthlyQuantity": "1",
+                "price": "0.4",
+                "monthlyCost": "0.4",
+                "usageBased": true,
+                "priceNotFound": false
+              }
+            ]
+          }
+        ],
+        "totalMonthlyCost": "173.702"
+      }
+    }
+  ],
+  "totalMonthlyCost": "173.702",
+  "timeGenerated": "2026-01-01T00:00:00Z"
+}

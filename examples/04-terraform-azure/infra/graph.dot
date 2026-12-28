@@ -1,0 +1,32 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "azurerm_lb.web" [label="azurerm_lb.web"];
+  "azurerm_lb_backend_address_pool.web" [label="azurerm_lb_backend_address_pool.web"];
+  "azurerm_linux_virtual_machine_scale_set.web" [label="azurerm_linux_virtual_machine_scale_set.web"];
+  "azurerm_network_security_group.web" [label="azurerm_network_security_group.web"];
+  "azurerm_private_endpoint.sessions" [label="azurerm_private_endpoint.sessions"];
+  "azurerm_public_ip.web" [label="azurerm_public_ip.web"];
+  "azurerm_redis_cache.sessions" [label="azurerm_redis_cache.sessions"];
+  "azurerm_resource_group.main" [label="azurerm_resource_group.main"];
+  "azurerm_storage_account.tickets" [label="azurerm_storage_account.tickets"];
+  "azurerm_subnet.data" [label="azurerm_subnet.data"];
+  "azurerm_subnet.web" [label="azurerm_subnet.web"];
+  "azurerm_subnet_network_security_group_association.web" [label="azurerm_subnet_network_security_group_association.web"];
+  "azurerm_virtual_network.main" [label="azurerm_virtual_network.main"];
+  "azurerm_lb.web" -> "azurerm_public_ip.web";
+  "azurerm_lb_backend_address_pool.web" -> "azurerm_lb.web";
+  "azurerm_linux_virtual_machine_scale_set.web" -> "azurerm_lb_backend_address_pool.web";
+  "azurerm_linux_virtual_machine_scale_set.web" -> "azurerm_subnet.web";
+  "azurerm_network_security_group.web" -> "azurerm_resource_group.main";
+  "azurerm_private_endpoint.sessions" -> "azurerm_redis_cache.sessions";
+  "azurerm_private_endpoint.sessions" -> "azurerm_subnet.data";
+  "azurerm_public_ip.web" -> "azurerm_resource_group.main";
+  "azurerm_redis_cache.sessions" -> "azurerm_resource_group.main";
+  "azurerm_storage_account.tickets" -> "azurerm_resource_group.main";
+  "azurerm_subnet.data" -> "azurerm_virtual_network.main";
+  "azurerm_subnet.web" -> "azurerm_virtual_network.main";
+  "azurerm_subnet_network_security_group_association.web" -> "azurerm_network_security_group.web";
+  "azurerm_subnet_network_security_group_association.web" -> "azurerm_subnet.web";
+  "azurerm_virtual_network.main" -> "azurerm_resource_group.main";
+}

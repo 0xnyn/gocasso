@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "gocasso": {
+      "type": "stdio",
+      "command": "gocasso",
+      "args": ["mcp", "--output-dir", "${workspaceFolder}/diagrams"]
+    }
+  }
+}

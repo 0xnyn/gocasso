@@ -1,0 +1,161 @@
+{
+    "aws_alb.api~1": [
+        "tv_aws_fargate.api~1"
+    ],
+    "aws_alb.api~2": [
+        "tv_aws_fargate.api~2"
+    ],
+    "aws_alb.api~3": [
+        "tv_aws_fargate.api~3"
+    ],
+    "aws_az.availability_zone_eu_west_1a~1": [
+        "aws_subnet.private[0]~1",
+        "aws_subnet.public[0]~1"
+    ],
+    "aws_az.availability_zone_eu_west_1b~2": [
+        "aws_subnet.private[1]~2",
+        "aws_subnet.public[1]~2"
+    ],
+    "aws_az.availability_zone_eu_west_1c~3": [
+        "aws_subnet.private[2]~3",
+        "aws_subnet.public[2]~3"
+    ],
+    "aws_cloudfront_distribution.cdn": [
+        "aws_alb.api~1",
+        "aws_alb.api~2",
+        "aws_alb.api~3",
+        "aws_s3_bucket.site"
+    ],
+    "aws_cloudwatch_log_group.api": [],
+    "aws_db_subnet_group.orders": [],
+    "aws_ecs_cluster.main": [],
+    "aws_group.iam_policies": [
+        "aws_iam_role_policy.uploads"
+    ],
+    "aws_group.iam_roles": [
+        "aws_iam_role.task"
+    ],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.api"
+    ],
+    "aws_iam_role.task": [],
+    "aws_iam_role_policy.uploads": [
+        "aws_iam_role.task",
+        "aws_s3_bucket.uploads"
+    ],
+    "aws_internet_gateway.main": [
+        "tv_aws_internet.internet"
+    ],
+    "aws_route_table.public": [
+        "aws_internet_gateway.main"
+    ],
+    "aws_route_table_association.public[0]~1": [
+        "aws_route_table.public"
+    ],
+    "aws_route_table_association.public[1]~2": [
+        "aws_route_table.public"
+    ],
+    "aws_route_table_association.public[2]~3": [
+        "aws_route_table.public"
+    ],
+    "aws_s3_bucket.site": [],
+    "aws_s3_bucket.uploads": [],
+    "aws_security_group.alb_api~1": [
+        "aws_alb.api~1"
+    ],
+    "aws_security_group.alb_api~2": [
+        "aws_alb.api~2"
+    ],
+    "aws_security_group.alb_api~3": [
+        "aws_alb.api~3"
+    ],
+    "aws_security_group.api_api~1": [
+        "tv_aws_fargate.api~1"
+    ],
+    "aws_security_group.api_api~2": [
+        "tv_aws_fargate.api~2"
+    ],
+    "aws_security_group.api_api~3": [
+        "tv_aws_fargate.api~3"
+    ],
+    "aws_security_group.db~1": [
+        "tv_aws_rds_postgres.orders~1"
+    ],
+    "aws_security_group.db~2": [
+        "tv_aws_rds_postgres.orders~2"
+    ],
+    "aws_security_group.db~3": [
+        "tv_aws_rds_postgres.orders~3"
+    ],
+    "aws_subnet.private[0]~1": [
+        "aws_security_group.api_api~1",
+        "aws_security_group.db~1"
+    ],
+    "aws_subnet.private[1]~2": [
+        "aws_security_group.api_api~2",
+        "aws_security_group.db~2"
+    ],
+    "aws_subnet.private[2]~3": [
+        "aws_security_group.api_api~3",
+        "aws_security_group.db~3"
+    ],
+    "aws_subnet.public[0]~1": [
+        "aws_route_table_association.public[0]~1",
+        "aws_security_group.alb_api~1"
+    ],
+    "aws_subnet.public[1]~2": [
+        "aws_route_table_association.public[1]~2",
+        "aws_security_group.alb_api~2"
+    ],
+    "aws_subnet.public[2]~3": [
+        "aws_route_table_association.public[2]~3",
+        "aws_security_group.alb_api~3"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_eu_west_1a~1",
+        "aws_az.availability_zone_eu_west_1b~2",
+        "aws_az.availability_zone_eu_west_1c~3",
+        "aws_internet_gateway.main",
+        "aws_route_table.public"
+    ],
+    "tv_aws_fargate.api~1": [
+        "aws_cloudwatch_log_group.api",
+        "aws_ecs_cluster.main",
+        "aws_iam_role.task",
+        "aws_s3_bucket.uploads",
+        "tv_aws_rds_postgres.orders~1",
+        "tv_aws_rds_postgres.orders~2",
+        "tv_aws_rds_postgres.orders~3"
+    ],
+    "tv_aws_fargate.api~2": [
+        "aws_cloudwatch_log_group.api",
+        "aws_ecs_cluster.main",
+        "aws_iam_role.task",
+        "aws_s3_bucket.uploads",
+        "tv_aws_rds_postgres.orders~1",
+        "tv_aws_rds_postgres.orders~2",
+        "tv_aws_rds_postgres.orders~3"
+    ],
+    "tv_aws_fargate.api~3": [
+        "aws_cloudwatch_log_group.api",
+        "aws_ecs_cluster.main",
+        "aws_iam_role.task",
+        "aws_s3_bucket.uploads",
+        "tv_aws_rds_postgres.orders~1",
+        "tv_aws_rds_postgres.orders~2",
+        "tv_aws_rds_postgres.orders~3"
+    ],
+    "tv_aws_internet.internet": [],
+    "tv_aws_rds_postgres.orders~1": [
+        "aws_db_subnet_group.orders"
+    ],
+    "tv_aws_rds_postgres.orders~2": [
+        "aws_db_subnet_group.orders"
+    ],
+    "tv_aws_rds_postgres.orders~3": [
+        "aws_db_subnet_group.orders"
+    ],
+    "tv_aws_users.users": [
+        "aws_cloudfront_distribution.cdn"
+    ]
+}

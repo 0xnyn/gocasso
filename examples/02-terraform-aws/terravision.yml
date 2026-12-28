@@ -1,0 +1,6 @@
+format: 0.3
+title: Web shop on AWS
+
+# How CloudFront signs its requests to the bucket: a setting, and not a part of its own.
+remove:
+  - aws_cloudfront_origin_access_control.*

@@ -1,0 +1,26 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "aws_apigatewayv2_api.orders" [label="aws_apigatewayv2_api.orders"];
+  "aws_apigatewayv2_integration.intake" [label="aws_apigatewayv2_integration.intake"];
+  "aws_apigatewayv2_route.create" [label="aws_apigatewayv2_route.create"];
+  "aws_dynamodb_table.orders" [label="aws_dynamodb_table.orders"];
+  "aws_iam_role.lambda" [label="aws_iam_role.lambda"];
+  "aws_lambda_event_source_mapping.worker" [label="aws_lambda_event_source_mapping.worker"];
+  "aws_lambda_function.intake" [label="aws_lambda_function.intake"];
+  "aws_lambda_function.worker" [label="aws_lambda_function.worker"];
+  "aws_sns_topic.shop" [label="aws_sns_topic.shop"];
+  "aws_sqs_queue.failed" [label="aws_sqs_queue.failed"];
+  "aws_sqs_queue.orders" [label="aws_sqs_queue.orders"];
+  "aws_apigatewayv2_integration.intake" -> "aws_apigatewayv2_api.orders";
+  "aws_apigatewayv2_integration.intake" -> "aws_lambda_function.intake";
+  "aws_apigatewayv2_route.create" -> "aws_apigatewayv2_integration.intake";
+  "aws_lambda_event_source_mapping.worker" -> "aws_lambda_function.worker";
+  "aws_lambda_event_source_mapping.worker" -> "aws_sqs_queue.orders";
+  "aws_lambda_function.intake" -> "aws_iam_role.lambda";
+  "aws_lambda_function.intake" -> "aws_sqs_queue.orders";
+  "aws_lambda_function.worker" -> "aws_dynamodb_table.orders";
+  "aws_lambda_function.worker" -> "aws_iam_role.lambda";
+  "aws_lambda_function.worker" -> "aws_sns_topic.shop";
+  "aws_sqs_queue.orders" -> "aws_sqs_queue.failed";
+}
