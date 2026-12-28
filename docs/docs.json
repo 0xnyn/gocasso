@@ -1,0 +1,316 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "gocasso",
+  "description": "Visualize your Terraform infrastructure.",
+  "logo": {
+    "light": "/logo/gocasso.png",
+    "dark": "/logo/gocasso.png",
+    "href": "/"
+  },
+  "favicon": "/favicon.png",
+  "colors": {
+    "primary": "#2563EB"
+  },
+  "styling": {
+    "latex": false
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Start",
+            "pages": [
+              "index",
+              "guide/start/install",
+              "guide/start/first-diagram",
+              "guide/start/how-it-works"
+            ]
+          },
+          {
+            "group": "Draw from",
+            "pages": [
+              "guide/inputs/index",
+              "guide/inputs/terraform-folder",
+              "guide/inputs/opentofu",
+              "guide/inputs/terragrunt",
+              "guide/inputs/git",
+              "guide/inputs/plan-file",
+              "guide/inputs/graph-file",
+              "guide/inputs/stacks",
+              "guide/inputs/mockcreds",
+              "guide/inputs/variables"
+            ]
+          },
+          {
+            "group": "Shape the diagram",
+            "pages": [
+              "guide/shape/detail",
+              "guide/shape/labels",
+              "guide/shape/annotations",
+              "guide/shape/corrections",
+              "guide/shape/explain",
+              "guide/shape/layout"
+            ]
+          },
+          {
+            "group": "Show more on it",
+            "pages": [
+              "guide/overlays/plan-changes",
+              "guide/overlays/drift",
+              "guide/overlays/costs",
+              "guide/overlays/security",
+              "guide/overlays/marks",
+              "guide/overlays/secrets"
+            ]
+          },
+          {
+            "group": "Output",
+            "pages": [
+              "guide/output/pictures",
+              "guide/output/html",
+              "guide/output/graph-json"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "guide/help/troubleshooting",
+              "guide/help/faq",
+              "guide/help/terravision"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Workflows",
+        "groups": [
+          {
+            "group": "draw.io",
+            "pages": [
+              "workflows/drawio/index",
+              "workflows/drawio/why",
+              "workflows/drawio/file",
+              "workflows/drawio/editing",
+              "workflows/drawio/conflicts",
+              "workflows/drawio/team",
+              "workflows/drawio/limits"
+            ]
+          },
+          {
+            "group": "AI assistants",
+            "pages": [
+              "workflows/ai/index",
+              "workflows/ai/mcp-server",
+              "workflows/ai/tools",
+              "workflows/ai/view",
+              "workflows/ai/assistants",
+              "workflows/ai/skill",
+              "workflows/ai/graph-file",
+              "workflows/ai/suggestions",
+              "workflows/ai/privacy"
+            ]
+          },
+          {
+            "group": "CI/CD",
+            "pages": [
+              "workflows/ci/index",
+              "workflows/ci/github-actions",
+              "workflows/ci/pull-request",
+              "workflows/ci/keep-current",
+              "workflows/ci/gitlab",
+              "workflows/ci/azure",
+              "workflows/ci/jenkins",
+              "workflows/ci/circleci",
+              "workflows/ci/pre-commit",
+              "workflows/ci/limits",
+              "workflows/ci/runners"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Learn by example",
+        "groups": [
+          {
+            "group": "Tutorials",
+            "pages": [
+              "tutorials/first-diagram",
+              "tutorials/annotating-diagrams",
+              "tutorials/editing-in-drawio",
+              "tutorials/reviewing-changes",
+              "tutorials/working-with-assistants",
+              "tutorials/from-terraform-to-pr-comment"
+            ]
+          },
+          {
+            "group": "Examples",
+            "pages": [
+              "examples",
+              "examples/01-quickstart-graph-file",
+              "examples/02-terraform-aws",
+              "examples/03-terraform-gcp",
+              "examples/04-terraform-azure",
+              "examples/05-plan-file-ci",
+              "examples/06-annotations",
+              "examples/07-modules-count-foreach",
+              "examples/08-interactive-html-overlays",
+              "examples/09-drawio-roundtrip",
+              "examples/10-corrections-and-compat",
+              "examples/11-mcp-assistant",
+              "examples/12-ci-github-actions",
+              "examples/13-terragrunt",
+              "examples/14-opentofu",
+              "examples/15-large-diagrams",
+              "examples/16-multi-unit-stack"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Command line",
+            "pages": [
+              {
+                "group": "Command line",
+                "root": "reference/cli/gocasso",
+                "pages": [
+                  "reference/cli/gocasso_completion",
+                  "reference/cli/gocasso_completion_bash",
+                  "reference/cli/gocasso_completion_fish",
+                  "reference/cli/gocasso_completion_powershell",
+                  "reference/cli/gocasso_completion_zsh",
+                  "reference/cli/gocasso_corrections",
+                  "reference/cli/gocasso_doctor",
+                  "reference/cli/gocasso_draw",
+                  "reference/cli/gocasso_explain",
+                  "reference/cli/gocasso_graph",
+                  "reference/cli/gocasso_html",
+                  "reference/cli/gocasso_icons",
+                  "reference/cli/gocasso_icons_licenses",
+                  "reference/cli/gocasso_mcp",
+                  "reference/cli/gocasso_validate",
+                  "reference/cli/gocasso_version"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Files and settings",
+            "pages": [
+              "reference/configuration",
+              "reference/environment",
+              "reference/exit-codes",
+              "reference/graph-format",
+              "reference/annotation-format",
+              "reference/stack-manifest"
+            ]
+          },
+          {
+            "group": "What is drawn",
+            "pages": [
+              "reference/rules",
+              "reference/icons",
+              "reference/corrections"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "type": "github",
+        "href": "https://github.com/0xnyn/gocasso"
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/0xnyn/gocasso"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/installation",
+      "destination": "/guide/start/install"
+    },
+    {
+      "source": "/usage",
+      "destination": "/guide/start/how-it-works"
+    },
+    {
+      "source": "/stacks",
+      "destination": "/guide/inputs/stacks"
+    },
+    {
+      "source": "/troubleshooting",
+      "destination": "/guide/help/troubleshooting"
+    },
+    {
+      "source": "/faq",
+      "destination": "/guide/help/faq"
+    },
+    {
+      "source": "/annotations",
+      "destination": "/guide/shape/annotations"
+    },
+    {
+      "source": "/graph-format",
+      "destination": "/reference/graph-format"
+    },
+    {
+      "source": "/ai-annotations",
+      "destination": "/workflows/ai/suggestions"
+    },
+    {
+      "source": "/ai-assistants",
+      "destination": "/workflows/ai/assistants"
+    },
+    {
+      "source": "/mcp-server",
+      "destination": "/workflows/ai/mcp-server"
+    },
+    {
+      "source": "/cicd-integration",
+      "destination": "/workflows/ci/github-actions"
+    },
+    {
+      "source": "/workflows/ci/pipelines",
+      "destination": "/workflows/ci/github-actions"
+    },
+    {
+      "source": "/drawio",
+      "destination": "/workflows/drawio/editing"
+    },
+    {
+      "source": "/explain",
+      "destination": "/guide/shape/explain"
+    },
+    {
+      "source": "/reference/ingest",
+      "destination": "/guide/inputs/terraform-folder"
+    },
+    {
+      "source": "/reference/source",
+      "destination": "/guide/inputs/terraform-folder"
+    },
+    {
+      "source": "/reference/rendering",
+      "destination": "/guide/output/pictures"
+    },
+    {
+      "source": "/reference/overlays",
+      "destination": "/guide/overlays/marks"
+    },
+    {
+      "source": "/tutorials/migrating-from-terravision",
+      "destination": "/guide/help/terravision"
+    }
+  ]
+}
