@@ -1,0 +1,69 @@
+# Without any other program in the PATH: no engine, no Git, no Graphviz, no
+# opener. Graph files, tfdata.json and plan files need none.
+env PATH=$WORK/none
+env PLAN=$REPO/testdata/plans/hybrid_network
+
+exec $BIN/gocasso graph --source $PLAN --planfile $PLAN/plan.json --graphfile $PLAN/graph.dot
+cp stdout graph.json
+stderr '^Using pre-generated plan and graph files'
+exec $BIN/gocasso graph --source $PLAN --planfile $PLAN/plan.json --graphfile $PLAN/graph.dot --outfile saved --compat terravision
+cmp saved.tvg.json $REPO/internal/engine/testdata/hybrid_network.tvg.json
+exec $BIN/gocasso draw --source saved.tvg.json --format svg
+exists architecture.svg
+exec $BIN/gocasso draw --source $PLAN --planfile $PLAN/plan.json --graphfile $PLAN/graph.dot --format svg --simplified
+exists architecture-aws.svg
+exec $BIN/gocasso html --source saved.tvg.json
+exec $BIN/gocasso validate saved.tvg.json
+exec $BIN/gocasso icons licenses
+
+# In the folder with the code, naming it is enough.
+cp $PLAN/main.tf here/main.tf
+cd here
+exec $BIN/gocasso graph --source . --planfile $PLAN/plan.json --graphfile $PLAN/graph.dot
+cmp stdout ../graph.json
+! cmp ../graph.json ../saved.tvg.json
+cd ..
+
+# These need one, and say how to get it. Nothing is downloaded before.
+! exec $BIN/gocasso graph --source plan
+! stdout .
+stderr '^Error: ''terraform'' not found in PATH'
+stderr 'Install the missing dependency:'
+! exec $BIN/gocasso graph --source plan --engine tofu
+stderr 'https://opentofu.org/docs/intro/install/'
+! exec $BIN/gocasso graph --source https://github.com/0xnyn/none
+stderr '^Error: ''terraform'' not found in PATH'
+! exec $BIN/gocasso draw --source saved.tvg.json --layout dot
+stderr 'install Graphviz, or use another layout engine'
+
+# A missing engine is only a problem if it was asked for.
+exec $BIN/gocasso doctor
+stdout '^  -        used: none: neither terraform nor tofu is in the PATH'
+stdout '^  -        git: not found; only for sources and modules in Git repositories$'
+! stderr .
+! exec $BIN/gocasso doctor --engine tofu
+stdout '^  PROBLEM  used: ''tofu'' not found in PATH'
+stderr '\AError: there is 1 problem\n\z'
+
+# Mistakes with plan files.
+! exec $BIN/gocasso draw --planfile $PLAN/plan.json --graphfile $PLAN/graph.dot
+stderr '^Error: --planfile requires --graphfile and --source$'
+! exec $BIN/gocasso draw --graphfile $PLAN/graph.dot
+stderr '^Error: --graphfile requires --planfile$'
+! exec $BIN/gocasso draw --source plan --planfile binary.tfplan --graphfile $PLAN/graph.dot
+stderr 'binary .tfplan file, convert it with: terraform show -json tfplan.bin > plan.json'
+! exec $BIN/gocasso draw --source plan --planfile $PLAN/graph.dot --graphfile $PLAN/graph.dot
+stderr 'File is not valid JSON'
+! exec $BIN/gocasso draw --source plan --planfile empty.json --graphfile $PLAN/graph.dot
+stderr 'No resources found in plan'
+exec $BIN/gocasso graph --source $PLAN --planfile $PLAN/plan.json --graphfile $PLAN/graph.dot --varfile here/keep --workspace y
+stderr '^Warning: --varfile and --workspace have no effect with --planfile'
+
+-- none/keep --
+-- here/keep --
+-- plan/main.tf --
+resource "aws_sqs_queue" "q" {}
+-- binary.tfplan --
+PK not a real one
+-- empty.json --
+{"format_version": "1.2", "resource_changes": []}

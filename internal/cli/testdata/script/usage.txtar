@@ -1,0 +1,22 @@
+# An unknown command fails, explains itself on stderr and leaves stdout clean.
+! exec gocasso nonsense
+! stdout .
+stderr '^Error: unknown command "nonsense" for "gocasso"$'
+stderr '^Usage:$'
+
+# A near miss gets a suggestion.
+! exec gocasso versoin
+! stdout .
+stderr 'did you mean version\?'
+
+# So does an unknown flag, with the usage of the command it was given to.
+! exec gocasso version --nonsense
+! stdout .
+stderr '^Error: unknown flag: --nonsense$'
+stderr '^  gocasso version \[flags\]$'
+
+# Help was asked for, so it is data and goes to stdout.
+exec gocasso --help
+stdout '^Usage:$'
+stdout '^Exit codes:$'
+! stderr .

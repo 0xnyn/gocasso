@@ -1,0 +1,120 @@
+env SOURCE_DATE_EPOCH=1700000000
+
+# A diagram is written to a file, and nothing is printed.
+exec gocasso draw --source app.tvg.json
+! stdout .
+stderr '\AWrote architecture.png\n\z'
+exists architecture.png
+exec gocasso draw --source app.tvg.json --format svg
+! stdout .
+stderr '\AWrote architecture.svg\n\z'
+grep '<svg xmlns' architecture.svg
+grep '>Cloud Architecture Diagram<' architecture.svg
+grep '>2023-11-14 22:13:20 UTC<' architecture.svg
+grep '>app.tvg.json<' architecture.svg
+grep '>Lambda API<' architecture.svg
+! grep 'href="[^#d]' architecture.svg
+
+# The same source gives the same file; an extension is not doubled.
+exec gocasso draw --source app.tvg.json --outfile again.svg
+cmp again.svg architecture.svg
+
+# Annotations add labels, steps and a legend; flags win over them.
+exec gocasso draw --source app.tvg.json --annotate notes.yml --outfile noted --format svg,SVG
+stderr '\AWrote noted.svg\n\z'
+grep '>From the file<' noted.svg
+grep '>stores orders<' noted.svg
+grep '>Flow: order<' noted.svg
+grep '>VPC Main \(10.0.0.0/16\)<' noted.svg
+exec gocasso draw --source app.tvg.json --annotate notes.yml --format svg --outfile titled --title 'From the flag'
+grep '>From the flag<' titled.svg
+! grep 'From the file' titled.svg
+
+# Other names, sizes, a simpler picture, another engine.
+exec gocasso draw --source app.tvg.json --format svg --outfile tf --use-tf-names
+grep '>aws_vpc.main<' tf.svg
+exec gocasso draw --source app.tvg.json --format svg --outfile res --use-resource-names
+grep '>Lambda<' res.svg
+grep '>api<' res.svg
+exec gocasso draw --source app.tvg.json --format svg --outfile big --fontsize 40 --iconsize 200
+grep 'font-size="40"' big.svg
+exec gocasso draw --source app.tvg.json --format svg --outfile simple --simplified
+! grep 'VPC Main' simple.svg
+exec gocasso draw --source app.tvg.json --format svg --outfile own --layout layered
+grep '>Lambda API<' own.svg
+[exec:dot] exec gocasso draw --source app.tvg.json --format svg --outfile gv --layout dot
+[exec:dot] grep '>Lambda API<' gv.svg
+
+# An extension makes the name of all files. The first file is opened.
+exec gocasso draw --source app.tvg.json --outfile all.png --format png,jpg,gif,bmp,tiff,pdf,drawio,html --scale 0.5
+stderr '^Wrote all.png\nWrote all.jpg\nWrote all.gif\nWrote all.bmp\nWrote all.tiff\nWrote all.pdf\nWrote all.drawio\nWrote all.html$'
+exists all.png all.jpg all.gif all.bmp all.tiff all.pdf all.drawio all.html
+[!windows] exec gocasso draw --source app.tvg.json --outfile shown --format svg,pdf --show
+[!windows] grep 'shown.svg$' opened.txt
+
+# A type without an icon is drawn, with a warning.
+exec gocasso draw --source unknown.tvg.json --format svg --outfile unknown
+! stdout .
+stderr '^Warning: .*aws_made_up_service'
+grep 'Made Up Service' unknown.svg
+
+# Mistakes are explained on stderr, and nothing is written.
+! exec gocasso draw
+stderr '^Error: no Terraform .tf files found in \.$'
+stderr '^Name the folder of a root module with --source'
+! exec gocasso draw --source ''
+stderr '^Error: --source is empty$'
+! exec gocasso draw --source app.tvg.json --outfile no --format svg,webp
+stderr '^Error: unknown format "webp"; there are svg, png,'
+! exec gocasso draw --source app.tvg.json --outfile no --layout neato
+stderr 'unknown layout engine "neato"; there are layered, dot'
+# These are only in programs built with a tag.
+! exec gocasso draw --source app.tvg.json --outfile no --layout elk
+stderr '^Error: the layout engine "elk" is not in this program; it takes one built with: go build -tags elk\. There are layered, dot$'
+! exec gocasso draw --source app.tvg.json --outfile no --layout graphviz
+stderr 'it takes one built with: go build -tags graphvizwasm\.'
+! exec gocasso draw --source app.tvg.json --outfile no --fontsize 0
+stderr '--fontsize must be from 6 to 400, not 0'
+! exec gocasso draw --source app.tvg.json --outfile no --fontsize 5000
+stderr 'fontsize must be from 6 to 400'
+! exec gocasso draw --source app.tvg.json --annotate bad.yml --outfile no
+stderr 'does not take: adding, removing'
+! exec gocasso draw --source app.tvg.json --outfile no/such/folder
+stderr 'the folder for the output, no[/\\]such, cannot be used; make it first'
+! exec gocasso draw --source app.tvg.json --outfile no --scale 0
+stderr '--scale must be more than 0'
+env SOURCE_DATE_EPOCH=yesterday
+! exec gocasso draw --source app.tvg.json --outfile no
+stderr 'SOURCE_DATE_EPOCH must be a whole number'
+! exists no.svg
+
+-- app.tvg.json --
+{
+  "tv_aws_users.users": ["aws_lambda_function.api"],
+  "aws_vpc.main": ["aws_subnet.app"],
+  "aws_subnet.app": ["aws_lambda_function.api"],
+  "aws_lambda_function.api": ["aws_dynamodb_table.orders"],
+  "aws_dynamodb_table.orders": []
+}
+-- unknown.tvg.json --
+{"aws_vpc.main": ["aws_subnet.a"], "aws_subnet.a": ["aws_made_up_service.x"]}
+-- notes.yml --
+format: "0.3"
+title: From the file
+update:
+  aws_vpc.main:
+    cidr_block: 10.0.0.0/16
+connect:
+  aws_lambda_function.api:
+    - aws_dynamodb_table.orders: stores orders
+flows:
+  order:
+    description: An order
+    steps:
+      - resource: tv_aws_users.users -> aws_lambda_function.api
+        xlabel: Order
+        detail: A customer orders
+      - resource: aws_dynamodb_table.orders
+        detail: The order is kept
+-- bad.yml --
+remove: [aws_vpc.main]

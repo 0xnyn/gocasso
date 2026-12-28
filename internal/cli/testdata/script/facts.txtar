@@ -1,0 +1,59 @@
+env SOURCE_DATE_EPOCH=1700000000
+env CODE=$REPO/internal/engine/testdata/changes
+env PLANS=$REPO/testdata/overlay/plans
+
+# What a plan changes, and how the state differs. The plan also deletes a queue
+# that is not in the code any more.
+exec gocasso html --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot --changes --state $PLANS/mixed-state.json --drift --outfile page
+! stdout .
+stderr '^Note: the plan: 1 to create, 1 to update, 2 to replace, 1 to delete'
+stderr '^Note: changes to resources that are not in the diagram: aws_lambda_permission.allow_s3 \(replace\), aws_s3_bucket_notification.upload_notification \(create\), aws_sqs_queue.retired \(delete\)$'
+stderr '^Note: compared with the state: '
+exists page-aws.html
+exec gocasso draw --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot --changes --format svg
+stderr '^Note: the plan: '
+! stderr 'only the html format'
+exec gocasso draw --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot --changes --format html,svg --outfile both
+! stderr 'only the html format'
+
+# A draw.io file remembers the marks, and --update draws them again. Any of
+# --changes, --drift and --cost replaces the remembered ones. The environment
+# chooses corrections as the command line does.
+cp $PLANS/mixed-state.json state.json
+exec gocasso draw --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot --changes --state state.json --drift --marks drift --outfile marks.drawio
+grep '/mark"' marks.drawio
+cp marks.drawio marks2.drawio
+exec gocasso draw --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot --update marks.drawio
+stderr 'they are used: --changes --drift --state state.json --marks drift\n'
+stderr '^marks.drawio is up to date$'
+cmp marks.drawio marks2.drawio
+exec gocasso draw --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot --update marks.drawio --changes
+! stderr 'remembers'
+! cmp marks.drawio marks2.drawio
+exec gocasso draw --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot --update marks.drawio --changes=false
+! grep '/mark"' marks.drawio
+env GOCASSO_COMPAT=terravision
+exec gocasso draw --source app.tvg.json --outfile compat.drawio
+env GOCASSO_COMPAT=
+exec gocasso draw --source app.tvg.json --update compat.drawio
+stderr 'they are used: --compat terravision\ncompat.drawio is up to date'
+exec gocasso draw --source app.tvg.json --update compat.drawio --compat default
+! stderr 'remembers'
+
+# Costs.
+exec gocasso html --source $REPO/testdata/golden/aws/eks-basic/input.tfdata.json --cost $REPO/testdata/overlay/infracost-eks-basic.json --outfile cost
+stderr '^Note: costs: [0-9.]+ USD a month'
+exists cost-aws.html
+
+# Mistakes.
+! exec gocasso html --source app.tvg.json --drift
+stderr '^Error: --drift requires --state$'
+! exec gocasso html --source app.tvg.json --changes
+stderr 'need a Terraform plan, which a graph file does not have'
+! exec gocasso draw --source app.tvg.json --cost app.tvg.json
+stderr '^Error: '
+! exec gocasso draw --source app.tvg.json --cost missing.json
+stderr 'read costs: '
+
+-- app.tvg.json --
+{"aws_lambda_function.api": ["aws_dynamodb_table.orders"]}

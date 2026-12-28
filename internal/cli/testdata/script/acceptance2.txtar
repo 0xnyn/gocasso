@@ -1,0 +1,77 @@
+# The defects of project/qa/ACCEPTANCE-2.md that are about the command line, by number.
+env SOURCE_DATE_EPOCH=1700000000
+
+# 108: --timeout limits the drawing, too. What there is by then is written.
+exec gocasso draw --source dense.tvg.json --format svg --outfile dense --timeout 1s
+stderr '^Warning: Layout simplified to meet the time limit'
+stderr '^Wrote dense.svg$'
+grep '</svg>' dense.svg
+
+# 115: a number alone is minutes, and no message has the words of a Go library.
+exec gocasso draw --source app.tvg.json --format svg --timeout 5
+! exec gocasso draw --source app.tvg.json --timeout 5x
+stderr 'invalid argument "5x" for "--timeout" flag: not a length of time; write 45m, 90s or 1h30m, or a number of minutes'
+! exec gocasso draw --source app.tvg.json --timeout -5
+stderr '--timeout must not be negative'
+! exec gocasso html --source app.tvg.json --cost notcosts.json
+stderr 'it is not the output of infracost breakdown --format json: "version" in it is of the wrong kind'
+! stderr 'json: cannot|Go struct'
+! exec gocasso html --source app.tvg.json --findings notcosts.json
+! stderr 'json: cannot|Go struct'
+
+# 117: plans of units mean nothing for a graph file.
+! exec gocasso draw --source app.tvg.json --stack-plans .
+stderr '^Error: --stack-plans: only for several root modules; app.tvg.json is a finished graph or a recorded run$'
+stderr 'gocasso draw --help'
+
+# 103: a limit is not negative.
+env GOCASSO_TIMEOUT_MINUTES=-4 GOCASSO_MAX_NODES=-1
+! exec gocasso draw --source app.tvg.json
+stderr 'GOCASSO_TIMEOUT_MINUTES must not be negative, but is -4; 0 is no limit'
+stderr 'GOCASSO_MAX_NODES must not be negative, but is -1; 0 is no limit'
+! exec gocasso validate app.tvg.json
+! exec gocasso mcp
+stderr 'must not be negative'
+! exec gocasso doctor
+stdout 'GOCASSO_TIMEOUT_MINUTES: must not be negative'
+env GOCASSO_TIMEOUT_MINUTES= GOCASSO_MAX_NODES=
+
+# 107: validate has the limits of draw.
+env GOCASSO_MAX_NODES=2
+! exec gocasso validate app.tvg.json
+stdout 'The graph has 3 nodes, over the limit of 2; set GOCASSO_MAX_NODES to a larger number, or to 0 for no limit'
+! exec gocasso draw --source app.tvg.json
+stderr 'app.tvg.json has 3 nodes, over the limit of 2; set GOCASSO_MAX_NODES'
+env GOCASSO_MAX_NODES=
+
+# 116: a node that is there twice.
+! exec gocasso validate twice.tvg.json
+stdout 'aws_vpc.a is there more than once'
+! exec gocasso draw --source twice.tvg.json
+stderr 'aws_vpc.a is there more than once'
+
+# 102: node pools are containers, and nothing is left out.
+exec gocasso validate gke.tvg.json
+stdout '\AOK: 3 nodes, 1 edges\n\z'
+exec gocasso draw --source gke.tvg.json --format svg --outfile gke
+! stderr Warning
+grep 'GKE Cluster A' gke.svg
+grep 'Container Node Pool B' gke.svg
+
+# 118: the list has every correction.
+! exec gocasso graph --source app.tvg.json --correction KW-9999=on
+stderr 'KW-73, KW-74, KW-75'
+
+# 101: what is no address is not looked up anywhere.
+! exec gocasso draw --source git.example.invalid/x/y
+stderr 'without a protocol. Write git::https://host/path for a Git repository'
+! stderr registry.terraform.io
+
+-- app.tvg.json --
+{"aws_vpc.a": ["aws_instance.b"], "aws_instance.b": ["aws_sqs_queue.c"]}
+-- twice.tvg.json --
+{"aws_vpc.a": ["aws_instance.x"], "aws_vpc.a": ["aws_instance.y"]}
+-- gke.tvg.json --
+{"google_container_cluster.a":["google_container_node_pool.b"],"google_storage_bucket.z":[]}
+-- notcosts.json --
+{"version": 3, "runs": 5}

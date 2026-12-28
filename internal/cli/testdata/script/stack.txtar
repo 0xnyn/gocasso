@@ -1,0 +1,57 @@
+env SOURCE_DATE_EPOCH=1700000000
+env EXAMPLE=$REPO/examples/16-multi-unit-stack
+
+# Plans that exist: no engine runs. The function of one unit is linked to the
+# queue of another. What is known less exactly is said.
+exec gocasso graph --source $EXAMPLE/live --stack-plans $EXAMPLE/plans --outfile live
+stderr '^Warning: 1 connection between units could not be followed to a resource at each end: alarms -> app: no resource is known to use an output of the unit$'
+! exists engine.log
+grep '"aws_sqs_queue.shipments"' live.tvg.json
+! grep 'aws_group.unit-' live.tvg.json
+
+# A box for each unit, with --stack in place of --source.
+exec gocasso draw --stack $EXAMPLE/live --stack-plans $EXAMPLE/plans --group-by unit --outfile units.svg
+grep 'Declared dependency' units.svg
+grep '16-multi-unit-stack/live' units.svg
+exec gocasso html --stack $EXAMPLE/live --stack-plans $EXAMPLE/plans --outfile page
+exists page-aws.html
+grep 'Unit: messaging' page-aws.html
+
+# A unit without a plan is a placeholder.
+mkdir plans/network plans/app
+cp $EXAMPLE/plans/network/tfplan.json plans/network/tfplan.json
+cp $EXAMPLE/plans/app/tfplan.json plans/app/tfplan.json
+exec gocasso draw --source $EXAMPLE/live --stack-plans plans --outfile part.svg
+stderr '^Warning: the unit database is a placeholder: there is no plan for it: neither tfplan.json nor plan.json$'
+grep 'database \(not drawn\)' part.svg
+
+# A manifest, and a file that says whose state is read.
+exec gocasso draw --stack $EXAMPLE/remote-state/stack.yml --outfile state.svg
+stderr '^Warning: app: a link to another unit may be missing: data.terraform_remote_state.base is read, and it is not known whose state that is; a mapping file \(--stack-map\) can say so$'
+exec gocasso explain aws_instance.worker --stack $EXAMPLE/remote-state/stack.yml --stack-map $EXAMPLE/remote-state/state-map.yml
+! stderr 'Warning'
+stdout 'Between units:'
+stdout 'app: aws_instance.worker -> network: aws_subnet.app \(subnet_id\)'
+
+# A recorded run is repeated with its links.
+exec gocasso graph --source $EXAMPLE/live --stack-plans $EXAMPLE/plans --debug --outfile first
+exec gocasso graph --source tfdata.json --outfile again
+cmp first.tvg.json again.tvg.json
+
+# Mistakes.
+! exec gocasso draw --stack $EXAMPLE/live --source $EXAMPLE/live
+stderr '^Error: --stack and --source both name what to draw; use one$'
+! exec gocasso draw --source . --planfile x --graphfile y --group-by unit
+stderr '^Error: --planfile is the plan of one root module'
+! exec gocasso draw --source $EXAMPLE/live --group-by team
+stderr '^Error: unknown grouping "team"; there is unit$'
+! exec gocasso draw --source $EXAMPLE/live --parallel 0
+stderr '^Error: --parallel must be at least 1$'
+! exec gocasso draw --source $EXAMPLE/live --stack-plans $EXAMPLE/plans --mockcreds --parallel 2
+stderr '^Error: --mockcreds, --parallel: only for Terraform code; the plans in .* are made already$'
+! exec gocasso draw --stack $EXAMPLE/remote-state/stack.yml --engine tofu
+stderr '^Error: --engine: only for Terraform code; .*stack.yml lists plans that are made already$'
+! exec gocasso draw --source tfdata.json --group-by unit
+stderr '^Error: --group-by: only for several root modules; tfdata.json is a finished graph or a recorded run$'
+! exec gocasso draw --stack nowhere
+stderr '^Error: the units: '

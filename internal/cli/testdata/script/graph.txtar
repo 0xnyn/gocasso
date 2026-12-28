@@ -1,0 +1,89 @@
+# A graph file is written in its normal form, and nothing else is printed.
+exec gocasso graph --source in.tvg.json
+cmp stdout want.json
+! stderr .
+
+# With --outfile stdout stays empty; the file has no newline at the end, like
+# TerraVision's, so one is added to compare.
+exec gocasso graph --source in.tvg.json --outfile out.json
+! stdout .
+stderr '\AWrote out.json\n\z'
+exec gocasso graph --source out.json
+cmp stdout want.json
+
+# The extension is added unless there is one.
+exec gocasso graph --source in.tvg.json --outfile plain
+exists plain.tvg.json
+exec gocasso graph --source in.tvg.json --outfile services --show-services
+exists services.json
+
+# Writing the output again changes nothing.
+exec gocasso graph --source plain.tvg.json --outfile again
+cmp again.tvg.json plain.tvg.json
+
+# TerraVision's names for the command and the flag work but are not advertised.
+exec gocasso graph --source in.tvg.json --show-services
+cp stdout services.txt
+cmp stdout want-services.json
+exec gocasso graph --source in.tvg.json --show-services --compat terravision
+stdout '"aws_nlb"'
+exec gocasso graphdata --source in.tvg.json --show_services
+cmp stdout services.txt
+exec gocasso --help
+! stdout graphdata
+exec gocasso graph --help
+! stdout show_services
+
+# Mistakes are explained on stderr.
+! exec gocasso graph
+! stdout .
+stderr '^Error: no Terraform .tf files found in \.$'
+! exec gocasso graph --source missing.json
+! stdout .
+stderr 'missing.json'
+! exec gocasso graph --source mixed.json --outfile no.json
+! stdout .
+stderr '^Error: mixed.json: Graph mixes aws_\* and google_\* resources; use one cloud provider per graph\.$'
+! exists no.json
+! exec gocasso graph --source broken.json
+stderr 'broken.json: decode JSON: line 2: '
+! exec gocasso graph --source debug.json
+stderr '^Error: debug.json: '
+! exec gocasso graph --source in.tvg.json --outfile no/such/folder.json
+stderr 'the folder for the output, no[/\\]such, cannot be used'
+! exec gocasso graph --source in.tvg.json --outfile ''
+stderr 'must be the name of a file'
+
+-- in.tvg.json --
+{
+  "aws_vpc.main": ["aws_subnet.a", "aws_nlb.web"],
+  "aws_subnet.a": ["aws_nlb.web"],
+  "aws_nlb.web": ["aws_lambda_function.f"]
+}
+-- want.json --
+{
+    "aws_lambda_function.f": [],
+    "aws_subnet.a": [
+        "tv_aws_nlb.web"
+    ],
+    "aws_vpc.main": [
+        "aws_subnet.a"
+    ],
+    "tv_aws_nlb.web": [
+        "aws_lambda_function.f"
+    ]
+}
+-- want-services.json --
+[
+    "aws_lambda_function",
+    "aws_subnet",
+    "aws_vpc",
+    "tv_aws_nlb"
+]
+-- mixed.json --
+{"aws_vpc.main": ["google_project.p"]}
+-- broken.json --
+{"aws_vpc.main":
+  [}
+-- debug.json --
+{"all_resource": {}}

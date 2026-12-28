@@ -1,0 +1,37 @@
+env CODE=$REPO/internal/engine/testdata/changes
+env PLANS=$REPO/testdata/overlay/plans
+
+# The answer goes to stdout.
+exec gocasso explain aws_s3_bucket.uploads --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot
+stdout '^aws_s3_bucket.uploads$'
+stdout '^  Status: in the (diagram|graph)$'
+stdout '^    00 base graph$'
+! stderr 'Error'
+exec gocasso explain aws_iam_role.lambda_role --simplified --source $CODE --planfile $PLANS/mixed.json --graphfile $CODE/graph.dot
+stdout simplify
+
+# Links, and a graph file, where all is as written.
+exec gocasso explain 'aws_lambda_function.api -> aws_dynamodb_table.orders' aws_lambda_function.api --source app.tvg.json
+stdout '^aws_lambda_function.api -> aws_dynamodb_table.orders$'
+stdout '^aws_lambda_function.api$'
+! stderr .
+
+! exec gocasso explain aws_lambda_function.apy --source app.tvg.json
+! stdout .
+stderr '^Error: aws_lambda_function.apy was never in the graph; similar: aws_lambda_function.api$'
+! exec gocasso explain
+stderr 'requires at least 1 arg'
+
+# An address without its index means all instances, and a module path what is in it.
+env MODULES=$REPO/examples/07-modules-count-foreach/infra
+exec gocasso explain module.network.aws_subnet.private --source $MODULES --planfile $MODULES/plan.json --graphfile $MODULES/graph.dot
+stdout '^module.network.aws_subnet.private: 2 instances in the plan$'
+stdout '^module.network.aws_subnet.private\[0\]~1$'
+stdout '^module.network.aws_subnet.private\[1\]~2$'
+! stdout 'not in the graph'
+exec gocasso explain module.network --source $MODULES --planfile $MODULES/plan.json --graphfile $MODULES/graph.dot
+stdout '^module.network: 3 resources in the plan$'
+stdout '^  module.network.aws_vpc.this: in the graph$'
+
+-- app.tvg.json --
+{"aws_lambda_function.api": ["aws_dynamodb_table.orders"]}

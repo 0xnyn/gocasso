@@ -1,0 +1,64 @@
+env SOURCE_DATE_EPOCH=1700000000
+
+# An annotation file that gocasso wrote for an earlier diagram of the name goes
+# with it. The checksum in it is that of "title: Old", with a line end.
+cp ours.yml web.annotations.yml
+exec gocasso graph --source app.tvg.json --outfile web
+stderr '^Note: removed web.annotations.yml, which gocasso wrote for the diagram that was here before$'
+! exists web.annotations.yml
+
+# So it does for a picture and a page with no graph file next to them.
+mkdir out
+cp ours.yml out/web.annotations.yml
+cp ours.yml web.annotations.yml
+exec gocasso draw --source app.tvg.json --format svg --outfile out/web
+stderr '^Note: removed out.web.annotations.yml'
+! exists out/web.annotations.yml
+exists web.annotations.yml
+cp ours.yml out/page.annotations.yml
+exec gocasso html --source app.tvg.json --outfile out/page
+stderr '^Note: removed out.page.annotations.yml'
+! exists out/page.annotations.yml
+
+# But not if it belongs to a graph file that stays, or was used just now.
+exec gocasso draw --source web.tvg.json --format svg --outfile web
+! stderr 'annotations'
+exists web.annotations.yml
+exec gocasso graph --source app.tvg.json --annotate web.annotations.yml --outfile web
+! stderr 'annotations.yml'
+cmp web.annotations.yml ours.yml
+
+# What a person wrote or edited stays, with a warning.
+cp mine.yml mine.annotations.yml
+exec gocasso draw --source app.tvg.json --format svg --outfile mine
+stderr '^Warning: mine.annotations.yml was not used for the new diagram'
+cmp mine.annotations.yml mine.yml
+cp edited.yml mine.annotations.yml
+exec gocasso graph --source app.tvg.json --outfile mine
+stderr '^Warning: mine.annotations.yml was not used for the new diagram'
+cmp mine.annotations.yml edited.yml
+
+# A list of services is no graph, and --update leaves all files alone.
+cp ours.yml list.annotations.yml
+exec gocasso graph --source app.tvg.json --show-services --outfile list
+exists list.annotations.yml
+exec gocasso draw --source app.tvg.json --format drawio --outfile up
+cp ours.yml up.annotations.yml
+exec gocasso draw --source app.tvg.json --update up.drawio
+! stderr 'annotations'
+exists up.annotations.yml
+
+-- app.tvg.json --
+{"aws_lambda_function.api": ["aws_dynamodb_table.orders"]}
+-- mine.yml --
+title: Mine
+-- ours.yml --
+# Written by gocasso with the diagram of this name, and removed when that is drawn
+# again without annotations. Once you edit it, it is yours and stays.
+# sha256: 30f6521b0515b2f0ec4f99a8260d7386b2cdc7bd8c7926d427c9591fd092ba33
+title: Old
+-- edited.yml --
+# Written by gocasso with the diagram of this name, and removed when that is drawn
+# again without annotations. Once you edit it, it is yours and stays.
+# sha256: 30f6521b0515b2f0ec4f99a8260d7386b2cdc7bd8c7926d427c9591fd092ba33
+title: New

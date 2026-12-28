@@ -1,0 +1,39 @@
+# A preview shows what would be sent, and does nothing else.
+exec gocasso draw --source app.tvg.json --ai-annotate ollama --ai-preview --ollama-model tiny --ollama-host ai.example:1
+stdout '^Backend:  ollama$'
+stdout '^Model:    tiny$'
+stdout '^Endpoint: http://ai.example:1/'
+stdout 'aws_lambda_function.api -> aws_dynamodb_table.orders'
+! stderr .
+! exists architecture.png
+env TV_OLLAMA_MODEL=theirs
+exec gocasso html --source app.tvg.json --ai-annotate OLLAMA --ai-preview
+stdout '^Model:    theirs$'
+env GOCASSO_OLLAMA_MODEL=ours
+exec gocasso graph --source app.tvg.json --ai-annotate ollama --ai-preview
+stdout '^Model:    ours$'
+
+# A service that cannot be reached is a warning, or with --ai-strict an error.
+exec gocasso graph --source app.tvg.json --ai-annotate ollama --ollama-host 127.0.0.1:9
+cp stdout with.json
+stderr '^Warning: AI backend ollama: .* Continuing without new suggestions$'
+exec gocasso graph --source app.tvg.json
+cmp stdout with.json
+! exec gocasso graph --source app.tvg.json --ai-annotate ollama --ollama-host 127.0.0.1:9 --ai-strict
+! stdout .
+stderr '^Error: AI backend ollama: '
+! exec gocasso draw --source app.tvg.json --ai-annotate restapi --ai-strict
+stderr 'not configured'
+
+# Mistakes.
+! exec gocasso draw --source app.tvg.json --ai-annotate skynet
+stderr 'unknown AI backend "skynet"; must be one of bedrock, ollama, restapi'
+! exec gocasso draw --source app.tvg.json --ai-preview
+stderr '--ai-preview and --ai-strict require --ai-annotate'
+! exec gocasso draw --source app.tvg.json --ai-annotate restapi --ollama-model x
+stderr 'require --ai-annotate ollama'
+! exec gocasso graph --source app.tvg.json --ai-annotate ollama --show-services
+stderr '--ai-annotate has no use with --show-services'
+
+-- app.tvg.json --
+{"aws_lambda_function.api": ["aws_dynamodb_table.orders"]}

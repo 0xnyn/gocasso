@@ -1,0 +1,79 @@
+env SOURCE_DATE_EPOCH=1700000000
+
+# A graph file makes a page, without attributes. Nothing goes to stdout.
+exec gocasso html --source app.tvg.json
+! stdout .
+stderr '\AWrote architecture.html\n\z'
+grep '^<!DOCTYPE html>' architecture.html
+grep '<title>Cloud Architecture Diagram</title>' architecture.html
+grep '"planned":false' architecture.html
+! grep 'id="ui-notice"' architecture.html
+
+# The same source gives the same page; an extension is not doubled. TerraVision's
+# name for the command works, and so does draw.
+exec gocasso visualise --source app.tvg.json --outfile again.html
+cmp again.html architecture.html
+exec gocasso draw --source app.tvg.json --format html --outfile drawn
+cmp drawn.html architecture.html
+exec gocasso visualise --source app.tvg.json --outfile f --format png
+stderr '^Warning: --format has no effect here'
+
+# Options for the picture.
+exec gocasso html --source app.tvg.json --outfile opts --title 'My title' --use-tf-names --simplified --layout layered
+grep '<title>My title</title>' opts.html
+grep '>aws_lambda_function.api<' opts.html
+! grep 'aws_vpc.main' opts.html
+
+# Deployed values and findings.
+exec gocasso html --source app.tvg.json --outfile facts --state app.tfstate --findings app.sarif
+! stdout .
+stderr '^Note: the html format shows deployed values of 1 resource;'
+stderr '^Note: in the state but not in the code: aws_s3_bucket.gone$'
+stderr '^Note: in the code but not in the state: .*aws_vpc.main'
+stderr '^Note: Example: 1 finding on 1 resource \(1 high\)$'
+grep 'arn:aws:dynamodb:eu-west-1:123456789012:table/orders' facts.html
+! grep 'do-not-show' facts.html
+
+# Secrets are shown only on request, and the page says so.
+exec gocasso html --source app.tvg.json --outfile open --state app.tfstate --show-sensitive
+stderr '^Warning: open.html shows sensitive values; do not share it$'
+grep 'do-not-show' open.html
+grep 'id="ui-notice"' open.html
+
+# The page is opened with the system's program.
+[!windows] exec gocasso html --source app.tvg.json --outfile shown --show
+[!windows] grep 'shown.html$' opened.txt
+
+# Mistakes are explained on stderr, and nothing is written.
+! exec gocasso html
+stderr '^Error: no Terraform .tf files found in \.$'
+! exec gocasso html --source app.tvg.json --outfile no --security tfsec
+stderr 'unknown scanner "tfsec"; there are auto, checkov, trivy'
+! exec gocasso html --source app.tvg.json --outfile no --security auto
+stderr 'needs a Terraform plan, which a graph file does not have'
+! exec gocasso html --source app.tvg.json --outfile no --state app.tvg.json
+stderr 'app.tvg.json is not a Terraform state'
+! exec gocasso html --source app.tvg.json --outfile no --findings missing.sarif
+stderr 'read findings: '
+! exec gocasso html --source app.tvg.json --outfile no --fontsize 0
+stderr '--fontsize must be from 6 to 400'
+! exists no.html
+
+-- app.tvg.json --
+{
+  "tv_aws_users.users": ["aws_lambda_function.api"],
+  "aws_vpc.main": ["aws_subnet.app"],
+  "aws_subnet.app": ["aws_lambda_function.api"],
+  "aws_lambda_function.api": ["aws_dynamodb_table.orders"],
+  "aws_dynamodb_table.orders": []
+}
+-- app.tfstate --
+{"version": 4, "resources": [
+  {"mode": "managed", "type": "aws_dynamodb_table", "name": "orders", "instances": [{"attributes": {
+    "arn": "arn:aws:dynamodb:eu-west-1:123456789012:table/orders", "secret_token": "do-not-show"}}]},
+  {"mode": "managed", "type": "aws_s3_bucket", "name": "gone", "instances": [{"attributes": {"id": "gone"}}]}
+]}
+-- app.sarif --
+{"version": "2.1.0", "runs": [{"tool": {"driver": {"name": "Example"}}, "results": [
+  {"ruleId": "EX-1", "level": "error", "message": {"text": "Not encrypted"},
+   "locations": [{"logicalLocations": [{"fullyQualifiedName": "aws_dynamodb_table.orders"}]}]}]}]}

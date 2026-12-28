@@ -1,0 +1,94 @@
+# --redact strict shows names, and no other text of the plan or the code.
+exec gocasso graph --source infra --planfile infra/plan.json --graphfile infra/graph.dot
+stdout 'tangerine'
+exec gocasso graph --source infra --planfile infra/plan.json --graphfile infra/graph.dot --redact strict --debug
+stdout 'aws_sqs_queue.jobs\[\\"key-1\\"\]'
+! stdout 'tangerine'
+stderr 'tfdata.json has names and links, and almost no values'
+! grep 'tangerine|kumquat' tfdata.json
+exec gocasso html --source infra --planfile infra/plan.json --graphfile infra/graph.dot --redact strict --outfile page
+! grep 'tangerine|kumquat' page-aws.html
+grep 'key-1' page-aws.html
+exec gocasso html --source infra --planfile infra/plan.json --graphfile infra/graph.dot --outfile page
+grep 'kumquat' page-aws.html
+
+# The preview says which mode is in force.
+exec gocasso draw --source infra --planfile infra/plan.json --graphfile infra/graph.dot --redact strict --ai-annotate ollama --ai-preview
+stdout '^Redaction: strict '
+! stdout 'tangerine|kumquat'
+exec gocasso draw --source infra --planfile infra/plan.json --graphfile infra/graph.dot --ai-annotate ollama --ai-preview
+stdout '^Redaction: standard '
+stdout 'kumquat'
+
+# The environment and gocasso.yml choose it too. The flag wins over both, and the
+# environment over the file.
+env GOCASSO_REDACT=strict
+exec gocasso graph --source infra --planfile infra/plan.json --graphfile infra/graph.dot
+! stdout 'tangerine'
+exec gocasso doctor
+stdout 'GOCASSO_REDACT: strict'
+exec gocasso graph --source infra --planfile infra/plan.json --graphfile infra/graph.dot --redact standard
+stdout 'tangerine'
+env GOCASSO_REDACT=
+cp setting.yml infra/gocasso.yml
+exec gocasso graph --source infra --planfile infra/plan.json --graphfile infra/graph.dot
+! stdout 'tangerine'
+stderr 'Strict redaction, as .*gocasso.yml says'
+! stderr 'unknown|WARNING'
+env GOCASSO_REDACT=standard
+exec gocasso graph --source infra --planfile infra/plan.json --graphfile infra/graph.dot
+stdout 'tangerine'
+env GOCASSO_REDACT=
+! exec gocasso html --source infra --planfile infra/plan.json --graphfile infra/graph.dot --show-sensitive --outfile open
+stderr '--show-sensitive shows secrets, and the redaction is strict'
+! exists open-aws.html
+rm infra/gocasso.yml
+
+# A draw.io file remembers it, so that an update shows no more than before.
+exec gocasso draw --source infra --planfile infra/plan.json --graphfile infra/graph.dot --redact strict --format drawio --outfile d.drawio
+exec gocasso draw --source infra --planfile infra/plan.json --graphfile infra/graph.dot --update d.drawio
+stderr '--redact strict'
+! grep 'tangerine|Tangerine|kumquat' d.drawio
+
+# explain takes the names of both modes.
+exec gocasso explain 'aws_sqs_queue.jobs["key-1"]' --source infra --planfile infra/plan.json --graphfile infra/graph.dot
+stdout 'tangerine'
+exec gocasso explain 'aws_sqs_queue.jobs["key-1"]' --source infra --planfile infra/plan.json --graphfile infra/graph.dot --redact strict
+stdout 'key-1'
+! stdout 'tangerine'
+
+# What contradicts it is a mistake.
+! exec gocasso html --source infra --redact strict --show-sensitive
+stderr '--show-sensitive shows secrets, and --redact strict or GOCASSO_REDACT hides all values; use one of the two'
+! exec gocasso graph --source infra --redact strict --debug --debug-unredacted
+stderr '--debug-unredacted shows secrets, and --redact strict or GOCASSO_REDACT hides all values; use one of the two'
+! exec gocasso graph --source infra --redact all
+stderr 'unknown redaction "all"; there are standard, strict'
+! exec gocasso graph --source infra --redact=
+stderr '--redact is empty; there are standard, strict'
+env GOCASSO_REDACT=most
+! exec gocasso graph --source infra
+stderr 'GOCASSO_REDACT: unknown redaction "most"'
+! exec gocasso doctor
+stdout 'GOCASSO_REDACT: unknown redaction "most"'
+! exec gocasso mcp
+stderr 'unknown redaction "most"'
+
+-- setting.yml --
+redact: strict
+-- infra/main.tf --
+# kumquat is the launch code
+resource "aws_sqs_queue" "jobs" {
+  for_each = toset(["tangerine"])
+  name     = "kumquat-jobs"
+}
+-- infra/graph.dot --
+digraph G {
+  "aws_sqs_queue.jobs" [label="aws_sqs_queue.jobs"];
+}
+-- infra/plan.json --
+{"format_version": "1.2", "terraform_version": "1.9.8",
+ "planned_values": {"root_module": {"resources": [{"address": "aws_sqs_queue.jobs[\"tangerine\"]", "mode": "managed", "type": "aws_sqs_queue", "name": "jobs", "index": "tangerine", "values": {"name": "kumquat-jobs"}, "sensitive_values": {}}]}},
+ "resource_changes": [{"address": "aws_sqs_queue.jobs[\"tangerine\"]", "mode": "managed", "type": "aws_sqs_queue", "name": "jobs", "index": "tangerine",
+  "change": {"actions": ["create"], "before": null, "after": {"name": "kumquat-jobs", "delay_seconds": 3, "tags": {"kumquat": "x"}}, "after_unknown": {"id": true}, "before_sensitive": false, "after_sensitive": {}}}],
+ "configuration": {"root_module": {"resources": [{"address": "aws_sqs_queue.jobs", "mode": "managed", "type": "aws_sqs_queue", "name": "jobs", "expressions": {"name": {"constant_value": "kumquat-jobs"}}, "for_each_expression": {}}]}}}

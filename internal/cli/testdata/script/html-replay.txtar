@@ -1,0 +1,11 @@
+env SOURCE_DATE_EPOCH=1700000000
+[short] skip 'replays a large plan'
+
+# A tfdata.json has attributes and a plan, which a scanner can read.
+exec gocasso html --source $REPO/testdata/golden/aws/wordpress/input.tfdata.json --outfile wp --security auto
+! stdout .
+stderr '^Note: checkov: 48 findings on 23 resources \(48 unrated\)$'
+stderr '^Note: Checkov rates findings only with a Prisma Cloud API key'
+grep '"planned":true' wp-aws.html
+grep 'CKV_AWS_68' wp-aws.html
+grep '"password":"\(sensitive\)"|"master_password":"\(sensitive\)"' wp-aws.html

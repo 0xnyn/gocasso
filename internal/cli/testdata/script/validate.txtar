@@ -1,0 +1,122 @@
+# A clean file.
+exec gocasso validate good.tvg.json
+stdout '\AOK: 2 nodes, 1 edges\n\z'
+! stderr .
+
+# Warnings are printed, but the file is valid.
+exec gocasso validate warnings.tvg.json
+cmp stdout warnings.txt
+! stderr .
+
+# A target that is listed twice is drawn once.
+exec gocasso validate twice.tvg.json
+stdout '^WARNING: aws_vpc.main lists a target more than once'
+stdout '^OK: 2 nodes, 1 edges$'
+
+# Errors are the output; stderr has a summary.
+! exec gocasso validate bad.tvg.json
+cmp stdout bad.txt
+stderr '\AError: bad.tvg.json is not a valid graph: 2 errors\n\z'
+
+# draw refuses such a file too, and the help says so.
+! exec gocasso draw --source bad.tvg.json --format svg --outfile bad
+! exists bad.svg
+exec gocasso draw --source bad.tvg.json --format svg --outfile bad --correction KW-48=off
+exists bad.svg
+exec gocasso validate --help
+stdout 'refuse such a file with the same messages'
+! stdout 'may still accept'
+
+# A file that cannot be checked is another kind of failure.
+! exec gocasso validate missing.tvg.json
+! stdout .
+stderr 'missing.tvg.json'
+! exec gocasso validate broken.json
+! stdout .
+stderr '^Error: broken.json: decode JSON: line 2: '
+
+! exec gocasso validate
+! stdout .
+stderr 'accepts 1 arg'
+
+# Annotation files.
+exec gocasso validate good.yml
+stdout '\AOK: format, title, connect, remove, flows\n\z'
+! stderr .
+! exec gocasso validate bad.yml
+cmp stdout bad-yml.txt
+stderr '\AError: bad.yml is not a valid annotation file\n\z'
+! exec gocasso validate broken.yaml
+! stdout .
+stderr '^Error: broken.yaml: '
+! exec gocasso validate list.yml
+stdout 'must be a YAML mapping'
+
+# For a graph file, fewer sections are allowed, and names are checked.
+! exec gocasso validate good.yml --graph good.tvg.json
+stdout 'good.yml has remove, which a graph file does not take'
+exec gocasso validate labels.yml --graph good.tvg.json
+stdout '^WARNING: The label .* is not drawn: there is no arrow between them'
+stdout '^OK: format, connect$'
+! exec gocasso validate labels.yml --graph missing.tvg.json
+stderr 'read graph: '
+! exec gocasso validate good.tvg.json --graph good.tvg.json
+stderr '^Error: --graph is for annotation files'
+
+-- good.yml --
+format: 0.3
+title: Orders
+connect:
+  aws_lambda_function.f:
+    - aws_sqs_queue.q: sends
+remove:
+  - aws_iam_role.*
+flows:
+  order:
+    steps:
+      - resource: aws_lambda_function.f
+        detail: Runs
+-- bad.yml --
+format: 7
+titel: Orders
+fontsize: big
+connect:
+  aws_lambda_function.f: aws_sqs_queue.q
+  aws_lambda_function.*:
+    - aws_sqs_queue.q: sends
+disconnect: [a]
+remove: aws_vpc.main
+-- bad-yml.txt --
+format 7 is not supported; there are 0.1, 0.2, 0.3.
+titel is not an annotation section. There are format, title, flows, connect, update, fontsize, iconsize, generated_by, add, remove, disconnect.
+fontsize must be a whole number of points.
+connect: aws_lambda_function.f must have a list of nodes.
+disconnect must map each node to a list of nodes.
+remove must be a list of nodes.
+WARNING: connect: labels are not drawn for the pattern aws_lambda_function.*; name each node.
+-- broken.yaml --
+title: [
+-- list.yml --
+- a
+-- labels.yml --
+format: 0.3
+connect:
+  aws_lambda_function.f:
+    - aws_sqs_queue.other: sends
+-- good.tvg.json --
+{"aws_lambda_function.f": ["aws_sqs_queue.q"]}
+-- warnings.tvg.json --
+{"aws_lambda_function.f": ["aws_vpc.main"], "aws_vpc.main": ["aws_nlb.web"]}
+-- warnings.txt --
+WARNING: aws_nlb is an old name: use tv_aws_nlb, which draws the same.
+WARNING: Arrow aws_lambda_function.f -> aws_vpc.main is not drawn: aws_vpc is a container. Point at a node inside it.
+OK: 3 nodes, 2 edges
+-- bad.tvg.json --
+{"aws_vpc": [], "aws_vpc.main": ["aws_subnet.a", "subnet b"]}
+-- bad.txt --
+Bad node address: 'aws_vpc' (expected '<type>.<name>')
+'aws_vpc.main': bad target address 'subnet b'
+-- twice.tvg.json --
+{"aws_vpc.main": ["aws_subnet.a", "aws_subnet.a"]}
+-- broken.json --
+{"aws_vpc.main": [

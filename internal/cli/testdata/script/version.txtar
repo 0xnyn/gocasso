@@ -1,0 +1,18 @@
+# The version command prints exactly five lines to stdout, and nothing to stderr.
+exec gocasso version
+stdout '\Agocasso \S+\ncommit: .+\ndate: \S+\ngo: go\S+\nplatform: [a-z0-9]+/[a-z0-9]+\n\z'
+! stderr .
+
+# For scripts, with what is in the binary.
+exec gocasso version --json
+stdout '^  "platform": "[a-z0-9]+/[a-z0-9]+",$'
+[icons] stdout '^  "tags": \[\],$'
+[!icons] stdout '^    "noicons"$'
+stdout '^  "layouts": \[$'
+stdout '^    "dot"$'
+! stderr .
+
+# TerraVision's way to ask.
+exec gocasso --version
+stdout '\Agocasso \S+\n\z'
+! stderr .

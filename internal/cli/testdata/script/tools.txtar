@@ -1,0 +1,41 @@
+# doctor: which engine and why.
+exec gocasso doctor
+stdout '^  ok       used: Terraform 1.17.3, .*terraform.* \(the first of terraform and tofu that is in the PATH; .*\.tofu files.*\)$'
+stdout '^  ok       also there: OpenTofu 1.13.13, .* \(--engine tofu\)$'
+stdout '^  -        AWS: none found; .*--mockcreds$'
+stdout '^  ok       checkov: '
+[icons] stdout '^  ok       icons: \d+ images'
+[!icons] stdout '^  -        icons: none \(built with -tags noicons\)'
+stdout '^  ok       font: Liberation Sans '
+stdout '^  ok       layout: .*\(default\).*, dot \(runs Graphviz\)'
+stdout '^  ok       none: all defaults$'
+! stderr .
+
+# Settings, those of TerraVision too, without what may be secret.
+env TERRAVISION_ENGINE=tofu TV_MAX_NODES=5 GOCASSO_RESTAPI_KEY=hush
+exec gocasso doctor
+stdout '^  ok       used: OpenTofu 1.13.13, .* \(set with TERRAVISION_ENGINE\)$'
+stdout '^  ok       TV_MAX_NODES: 5$'
+stdout '^  ok       GOCASSO_RESTAPI_KEY: \(set\)$'
+! stdout hush
+exec gocasso doctor --engine terraform
+stdout '\(asked for with --engine\)$'
+env FAKE_VERSION='Terraform v0.12.31'
+! exec gocasso doctor --engine terraform
+stdout '^  PROBLEM  used: .*0.12.31'
+stderr '^Error: there is 1 problem$'
+
+# Terms of the icons.
+exec gocasso icons licenses
+[icons] stdout 'AWS Architecture Icons'
+[icons] stdout 'Copyright \(c\) 2020 MinJae Kwon'
+[!icons] stdout '^This binary has no icons'
+stdout 'SIL OPEN FONT LICENSE'
+! stderr .
+exec gocasso icons
+stdout 'licenses'
+
+# Completion scripts are data.
+exec gocasso completion bash
+stdout 'gocasso'
+! stderr .

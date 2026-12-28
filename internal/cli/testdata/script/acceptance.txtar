@@ -1,0 +1,126 @@
+# Defects of project/qa/ACCEPTANCE.md, by number.
+
+# 6: what graph writes, validate accepts.
+exec gocasso graph --source $REPO/testdata/golden/aws/eks-self-managed/input.tfdata.json --outfile rt
+exec gocasso validate rt.tvg.json
+stdout '^OK: '
+
+# 10: options that cannot have an effect are a mistake, and so is a missing file.
+! exec gocasso draw --source shop.tvg.json --workspace zz --engine tofu --mockcreds
+stderr '^Error: --workspace, --engine, --mockcreds: only for Terraform code; shop.tvg.json is a finished graph'
+! exec gocasso graph --source tfdata.json --upgrade --in-place
+stderr '^Error: --upgrade, --in-place: only for Terraform code'
+! exec gocasso draw --source infra --varfile nope
+stderr '^Error: --varfile nope: no such file$'
+! exists engine.log
+
+# 11: settings that are not numbers.
+env GOCASSO_MAX_NODES=x GOCASSO_TIMEOUT_MINUTES=abc
+! exec gocasso graph --source shop.tvg.json
+stderr 'GOCASSO_TIMEOUT_MINUTES must be a number, not "abc"'
+stderr 'GOCASSO_MAX_NODES must be a number, not "x"'
+! exec gocasso doctor
+stdout '^  PROBLEM  GOCASSO_MAX_NODES: must be a number, not "x"$'
+stderr '^Error: there are 2 problems$'
+env GOCASSO_MAX_NODES= GOCASSO_TIMEOUT_MINUTES=
+
+# 12: what doctor finds about logins, without their values.
+exec gocasso doctor
+stdout '^  -        AWS: none found'
+stdout '^  -        Azure: none found'
+! stdout 'no cloud login'
+env AWS_ACCESS_KEY_ID=AKIAhush AWS_SECRET_ACCESS_KEY=hush
+exec gocasso doctor
+stdout '^  ok       AWS: seems to be set up: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY in the environment \(not tried\)$'
+! stdout hush
+
+# 14: an unknown name does not hide the answers for the others.
+! exec gocasso explain aws_lambda_function.api aws_nope.x aws_dynamodb_table.orders aws_nope.y --source shop.tvg.json
+stdout '^aws_lambda_function.api$'
+stdout '^aws_dynamodb_table.orders$'
+! stdout nope
+stderr -count=1 '^Error: aws_nope.x was never in the graph'
+stderr -count=1 '^aws_nope.y was never in the graph'
+
+# 16: unknown subjects.
+! exec gocasso help foo
+stderr '^Error: there is no command "foo" to give help about$'
+! exec gocasso completion foo
+stderr '^Error: unknown command "foo" for "gocasso completion"$'
+exec gocasso help draw
+stdout '--outfile name'
+
+# 17: what becomes of an extension.
+exec gocasso html --source shop.tvg.json --outfile foo.svg
+stderr '^Wrote foo.html$'
+exec gocasso draw --source shop.tvg.json --outfile a.svg --format png
+stderr '^Wrote a.png$'
+exec gocasso draw --source shop.tvg.json --outfile a.xyz
+stderr '^Wrote a.xyz.png$'
+
+# 18: no dump, and it says so.
+exec gocasso graph --source shop.tvg.json --debug --outfile z
+stderr '^Debug: no tfdata.json is written for a graph file, only for Terraform code and plan files$'
+! exists tfdata.json
+
+# 19: sizes.
+! exec gocasso draw --source shop.tvg.json --iconsize 500
+stderr '^Error: --iconsize must be from 6 to 400, not 500$'
+! exec gocasso draw --source shop.tvg.json --fontsize 0
+stderr '^Error: --fontsize must be from 6 to 400, not 0$'
+
+# 20: a file, and an address of an unknown host.
+! exec gocasso draw --source shop.txt
+stderr '^Error: shop.txt is a file of a kind that cannot be read; --source takes a folder'
+! exec gocasso draw --source https://127.0.0.1:9/x/y//z?ref=v1
+! stderr 'not found: https'
+
+# 21: files that Windows PowerShell wrote; toutf16 does what its ">" does.
+exec toutf16 shop.tvg.json utf16.tvg.json
+! cmp shop.tvg.json utf16.tvg.json
+exec gocasso validate utf16.tvg.json
+stdout '^OK: 2 nodes, 1 edges$'
+exec gocasso graph --source utf16.tvg.json --outfile from-utf16.json
+exec gocasso graph --source shop.tvg.json --outfile from-utf8.json
+cmp from-utf16.json from-utf8.json
+env CODE=$REPO/internal/engine/testdata/changes
+env PLAN=$REPO/testdata/overlay/plans/mixed.json
+exec toutf16 $PLAN plan16.json
+exec toutf16 $CODE/graph.dot graph16.dot
+exec gocasso graph --source $CODE --planfile plan16.json --graphfile graph16.dot --outfile plan16
+exec gocasso graph --source $CODE --planfile $PLAN --graphfile $CODE/graph.dot --outfile plan8
+cmp plan16.tvg.json plan8.tvg.json
+
+# 22: the limit is for graph files too.
+env GOCASSO_MAX_NODES=1
+! exec gocasso draw --source shop.tvg.json
+stderr '^Error: shop.tvg.json has 2 nodes, over the limit of 1; set GOCASSO_MAX_NODES'
+env GOCASSO_MAX_NODES=
+
+# 27: a pattern that draw ignores.
+exec gocasso validate all.yml
+stdout '^WARNING: remove: the pattern \*\.\* matches every node and is ignored'
+
+# 35: wording.
+! exec gocasso draw --source shop.tvg.json --annotate none.yml
+stderr '^Error: read annotations: .*none.yml: '
+! stderr 'Errno'
+! exec gocasso draw --source shop.tvg.json --scale abc
+stderr 'invalid argument "abc" for "--scale" flag: not a number$'
+! exec gocasso visualize --source x
+stderr '^Error: unknown command "visualize" for "gocasso"; did you mean html\?$'
+! exec gocasso explain '' --source shop.tvg.json
+stderr '^Error: name a resource'
+exec gocasso graph --source $REPO/testdata/golden/aws/wordpress/input.tfdata.json --outfile wp
+stderr -count=1 '^Warning: '
+stderr '^Warning: 8 attribute values could not be worked out from the code, such as '
+
+-- all.yml --
+format: 0.3
+remove: ["*.*"]
+-- shop.txt --
+x
+-- shop.tvg.json --
+{"aws_lambda_function.api": ["aws_dynamodb_table.orders"]}
+-- infra/main.tf --
+resource "aws_sqs_queue" "q" {}

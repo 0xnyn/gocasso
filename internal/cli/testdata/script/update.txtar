@@ -1,0 +1,149 @@
+env SOURCE_DATE_EPOCH=1700000000
+
+# An edited draw.io file is brought up to date, and what was edited stays.
+exec gocasso draw --source one.tvg.json --format drawio --outfile a
+grep gocassoSnapshot a.drawio
+cp a.drawio same.drawio
+exec gocasso draw --source one.tvg.json --update a.drawio
+stderr '\Aa.drawio is up to date\n\z'
+cmp a.drawio same.drawio
+
+# With --outfile every format goes there, and the edited file is not touched.
+exec gocasso draw --source two.tvg.json --format svg,drawio --update a.drawio --outfile b
+stderr '^Wrote b.drawio\nWrote b.svg$'
+cmp a.drawio same.drawio
+grep 'aws_sqs_queue.jobs' b.drawio
+exec gocasso draw --source one.tvg.json --update a.drawio --outfile copy2.drawio
+stderr '\AWrote copy2.drawio\n\z'
+cmp copy2.drawio same.drawio
+cmp a.drawio same.drawio
+exec gocasso draw --source two.tvg.json --update a.drawio
+stderr '\AWrote a.drawio\n\z'
+grep 'aws_sqs_queue.jobs' a.drawio
+exec gocasso draw --source one.tvg.json --update a.drawio --keep-removed
+grep 'aws_sqs_queue.jobs' a.drawio
+exec gocasso draw --source one.tvg.json --update a.drawio
+! grep 'aws_sqs_queue.jobs' a.drawio
+
+# The time in the footer alone is no reason to write the file. Other formats have
+# the time that was asked for.
+env SOURCE_DATE_EPOCH=1800000000
+cp same.drawio time.drawio
+exec gocasso draw --source one.tvg.json --update time.drawio --format drawio,svg --outfile time.svg
+stderr '\Atime.drawio is up to date\nWrote time.svg\n\z'
+cmp time.drawio same.drawio
+grep '2027-01-15 08:00:00 UTC' time.svg
+# Without SOURCE_DATE_EPOCH they have that of the file.
+env SOURCE_DATE_EPOCH=
+exec gocasso draw --source one.tvg.json --update time.drawio --format drawio,svg --outfile time.svg
+stderr '\Atime.drawio is up to date\nWrote time.svg\n\z'
+cmp time.drawio same.drawio
+grep '2023-11-14 22:13:20 UTC' time.svg
+env SOURCE_DATE_EPOCH=1800000000
+exec gocasso draw --source two.tvg.json --update time.drawio
+stderr '\AWrote time.drawio\n\z'
+grep '2027-01-15 08:00:00 UTC' time.drawio
+exec gocasso draw --source one.tvg.json --no-timestamp --outfile none.drawio
+! grep 'Timestamp' none.drawio
+cp none.drawio none2.drawio
+exec gocasso draw --source one.tvg.json --update none.drawio
+stderr 'none.drawio remembers these settings, and they are used: --no-timestamp\nnone.drawio is up to date'
+cmp none.drawio none2.drawio
+
+# The file remembers how it was drawn.
+exec gocasso draw --source one.tvg.json --title 'My shop' --use-tf-names --fontsize 20 --annotate notes.yml --correction KW-03=on --outfile set.drawio
+cp set.drawio set2.drawio
+exec gocasso draw --source one.tvg.json --update set.drawio
+stderr '--title "My shop" --use-tf-names --fontsize 20 --annotate notes.yml --correction KW-03=on\nset.drawio is up to date'
+cmp set.drawio set2.drawio
+# The command line wins, and is remembered in its turn.
+exec gocasso draw --source one.tvg.json --update set.drawio --title Ours --use-resource-names
+stderr 'they are used: --fontsize 20 --annotate notes.yml --correction KW-03=on\n'
+grep 'value="Ours"' set.drawio
+exec gocasso draw --source one.tvg.json --update set.drawio
+stderr '--title Ours --use-resource-names --fontsize 20 .*\nset.drawio is up to date'
+exec gocasso draw --source one.tvg.json --update set.drawio --title '' --annotate ''
+grep 'value="Cloud Architecture Diagram"' set.drawio
+exec gocasso draw --source one.tvg.json --update set2.drawio --ignore-settings
+! stderr 'remembers'
+grep 'value="Cloud Architecture Diagram"' set2.drawio
+# A title that was written in draw.io stays.
+exec gocasso draw --source one.tvg.json --title First --outfile hand.drawio
+exec retitle hand.drawio First 'By hand'
+exec gocasso draw --source two.tvg.json --update hand.drawio
+grep 'value="By hand"' hand.drawio
+# A remembered file that is gone, or that was never in this folder.
+exec gocasso draw --source one.tvg.json --annotate notes.yml --outfile gone.drawio
+mkdir sub
+cp gone.drawio sub/gone.drawio
+cp one.tvg.json sub/one.tvg.json
+cd sub
+! exec gocasso draw --source one.tvg.json --update gone.drawio
+stderr 'gone.drawio was drawn with --annotate notes.yml, and there is no such file in this folder or beside the diagram'
+exec gocasso draw --source one.tvg.json --annotate ../notes.yml --outfile out.drawio
+! exec gocasso draw --source one.tvg.json --update out.drawio
+stderr 'was drawn with --annotate .../notes.yml'
+exec gocasso draw --source one.tvg.json --update out.drawio --annotate ../notes.yml
+stderr 'out.drawio is up to date'
+cd ..
+# One beside the diagram is found from anywhere, and the name in the file stays.
+cp notes.yml sub/notes.yml
+rm notes.yml
+exec gocasso draw --source one.tvg.json --update sub/gone.drawio
+stderr '--annotate sub/notes.yml|--annotate sub.notes.yml'
+stderr 'gone.drawio is up to date'
+
+# --update-existing makes the file the first time and updates it from then on.
+exec gocasso draw --source one.tvg.json --update-existing --format svg,drawio --outfile new.svg
+stderr '\AWrote new.svg\nWrote new.drawio\n\z'
+exec retitle new.drawio 'Cloud Architecture Diagram' 'By hand'
+exec gocasso draw --source two.tvg.json --update-existing --format svg,drawio --outfile new.svg
+grep 'value="By hand"' new.drawio
+grep 'aws_sqs_queue.jobs' new.drawio
+exec gocasso draw --source two.tvg.json --update-existing --format svg,drawio --outfile new.svg --update-existing=false
+! grep 'value="By hand"' new.drawio
+exec gocasso draw --source one.tvg.json --update-existing --outfile only.svg
+! exec gocasso draw --source one.tvg.json --update-existing --format drawio --outfile new
+stderr '--update-existing requires --outfile with the ending of a format'
+
+# The diagram of another project is not replaced.
+cp same.drawio theirs.drawio
+! exec gocasso draw --source other.tvg.json --update theirs.drawio
+stderr 'theirs.drawio was not updated, because it looks like the diagram of another project: none of its 2 resources \(aws_dynamodb_table.orders, aws_lambda_function.api\) is among the 1'
+stderr '--update-force'
+cmp theirs.drawio same.drawio
+exec gocasso draw --source other.tvg.json --update theirs.drawio --update-force
+grep 'aws_s3_bucket.x' theirs.drawio
+
+# A picture is no draw.io file, whatever its name is.
+exec gocasso draw --source one.tvg.json --outfile pic.png
+cp pic.png pic.drawio.png
+! exec gocasso draw --source one.tvg.json --update pic.drawio.png
+stderr 'pic.drawio.png cannot be updated: it is a PNG picture .*File > Export as > XML'
+! stderr 'syntax error'
+
+# Mistakes. The file stays as it is.
+! exec gocasso draw --source one.tvg.json --format png --update a.drawio
+stderr '--update requires drawio among --format'
+! exec gocasso draw --source one.tvg.json --keep-removed
+stderr 'require --update'
+! exec gocasso draw --source one.tvg.json --update missing.drawio
+stderr 'read the file to update: '
+! exec gocasso draw --source one.tvg.json --update foreign.drawio
+stderr 'draw.io file was not made by gocasso'
+cmp foreign.drawio copy.drawio
+
+-- notes.yml --
+update:
+  aws_lambda_function.api:
+    label: Orders API
+-- other.tvg.json --
+{"aws_s3_bucket.x": []}
+-- one.tvg.json --
+{"aws_lambda_function.api": ["aws_dynamodb_table.orders"]}
+-- two.tvg.json --
+{"aws_lambda_function.api": ["aws_dynamodb_table.orders", "aws_sqs_queue.jobs"]}
+-- foreign.drawio --
+<mxfile><diagram id="x" name="Page-1"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>
+-- copy.drawio --
+<mxfile><diagram id="x" name="Page-1"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>

@@ -1,0 +1,74 @@
+# The list, for people and for scripts.
+exec gocasso corrections
+stdout '^ID +DEFAULT +WHAT IT DOES +WHAT IS WRONG$'
+stdout '^KW-01 +on +a dependency gives one arrow, not one each way +https://.*/DEVIATIONS.md#kw-01$'
+stdout '^KW-03 +on '
+! stderr .
+exec gocasso corrections --json
+stdout '"id": "KW-10",'
+! stdout '"default": false'
+stdout '"url": "https://.*/DEVIATIONS.md#kw-10"'
+
+# By default the mistakes are corrected; --compat gives TerraVision's graph.
+env CASE=$REPO/testdata/golden/aws/sns-sqs-lambda
+exec gocasso graph --source $CASE/input.tfdata.json --outfile default.json
+! stderr 'KW-01'
+! cmp default.json $CASE/oracle-final.json
+exec gocasso graph --source $CASE/input.tfdata.json --outfile compat.json --compat terravision --debug
+cmp compat.json $CASE/oracle-final.json
+! stderr 'corrected mistakes'
+exec gocasso graph --source $CASE/input.tfdata.json --outfile again.json --debug
+cmp again.json default.json
+stderr '^Debug: corrected mistakes of TerraVision for this source: KW-01, KW-03, '
+
+# One at a time.
+exec gocasso graph --source $CASE/input.tfdata.json --outfile one.json --correction KW-03=off --debug
+! cmp one.json default.json
+! stderr 'KW-03'
+exec gocasso graph --source $CASE/input.tfdata.json --outfile two.json --compat terravision --correction KW-01 --correction kw8=on --debug
+stderr 'for this source: KW-01, KW-08;'
+
+# The environment, and flags over it.
+env GOCASSO_COMPAT=terravision
+exec gocasso graph --source $CASE/input.tfdata.json --outfile env.json
+cmp env.json compat.json
+exec gocasso graph --source $CASE/input.tfdata.json --outfile flag.json --compat default
+cmp flag.json default.json
+exec gocasso doctor
+stdout '^  ok       GOCASSO_COMPAT: terravision$'
+env GOCASSO_COMPAT= GOCASSO_CORRECTIONS=KW-03=off
+exec gocasso graph --source $CASE/input.tfdata.json --outfile env.json
+cmp env.json one.json
+env GOCASSO_CORRECTIONS=nonsense
+! exec gocasso graph --source $CASE/input.tfdata.json
+stderr '^Error: GOCASSO_CORRECTIONS: "nonsense" is not the ID of a correction, such as KW-10$'
+env GOCASSO_CORRECTIONS=
+
+# --compat is about the drawing too: labels are cut, and no arrow starts at a
+# shared service. A single correction does not change that.
+env SOURCE_DATE_EPOCH=1700000000
+exec gocasso draw --source shared.tvg.json --outfile default.svg
+exec gocasso draw --source shared.tvg.json --outfile compat.svg --compat terravision
+exec gocasso draw --source shared.tvg.json --outfile one.svg --compat terravision --correction KW-01
+grep -count=2 'class="edge"' default.svg
+grep -count=1 'class="edge"' compat.svg
+cmp one.svg compat.svg
+env GOCASSO_COMPAT=terravision
+exec gocasso draw --source shared.tvg.json --outfile env.svg
+cmp env.svg compat.svg
+exec gocasso draw --source shared.tvg.json --outfile flag.svg --compat default
+cmp flag.svg default.svg
+env GOCASSO_COMPAT=
+
+# Mistakes are found before any work.
+! exec gocasso draw --source missing.json --correction KW-02=on
+stderr '^Error: there is no correction KW-02; there are KW-01, KW-03, .*KW-\d+$'
+! exec gocasso draw --source missing.json --correction KW-10=maybe
+stderr '^Error: KW-10: "maybe" is neither on nor off$'
+! exec gocasso draw --source missing.json --compat terraform
+stderr '^Error: unknown profile "terraform": use default or terravision$'
+! exec gocasso draw --source missing.json --compat=
+stderr '^Error: --compat is empty; there are terravision, default$'
+
+-- shared.tvg.json --
+{"aws_acm_certificate.cert": ["aws_lb.web"], "aws_lb.web": ["aws_eip.ip"]}
