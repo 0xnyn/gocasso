@@ -1,0 +1,258 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # release-please.yml starts CI on its own pull request this way, because
+  # GitHub does not run workflows for events caused by the default token.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A run on main is never cancelled: the release waits for its result.
+  group: ci-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Jobs install only the tools they use; running a task must not add the rest.
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: go golangci-lint actionlint shellcheck
+      - run: golangci-lint config verify
+      - run: mise run lint
+
+  # The packages are tested in four groups (scripts/packages.sh), because those
+  # that replay the golden cases or draw them need much time and memory. -p is
+  # the number of packages at a time; runners have 3 or 4 processors, and those
+  # with macOS 7 GB of memory.
+  test:
+    name: test ${{ matrix.group }} (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        group: [unit, parity, render, app]
+        include:
+          # In full on Linux: this is also where project/parity.md and the
+          # table in corrections.md are compared with what the code does.
+          - { os: ubuntu-latest, short: "" }
+          - { os: macos-latest, short: -short }
+          - { os: windows-latest, short: -short }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Test
+        env:
+          GROUP: ${{ matrix.group }}
+          SHORT: ${{ matrix.short }}
+        run: |
+          # Package names have no spaces. The bash of macOS has no mapfile.
+          # shellcheck disable=SC2046
+          set -- $(scripts/packages.sh "$GROUP" | tr -d '\r')
+          [ "$#" -gt 0 ]
+          go vet "$@"
+          go tool gotestsum --format pkgname --junitfile junit.xml -- \
+            -p 2 -shuffle=on -timeout 40m ${SHORT:+"$SHORT"} "$@"
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-${{ matrix.group }}-${{ matrix.os }}
+          path: junit.xml
+          retention-days: 14
+
+  # The race detector is not used in daily work on the maintainer's machine, so
+  # this is where it runs on every change. It needs several times the memory: one package at
+  # a time where graphs are replayed or drawn, and without the longest tests.
+  race:
+    name: race ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { group: unit, parallel: 2 }
+          - { group: parity, parallel: 1 }
+          - { group: render, parallel: 1 }
+          - { group: app, parallel: 1 }
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Test with the race detector
+        env:
+          GROUP: ${{ matrix.group }}
+          PARALLEL: ${{ matrix.parallel }}
+        run: |
+          # shellcheck disable=SC2046
+          set -- $(scripts/packages.sh "$GROUP")
+          [ "$#" -gt 0 ]
+          go tool gotestsum --format pkgname --junitfile junit.xml -- \
+            -race -short -p "$PARALLEL" -timeout 80m "$@"
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-race-${{ matrix.group }}
+          path: junit.xml
+          retention-days: 14
+
+  # Files that only build with a tag. End-to-end tests run in e2e.yml.
+  tags:
+    name: build tags
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Compile everything, tests too, with each tag
+        run: |
+          for tags in e2e e2e,pyoracle visual hosttest noicons elk graphvizwasm elk,graphvizwasm; do
+            echo "::group::$tags"
+            go vet -tags "$tags" ./...
+            echo "::endgroup::"
+          done
+      - run: go test -tags noicons ./internal/icons ./internal/cli
+
+  # The layout engines under the Eclipse Public License, which are only in programs
+  # built with these tags (THIRD_PARTY_NOTICES.md, section 4.3).
+  layouts:
+    name: optional layout engines
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: The default build has none of them
+        run: |
+          deps=$(go list -deps ./cmd/gocasso)
+          if grep -E 'elk-go|go-graphviz|wazero' <<<"$deps"; then
+            echo "::error::The default build contains a layout engine under the EPL"
+            exit 1
+          fi
+      - run: go build -tags elk,graphvizwasm ./...
+      - run: go test -p 1 -tags elk,graphvizwasm ./internal/layout/...
+      - run: go test -p 1 -timeout 40m -tags elk,graphvizwasm -run 'Layouts|Invariants|Deterministic|Geometry' ./internal/engine
+
+  # go generate covers the CLI reference and embedded notices (docgen), rule
+  # tables (rulesgen), icon manifest (icongen), node types (skillgen), assistants'
+  # manifests (manifestgen), type coverage (coverage) and the licences of linked
+  # modules (licences). The parity and corrections pages are tested by the job
+  # "test parity" on Linux.
+  generated:
+    name: generated files are current
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go mod tidy -diff
+      - run: go mod verify
+      - run: go generate ./...
+      - name: Fail if anything changed
+        run: |
+          git add --intent-to-add .
+          git diff --exit-code || {
+            echo "::error::Generated files are stale. Run 'mise run gen' and commit the result."
+            exit 1
+          }
+
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go tool govulncheck ./...
+
+  snapshot:
+    name: release build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the version comes from the tags
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: go goreleaser syft
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - run: goreleaser check
+      - name: Build every artifact, publish nothing
+        run: goreleaser release --snapshot --clean --skip=sign
+      - name: Check the archives, the bundle, the notices and the sizes
+        run: scripts/test-release.sh dist
+      - name: Test the install script
+        run: scripts/test-install.sh dist
+      - name: Test the container images
+        run: |
+          version=$(jq -r .version dist/metadata.json)
+          image="ghcr.io/0xnyn/gocasso:$version"
+          docker run --rm "$image-amd64" version
+          # The slim image draws a plan without a network, an engine or Git.
+          cp -R integrations/github-action/testdata/head "$RUNNER_TEMP/plan"
+          docker run --rm --network none --user "$(id -u):$(id -g)" --volume "$RUNNER_TEMP/plan:/work" \
+            "$image-amd64" draw --source . --planfile plan.json --graphfile graph.dot --format svg,png --outfile out
+          test -s "$RUNNER_TEMP/plan/out-aws.svg"
+          test -s "$RUNNER_TEMP/plan/out-aws.png"
+          for engine in terraform tofu; do
+            docker run --rm "$image-$engine-amd64" version
+            docker run --rm "$image-$engine-amd64" sh -c "gocasso version && $engine version && git --version"
+          done
+
+  # The one check that branch protection requires.
+  ci-ok:
+    if: ${{ always() }}
+    needs: [lint, test, race, tags, layouts, generated, vulnerabilities, snapshot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail unless every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done

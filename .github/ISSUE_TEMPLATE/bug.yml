@@ -1,0 +1,48 @@
+name: Bug report
+description: Something is wrong, including a diagram that shows something untrue
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Is the diagram right with other [corrections](https://gocasso.mintlify.site/reference/corrections), or is `--compat terravision` better? Then say so. See also [DEVIATIONS.md](https://github.com/0xnyn/gocasso/blob/main/DEVIATIONS.md) for behaviour already known to be wrong.
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: The full output of `gocasso version`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a wrong diagram, name the resources concerned.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact command, and the smallest Terraform configuration that shows the problem
+    validations:
+      required: true
+  - type: textarea
+    id: bundle
+    attributes:
+      label: Input that shows the problem, sanitised
+      description: |
+        Best is a small `.tvg.json` or Terraform file. `--debug` writes `tfdata.json`, with which we can repeat a run, but **it has the plan's values in clear, passwords included**: do not attach it unless you have removed them. Names, account IDs, addresses and hostnames may be private too, and issues are public.
+  - type: input
+    id: engine
+    attributes:
+      label: Terraform or OpenTofu version
+      placeholder: "Terraform 1.17.3"
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed credentials, account IDs and other private data from everything attached
+          required: true

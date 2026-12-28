@@ -1,0 +1,159 @@
+name: End to end
+
+# Real engines, no cloud credentials. The tests start every engine through
+# internal/ingest/tfexec/tfexectest, which hides credentials and, for everything
+# but "init", sends its network traffic to a closed port.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The version of TerraVision that gocasso is compared with.
+  REFERENCE_COMMIT: 5294043ca489edf389c8f680ecc9d75632bf7396
+  TERRAGRUNT_VERSION: 1.2.4
+  TERRAGRUNT_SHA256: 333353b0cf5de257062f8794028f6dafe3c321782776b3ae8462954afa740bf7 # linux_amd64
+  # Belt and braces: runners have no credentials either.
+  AWS_EC2_METADATA_DISABLED: "true"
+
+jobs:
+  e2e:
+    # On pull requests, only when asked for with the "e2e" label.
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'e2e')
+    strategy:
+      fail-fast: false
+      matrix:
+        # Pinned, so that a new engine release cannot break CI by itself. Each
+        # job has both engines, because tests compare their graphs.
+        include:
+          - { terraform: 1.16.7, tofu: 1.12.15 }
+          - { terraform: 1.17.3, tofu: 1.13.14 }
+    name: Terraform ${{ matrix.terraform }}, OpenTofu ${{ matrix.tofu }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: patrickchugh/terravision
+          ref: ${{ env.REFERENCE_COMMIT }}
+          path: reference/terravision-0.60
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: uv # runs the reference
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ matrix.terraform }}
+          terraform_wrapper: false
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: ${{ matrix.tofu }}
+          tofu_wrapper: false
+      - name: Put OpenTofu and Terragrunt where the tests look for them
+        run: |
+          # The names of the folders are those in tfexectest, whatever the version.
+          tofu=$(sed -n 's/^\ttofuVersion *= "\(.*\)"$/\1/p' internal/ingest/tfexec/tfexectest/tfexectest.go)
+          terragrunt=$(sed -n 's/^\tterragruntVersion *= "\(.*\)"$/\1/p' internal/ingest/tfexec/tfexectest/tfexectest.go)
+          [ -n "$tofu" ]
+          [ "$terragrunt" = "$TERRAGRUNT_VERSION" ]
+          install -D "$(command -v tofu)" ".tools/tofu-$tofu/tofu"
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/terragrunt" \
+            "https://github.com/gruntwork-io/terragrunt/releases/download/v$TERRAGRUNT_VERSION/terragrunt_linux_amd64"
+          echo "$TERRAGRUNT_SHA256  $RUNNER_TEMP/terragrunt" | sha256sum --check
+          install -D "$RUNNER_TEMP/terragrunt" ".tools/terragrunt-$terragrunt/terragrunt"
+          terraform version
+          ".tools/tofu-$tofu/tofu" version
+          ".tools/terragrunt-$terragrunt/terragrunt" --version
+      # One package at a time: each starts providers of several hundred MB.
+      - name: Test
+        run: |
+          go tool gotestsum --format testname --junitfile junit.xml -- \
+            -tags e2e,pyoracle -p 1 -parallel 1 -timeout 80m \
+            ./cmd/gocasso ./internal/ingest/tfexec ./internal/ingest/terragrunt ./internal/build ./internal/stack ./internal/engine
+      - name: Fail if a test was skipped because an engine was not found
+        run: |
+          if grep -E 'is not installed' junit.xml; then exit 1; fi
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-e2e-${{ matrix.terraform }}
+          path: junit.xml
+          retention-days: 14
+
+  # What only a real run can settle: links, long paths, code and temporary files
+  # on two drives (the runner has D: and C:), and ending an engine. The unit tests
+  # on Windows are in ci.yml; the end-to-end tests above need a Unix shell.
+  windows:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'e2e')
+    name: Plan on Windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - run: go build -o bin/ ./cmd/gocasso
+      - run: bin/gocasso.exe doctor
+      - name: The tests that need Windows, and none may be skipped
+        run: |
+          go test -v -run 'CommandFile|Taskkill|LockIsExclusive|LongPaths|AnotherDrive' ./internal/ingest/tfexec | tee windows.log
+          if grep -e '--- SKIP' windows.log; then exit 1; fi
+          [ "$(grep -c -e '--- PASS' windows.log)" -eq 5 ]
+      - name: Plan and draw an example
+        run: |
+          bin/gocasso.exe draw --source examples/02-terraform-aws --engine terraform --mockcreds --format svg,png,drawio --outfile out/copy
+          bin/gocasso.exe draw --source examples/02-terraform-aws --engine terraform --mockcreds --in-place --format svg --outfile out/place
+          for f in copy-aws.svg copy-aws.png copy-aws.drawio place-aws.svg; do test -s "out/$f"; done
+          [ -z "$(git status --porcelain examples)" ]
+
+  # Python runs the reference itself, instead of what was recorded of it.
+  reference:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'e2e')
+    name: Compare with TerraVision, live
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: patrickchugh/terravision
+          ref: ${{ env.REFERENCE_COMMIT }}
+          path: reference/terravision-0.60
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: uv
+      - run: >-
+          go test -tags pyoracle -p 1 -timeout 50m
+          ./internal/graph ./internal/validate ./internal/rules
+          ./internal/ingest/terragrunt ./internal/ingest/source/pyhcl2 ./internal/ingest/source/sourcetest

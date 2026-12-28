@@ -1,0 +1,257 @@
+name: Release
+
+# Builds, signs and publishes one tag. Started by release-please.yml, or by hand
+# on an existing tag to repeat a failed release.
+#
+# What has to be set up once, and how a release is made: project/releasing.md.
+# Settings, all in the "release" environment:
+#   variable RELEASE_APP_CLIENT_ID   the app that writes to the tap and bucket
+#   variable RELEASE_BUILD_TAGS      optional: "noicons" leaves the icons out
+#   secret   RELEASE_APP_PRIVATE_KEY its private key
+#   secret   WINGET_GITHUB_TOKEN     optional: enables winget
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: The tag matches the version in the release pull request
+        id: version
+        run: |
+          if [ "$GITHUB_REF_TYPE" != tag ]; then
+            echo "::error::Run this workflow on a tag, not on $GITHUB_REF"
+            exit 1
+          fi
+          want="v$(jq -r '."."' .release-please-manifest.json)"
+          if [ "$GITHUB_REF_NAME" != "$want" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match $want in .release-please-manifest.json"
+            exit 1
+          fi
+          echo "version=${want#v}" >> "$GITHUB_OUTPUT"
+      - name: The tagged commit is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: CI passed on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # CI for the merge may still be running: wait for it, up to 100 minutes.
+          for _ in $(seq 200); do
+            state=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+              -f head_sha="$GITHUB_SHA" -f branch=main -f event=push \
+              --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"')
+            echo "CI on $GITHUB_SHA: $state"
+            case "$state" in
+              "completed success") exit 0 ;;
+              completed*) break ;;
+            esac
+            sleep 30
+          done
+          echo "::error::CI has not passed on $GITHUB_SHA"
+          exit 1
+
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: write # release assets
+      packages: write # container images
+      id-token: write # keyless signing, provenance
+      attestations: write # provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: go goreleaser syft cosign
+          cache: false # nothing an earlier run wrote may end up in a release
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Get a short-lived token for the tap and bucket
+        id: tap
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          # Without a key, by OIDC, it works only for an app of an organisation.
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: homebrew-tap,scoop-bucket
+          permission-contents: write
+      - run: goreleaser release --clean
+        env:
+          GOCASSO_BUILD_TAGS: ${{ vars.RELEASE_BUILD_TAGS }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TAP_GITHUB_TOKEN: ${{ steps.tap.outputs.token }}
+          WINGET_GITHUB_TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN }}
+      - name: Check the archives, the bundle, the notices and the sizes
+        run: scripts/test-release.sh dist
+      - name: Attest the release files
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: dist/checksums.txt
+      - name: Attest the container images
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: dist/digests.txt
+
+  # The registry downloads the bundle and compares its checksum, so the release
+  # has to be public first. It knows this repository by its OIDC token.
+  mcp-registry:
+    name: MCP Registry
+    needs: [verify, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # login
+    env:
+      # renovate: datasource=github-releases depName=modelcontextprotocol/registry
+      MCP_PUBLISHER_VERSION: v1.8.41
+      VERSION: ${{ needs.verify.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: cosign
+          cache: false
+      - name: Get mcp-publisher and check its signature
+        run: |
+          archive=mcp-publisher_linux_amd64.tar.gz
+          gh release download "$MCP_PUBLISHER_VERSION" --repo modelcontextprotocol/registry \
+            --pattern "$archive" --pattern "$archive.sigstore.json"
+          cosign verify-blob "$archive" --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          mkdir publish
+          tar -xzf "$archive" -C publish mcp-publisher
+      - name: Publish the entry that belongs to this release
+        working-directory: publish
+        run: |
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern server.json --pattern gocasso.mcpb
+          [ "$(jq -r .packages[0].fileSha256 server.json)" = "$(sha256sum gocasso.mcpb | cut -d ' ' -f 1)" ]
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+
+  smoke-script:
+    name: smoke test - install script (${{ matrix.os }})
+    needs: [verify, release]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      GOCASSO_VERSION: ${{ needs.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # With cosign present the script checks the signature too.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: cosign
+      - run: ./install.sh
+      - run: ~/.local/bin/gocasso version | grep -Fx "gocasso $GOCASSO_VERSION"
+      - name: Verify the provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "v$GOCASSO_VERSION" --pattern '*.tar.gz' --dir assets
+          for file in assets/*; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY"
+          done
+
+  smoke-homebrew:
+    name: smoke test - Homebrew
+    needs: [verify, release]
+    runs-on: macos-latest
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+    steps:
+      - run: brew install --cask 0xnyn/tap/gocasso
+      - run: gocasso version | grep -Fx "gocasso $VERSION"
+
+  smoke-go-install:
+    name: smoke test - go install
+    needs: [verify, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+    steps:
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - run: go install "github.com/0xnyn/gocasso/cmd/gocasso@v$VERSION"
+      - run: ~/go/bin/gocasso version | grep -Fx "gocasso $VERSION"
+
+  smoke-containers:
+    name: smoke test - images and packages
+    needs: [verify, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Container images
+        run: |
+          image="ghcr.io/0xnyn/gocasso:$VERSION"
+          docker run --rm "$image" version | grep -Fx "gocasso $VERSION"
+          for engine in terraform tofu; do
+            docker run --rm "$image-$engine" version | grep -Fx "gocasso $VERSION"
+            docker run --rm "$image-$engine" sh -c "$engine version"
+          done
+      - name: Linux packages
+        run: |
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --dir pkg \
+            --pattern '*amd64.deb' --pattern '*amd64.rpm' --pattern '*amd64.apk'
+          check() { # image, install command
+            docker run --rm --volume "$PWD/pkg:/pkg:ro" "$1" sh -c "$2 >&2 && gocasso version" |
+              grep -Fx "gocasso $VERSION"
+          }
+          check debian:13 'dpkg -i /pkg/*.deb'
+          check fedora:43 'rpm -i /pkg/*.rpm'
+          check alpine:3.24 'apk add --allow-untrusted /pkg/*.apk'

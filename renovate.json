@@ -1,0 +1,76 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests",
+    ":semanticCommits",
+    "schedule:weekly"
+  ],
+  "ignorePaths": ["reference/**", "spikes/**", "testdata/**"],
+  "postUpdateOptions": ["gomodTidy"],
+  "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": { "enabled": true, "labels": ["security"], "schedule": ["at any time"], "minimumReleaseAge": null },
+  "packageRules": [
+    { "description": "Go itself: go.mod and mise.toml move together", "matchDepNames": ["go"], "groupName": "go toolchain" },
+    { "matchManagers": ["github-actions"], "groupName": "github actions", "semanticCommitType": "ci" },
+    { "matchManagers": ["mise"], "matchDepNames": ["!go"], "groupName": "development tools", "semanticCommitType": "build" },
+    { "matchManagers": ["gomod"], "matchDepNames": ["!go"], "matchUpdateTypes": ["minor", "patch"], "groupName": "go modules", "semanticCommitType": "deps" },
+    {
+      "description": "Long advisory history: never wait for the group or the schedule",
+      "matchDepNames": ["github.com/hashicorp/go-getter"],
+      "groupName": null,
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null,
+      "semanticCommitType": "deps"
+    },
+    { "description": "Engines shipped in the images", "matchManagers": ["custom.regex"], "matchFileNames": [".goreleaser.yaml"], "groupName": "container engines", "semanticCommitType": "deps" },
+    { "description": "A new version needs a new hash in the same place, and for the images other work: tools/icongen, project/releasing.md", "matchManagers": ["custom.regex"], "matchFileNames": ["tools/icongen/packs.go", ".github/workflows/e2e.yml"], "semanticCommitType": "build", "labels": ["needs-hash"] },
+    { "description": "THIRD_PARTY_NOTICES.md names versions: run go generate ./tools/licences on the branch", "matchManagers": ["gomod"], "addLabels": ["needs-generate"] }
+  ],
+  "customManagers": [
+    {
+      "description": "The Mintlify CLI, run with npx",
+      "customType": "regex",
+      "managerFilePatterns": ["/^mise\\.toml$/", "/^Justfile$/"],
+      "matchStrings": ["mint@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "npm",
+      "depNameTemplate": "mint"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.goreleaser\\.yaml$/"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ENGINE_VERSION: \"(?<currentValue>[^\"]+)\""],
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/release\\.yml$/"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[A-Z_]+_VERSION: (?<currentValue>v\\S+)"]
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/e2e\\.yml$/"],
+      "matchStrings": ["TERRAGRUNT_VERSION: (?<currentValue>\\S+)"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "gruntwork-io/terragrunt",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "Azure's icons are the only pack with a number in its address; AWS uses a date and a random part, Google nothing. Those are looked at by hand",
+      "customType": "regex",
+      "managerFilePatterns": ["/^tools/icongen/packs\\.go$/"],
+      "matchStrings": ["Azure_Public_Service_Icons_V(?<currentValue>\\d+)\\.zip"],
+      "datasourceTemplate": "custom.azure-icons",
+      "depNameTemplate": "azure-architecture-icons",
+      "extractVersionTemplate": "Azure_Public_Service_Icons_V(?<version>\\d+)\\.zip",
+      "versioningTemplate": "loose"
+    }
+  ],
+  "customDatasources": {
+    "azure-icons": {
+      "defaultRegistryUrlTemplate": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "format": "html"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+name: Release please
+
+# Keeps a pull request open with the next version and its changelog. Merging it
+# creates the tag and a draft release, and starts release.yml.
+#
+# Requires the repository setting "Allow GitHub Actions to create and approve
+# pull requests".
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # tag and draft release
+      pull-requests: write # the release pull request
+      issues: write # its labels
+      actions: write # start the workflows below
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # The recipes and the pre-commit hooks install the version that this pull
+      # request releases. The generator takes it from the manifest that
+      # release-please has just changed.
+      - if: steps.release.outputs.prs_created == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ fromJSON(steps.release.outputs.pr || '{}').headBranchName }}
+      - if: steps.release.outputs.prs_created == 'true'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Put the new version into the recipes
+        if: steps.release.outputs.prs_created == 'true'
+        run: |
+          go generate ./tools/manifestgen
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --all --message 'chore: install the new version in the recipes'
+          git push
+
+      # Tags and pull requests made with the default token do not start
+      # workflows. Starting them explicitly avoids needing a stored token.
+      - name: Run CI on the release pull request
+        if: steps.release.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ fromJSON(steps.release.outputs.pr || '{}').headBranchName }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+      - name: Start the release
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG"

@@ -1,0 +1,34 @@
+name: Docs
+
+# Checks docs/, which is a Mintlify project: MDX hazards and anchors, the build,
+# and links. Nothing is published from here: Mintlify's GitHub app builds and hosts
+# https://gocasso.mintlify.site itself.
+on:
+  push:
+    branches: [main]
+    paths: [docs/**, tools/mintlify/**, internal/**, mise.toml, .github/workflows/docs.yml]
+  pull_request:
+    paths: [docs/**, tools/mintlify/**, internal/**, mise.toml, .github/workflows/docs.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node
+      - run: mise run docs
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: "false" # only node is needed

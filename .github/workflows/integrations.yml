@@ -1,0 +1,108 @@
+name: Integrations
+
+# The actions, the pre-commit hooks and the CI recipes, with a gocasso built from
+# this commit instead of a release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integrations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go build -trimpath -o bin/ ./cmd/gocasso
+      - run: integrations/github-action/test/run.sh bin/gocasso
+      - name: Install pre-commit, and with it the YAML library that the recipes' test needs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pre-commit==4.5.0
+          echo "$RUNNER_TEMP/venv/bin" >>"$GITHUB_PATH"
+      - run: integrations/ci/test.sh bin/gocasso
+      - run: integrations/pre-commit/test.sh bin/gocasso
+      - if: runner.os == 'Linux'
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: shellcheck # the pinned one, not that of the runner
+      - if: runner.os == 'Linux'
+        run: shellcheck integrations/setup-action/*.sh integrations/github-action/*.sh integrations/github-action/test/*.sh integrations/pre-commit/*.sh integrations/ci/*.sh
+
+  actions:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Make a release in a folder
+        id: release
+        run: |
+          os=$(go env GOOS) arch=$(go env GOARCH) exe=$(go env GOEXE)
+          dir=release/v0.0.1
+          mkdir -p "$dir" pack
+          go build -trimpath -o "pack/gocasso$exe" ./cmd/gocasso
+          if [ "$os" = windows ]; then
+            (cd pack && 7z a -bso0 "../$dir/gocasso_0.0.1_${os}_$arch.zip" gocasso.exe)
+          else
+            tar -czf "$dir/gocasso_0.0.1_${os}_$arch.tar.gz" -C pack gocasso
+          fi
+          cd "$dir"
+          if command -v sha256sum >/dev/null; then sha256sum gocasso_*; else shasum -a 256 gocasso_*; fi |
+            sed 's/ \*/  /' >checksums.txt
+          cd - >/dev/null
+          root=$(pwd)
+          if command -v cygpath >/dev/null; then root=/$(cygpath -m "$root"); fi
+          echo "base=file://$root/release" >>"$GITHUB_OUTPUT"
+      - uses: ./integrations/setup-action
+        id: setup
+        with:
+          version: 0.0.1
+          verify: checksum
+          cache: "false"
+          download-base: ${{ steps.release.outputs.base }}
+      - run: gocasso version
+      - uses: ./integrations/github-action
+        id: diagram
+        with:
+          gocasso: ${{ steps.setup.outputs.path }}
+          source: integrations/github-action/testdata/head
+          planfile: integrations/github-action/testdata/head/plan.json
+          graphfile: integrations/github-action/testdata/head/graph.dot
+          outfile: docs/example
+          format: svg,png,drawio
+          artifact-name: example-${{ matrix.os }}
+          comment: "false"
+      - env:
+          FILES: ${{ steps.diagram.outputs.files }}
+        run: |
+          [ "$FILES" = "$(printf 'docs/example.svg\ndocs/example.png\ndocs/example.drawio')" ]
+          for f in $FILES; do [ -s "$f" ]; done

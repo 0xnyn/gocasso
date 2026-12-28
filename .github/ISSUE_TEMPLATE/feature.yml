@@ -1,0 +1,22 @@
+name: Feature request
+description: Something gocasso should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem, before the solution
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+  - type: dropdown
+    id: upstream
+    attributes:
+      label: Does TerraVision do this?
+      options: ["Yes", "No", "I don't know"]
+    validations:
+      required: true
