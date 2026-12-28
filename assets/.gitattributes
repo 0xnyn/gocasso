@@ -1,0 +1,3 @@
+# Hashes in icons/manifest.json are of the bytes, on Windows too.
+/icons/** -text
+/fonts/** -text

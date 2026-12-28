@@ -1,0 +1,3541 @@
+{
+ "comment": "Written by tools/icongen -reference and -from-vendor. Do not edit.",
+ "reference": {
+  "commit": "5294043ca489edf389c8f680ecc9d75632bf7396",
+  "renderer": [
+   {
+    "role": "blank",
+    "path": "generic/blank/blank.png",
+    "evidence": "resource_classes/generic/blank.py:10"
+   },
+   {
+    "role": "gcp-generic",
+    "path": "generic/generic.png",
+    "evidence": "resource_classes/__init__.py:574"
+   },
+   {
+    "role": "footer-logo",
+    "path": "terravision/terravision-icon-256.png",
+    "evidence": "modules/drawing.py:2326"
+   },
+   {
+    "role": "html-favicon",
+    "path": "terravision/terravision-icon.svg",
+    "evidence": "modules/html_renderer.py:30"
+   }
+  ],
+  "sha256": {
+   "aws/analytics/athena.png": "78be590059566066ca6b3564d13a38a76c0f62e6056eafad71b95e2c00cad61a",
+   "aws/analytics/clean-rooms.png": "ed0d075411b5825bd378862b1240f886b2e1b509a9d44aa4063f927ec2b477cb",
+   "aws/analytics/cloudsearch.png": "31f1334d73e8b0ba06b479db104edf9c59cc058dd631b23042e0ac2f123168ca",
+   "aws/analytics/data-firehose.png": "7c5c840ca8e115ee286b8d5eb6da05a6205cc51373a43237bf11b038bd39f029",
+   "aws/analytics/datazone.png": "7a270d7228563a384c723ea43f47589894d31634a2c4c432af13564543e725f9",
+   "aws/analytics/emr.png": "90428b2bc3952bac38a392f90ec83a09fc2f66fade3ffbde6e16f72491d6a79f",
+   "aws/analytics/finspace.png": "3d8e3e3654e5f777395ca64bb83e0ad84d56b7bab4eb8792568f29ac3858c213",
+   "aws/analytics/glue-crawler.png": "27321256ba53766b67911ed0a25a61df226f50181ebcea5d62936bea3fa77b5c",
+   "aws/analytics/glue-data-catalog.png": "e6b9419d6b939adcb01155c4ab5d983844a33094e58faa22f6dea071ad783783",
+   "aws/analytics/glue.png": "8f3efba07d8ad83cb813e771a62de0c6a20df9e2714c503a46a3521958c3acf3",
+   "aws/analytics/kinesis-data-streams.png": "88021b329bd71fb471bc470b80f6346eb2083418e00d3f9e1252aa9df2326c0a",
+   "aws/analytics/kinesis-video-streams.png": "d92454405cf38caf95c78c264574363cb40136ee19a8f8e28c6615b9f6cfda75",
+   "aws/analytics/lake-formation.png": "743524bd8901d4cba8c70dc121293f68b94cc09eb703d27d05a5bf0fad9bbf73",
+   "aws/analytics/managed-service-for-apache-flink.png": "6e9c6cdea072aea12119c4b1d3c343f217fddb253eed6f44aae219351b95c84d",
+   "aws/analytics/managed-streaming-for-apache-kafka.png": "4d5fd3d11a533a11912f536bea4aabd13d626d6705930871d319cf5793d15f50",
+   "aws/analytics/opensearch-service.png": "a2a7cc214cd6c6b06bf3bdf372efaf80626002a2dba26b55b812c921f46122bf",
+   "aws/analytics/redshift.png": "7b2bb653c0ce06507365883adecab4df1939951788580279a39d4eb88c051597",
+   "aws/application-integration/appflow.png": "b226c69ddf951ca3b9afab51c4c95ac9b67556b962be870326f721e537808397",
+   "aws/application-integration/appsync.png": "e58dd9e29ab22d0b64a1b7fee6aa893654019af02010b56e46f21c751752262b",
+   "aws/application-integration/eventbridge-pipes.png": "d7cb720d1cd44334ec7f08cab3b2da173f2b1d4f6c65fb83a69ae4ad88bd4fcf",
+   "aws/application-integration/eventbridge-schema-registry.png": "1bb92b5afadcbb4b308e0a50b0c6162578d13b119ce5256c7131ffd70a9114b5",
+   "aws/application-integration/eventbridge.png": "1be11bccffadabbc7f203579a9cd214c9d2a17d61f60318f4fd7566f6373a88c",
+   "aws/application-integration/managed-workflows-for-apache-airflow.png": "bae3b39b91a4cb8a0c851ee3d2a3e03735b33aba02de822c7ff98605be21d7da",
+   "aws/application-integration/mq.png": "ae221db0679438809fcfb345d422e6e282d86e4637f44c21c0c5a5a33a198379",
+   "aws/application-integration/simple-notification-service.png": "2e6c4c474b68e2e88039df5aa7faa992a152f741f27d42ccfad6770abcd7d3c5",
+   "aws/application-integration/simple-queue-service.png": "90393541d9b4657962ca229ea5a17b1ecf071c43e951e9518ce18c0bcb0b35a9",
+   "aws/application-integration/step-functions.png": "ef59aaaa05049a77c126adabd471c6e24bbc503c8fd1c534ff947607165cc6f9",
+   "aws/artificial-intelligence/bedrock-agentcore.png": "34649854167636df6816d21eecebac5858bbcd4f4e2cad94a32fb38374b5b6d8",
+   "aws/artificial-intelligence/bedrock.png": "22ad8fbfe5ce49378296ff03cd36621c5e67ca74026bfdd4ba6d33b40ee31daa",
+   "aws/artificial-intelligence/comprehend.png": "1e5beb3b0f7663f3e9662d90cf3fd3119c32c550d9baf5bef424294cf655c32d",
+   "aws/artificial-intelligence/devops-guru.png": "5cf0993d2a77127d2348f79c71ce9a6059d6603fe0a036417d87b222e9f37c6c",
+   "aws/artificial-intelligence/forecast.png": "d01d76a4932a07a1e8c87af68c090f00dba68c490c9ce71c446d299c06384a43",
+   "aws/artificial-intelligence/kendra.png": "08790a0fc05fef5bf789868846cb39141eab6b5646ea8bae19c328b4f92077e9",
+   "aws/artificial-intelligence/lex.png": "23d9ccdab6413872af1810e5d015b2fc6c3a33699a45bf6fe91031c2173721c1",
+   "aws/artificial-intelligence/personalize.png": "dcef078578a6446a95531cd79cf4ab92b17ca3be45f84862458bc36d2c0d4016",
+   "aws/artificial-intelligence/q.png": "27c2a6d676c88ac498c9ec008389af0ca2bb83e9892889142220a6de2832aeae",
+   "aws/artificial-intelligence/rekognition.png": "82c69b8b6949fd9853ab84a081b07b719111cd9b7b0d354fa0ebad65cb9057ca",
+   "aws/artificial-intelligence/sagemaker-ai-model.png": "9ce3f9e63eeda42d9e438cd52c93542ac6ab2a8183e4728dd140aa5e619d69c0",
+   "aws/artificial-intelligence/sagemaker-ai-notebook.png": "29c075a46c024bad05cc189f53bca0f89b081d6e11fbbcf745f3e10c51e35499",
+   "aws/artificial-intelligence/sagemaker-ai.png": "3daa6be380dc44fc77bf53cd1fc554492a56e839fe66222ad4c1596ba92a7950",
+   "aws/artificial-intelligence/transcribe.png": "e7a25f89d5653661319746a75462a0c4a9eb7f54fde6ca8d588d41383de5b298",
+   "aws/blockchain/managed-blockchain.png": "c16986839121a37af5e6a2b6d886ca287db7e05af49dabda8d381bc167d8f4c0",
+   "aws/business-applications/chime.png": "2fea5b8222f5b41e43744cbf7c437ef05763e0e05929c9008afa728d5ce3c172",
+   "aws/business-applications/connect.png": "6135607635316e989280a1598e1b9388979aef120eea5ca083f28f10ec558fcb",
+   "aws/business-applications/pinpoint.png": "b14fe452f482f37c4dddaca524a5ed42576026d7ada5643923ab69c88df21266",
+   "aws/business-applications/quick.png": "9bd74dd5bbe14deabd58e1df3c4bceb5414a317a32c1dcd794e9c49802c9201a",
+   "aws/business-applications/simple-email-service.png": "4bdaab1a85852911d8f5b253ea2ecf2c724c979f33e862427beb703264c4b02f",
+   "aws/business-applications/workdocs.png": "39e8f06b3d69b4b6ee1650b674e721853eb665971a4241593c2942d399c13f10",
+   "aws/business-applications/workmail.png": "82ddaad9269b8c9e69f4bbc8d9e1cad4c23832667473879db2c3564cee36b887",
+   "aws/category/internet-of-things.png": "bba9b40d96317926c380f44e8fdfcfe124aab88212ee9955681ffef31d5bcf0a",
+   "aws/cloud-financial-management/budgets.png": "52cc364251333c2ae2d2d1917f8370143942105df65453a8b33bc27ce570f581",
+   "aws/cloud-financial-management/cost-and-usage-report.png": "af3a03636cca58da992c4ad850604ba63985ec11ea2fd2fd4412544c8b518467",
+   "aws/cloud-financial-management/cost-explorer.png": "55a2105934e72158b7deb2d8f4cd455fe64e58aaad498441f1abef479dd5f45e",
+   "aws/compute/app-runner.png": "7fc0ed5627a3c534b06f722e47252c5a5a23f6f8833fcd6f31e1c135c8d5e45e",
+   "aws/compute/batch.png": "173bafa2cc374073630fff69e1fb01845cda6f694c264f244f01fc8c2d763fbb",
+   "aws/compute/ec2-ami.png": "8208885c5352080d770c0623fe54531d2f2c95ec5fa9ee3043ccf4750f16b932",
+   "aws/compute/ec2-elastic-ip-address.png": "a1eea3862695f3ece66fc2acdedb5b96bb533e7b65e9f6403dfa44ef96e6ff0c",
+   "aws/compute/ec2-image-builder.png": "3eb5f66a8431709adb44090e90fe5374f0ba1f88ae1184397ce6f21100074c92",
+   "aws/compute/ec2-instance.png": "ecac57ad435f90d5e506f0a40a622cb01ae048031c408524fbab304c781496a8",
+   "aws/compute/ec2-instances.png": "55e0f268e6b08a1f783ce179507503dcacc55c06dcc36acede3000d8b3c0b6ff",
+   "aws/compute/ec2-spot-instance.png": "1151c86aa8e79881aef055f5f1cca0f3e7f1bcb04ac2b101a316c7cf1f6dbdc6",
+   "aws/compute/ec2.png": "e3ccb78b6352d400d2ced1e29cef7164a55403f5d8d0dbb2059035646065256f",
+   "aws/compute/elastic-beanstalk.png": "aabfada27fbceacc20e73f95ae0c710a92c3b520573f87ef3160990dfb2af1c5",
+   "aws/compute/lambda-lambda-function.png": "b917bf8512f4bee658d677a16da72ebd78ac6f8a97780ed82b7e74bdff61970d",
+   "aws/compute/lambda.png": "19428057659486503ec1a6b2ee8a5e58ed03fdee1e59fdc5e9040f7d0b60726a",
+   "aws/compute/lightsail.png": "664442f3c4c6af3c3964a76d9ee6e6b7e682d12732e912280a62a3505d235799",
+   "aws/compute/serverless-application-repository.png": "34bbf41ab40c785344753f09b22b5466de378fcc7d749c0c3f025e1bd41ba932",
+   "aws/containers/elastic-container-registry.png": "629e70d0227e341cac70d28ad12a8c46fbc9488135d20a804d04b3ef6dfc4ad1",
+   "aws/containers/elastic-container-service.png": "dbfc933c236da5f1c6bef1535056a4de1bc74e9e917f17836925656d6a351b88",
+   "aws/containers/elastic-kubernetes-service.png": "86e1f17cb85b32be5c049a1b19860e23412be278e8203b0276fa90568df1d871",
+   "aws/containers/fargate.png": "d362465b964631d52b3a8cde5ac750add2f314c1146cbec10ce96e62324a68eb",
+   "aws/databases/aurora-instance.png": "50551265e2e0f6a1a11b9eeba65f3a45b59ef324b7f7021c9d3a7232933033ae",
+   "aws/databases/aurora-mariadb-instance.png": "3a09022b2e93061f8109f8aa194d3fb2cc101c39395b3f5935562f0a3e636d0c",
+   "aws/databases/aurora-mysql-instance.png": "533b6211613481f8363e07c0c7a136f082ae81d0e34b81aab29ba5497dd1b175",
+   "aws/databases/aurora-oracle-instance.png": "3b80132b041ef5acbd5ab4e8ac242bf9a0799b276746b89e137cfa9db4ee04ef",
+   "aws/databases/aurora-postgresql-instance.png": "6424a811c87137fe03b6847ef5d05d8cad0e2d7aea595396ca5389f941dad6f1",
+   "aws/databases/aurora-sql-server-instance.png": "8ab2de256dfe67acc9ffbf95be392f23590d719d8cc4fd38372bfb01474f61e8",
+   "aws/databases/database-migration-service.png": "d11dd72927a4b720e49264e1d4e2ffa62d69d7e98b7d2439af20049a7377d1c5",
+   "aws/databases/documentdb.png": "85341fc6671251cd0be1c9ec517929280692792d0eb22fd4b656f84e0b56e7ff",
+   "aws/databases/dynamodb-dynamodb-accelerator.png": "46dd1e09910e50f361671d93be891ce4987187ad38551f408df852fd4edc3926",
+   "aws/databases/dynamodb-table.png": "7d8ef4c697c946db655296168373018e673f54a4199909b13b06afbf55929558",
+   "aws/databases/dynamodb.png": "4825dcee12fd2588102d3566bb29c16142418da43291629f66c04d6be5b86137",
+   "aws/databases/elasticache.png": "fbd7938d485d721ddcc25155f038875e1bdabad50fb92db64fe1f330734b0a31",
+   "aws/databases/keyspaces.png": "65492f866e2ddb56723c04453df0d9d3b2cf4537cabef827baed38bf27ec1e7a",
+   "aws/databases/memorydb.png": "f8d9f99d61cbff019b7a6fb852947b3246a7d43697a638a0299ffddbc407b6ff",
+   "aws/databases/neptune.png": "85defe87738f2d85314244771ec09fd6488ab1e43f6a135e225ca35910090826",
+   "aws/databases/rds.png": "37265e23920986830ba5b530490f6767c5b3b4f85a89b6e17f1d704389b6c832",
+   "aws/databases/timestream.png": "dd0da0478fda0faf7e948812e42d0191b84fedd23cc03c0aaa7fe89bd5381f9c",
+   "aws/developer-tools/cloud9.png": "9fef7186f3f5e209d53919088209d53c8582c6ce9bc57fc7e80e7a23aac82e93",
+   "aws/developer-tools/codeartifact.png": "341bf3ff03e32d45de71ccf07e56e8e5e55e4ff8cb6e86fff6edab29cc206e27",
+   "aws/developer-tools/codebuild.png": "943fde9f41fc5bdeabd05070b6d4153a9ce78828ade32346d6fdb2ac050101a6",
+   "aws/developer-tools/codecommit.png": "a233bedeccf89bcc08bd48d84e8467e9c5e2bc6520b08aaa57f8dd44fcadeeba",
+   "aws/developer-tools/codedeploy.png": "8e5ddc0da1424df546b86f308973113b4f9fc760d560c738332e09387cfaab11",
+   "aws/developer-tools/codepipeline.png": "b38c22b7b2948e5363215af21a4307adbac7f454f06dc7d4e4ea36b512ae1524",
+   "aws/developer-tools/x-ray.png": "4da19dfc905b8925d97818c360206fe1ff0aa442884425a649391ea49fcc99ab",
+   "aws/end-user-computing/workspaces.png": "aa3f3ef0b82e52e53ef33c2b014968e06291611447e13ca2788dd7c6d3473e59",
+   "aws/front-end-web-mobile/amplify.png": "08f2b7192cb34120008211e040dacabac7a2d0adfabbb00ee17649337216203a",
+   "aws/front-end-web-mobile/device-farm.png": "ad7d8c354a6d3882490a7ae0349ab3f20cad2e02a3afce1f2b5548734ca63fa6",
+   "aws/games/gamelift-servers.png": "d7b59d0972631d70275b81e6f3cdb9a275d3a0a45dd2fee16a162d1d099ddbbf",
+   "aws/general-icons/alert.png": "4c3a0a70eb7e22d06970ecbb409de4504a8c6e62bd19238981d8f25477f86ec4",
+   "aws/general-icons/authenticated-user.png": "cc21a0df54d19b89d9ac186ce184bfc00b5eed973cccdf67f96e814701db3121",
+   "aws/general-icons/camera.png": "c0217ae880043bf0b3cf688654bc9904f00a4e18e461bef23e02f4670ecf91a5",
+   "aws/general-icons/chat.png": "375705d115e9fcd68a9311294146fc4c2d081a8a42365f21d3e00b8b36c5b50d",
+   "aws/general-icons/client.png": "63a3c80bcbe9e60dc6e8649b68c60c06b7621dbe647347e4e6353153a6781a48",
+   "aws/general-icons/cold-storage.png": "d9088d6d3a4180200a4bb145abf87b6546d805877b3691a62e165566b7737717",
+   "aws/general-icons/credentials.png": "c327ce0527a507fcd1d3994bb06ae934ef5853f6ef2b046732bceb192983c6e6",
+   "aws/general-icons/data-stream.png": "ad7233202d63dc49cd70d638bee6fde00ec0b30235bb128bd88db950c1e99de8",
+   "aws/general-icons/data-table.png": "1ca20b369002c8a3c85d06612bd685ef838f0192a03d3201e4ff583e93bc3b47",
+   "aws/general-icons/database.png": "00bf10971556716c94f30841b3d94904f77490011ae0194709b6f59ff640fbc3",
+   "aws/general-icons/disk.png": "14d9837dd0ce225aa1b0ee0799448150573633427b57dc2579f64cee6b8f44d7",
+   "aws/general-icons/document.png": "36f0ec62b5bab572e2ee1e5e20742be83492df29e989a8e5f6de1fa7fc4e237a",
+   "aws/general-icons/documents.png": "252289227751f36fa96a34d3809d2e89fd6d50c4c747d9fbc90c424475a7f1b7",
+   "aws/general-icons/email.png": "57e8098f4443676193b7565c9678278a0e5de9ee9c528264948ce2d704b6eaad",
+   "aws/general-icons/firewall.png": "177c58392bf0e2bfffa15dab962ea84df2b86a58ef433b3c93b2576d35d40f6d",
+   "aws/general-icons/folder.png": "debba6a86ca5a0ad94361238fbf6782a078e8cd142254fad2e23b580eb9ec082",
+   "aws/general-icons/forums.png": "ca18334d0e93de21113deeeccfd098872f27f1d65755afd433f4cb44ab572118",
+   "aws/general-icons/generic-application.png": "ac2617e6201af3f526ceacc5a8ed20f71e01821819945daa30629ac79227bb32",
+   "aws/general-icons/git-repository.png": "53d5d51f2d48453323eeb2fa45a71d139d995ff2a71c2de8261c1875eddd49da",
+   "aws/general-icons/globe.png": "bb51181a8f251b8ed99eda53d53c8222026887a05519b01943430f65d2feaa38",
+   "aws/general-icons/internet-alt1.png": "86732ffe0d9933bb5b11790bd713d1e1888cb60614360bcf1284ae23ecbe10d0",
+   "aws/general-icons/json-script.png": "b8eaee6ddf4ce9f6776adec37a2b52b49c5c9aacbac0637bf962fa094b4ff744",
+   "aws/general-icons/logs.png": "fedeb3c3c64ebda95b3ed5db3f759c586236868355233eca19b26e38dd168631",
+   "aws/general-icons/management-console.png": "fca848486a675f625a3ab69e7b7713cf279d25106434946b99e8532afb82d6d5",
+   "aws/general-icons/marketplace-light.png": "07c555aee3fd72e3219d7dd92d1aef0a50f324ca1ce9ca0dfe1b3f1549134677",
+   "aws/general-icons/metrics.png": "a195c2e4f339b43d977e4b57c9e71090817366996287bd3f7b97a8dba43601ea",
+   "aws/general-icons/mobile-client.png": "e6f301157e2f811e4cb3aeada3526832b6d9ac421ee7d86b6bccd28a97ef9332",
+   "aws/general-icons/multimedia.png": "d54e5ecfcfc71d83543977e664dc17fc579ac13e2745a85e4118cb49a0c12d93",
+   "aws/general-icons/office-building.png": "f4b7fef3713576f800536b34619b9898ce50004c6e7c7ac58dab09e0191662ce",
+   "aws/general-icons/saml-token.png": "22d61526894276242c79c91ea370a73285477ec0ab35e687f4914ed6d269f5d7",
+   "aws/general-icons/sdk.png": "b8dc44aff954fa71a3dda18ba3ea1db10b4dc70b7205b7b635034df8ce4d52ff",
+   "aws/general-icons/server.png": "f889f77ef1a735317fdbe9ab1aa9354ac36e3f6db917d8db4ca0c9106f6e80b0",
+   "aws/general-icons/servers.png": "8343ef7a45e342fc48788f0cc5ac3191696732f6fc45e0b01212a45d7b6cde4f",
+   "aws/general-icons/shield.png": "f7dc11a3e8efbad08a64db774885f1bf6dbf6250cfdbf4f5c3f63d744870c9bf",
+   "aws/general-icons/source-code.png": "d8eff693d66cfcd0af680cbae5b7ed1f9ccc4405d9a918496ddd5c48a2429971",
+   "aws/general-icons/ssl-padlock.png": "93a43d03d9408173695921c9ebe60c7556707c73411e0f39d4f9063cf2ba427f",
+   "aws/general-icons/tape-storage.png": "5f2ef78186321ccccb13a161a3c3e54d1f30f3103b3f32f812abec6e72df1e58",
+   "aws/general-icons/toolkit.png": "a401492b58a81b9858c6672365d009f7bc3a04b4d6a3b7cf90fadec91ae1d661",
+   "aws/general-icons/user.png": "095ec8fc2e23d5af7e86a1a6bcfee87be2a19db9082cc3eb2de9491d1fb3ed9f",
+   "aws/general-icons/users.png": "33dd9c8e0bd1513d1a87b044dfe6021903275b6f7a6a634ca80b6b49f5d0754c",
+   "aws/group/account.png": "1751a43b84f2a810afda7003a950b94699eddb38586462539686ff23dbc043da",
+   "aws/group/auto-scaling-group.png": "5a0705542dcc77b3d9a2faed737c259b8207ff0d76e148e87d4cd4ea4d484c59",
+   "aws/group/cloud-logo.png": "0257d788684105309314227caf9c8292bb94ae06cfb611a2a5b494d7c37950cd",
+   "aws/group/corporate-data-center.png": "769003dc4fb1905e642a7c1b94d42b485720cc07f6945c339ee5eaac72980d82",
+   "aws/group/private-subnet.png": "6db50a63f856ec30f2f5e90144a829f9a1ab6c97e112b070971fe119951b5bcb",
+   "aws/group/public-subnet.png": "54c9cd248c9e9003ea805e75faaa9f7aa422a04d0fec55857949f1dc25dba302",
+   "aws/group/region.png": "2756396beabfd272947b848a54ff28e3bed42b4bb714dd43923190e566bedf41",
+   "aws/group/virtual-private-cloud-vpc.png": "2132f2280a3890541f01b94619ae01492bbece15f340b88def94ff9e65a40333",
+   "aws/internet-of-things/iot-events.png": "c5efa086751019266883122283241bbf5cbf1093cbf921c786470edf1aa39d01",
+   "aws/internet-of-things/iot-greengrass.png": "4e87ba3ea37ebe00bc0270b88c442c0cea0973ebdfdc3e91940a15ffd7331da4",
+   "aws/iot/iot-certificate.png": "2af742a38de8be4697b5b1b64a3f8f5c8b5e161b77fd0ad421563b16bdcf6a9b",
+   "aws/iot/iot-policy.png": "d4e84828f2dd1e8a140460c2a73c52a755810004186abc155b502d03c1776975",
+   "aws/iot/iot-sensor.png": "fc065128979ea02c8309d26991086d304c2970ed23bb3dd18549ff38b7ed1c5d",
+   "aws/iot/iot-topic.png": "76721876779916645f73252487ff22a78d7fa99f862f79cc8e5dd6d70aaa6fbd",
+   "aws/management-governance/cloudwatch-alarm.png": "c7e678cac553380b42b49415e9abe586a7dc86507b297e6834dcf47f353a1055",
+   "aws/management-governance/organizations-account.png": "4c238f67bf421d4e360ebf97296cd9a5868fbb757226fbd2c2b9429ce396225c",
+   "aws/management-governance/organizations-organizational-unit.png": "5db70af2e2bff4218c28cfcfe15561669969724a089a60a6be35bcc5a5aff1e7",
+   "aws/management-governance/systems-manager-parameter-store.png": "17fc84090cb5badca093ce910f3915661d85b2529c39686113ec945c862f8051",
+   "aws/management-tools/appconfig.png": "41314b77d3f16669754b8d05581a21ca832e7a09beca11e7e68e805b0053e76a",
+   "aws/management-tools/chatbot.png": "3ee9b042cea83b1d26414e3d2403e7cfe4bca2e57eed0c480915def07b566854",
+   "aws/management-tools/cloudformation.png": "d4fbf1e49466570352511fdd66d8487115af9373233ddc30bb2ef81fb3cab737",
+   "aws/management-tools/cloudtrail.png": "2922c2f19b2467e94f8ce4f50c3ddd043274937d5b9ef29d3fa85d5bbcff7743",
+   "aws/management-tools/cloudwatch.png": "6370c63fb814f670018cf854d191351c7602202023d0abd79e6d2d4edc346776",
+   "aws/management-tools/config.png": "00b7cd7d5625a4c87471bdb0d07973ea574eb5160e9d16b4cfaf998aa9284882",
+   "aws/management-tools/control-tower.png": "3710081810a10ecef44b8d4bf9794e70c3ad09c1026ae0731be2e62eab87ac29",
+   "aws/management-tools/license-manager.png": "73e184e2777ad27ea628f06184044ae6389871e072a3d47905f51baf15554beb",
+   "aws/management-tools/managed-grafana.png": "53c4e508cfd2240c5656d9801b93ef403923c3eb8ab60568a8fa773bbe503ab1",
+   "aws/management-tools/managed-service-for-prometheus.png": "7807b7b017f1b9db75e12f8b5d5ec1c1df95c79fc1639565b38dd509b1725cc8",
+   "aws/management-tools/organizations.png": "ee0f03f881bc00bb65ab9537857f6cbcd7a3b8074ee57fbaa470d4a55dff1535",
+   "aws/management-tools/service-catalog.png": "60fc6a7487ce34a7d5afc4ebf0f615f5201e74c59fb92ce2c7632baecab54dea",
+   "aws/management-tools/systems-manager.png": "934af020c8ab1b3d1ed45645b00f97d8299eeedebfa44c09cd226ea7760a4cb9",
+   "aws/media-services/elemental-mediaconvert.png": "d33c2c87dc7f951d600e369566ce3a65330372b4c39462df0353348c025284d6",
+   "aws/media-services/elemental-medialive.png": "e0ad929546b31d717119ace34e7352957f83e358209727132ce9aac50e11bffb",
+   "aws/media-services/elemental-mediapackage.png": "f6cf2df3c9075a2f0b2f1aadc948837b0d11076666b3cf5e778d99792c6d1aaf",
+   "aws/media-services/elemental-mediastore.png": "3fca2cc9d3239b64db7c723c2a149052f78b62bd40b60df06ac53e9bafabd980",
+   "aws/migration-modernization/datasync-agent.png": "adce2813adcba7dd0d208802adcdca0f624dee7b2519c023c2d86e1c3b7a53ad",
+   "aws/migration-modernization/datasync.png": "5ae207695033a3347250afe581723b4f1d98facc4f4a25fbafb69817cf5d6fcf",
+   "aws/migration-modernization/transfer-family.png": "210fb8e5e9638a8b92e52fca3223569ef0dd3fcbd0104d85d644796497a34480",
+   "aws/networking-content-delivery/api-gateway.png": "ef16343e9bfbb4a548d8b54cd2e907e363a3a4fbfe2e086b0bc6720650ea8362",
+   "aws/networking-content-delivery/app-mesh-mesh.png": "db7cf364048c6b543493087d23155d0512380f81114f346cda0f4547d5e6c1d8",
+   "aws/networking-content-delivery/app-mesh-virtual-gateway.png": "f42a10a2c9ddbe54eb9a0a0f21af92d9408a14bc8865ebee3f86b7fcd10afbad",
+   "aws/networking-content-delivery/app-mesh-virtual-node.png": "ff10d0158380cdf1ed7a054ac7d4f316483fea3b923761d2736b299ed69f20c0",
+   "aws/networking-content-delivery/app-mesh-virtual-router.png": "e15a2e7e4a9e22b384168f7b7b9eb886e044197dc227f0b444cb20a4fee7646f",
+   "aws/networking-content-delivery/app-mesh-virtual-service.png": "5803ae7994675454e2ee7615bb9d3456bb56ed633be0a6a7672927c817d34057",
+   "aws/networking-content-delivery/app-mesh.png": "2695b0a4bbcf35f3ae5179b20ebce3354efe1f697ae6357badc5c559e09d35bb",
+   "aws/networking-content-delivery/client-vpn.png": "7f6482a9c0af0569637e835523c7d87679adcdfd4d96147d6d0518c077f1e656",
+   "aws/networking-content-delivery/cloud-map-service.png": "eb00b9197f5a5a8f7785348648d9083e7cdc633e2f05f61a3cb68f69f9676cc3",
+   "aws/networking-content-delivery/cloudfront.png": "1a56befd6d70415d3579e615c7bf018ff4486c4bf232397efeba12feb770f358",
+   "aws/networking-content-delivery/direct-connect-gateway.png": "bafd0c8efaa8fa7ea7f85b5f65d239feeaa55f15ff61ff9d3558b60fb64aacbf",
+   "aws/networking-content-delivery/direct-connect.png": "836f8faed1d2033f959c8252a75c9cee38a0a130f42abe2408eaf6e40936f606",
+   "aws/networking-content-delivery/elastic-load-balancing-application-load-balancer.png": "7843bf4ba51cd7600b34423662b1e1cd97d184a7a42f71bd05d90d7003e27b3a",
+   "aws/networking-content-delivery/elastic-load-balancing-classic-load-balancer.png": "733121d269c1dfc9289d004b92728f5e63873f757663f63d16aca5e0e8006e15",
+   "aws/networking-content-delivery/elastic-load-balancing-gateway-load-balancer.png": "203ec75004a57d8356c01165165a3bf2c10c89666a97297b23659fad8a77d9ae",
+   "aws/networking-content-delivery/elastic-load-balancing-network-load-balancer.png": "227747cb402ad7040a90624d141118f7b9412369f0bfd0a6b9d7388abff56beb",
+   "aws/networking-content-delivery/elastic-load-balancing.png": "538b3c011df90ca1c83b28a3516cc9917446d37eef8951286182a1a4df7adfb9",
+   "aws/networking-content-delivery/global-accelerator.png": "6bdbdc87765b647b859a9a01e4b0eae6ee28a659c98d3c286f80530e8c125b8a",
+   "aws/networking-content-delivery/route-53-resolver.png": "37221e5bce6887e96c41ee06d025d6ccea20ab79b4d135c192f6d4fac3b5a297",
+   "aws/networking-content-delivery/route-53-route-table.png": "3bf627d782123b39ddbbce1a4f64ce5903552ce55e51ed3b030075701f0004ae",
+   "aws/networking-content-delivery/route-53.png": "1cea35ea2a4dedd631c4a574cd22c4abc75a01bde469d4eebb32dc63ed0e872c",
+   "aws/networking-content-delivery/site-to-site-vpn.png": "0392d62617d6b4a7b0c341bb54297a8808efb4ae87f27cf043da58c11670f1fb",
+   "aws/networking-content-delivery/transit-gateway-attachment.png": "862b9ce08bfb6a7bb699f150a20df4a849f363409c8db07509381aa32278375d",
+   "aws/networking-content-delivery/transit-gateway.png": "aa093393ca6b806848259a2e57c71bd658485aa2f6a1162f0fa196f364666895",
+   "aws/networking-content-delivery/verified-access.png": "0c287ee165cc4766a041e0a5bee58415a6fb439fbff9e53057acc56c7b9274ff",
+   "aws/networking-content-delivery/vpc-carrier-gateway.png": "b6868445bf7a95bd4fb257ad5d8bb8aa6930ffcb5b2fe0b9358ab3cb4fa3392f",
+   "aws/networking-content-delivery/vpc-customer-gateway.png": "9eecc74c1d0c63fb85eade123c3127a42ecb41c355d4a4a43cf42348dc4c282e",
+   "aws/networking-content-delivery/vpc-elastic-network-interface.png": "57d0d1d8b3630d554b84736368da4b9ddb68149d1ec1718b47e423bf331824b1",
+   "aws/networking-content-delivery/vpc-endpoints.png": "814e898d0f5f33c5d1161e8e9cc8642a41d84e9745ce2cc3b34edcb331400fd3",
+   "aws/networking-content-delivery/vpc-flow-logs.png": "11786e0717671368cb438455582ca355fe95749813266f093a683e95e811517c",
+   "aws/networking-content-delivery/vpc-internet-gateway.png": "4082a68709b62f93b271047cdad33d6b50c09ce03ef1cb7741b24ac2d34f0440",
+   "aws/networking-content-delivery/vpc-lattice.png": "9da8d2e9f8c68ee6a5189822e9d5d058edde3c3290b1e4e5e54189dd28a673f7",
+   "aws/networking-content-delivery/vpc-nat-gateway.png": "fb6b5b92bb7e75036fb28a79566a4f0c646a6c5cfad10a5184460ae09a14c3a9",
+   "aws/networking-content-delivery/vpc-network-access-control-list.png": "1cf41f148b712e4cac1bca1dd81d929e122e38e21c05596cfe760f8f6e0f4508",
+   "aws/networking-content-delivery/vpc-peering-connection.png": "64b74706ce5051f270828904158f3b3063479346944ac0c16150c558a153adaf",
+   "aws/networking-content-delivery/vpc-vpn-gateway.png": "200c521314a79d3369487914bdbd4402d6ecd3f24bcedf9d94a3228af2ffded4",
+   "aws/quantum-technologies/braket.png": "f51cd1dfb311c89ad0791edf749d0ddb0e2fa1e8d735abc76299e898ea78f829",
+   "aws/retired/data-pipeline.png": "263db09a311974d1e20406b3bbbc5d09b3ec3f061f30529c92b68596499851af",
+   "aws/retired/elastic-transcoder.png": "c561bfa03bab5a1e07b54c6156c74c371593b2115d041fb90cb8312629f531d3",
+   "aws/retired/iot-analytics.png": "4dad981f9e3a86c9b5b998f9224c81bd22ae140b93f8719d6b182df04613e114",
+   "aws/retired/opsworks.png": "f69422ee01bf0dcf34d213b03d0e8f2959f101f16831a532af7ce7b2b36d1483",
+   "aws/retired/quantum-ledger-database-qldb.png": "295afe649a4f93ce09b0e129c508f746e4034d3fd0e0229fd1b1b15c02b7d3e3",
+   "aws/retired/robomaker-simulator.png": "96ebc55997b063b6370a6130b083e2ef0791949db25a7b936ce2e6948f3d1913",
+   "aws/retired/robomaker.png": "a89344851a6e66d0064a5d1203a356f68653d41ecdc11a66b521463dbd77926b",
+   "aws/retired/sumerian.png": "7a4d3a5600cddb92c96e62398512d12cc82031dc6c3138017bc7917f2f78dfe5",
+   "aws/retired/worklink.png": "36236bd53158611a631bd3815636e0f9a00771251eef66518e2945c21e0ec62a",
+   "aws/satellite/ground-station.png": "d2f390414c49b9f3840a70e55ac0c9bcffcb679ac9179c2b1736ed7827e0b18a",
+   "aws/security-identity/certificate-manager.png": "27721fbe8cc2e62c1c06f0b26f3593c6939e930a9c49bba380898c817aab780a",
+   "aws/security-identity/cloudhsm.png": "ac554c42a7ae4a08a7f8fdb52c17262115b53c6805c615e28e8d4e47b53ee87e",
+   "aws/security-identity/cognito.png": "fbfa37ddb96baa2ecfe976433994574f24d55167b039c535c9b752f87c31a716",
+   "aws/security-identity/detective.png": "20f0b36864e5535b4b8e5aff868e6bd22a19f1137167f43db2ed85da619d3b5d",
+   "aws/security-identity/directory-service.png": "3c85a1dcb3bd352eb4ee63c426c8631b3ac7e6096f28026fd20d45d8b1a92de2",
+   "aws/security-identity/firewall-manager.png": "01b9235cb0847d1af9461171c505fda47cad6af84c9b3101362de4d0ef337e6d",
+   "aws/security-identity/guardduty.png": "f38b8eccc94e25c9dbd0fbcf22bebd4d3cb95dc7db45ab41e69ae026826e26da",
+   "aws/security-identity/iam-identity-center.png": "b5ea5f34c90bcfb38fb5eb0d12ac7936be5caca024dd728e53d860b2072f6a52",
+   "aws/security-identity/identity-access-management-iam-access-analyzer.png": "07f9c23ad429350ea8a9c9cceee7dd68546e3d6f1bc4c51a21c19da462be761c",
+   "aws/security-identity/identity-access-management-iam-roles-anywhere.png": "f05d470b8ec336c16a4f4863f71686948cc11d30078d1f3b606218727072ecd4",
+   "aws/security-identity/identity-access-management-permissions.png": "cd56226ceddb4a6199b7bbe60e43d83c59eace9a83dae6d1d0c8c700ee556889",
+   "aws/security-identity/identity-access-management-role.png": "a7ed08f16657864c5e546488167b95d2ccfc2e07e82bae62e0374f1b04ccc8d1",
+   "aws/security-identity/identity-access-management-sts.png": "59656033d3aae2bda04f57d18d0ce2f28618936e2a3a19894aacdfc6ac4b6426",
+   "aws/security-identity/identity-and-access-management.png": "c4a3852ac24fd629390fe508e64e5ebd2a511929978109044d2df60f814988e0",
+   "aws/security-identity/inspector.png": "adc16b2b600fd6287d5cfdad6864869331aa3bf616639b00079e51fcf42b3c5c",
+   "aws/security-identity/key-management-service.png": "241bb218102e04c4a759f9e7e7a34a6961139a1e31ba34f9fbafabede46316d9",
+   "aws/security-identity/macie.png": "4aa0978b07188e0bbef2f7666cce30e22905882f080fc87bb5041ce7c7644141",
+   "aws/security-identity/network-firewall.png": "c1a419bb7be48afa80aca4f7d8a668de7ee9c3ad42e08090a0ec48e586d32b02",
+   "aws/security-identity/payment-cryptography.png": "6883a3b36cdefa1becea806d370ae21127c948cfdb6caa9908361f58f77b87a1",
+   "aws/security-identity/private-certificate-authority.png": "e7558fe873f530e35fd5c7edac51f92ce7927861a7af35d760cb0b49ae44a0b5",
+   "aws/security-identity/resource-access-manager.png": "3a0410d42ccd1610f8c407245f005f7a5c33dc2151ed4e06dd1259899459749a",
+   "aws/security-identity/secrets-manager.png": "11f80f464606c8003e7b062479796c42d6f2f127bf61468fb497144f0ee1b404",
+   "aws/security-identity/security-hub.png": "fed8543c3f824a4d7c2fda48bf3db6c42714b27e7bf907c9708127f574af087d",
+   "aws/security-identity/security-lake.png": "2f78e5db07e1f756b6a031792cd77faef3026eeba860b3ced2571ce263bbd284",
+   "aws/security-identity/shield.png": "5db02895c8b40e3760327d64ef9058a7c888e86c9625ad8316fa0820866366e8",
+   "aws/security-identity/signer.png": "15f490098da7bb4b048c7c18306f658c65d1a8a4d466c08dee5811051d2b0c72",
+   "aws/security-identity/verified-permissions.png": "8a4184b39f8e3d7a479ead160e20b25a59fc4bd773740a3d172768d078c8d35f",
+   "aws/security-identity/waf-rule.png": "05ad60d117198c2dd18e6076ad93dbd5bd5f28627ebec2c3e05d8765ea80febe",
+   "aws/security-identity/waf.png": "f42e89bfc53530efeb34e2d7d7b618ccedf17260a533c5a1ac3603e0f2e4971d",
+   "aws/storage/backup.png": "a9ddb1d4959f979cbd348383b20e551e586be052d317fc67a3076af1ce129706",
+   "aws/storage/efs.png": "6c29bb0394309aa57a7e3507932d2e4f5fa0b69fa2c86b13afc5d6003c57c191",
+   "aws/storage/elastic-block-store-snapshot.png": "59a06603ad322ccc5fdc15ecf651342b701e4968b16f14f5c682925ca85a9616",
+   "aws/storage/elastic-block-store-volume.png": "cb15f89eeed5d6be5aa11f6730955f440c147b9a89f26cfe0ee6c15c3999577a",
+   "aws/storage/elastic-disaster-recovery.png": "2c57f696bd5fce533c23b8395061810f0e68d4d23d29e545724f55690a68311b",
+   "aws/storage/elastic-file-system-file-system.png": "729d025d040dd2e6f30582a0453c18d0fb095241ff1c7c430c32537a5a117050",
+   "aws/storage/fsx-for-lustre.png": "c26f2403ebe215014b1b3df2dbf0acce014ac9bec32b2b2acca45a9d59788d4f",
+   "aws/storage/fsx-for-wfs.png": "3c337cbddd060b55efed7703a822131e506546decefd053f48dc6560c52e1d72",
+   "aws/storage/fsx.png": "9fe985999240dcbd8747330d726e3465c456956fe32db44b46426cfe4ad61747",
+   "aws/storage/simple-storage-service-directory-bucket.png": "129e4cbdb7315c9693b8e20ca2524667d99e97e4ed1fd57ea990e459af6abf81",
+   "aws/storage/simple-storage-service-general-access-points.png": "098d0167c1ebbc57670a8948ae20c8aac7e3c10a30994e94532a3519f64bcab0",
+   "aws/storage/simple-storage-service-glacier.png": "78d613cf091cdc4a1e97b78f09f273ae344d20a7011a98715983519f782d8ad8",
+   "aws/storage/simple-storage-service-object.png": "2b66e6332996c94a292d599e169224a1f89942b02b72fe0017c29840ee614bcd",
+   "aws/storage/simple-storage-service-s3-tables.png": "11887d6d1e35a7c2f65801913714f23996c11ee3e3736d900697d6c81bf7211d",
+   "aws/storage/simple-storage-service-s3-vectors.png": "731d4f1fb7a49807482e54a51ca4db5a7df0547cf2bad379af5a086d98b0fe6f",
+   "aws/storage/simple-storage-service.png": "63e60d13512f8406902c747a11fd15854b3c5e3d505033c37f99329438ead2a8",
+   "aws/storage/storage-gateway.png": "9fb23d7f318cd4f55f389a90228094d946a1e6b0574f224bfb7dbfa6e43178d2",
+   "aws/terravision/bedrock-agentcore-gateway.png": "1645f74db45cbde93423e93878f82f3cde26cc5e12d256bc08965141d1787ef1",
+   "aws/terravision/bedrock-agentcore-identity.png": "aca372e011dfc1acba893023a00d14aac51b1391938cb4154724cdd3c2664212",
+   "aws/terravision/bedrock-agentcore-memory.png": "bd916eec10aaa98597fc2590bfd8bc889d911ab1a9c3560062d51aa7258ed6b8",
+   "aws/terravision/bedrock-agentcore-observability.png": "1c28bd6448409edbb2bcbcc4fce5b8b40a916bd867908857423c81e927508539",
+   "aws/terravision/bedrock-agentcore-runtime.png": "96a492d115a879eace29a07d587df249ddcc7210d2743acbd88b3575269c0c3c",
+   "aws/terravision/blank.png": "3ae6a9e607b163f750d8e253b01ec334d6c7cfa22b1080a84e16ad6e90ac00b3",
+   "aws/terravision/codeconnections.png": "535b26c4424ffe457e5264cdb9331b899d35377c60f7af2d84ddf79b285950f8",
+   "aws/terravision/karpenter.png": "87e8be71f8ed308098e398d8ed6881be800b31eccdd53b5f87f1b7eea775f69d",
+   "azure/ai-machine-learning/ai-foundry.png": "712b7db026950b78de9fdd28f7208b90a19bd034632c7b0193a3d22ced3bf550",
+   "azure/ai-machine-learning/bot-services.png": "76ee7cc3ef27d623b7dc8af80f0f41e006241cb8625de1f3fce6d13a322ff510",
+   "azure/ai-machine-learning/cognitive-search.png": "49571a890c48b0bc43a12f6bf00b70c5f20bf7ef430a6f0133f9a4fd6060b617",
+   "azure/ai-machine-learning/cognitive-services.png": "9eb7b1084d050ec4c56e47e538a843c871693f610dd0480f52e45e3d082ee276",
+   "azure/ai-machine-learning/machine-learning.png": "ec1f62223feaaab1f259a87fc2b726208373eb5c3b2513b5ee09dee204467708",
+   "azure/analytics/analysis-services.png": "01b1355a26a8d532903b2d0165aca0dde7d2b4bc75594b8996b8577214a7002f",
+   "azure/analytics/azure-databricks.png": "251741ad4f4608d0e1367862dce8875a4f9b34d57382e3a844d4220b4405f91c",
+   "azure/analytics/azure-synapse-analytics.png": "e451345d8550c39af1e94e6b61f709fee0a98c0358d1d94b40289e9c4b8fdf76",
+   "azure/analytics/data-factories.png": "69ecde8d894876dc3246db019c01ead41e9e40c15edd9d992d7aa34813d04801",
+   "azure/analytics/event-hub-clusters.png": "5ce56020a47205f849e3f18d4be5c0660e56b1da54d67ba6874672b4b5533cd6",
+   "azure/analytics/hd-insight-clusters.png": "1927dbbde18feb3b30d820d695867021fa1ba843bf2829c685ea60d6e98180b1",
+   "azure/analytics/power-bi-embedded.png": "2322a2f5e71d63754cb6a3fb6de34eb892f372141df6f2e866850708fe2c51c3",
+   "azure/azure.png": "73b255116fab043181d584401c7316860f67412d74bdae28dd2c542058afe905",
+   "azure/blockchain/abs-member.png": "c5b27424beabd22aed621c876587388bd6b7e180408c88136a30fef07081d525",
+   "azure/compute/app-services.png": "53f7c7e5874199e5bb4032affe129b9f59e2b184c29d4eae6e7c281a90ee5dc9",
+   "azure/compute/application-group.png": "f4831b39cd8ca89d84557cfc7757705cb49f69ce0a55e0abf00d7ec07ef419b1",
+   "azure/compute/availability-sets.png": "2cc38d03b19afd98953bfff7f5b934a27e34bb7b48d2d6800711ac13b16018d3",
+   "azure/compute/azure-compute-galleries.png": "daaa0bf8a295a40ae3fe0a2976865e5f634339b13e86ffce30198ae46b3d6c32",
+   "azure/compute/azure-spring-apps.png": "74337c13f0bddbf3c5fb9ca29d271116850fc165e806ea1a1fe30fdef3765869",
+   "azure/compute/batch-accounts.png": "e18cd525d3710fdbb4978ad289c4838ff400e0fdafb2937a76ba2b0feb2c8546",
+   "azure/compute/cloud-services-classic.png": "3ad83f38ae5d8443a7bc1e63961270fc05c2661ff618904056bcb9145904c026",
+   "azure/compute/disk-encryption-sets.png": "f0f567756bebf2329d5d91ce39271f9dc3147a3bb7ea010d70c06f363ed84753",
+   "azure/compute/disks-snapshots.png": "c4660cb81f32d06b8b9682a7b8b20cb9ccfd18101e74b3bd76773c3d70867bcf",
+   "azure/compute/disks.png": "3a35c165c9527aa141e54871ace63ed16138b7ab00d8e77fcb2d652d563ae8d0",
+   "azure/compute/function-apps.png": "e141ed8656135b628959ee3fa7986e60298949fd1f0194eb816cc711ad139756",
+   "azure/compute/host-groups.png": "e4d223277fa62eda10ef5b96a3629dc38f03a585a7f0de1edfeceaf5d350d49a",
+   "azure/compute/host-pools.png": "0c2c7bc2108389e20b91ae1213984c5ece2147d9525a16cb73d5e6b96de795c0",
+   "azure/compute/hosts.png": "a8dcb617348d24649b03c31fa5cfdc8a3af724fcee4713de674e1d342a6935cf",
+   "azure/compute/images.png": "044583a992c648844d739fc217e5f867d5cb06d2bd7c775a4e2894526b5a8f58",
+   "azure/compute/kubernetes-services.png": "8c99e91907cf4f7b88d2dfcf432853d8426997d7a2042bb5d13fdc8fdb36a422",
+   "azure/compute/shared-image-galleries.png": "f708513669ab314555ad7a7625ca70befa4baf2ed9d0d6e7d27b0f3b3bc89f03",
+   "azure/compute/virtual-machine.png": "e39147ffcfd7dddec69a7df180cc8a5dd1449927cfe5da3e32d5bcf1cca495a8",
+   "azure/compute/vm-scale-sets.png": "d6071fd0403afd1378fa1a761c946de68f173092b4794a2048c12b991d70256f",
+   "azure/compute/workspaces.png": "92605e61ff73e724f641464aca8882dcae98f7c477e1cfdeae380c8e01605d98",
+   "azure/containers/azure-red-hat-openshift.png": "f51c8e2109eb58ccd369ec32ce5fe8ebabc3fb4f2db9d7558596153cc0826872",
+   "azure/containers/batch-accounts.png": "e18cd525d3710fdbb4978ad289c4838ff400e0fdafb2937a76ba2b0feb2c8546",
+   "azure/containers/container-instances.png": "d1516003f70d860e7c1a81ab3b2bc066246be3c80c639372d0cef4a9fa4ae724",
+   "azure/containers/container-registries.png": "22c9c082382517c51cd686791500e90a8c2849735b26b406c6e6cf7e61a6a2ff",
+   "azure/containers/kubernetes-services.png": "8c99e91907cf4f7b88d2dfcf432853d8426997d7a2042bb5d13fdc8fdb36a422",
+   "azure/containers/service-fabric-clusters.png": "7e2f69e93cffd18579f67e0b8f1a6674e252386650a05b353d2569182d6fd33f",
+   "azure/databases/azure-cosmos-db.png": "95872c5d445e9bc99b647f8aaad11e3322c1afa4b56e57cdf1ab4d2052fe3f22",
+   "azure/databases/azure-data-explorer-clusters.png": "b945fefa1b69cbc128eea3145dd58ec173d2c21ce89fa53ad07c384d280d9c08",
+   "azure/databases/azure-database-mariadb-server.png": "d7a718d77194d4562f6bfc2510499d4b7ecd2fcf4aa0a8f1e27c85a7d7de81c7",
+   "azure/databases/azure-database-mysql-server.png": "9a2ec91043817e18dc2d21a8f821fbb7303ab69eea010d606bc856200060ae56",
+   "azure/databases/azure-database-postgresql-server-group.png": "2902b6bab27f06a12bc237abf4b7c094564b9ab2056856eb8aec57fc15a21082",
+   "azure/databases/azure-database-postgresql-server.png": "6d5731376f40398df3361e3025bd4a6d8d221a705c7ce67564e6f2130a296a75",
+   "azure/databases/azure-sql-vm.png": "99da28d97b0ca48e03341d7819c35cfb6093f3b77046546ea9e5e7f20cd31258",
+   "azure/databases/azure-synapse-analytics.png": "e451345d8550c39af1e94e6b61f709fee0a98c0358d1d94b40289e9c4b8fdf76",
+   "azure/databases/cache-redis.png": "6c3b88d0c66e59d01bb07026e73ddcbb741edbbd0b137302565a59830a21d615",
+   "azure/databases/sql-database.png": "46f4df429830b5a5342883ac141acefcffde536427503bee4b25c7eb233e7314",
+   "azure/databases/sql-elastic-pools.png": "e341acf4ce533dbc388cc1be958e8f6f7167dc080a5b2e6462ff5eeaac80aed3",
+   "azure/databases/sql-managed-instance.png": "7a52cdda07f5e82fbde60005146c376163c8ab61f38e73f5fb58bbc75dfddc18",
+   "azure/databases/sql-server.png": "860928a01b028a90d0420f373e8697297822ee0de48281d086acca4e676d926c",
+   "azure/devops/devtest-labs.png": "7308ce1aa2011f69237e0a9f761b8360246cbcbb963e45b4cc86d87ee8bbf2b4",
+   "azure/devops/load-testing.png": "09dc27174a7bec5156df25b4da363111d137992d08196b7e8f55e688561a3327",
+   "azure/general/blob-block.png": "b8db8d8b3967e29a4e5e62b8049ec4acc23f70b42620a45609eda4ec81546020",
+   "azure/general/dashboard.png": "934257533ec3ac88dfaa066776e2c40f7747f810fed4db1057410e773792d111",
+   "azure/general/management-groups.png": "0e9ea71585eeec9fc8b53883496bd2197d71ac23e8a1bb1d8e22855889c447cb",
+   "azure/general/mobile.png": "de11492a73602cfd9d0a5acd362b11e5135899b9270efee1fac15f436b316b8f",
+   "azure/general/region-management.png": "ff0854bd1d8ff835f0a9bfbadbe1237aad51897d394682298f681e1ba0d18762",
+   "azure/general/resource-groups.png": "cd80d15d887311a8002e5bf2ac9cafad36bb2b806574da53a1eb384bcbbe8026",
+   "azure/general/storage-container.png": "48f34d69338191e5f4dd30e63be0f395197132a6cceda4ecfb947926aae9fe91",
+   "azure/general/storage-queue.png": "3e7b4eaf695f186fd86f92b65a9f4a79ed79a96c2190b4c1554514019e9208df",
+   "azure/general/subscriptions.png": "1645948f20ccd7218ea44e1ae2ba9d2c96a2f9b7d3da5bde0b47f7f9ead3a109",
+   "azure/general/table.png": "29978f04b552acba91d1bf1d58303914c1fd0826e4523abe3dc12cbf3e2f3c2f",
+   "azure/general/website-power.png": "3afb3f4697318e8623444beddeaaba62180efaeecac537fb01e8f8fc77ffe7c3",
+   "azure/hybrid-multicloud/arc-kubernetes.png": "527f9f9ab64c384fc5a03b11cb56a4e2ba5d9dc1b4fc77a4db03827fb0171ed0",
+   "azure/identity/administrative-units.png": "3913d55a3818f01f459cb6b6f8b29dff1d561d6941864a96ad18b91bd6a17568",
+   "azure/identity/app-registrations.png": "fbd4c45495920a4525b4aa96ce6e79332edbe16f077c9ecba0555a5642c951cb",
+   "azure/identity/azure-ad-b2c.png": "f0a6e86be23dd1b6b3c7845c1a0f3f0b6652e35be868ae4e49838a2331239667",
+   "azure/identity/enterprise-applications.png": "94586b1ce4e3cea675a8aa351a8cfb41839bb27e49b9f71f20f2834f8a7acb1a",
+   "azure/identity/entra-connect-sync.png": "ecb504754bba8b9243a174704e9ee3ad3a24e01315130344ec25035a3e7b2079",
+   "azure/identity/entra-domain-services.png": "ba03726e3747e1521a7cd571af4b9f5a344ed4b827286849088fe59ae1401b65",
+   "azure/identity/entra-identity-custom-roles.png": "75c25955072a57ccb3da651a8cecc36cce2ab898956a4d297c73e784520e0871",
+   "azure/identity/entra-identity-roles-and-administrators.png": "b8779bf1c25b129f35a699e6c00c059ddb093b03a96692d005c9ada150faf2e7",
+   "azure/identity/external-identities.png": "c4e451d3ecb5691dbe92937193ef798bea567340b284db319f0eb66614b3af4b",
+   "azure/identity/groups.png": "a62a213646caa6e787dca41f2aa03696bc68b61e798d8066c9f23d751d2878a6",
+   "azure/identity/identity-governance.png": "c52e259dbdae85457778ca95b10aaba525294a19aacbec45f25c637e4a17e215",
+   "azure/identity/managed-identities.png": "f2d42194097321f4bedbfc3d9646f1ef25b7a3d49e0bd124095b05dbdad874dc",
+   "azure/identity/multi-factor-authentication.png": "6fc576cacbbda325be5c7ed868d04177099e6f37b23fa14baf7d56a1c5b3be21",
+   "azure/identity/users.png": "dc9926533d256657d49d75c2b37597f7c6cb3cba10c34d1c405deece1d3f52ba",
+   "azure/integration/api-management-services.png": "1536e0a23d15d35f1cd4d1f2f830f95dc7d6eef3ebce0dbb5ddff0276cea2ba3",
+   "azure/integration/app-configuration.png": "4890e78e641f669686594f08dba8767f4ef5ee698d305e963cfabf1fa03acb9a",
+   "azure/integration/azure-api-for-fhir.png": "581794c9d789b2025ea2258acbf35555851672dfdeec17c4e55c9e15050b4433",
+   "azure/integration/azure-data-catalog.png": "8826fff4f6bf6b85027025cf83472d858a575e9d5f0bdf6f402c09a6e3355209",
+   "azure/integration/azure-service-bus.png": "e3d5ee58038d3e8a269c2991afde611d613731a0f0d21d33cf61e2f76830d1f8",
+   "azure/integration/data-factories.png": "69ecde8d894876dc3246db019c01ead41e9e40c15edd9d992d7aa34813d04801",
+   "azure/integration/event-grid-domains.png": "63b39e8dfb90524ba4d5ec68ceb90cbebae482252b9bf87690d77a5422840e6a",
+   "azure/integration/event-grid-topics.png": "af2824c1caebf1050935a1732418f2355de8e8915b568dda13e31af6837d66b8",
+   "azure/integration/integration-accounts.png": "63fa20289d5e79224f2e567445d92b7c5ecdc1d5440ae5d060d56f1bf038a5a5",
+   "azure/integration/logic-apps.png": "5aab00c0e1e3583b4ae68ad85d04f0cf49bdfce638e029e08f355251e1d944f8",
+   "azure/integration/relays.png": "fd8b00c2fcb8ff7c56d452d18823d40fc0df061921836d1da4e2607ab2c6da7a",
+   "azure/integration/system-topic.png": "a0ef68a506fe5710dcb24952444fa0c0a5934654bc200ebbc2393f69502c27b9",
+   "azure/iot/azure-cosmos-db.png": "95872c5d445e9bc99b647f8aaad11e3322c1afa4b56e57cdf1ab4d2052fe3f22",
+   "azure/iot/azure-maps-accounts.png": "7c309dec0c5c389444082432a45d16ddc4257282b5eca3da17050a87b92d8863",
+   "azure/iot/device-provisioning-services.png": "122b23b16bf08c1576f586060bab7ae57b3608c302c9aee66ddefb4415125b9f",
+   "azure/iot/digital-twins.png": "e6ac38a5df57364ff09e57cd62f4440d523d92f17523d1b13d23d7890935a400",
+   "azure/iot/event-grid-subscriptions.png": "63b39e8dfb90524ba4d5ec68ceb90cbebae482252b9bf87690d77a5422840e6a",
+   "azure/iot/event-hubs.png": "df9e3e325de6300a923b83ecc0991339c311302f39bc94c6cfccf77f42992ebb",
+   "azure/iot/function-apps.png": "e141ed8656135b628959ee3fa7986e60298949fd1f0194eb816cc711ad139756",
+   "azure/iot/iot-central-applications.png": "b72e5e2230fb4fcb3e0b80e06b98b9b56ec4b6bb98d609e26c37d4ac05876284",
+   "azure/iot/iot-edge.png": "4b6ef54309626d52a1472f9b94b43c6368f7008c5069d69b7faf775c5132b2e0",
+   "azure/iot/iot-hub.png": "5d6b8b981a5917ac1715392478cee9c4ad8971311d9bebc8d350d436d14ad529",
+   "azure/iot/logic-apps.png": "5aab00c0e1e3583b4ae68ad85d04f0cf49bdfce638e029e08f355251e1d944f8",
+   "azure/iot/notification-hub-namespaces.png": "db93e919c1cc95fcc1f23ec8dc40f5334043caa294369cc0d99efe18459ed9bd",
+   "azure/iot/stream-analytics-jobs.png": "d7b845b45500dfd5acf8ad1c62d97c5fd7a7d3383c68dcf1c892ac9331d21b91",
+   "azure/management-governance/automation-accounts.png": "69e431c9eb5592161b2b792de7e2e5e3c60bf12967893f072ef08118a36cf1b7",
+   "azure/management-governance/monitor.png": "f63496e32784f17293978f01f788c486bdc5c138a84ab297636928c2c8d1a097",
+   "azure/management-governance/policy.png": "b87e5d6ccabdfeb10243ae56577fbb9acc200b9b289a48295b6c5bd95adaa5a2",
+   "azure/migrate/azure-migrate.png": "5c23ef63762262ba464a0a9123d0e6ed2cffd33a10f0324cc30d9f75318b6d17",
+   "azure/migration/azure-database-migration-services.png": "a95ad7a51fb1bd67a1bcdfe09ec09eca00dcb1751298038f35e956195a276388",
+   "azure/mobile/notification-hubs.png": "db93e919c1cc95fcc1f23ec8dc40f5334043caa294369cc0d99efe18459ed9bd",
+   "azure/monitor/activity-log.png": "31a2719ae47b618402e64b320d9a252e31df06b3280d71403196ab0751309af6",
+   "azure/monitor/application-insights.png": "fb2d36a89c84a82b308f558b8fa96aac94710dda5e0be5f4eb65f38a9ae59cb7",
+   "azure/monitor/auto-scale.png": "f7759453914173c7bf006764d5e0c956b6113b53ccb7f81af35711dedd073c6c",
+   "azure/monitor/azure-workbooks.png": "4f35d168602f79ded9017022ebbcba0599f65800003c5e8cc9a938cf14c5875c",
+   "azure/monitor/diagnostics-settings.png": "f042509155674c2b28babff12a735474619e53897af298cc3332be406afe8826",
+   "azure/monitor/log-analytics-workspaces.png": "8973f85750b2ee4e654e82a92cb32086ccfa34aa808c1a5bac2a9978bbb4ea78",
+   "azure/monitor/metrics.png": "ca9c421e9886364701cbc81736745fe897b0c54a406b4746b5842b21f26de270",
+   "azure/monitor/monitor.png": "f63496e32784f17293978f01f788c486bdc5c138a84ab297636928c2c8d1a097",
+   "azure/networking/application-gateways.png": "66d9baf62f0c37bf9a3c45b26dc7aabc9813c8c0507b015f4245bd4a29f025e8",
+   "azure/networking/azure-firewall-policy.png": "ac6c05fc32560406b27da4eaf81d03a9aa25a59f5470b77a0a5c8eb654af6aa0",
+   "azure/networking/bastions.png": "af3bb66c9db52e09de8cfc00f1b1788c6b47868f830d2ec19e11f6356a1065b4",
+   "azure/networking/cdn-profiles.png": "26f95a1c4547127f285efba4fd99f2b2c28a52bc702b20f71120ff559ca9c7f7",
+   "azure/networking/connections.png": "2d97e18487ee36c167650f3780dd5f624173b6a24f1ad969e1279051e20d30cf",
+   "azure/networking/ddos-protection-plans.png": "a5dfa61dfa563147c5aa155ee99678b778318d208681d1076b833e107dc2c52d",
+   "azure/networking/dns-private-resolver.png": "e96cb31e9f0fad902d4148226447d69e50c2beac13f048a65c7bdbbd48f46e43",
+   "azure/networking/dns-zones.png": "2d78c0a7f47e9341b19ba4578367248f7b55666c75faeccd4711e44fe8321a91",
+   "azure/networking/expressroute-circuits.png": "08bf4df634c4e1aa804279c80751d22881e0dfbc0036406758436eade2696d70",
+   "azure/networking/firewalls.png": "3e44f7b3bd101fe75293a4c0fa6a22924d9cadcd5e6e27bbae3379957a99e4bc",
+   "azure/networking/front-door-and-cdn-profiles.png": "f4ff161a19b761ef2584c74ae0a7699721fb7190346cbc007701885cc0da4f54",
+   "azure/networking/ip-groups.png": "4615fe952f4093de647cf2d2e7a92231cfa87a44f6b80a3d04242c87e514cd9d",
+   "azure/networking/load-balancers.png": "9a148c66f4d151c32165b38895df9c544da7cfaf7d7996cdbbbd4dab12e9e3f4",
+   "azure/networking/local-network-gateways.png": "584e1e575f78503e4374b9d3bdc0a0c7312573cb1c498982cb75c5db2f781412",
+   "azure/networking/nat.png": "49ee7eb10fc4e2dbe14c665cb9e0c4f6bd7fa8bfc2e541dfbb26200ed48cf4b7",
+   "azure/networking/network-interfaces.png": "20e7a1f89f7dbd5411b77422efe55b730f46224c886113607245270c63477a5e",
+   "azure/networking/network-security-groups.png": "954f3402b418809132c3f80428c52cc286e986e6d9a0905eb192cd333073ee19",
+   "azure/networking/network-watcher.png": "7b3cb1884ff03db445d2edbab3a89fd3ef59ef57b5bca505ff8ea47845a299eb",
+   "azure/networking/private-link-service.png": "2a58e1b68420fb3eaec08cab2425c0c3539d704740eb2d17e8fbdfc2b3ca9b61",
+   "azure/networking/proximity-placement-groups.png": "8ec4e7d3826c2228ff39c9bac1ada071b7ea506781f8efbd92deaf672c56790d",
+   "azure/networking/public-ip-addresses.png": "270ba78a95047fc3893f45aaa4c3c5233744b64ef100b2a8b1b12998f1e05b62",
+   "azure/networking/public-ip-prefixes.png": "9dc296e9d1ba0d2b224d20bb0f9dc58bd0737446b36c278ec438e3346a4a9fc2",
+   "azure/networking/subnet.png": "e612e038fc37f07696f214f52c0f3ac9d2ea2cb47713912cab431941badedbb3",
+   "azure/networking/traffic-manager-profiles.png": "2f94e458c6e9f07f8f52e870241689d9579caccd4bdbbcf4b62fff7c6f925fd4",
+   "azure/networking/virtual-network-gateways.png": "7b0a2316ef6fec1965e230044fc87ae7e5072033fe3efed903f1f51cf8e43a25",
+   "azure/networking/virtual-networks.png": "a558873a0cc1d9cc50222d2c32dbd5ea13338b0bbb9543741d41ece999b668e2",
+   "azure/networking/virtual-router.png": "5cf7b8262f494df006543631bb827adf8bf56aeeadc90f44315bbd037e147a0b",
+   "azure/networking/virtual-wan-hub.png": "0c8861cbad05866a051357d1ee73024a7359a80bf3e6d24f62596d541957349a",
+   "azure/networking/virtual-wans.png": "99623fa8f9228493d4568e206caff6182b59a39e7b5e5f77e730f1e6eaa96e3b",
+   "azure/networking/web-application-firewall-policies-waf.png": "188cf12c419d8195d975265e29c6b290ec17b2b872c020c38ede6509b9594eb7",
+   "azure/other/azure-communication-services.png": "db1aeb7760680ec08fed9d340c66a2c92e532f4062f1a5bcc21ffc9cc617888f",
+   "azure/other/azure-managed-grafana.png": "8f7e36e416a3f4496f2bfb438c0a7100de80f91be46100f22b584c37f421db0f",
+   "azure/other/azure-video-indexer.png": "27e113213fda12384a59cfa0124ec1da14cf0929fb5fac863956ecfa2c7c5b9c",
+   "azure/other/azure-vmware-solution.png": "586b309d4068e66fcd436b1bc2b30d4260f0ec16967c1ec9ce800aa7d3cff45d",
+   "azure/other/azureattestation.png": "6385bad304f116f4915326f19ae79c852cd71bef94bf80f17a6bf3821c8bbd33",
+   "azure/other/backup-vault.png": "1b335241112d755d055d96016a4663d898f212ac8dd2484aa4233bc6d12ae06a",
+   "azure/other/capacity-reservation-groups.png": "716a22150558bab2476f5f347f1b2683e826e460ea4b3c314e05e5409ed360a2",
+   "azure/other/confidential-ledgers.png": "32a5b4da813052d3080f33426657da38c9c24516c480a3fc7cd2a0fc42f7a750",
+   "azure/other/container-apps-environments.png": "dea7af72f92d70d6d232a543d9d045e323d8bf47ede2bc13c31b0ed75504e461",
+   "azure/other/custom-ip-prefix.png": "ab07ed8a1bbffe65d2f905a6a43616971b64f6bcf3705807e32a4c0aab4abdc8",
+   "azure/other/dedicated-hsm.png": "979a4c6e4daec8f83453e2235ec2cb7b9aa698e2511d8e408b40288b636f8a89",
+   "azure/other/device-update-iot-hub.png": "0adf5e90ed545e1bf34321bd6c6fdd72c3098146986c3d862781b836f30a860d",
+   "azure/other/elastic-san.png": "7202c3837d47c5c35b3718ccd24970732fd2d0cbef214d3c35707cc2b210c9c1",
+   "azure/other/expressroute-direct.png": "3487ab7dd21c161c0e8c6082e7970d6e4d3da36a9af4f9db3014af71d9bb788e",
+   "azure/other/kubernetes-fleet-manager.png": "d5244cf7772b9b2194259dfcdd4f45e1023dc7b1a7603de9412779e0e185d0c3",
+   "azure/other/microsoft-dev-box.png": "14c0e257a84cf2437c8fd1191e5d30064264813d582f4e2f878c766ee4791e64",
+   "azure/other/network-managers.png": "27e3f9b7e643ca494e5ab4f1d3787e9dcd436f52fbb94419beef975ed7430483",
+   "azure/other/peerings.png": "6da334d53318916675e54387b669cfc9524d3aa6839ebda52437bd8d2a3cd228",
+   "azure/other/private-endpoints.png": "a3e7dbdb85956a135fd6d4a0500cd10864edeb478654b958a6b053fd2d00caa3",
+   "azure/other/worker-container-app.png": "8d17c1371b2381510f2c96a9329a35a0e68ad28964f0a80e9ae801e0060abf79",
+   "azure/security/application-security-groups.png": "85330ddd2988839e5e409e1e6edfb9b1abc777d981399279f4a3b22ac6bb671a",
+   "azure/security/azure-sentinel.png": "aecf8d1a4f21b0077d3973eed37a960af9550e7d629b7372311801a3aeced11a",
+   "azure/security/conditional-access.png": "cb3dce12ccb2eb18d1e9b5dc05b63e963d8be7dbb317ad7094c27553550502b3",
+   "azure/security/key-vaults.png": "143f60b339acbfa4d3b9186ea42c6c655dc09b7a05faa322ae99dbf91c9652db",
+   "azure/security/microsoft-defender-for-cloud.png": "63fc7d72331abeaf6a251eeee23915dbb455bd3835977f1c5d431b7f67d19087",
+   "azure/storage/azure-fileshares.png": "dc3b5e545c11067b3a3111cf72012a933ff994bfe95d29a47c285f81bac73675",
+   "azure/storage/azure-netapp-files.png": "2acfedc6ae30c67c662c80a1d7a48f2678cd351f535185b10ee5d788259c4a40",
+   "azure/storage/data-shares.png": "b8ede14b193bfc0c2e7bb597de7a3b2b38927a7b9c25762d0251a4b6166897d3",
+   "azure/storage/recovery-services-vaults.png": "6811c3e73a222298a310ad50641f3911d1a8864a7df9e3c2b5af394a7b15cd81",
+   "azure/storage/storage-accounts.png": "0582659ede4d3e08d27ffc9b7a152f364912fd5db7f823fc15e2a216281037bb",
+   "azure/storage/storage-sync-services.png": "ff7ee5ce4d2afc45cbffa5b164e9b3a8d95959d5f55806dba66eb853ffeb05ba",
+   "azure/terravision/active-directory.png": "a8b60589d384de595cfa2ec7797991e0a4ed8003039c8fc1d1f83ac3a536fc57",
+   "azure/terravision/azure-purview-accounts.png": "0570286ca401c85ecc754c96cd0e3de4f2a139d60b98978a16583e702faf2a25",
+   "azure/terravision/data-lake-storage.png": "00c5154d224cca380974eaf85d8035c93b751f31b346f2891f5eeaf214533713",
+   "azure/terravision/dns-private-zones.png": "e34e50224faa61b4aae4ff034b6ca13d0dff7800278f943b54f21ffdab4dff76",
+   "azure/web/api-management-services.png": "1536e0a23d15d35f1cd4d1f2f830f95dc7d6eef3ebce0dbb5ddff0276cea2ba3",
+   "azure/web/app-service-certificates.png": "57f8d762a672f5dae5472316ebe6cdbd9730ee46dc58bd7c379af04fcfecebe9",
+   "azure/web/app-service-environments.png": "f02d19500554ffcceff60ea84c733c715ce2978dd43a4ef1643ff472d7254bdb",
+   "azure/web/app-service-plans.png": "8ea43d092cea80e36146138a0c89385d1fec442333b4f198e6845f3981817def",
+   "azure/web/app-services.png": "53f7c7e5874199e5bb4032affe129b9f59e2b184c29d4eae6e7c281a90ee5dc9",
+   "azure/web/azure-media-service.png": "cec60cecf096ff9437396de86f678d6a21b3d04b3b74738816259c0c2b000162",
+   "azure/web/front-door-and-cdn-profiles.png": "f4ff161a19b761ef2584c74ae0a7699721fb7190346cbc007701885cc0da4f54",
+   "azure/web/signalr.png": "4b5c487076d80a9c3b7b4a45d1d5b89d8783d30ae58b5b83a2b6435682215beb",
+   "azure/web/static-apps.png": "0e28062b52e75c013d4368e3111b154a9f0ae40f96056e4d9aa69bf86164801d",
+   "gcp/category/agents.png": "9c66657612406a806bfcfc67142bdc7d27f173056e897802d1991072ad28881f",
+   "gcp/category/ai-machine-learning.png": "5f40efe4e4e0fe32254ed0526d00b39048332ebf720b034d04cdf225c2de4d46",
+   "gcp/category/compute.png": "4e8269f493bbb8c845d1732d814cd5ce5a5ce0f19e2fdcce6a329d40a46ebb74",
+   "gcp/category/containers.png": "bc512a9b22a146ec733072d6a376a5e6679db02e20c992a598dda1c7b0975491",
+   "gcp/category/data-analytics.png": "ada46c351188d57a5f74a48a12f69d8bb8106892d1b21a6f90c4002a99680cbc",
+   "gcp/category/databases.png": "a48f19eaee3bb6b66dca88803b70836a763ba16ae3250263f31f3bfefb6e4c35",
+   "gcp/category/developer-tools.png": "a596bd4422d340f462aa437431a6813f9ef225554435a6d0332d95ba936e53da",
+   "gcp/category/devops.png": "48a6d25ffa9ab3ca7c13f6595436cb11a352d32f37657408078ec5b183547629",
+   "gcp/category/hybrid-multicloud.png": "a2750d4ccd6fd5364f6215bd4df1342b497c1a2e5486f4c3cd477ba07cd689d6",
+   "gcp/category/integration-services.png": "6296b84872239b37330d64e14a57e99b1407373c7016df0c704ab8ca938e8391",
+   "gcp/category/management-tools.png": "aa19a32467826426d37556201465313880e42a7731c2642df47c2c153bfa8e08",
+   "gcp/category/media-services.png": "a4c90c5da0dcaea832aca7ca1ebcaa3477b31fa90fa44916ea2067bb6b477394",
+   "gcp/category/migration.png": "5962ea3323141c0ce96b8844262f0f2216dd04d2c8b8c5a10b4ca783836f0522",
+   "gcp/category/networking.png": "5db924c96db02a22cbb3f44b471bf8299b95bb1f83692b8d80a489c4116b853e",
+   "gcp/category/observability.png": "1f4fee735e5c52d477122e4177c744fb6d61aad0353dd4ef6e53d2a084063193",
+   "gcp/category/security-identity.png": "05fcaa42bef3e723f69a46272d5c2c36b2ee77fa9244aa103156b4eaa927626b",
+   "gcp/category/serverless-computing.png": "2419ca14553003d76be08f88c5de9d04d0c59162700208939c02fbdcd5e35907",
+   "gcp/category/storage.png": "65bf1d6d71ff315475f6c04688146a5e30b3c019efe5912679a4b9ced0a89031",
+   "gcp/category/web-mobile.png": "fd5942b676b1c6f775c537198b537d6379e849b682dc6803c751e57194eaf0f0",
+   "gcp/category/web3.png": "64d088251acfc363f600c270c5850dbbbde06f0dac067dc1c2079ceb7d8558d6",
+   "gcp/gcp_white.png": "cf1234382277719bd88f1e5e411624abd8b24bc52b07e419914588f0419e88a5",
+   "gcp/terravision/users.png": "a170a92f3e9d6fbe977890e399474732d99ef3db7eaef89fb8de211e8f6683d3",
+   "gcp/unique/ai-hypercomputer.png": "10bdcb3ede8d0fd884d3c96f89074d1f3b6b9dbb5f215cc87a30de98a324e5a1",
+   "gcp/unique/alloydb.png": "91f88c00cac2a9b66f76aac0f631a4fa7ed8e4590db5c5ebd5c5ff5647877dc0",
+   "gcp/unique/anthos.png": "22170cbc160fb7e0b2cfe62f4d8236386c481270bfc2eb43f4b70ef20b2ad828",
+   "gcp/unique/apigee.png": "eb90069bba049ae95e813fffb64bad40d5c0129fd11189d0aa602c0653cecb08",
+   "gcp/unique/bigquery.png": "fb3b1cbf9cdb791c63f409ab1db5a599a31085345154349e29be1a8dbbe36c83",
+   "gcp/unique/cloud-run.png": "d153d3aeaa988d76aeb1d0ebf218564533d6cc004bea82cedc16f53ace847f4a",
+   "gcp/unique/cloud-spanner.png": "b1835a003ca6387ab119123ebd65e6319ddd4e0617c1460841bd5d9a26b9ec7f",
+   "gcp/unique/cloud-sql.png": "17259d1e27a745ee652e4990d081b1583e1bb79df18ba540d7952690aac17ce2",
+   "gcp/unique/cloud-storage.png": "2fa26519f7b1056fadddb410b94fe2a223e5e451400bac16d2a18fc81fff02af",
+   "gcp/unique/compute-engine.png": "d4a8b8abefad163431b7699a899576031185855d875b9188e8981d233c6b598f",
+   "gcp/unique/hyperdisk.png": "91a56ad7afa639c98afbee9bdeb1d9371832ee1c44435711a22af4f5588d9776",
+   "gcp/unique/looker.png": "cab0416057782247fc80dceda95b78bcc99628a8224c60b8d6e7e176df1892bd",
+   "gcp/unique/security-command-center.png": "5a9cd6e8ea0d75cc74e8a9444282b6d81a4d93e9ad10efd77294ecdcb54cd9ee",
+   "gcp/unique/vertex-ai.png": "2bda2b5f3598331739e6a39f94ff512dc854aa92ba318a1f842ffe2c70c67034",
+   "generic/blank/blank.png": "3ae6a9e607b163f750d8e253b01ec334d6c7cfa22b1080a84e16ad6e90ac00b3",
+   "generic/compute/rack.png": "b943d105424e62846a4c61da3e19ca28423ce32650863f161a61f8573b4bf458",
+   "generic/database/sql.png": "729d94d634b367bc5ae215d557762ded6cb8c628ff0b5c089c6345e980634ec1",
+   "generic/generic.png": "8262d30448088a805505a3b3fbd0ceb10a1ee276b0d88f6a366e900df6bbc01a",
+   "generic/place/datacenter.png": "8562a3ac66c13d4446739fa480600c55d93ba9db869fafa3f467674bdfac3f26",
+   "onprem/client/client.png": "eb6feffe39004081132115963f9f3a8088afd903f3dda6936b936e67d87e0445",
+   "terravision/terravision-icon-256.png": "82658ba758e9d23cdfb2f706a22042882df1d1757361f32d0b2445b207aacc7a",
+   "terravision/terravision-icon.svg": "e35d7f4f0b0bc41e819b6814135e31bc18115f646d43043fe2dd9b63c130af20"
+  },
+  "images": {
+   "aws": {
+    "files": 828,
+    "bytes": 15625374
+   },
+   "azure": {
+    "files": 719,
+    "bytes": 7120410
+   },
+   "gcp": {
+    "files": 48,
+    "bytes": 801553
+   },
+   "generic": {
+    "files": 28,
+    "bytes": 349060
+   },
+   "onprem": {
+    "files": 173,
+    "bytes": 3504595
+   },
+   "terravision": {
+    "files": 3,
+    "bytes": 12859
+   }
+  },
+  "missing": [],
+  "never_drawn": [
+   "terravision/terravision-icon-64.png"
+  ]
+ },
+ "vendor": {
+  "packs": [
+   {
+    "id": "aws-2026-07-31",
+    "provider": "aws",
+    "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip",
+    "sha256": "d2d166c453526471749d520e0db022c459abef759d2946cf2dd1d1c992dc6526",
+    "bytes": 13988918,
+    "icons": 810
+   },
+   {
+    "id": "azure-v24",
+    "provider": "azure",
+    "url": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V24.zip",
+    "sha256": "921594ccd1bf3d9c0a1bd7b6d924e050551a59342f2b353bb74bdcf761c35141",
+    "bytes": 1033184,
+    "icons": 714
+   },
+   {
+    "id": "gcp-category",
+    "provider": "gcp",
+    "url": "https://services.google.com/fh/files/misc/category-icons.zip",
+    "sha256": "e5bc3abd3527dc2500e9bff7f15870783e2c764129c49b7cd4c1b4e105345002",
+    "bytes": 795968,
+    "icons": 26
+   },
+   {
+    "id": "gcp-core-products",
+    "provider": "gcp",
+    "url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+    "sha256": "6531a10f58bc599c24d9a455d81dd757c1a03c3c43da9cddf639b859c1c1eece",
+    "bytes": 318678,
+    "icons": 19
+   }
+  ],
+  "files": {
+   "aws/analytics/athena.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Athena_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/clean-rooms.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Clean-Rooms_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/cloudsearch.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-CloudSearch_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/data-firehose.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Data-Firehose_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/datazone.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-DataZone_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/emr.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-EMR_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/finspace.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-FinSpace_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/glue-crawler.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Analytics/Res_AWS-Glue_Crawler_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/glue-data-catalog.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Analytics/Res_AWS-Glue_Data-Catalog_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/glue.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Glue_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/kinesis-data-streams.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Kinesis-Data-Streams_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/kinesis-video-streams.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Kinesis-Video-Streams_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/lake-formation.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_AWS-Lake-Formation_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/managed-service-for-apache-flink.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Managed-Service-for-Apache-Flink_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/managed-streaming-for-apache-kafka.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Managed-Streaming-for-Apache-Kafka_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/opensearch-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-OpenSearch-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/analytics/redshift.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Analytics/64/Arch_Amazon-Redshift_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/appflow.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-AppFlow_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/appsync.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_AWS-AppSync_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/eventbridge-pipes.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Application-Integration/Res_Amazon-EventBridge_Pipes_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/eventbridge-schema-registry.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Application-Integration/Res_Amazon-EventBridge_Schema-Registry_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/eventbridge.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-EventBridge_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/managed-workflows-for-apache-airflow.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Managed-Workflows-for-Apache-Airflow_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/mq.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-MQ_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/simple-notification-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Notification-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/simple-queue-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-Simple-Queue-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/application-integration/step-functions.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_AWS-Step-Functions_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/bedrock-agentcore.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Bedrock-AgentCore_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/bedrock.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Bedrock_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/comprehend.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Comprehend_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/devops-guru.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-DevOps-Guru_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/forecast.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Forecast_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/kendra.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Kendra_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/lex.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Lex_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/personalize.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Personalize_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/q.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Q_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/rekognition.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Rekognition_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/sagemaker-ai-model.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Artificial-Intelligence/Res_Amazon-SageMaker-AI_Model_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/sagemaker-ai-notebook.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Artificial-Intelligence/Res_Amazon-SageMaker-AI_Notebook_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/sagemaker-ai.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-SageMaker-AI_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/artificial-intelligence/transcribe.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-Transcribe_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/blockchain/managed-blockchain.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Blockchain/64/Arch_Amazon-Managed-Blockchain_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/business-applications/chime.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-Chime_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/business-applications/connect.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-Connect_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/business-applications/pinpoint.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-Pinpoint_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/business-applications/quick.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-Quick_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/business-applications/simple-email-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-Simple-Email-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/business-applications/workdocs.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-WorkDocs_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/business-applications/workmail.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Business-Applications/64/Arch_Amazon-WorkMail_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/category/internet-of-things.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Category-Icons_07312026/Arch-Category_64/Arch-Category_Internet-of-Things_64.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "aws/cloud-financial-management/budgets.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Cloud-Financial-Management/64/Arch_AWS-Budgets_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/cloud-financial-management/cost-and-usage-report.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Cloud-Financial-Management/64/Arch_AWS-Cost-and-Usage-Report_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/cloud-financial-management/cost-explorer.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Cloud-Financial-Management/64/Arch_AWS-Cost-Explorer_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/app-runner.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-App-Runner_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/batch.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Batch_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/ec2-ami.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Compute/Res_Amazon-EC2_AMI_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/ec2-elastic-ip-address.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Compute/Res_Amazon-EC2_Elastic-IP-Address_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/ec2-image-builder.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2-Image-Builder_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/ec2-instance.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Compute/Res_Amazon-EC2_Instance_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/ec2-instances.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Compute/Res_Amazon-EC2_Instances_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/ec2-spot-instance.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Compute/Res_Amazon-EC2_Spot-Instance_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/ec2.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/elastic-beanstalk.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Elastic-Beanstalk_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/lambda-lambda-function.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Compute/Res_AWS-Lambda_Lambda-Function_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/lambda.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/lightsail.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-Lightsail_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/compute/serverless-application-repository.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Serverless-Application-Repository_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/containers/elastic-container-registry.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Container-Registry_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/containers/elastic-container-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Container-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/containers/elastic-kubernetes-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Kubernetes-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/containers/fargate.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_AWS-Fargate_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/aurora-instance.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Databases/Res_Amazon-Aurora-Instance_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/aurora-mariadb-instance.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Databases/Res_Amazon-Aurora-MariaDB-Instance_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/aurora-mysql-instance.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Databases/Res_Amazon-Aurora-MySQL-Instance_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/aurora-oracle-instance.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Databases/Res_Amazon-Aurora-Oracle-Instance_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/aurora-postgresql-instance.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Databases/Res_Amazon-Aurora-PostgreSQL-Instance_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/aurora-sql-server-instance.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Databases/Res_Amazon-Aurora-SQL-Server-Instance_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/database-migration-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_AWS-Database-Migration-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/documentdb.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-DocumentDB_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/dynamodb-dynamodb-accelerator.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Databases/Res_Amazon-DynamoDB_Amazon-DynamoDB-Accelerator_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/dynamodb-table.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Databases/Res_Amazon-DynamoDB_Table_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/dynamodb.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-DynamoDB_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/elasticache.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-ElastiCache_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/keyspaces.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Keyspaces_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/memorydb.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-MemoryDB_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/neptune.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Neptune_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/rds.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-RDS_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/databases/timestream.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Timestream_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/developer-tools/cloud9.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-Cloud9_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/developer-tools/codeartifact.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeArtifact_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/developer-tools/codebuild.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeBuild_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/developer-tools/codecommit.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeCommit_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/developer-tools/codedeploy.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodeDeploy_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/developer-tools/codepipeline.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-CodePipeline_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/developer-tools/x-ray.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Developer-Tools/64/Arch_AWS-X-Ray_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/end-user-computing/workspaces.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_End-User-Computing/64/Arch_Amazon-WorkSpaces_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/front-end-web-mobile/amplify.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Front-End-Web-Mobile/64/Arch_AWS-Amplify_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/front-end-web-mobile/device-farm.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Front-End-Web-Mobile/64/Arch_AWS-Device-Farm_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/games/gamelift-servers.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Games/64/Arch_Amazon-GameLift-Servers_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/alert.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Alert_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/authenticated-user.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Authenticated-User_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/camera.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Camera_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/chat.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Chat_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/client.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Client_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/cold-storage.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Cold-Storage_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/credentials.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Credentials_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/data-stream.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Data-Stream_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/data-table.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Data-Table_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/database.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Database_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/disk.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Disk_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/document.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Document_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/documents.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Documents_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/email.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Email_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/firewall.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Firewall_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/folder.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Folder_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/forums.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Forums_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/generic-application.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Generic-Application_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/git-repository.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Git-Repository_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/globe.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Globe_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/internet-alt1.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Internet-alt1_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/json-script.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_JSON-Script_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/logs.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Logs_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/management-console.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_AWS-Management-Console_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/marketplace-light.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_General-Icons/64/Arch_AWS-Marketplace_Light_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/metrics.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Metrics_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/mobile-client.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Mobile-client_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/multimedia.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Multimedia_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/office-building.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Office-building_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/saml-token.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_SAML-token_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/sdk.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_SDK_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/server.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Server_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/servers.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Servers_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/shield.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Shield_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/source-code.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Source-Code_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/ssl-padlock.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_SSL-padlock_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/tape-storage.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Tape-storage_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/toolkit.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Toolkit_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/user.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_User_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/general-icons/users.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_General-Icons/Res_48_Light/Res_Users_48_Light.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/group/account.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Group-Icons_07312026/AWS-Account_32.svg",
+    "kind": "group",
+    "match": "rendered-from-svg"
+   },
+   "aws/group/auto-scaling-group.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Group-Icons_07312026/Auto-Scaling-group_32.svg",
+    "kind": "group",
+    "match": "rendered-from-svg"
+   },
+   "aws/group/cloud-logo.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg",
+    "kind": "group",
+    "match": "rendered-from-svg"
+   },
+   "aws/group/corporate-data-center.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Group-Icons_07312026/Corporate-data-center_32.svg",
+    "kind": "group",
+    "match": "rendered-from-svg"
+   },
+   "aws/group/private-subnet.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Group-Icons_07312026/Private-subnet_32.svg",
+    "kind": "group",
+    "match": "rendered-from-svg"
+   },
+   "aws/group/public-subnet.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Group-Icons_07312026/Public-subnet_32.svg",
+    "kind": "group",
+    "match": "rendered-from-svg"
+   },
+   "aws/group/region.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Group-Icons_07312026/Region_32.svg",
+    "kind": "group",
+    "match": "rendered-from-svg"
+   },
+   "aws/group/virtual-private-cloud-vpc.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Group-Icons_07312026/Virtual-private-cloud-VPC_32.svg",
+    "kind": "group",
+    "match": "rendered-from-svg"
+   },
+   "aws/internet-of-things/iot-events.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Internet-of-Things/64/Arch_AWS-IoT-Events_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/internet-of-things/iot-greengrass.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Internet-of-Things/64/Arch_AWS-IoT-Greengrass_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/iot/iot-certificate.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_IoT/Res_AWS-IoT_Certificate_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/iot/iot-policy.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_IoT/Res_AWS-IoT_Policy_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/iot/iot-sensor.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_IoT/Res_AWS-IoT_Sensor_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/iot/iot-topic.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_IoT/Res_AWS-IoT_Topic_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-governance/cloudwatch-alarm.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Management-Governance/Res_Amazon-CloudWatch_Alarm_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-governance/organizations-account.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Management-Governance/Res_AWS-Organizations_Account_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-governance/organizations-organizational-unit.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Management-Governance/Res_AWS-Organizations_Organizational-Unit_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-governance/systems-manager-parameter-store.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Management-Governance/Res_AWS-Systems-Manager_Parameter-Store_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/appconfig.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-AppConfig_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/chatbot.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Chatbot_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/cloudformation.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-CloudFormation_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/cloudtrail.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-CloudTrail_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/cloudwatch.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-CloudWatch_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/config.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Config_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/control-tower.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Control-Tower_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/license-manager.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-License-Manager_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/managed-grafana.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-Managed-Grafana_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/managed-service-for-prometheus.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_Amazon-Managed-Service-for-Prometheus_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/organizations.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Organizations_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/service-catalog.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Service-Catalog_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/management-tools/systems-manager.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-Systems-Manager_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/media-services/elemental-mediaconvert.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Media-Services/64/Arch_AWS-Elemental-MediaConvert_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/media-services/elemental-medialive.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Media-Services/64/Arch_AWS-Elemental-MediaLive_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/media-services/elemental-mediapackage.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Media-Services/64/Arch_AWS-Elemental-MediaPackage_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/media-services/elemental-mediastore.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Media-Services/64/Arch_AWS-Elemental-MediaStore_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/migration-modernization/datasync-agent.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Migration-Modernization/Res_AWS-Datasync_Agent_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/migration-modernization/datasync.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Migration-Modernization/64/Arch_AWS-DataSync_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/migration-modernization/transfer-family.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Migration-Modernization/64/Arch_AWS-Transfer-Family_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/api-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-API-Gateway_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/app-mesh-mesh.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_AWS-App-Mesh_Mesh_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/app-mesh-virtual-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_AWS-App-Mesh_Virtual-Gateway_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/app-mesh-virtual-node.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_AWS-App-Mesh_Virtual-Node_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/app-mesh-virtual-router.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_AWS-App-Mesh_Virtual-Router_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/app-mesh-virtual-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_AWS-App-Mesh_Virtual-Service_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/app-mesh.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-App-Mesh_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/client-vpn.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Client-VPN_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/cloud-map-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_AWS-Cloud-Map_Service_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/cloudfront.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-CloudFront_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/direct-connect-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_AWS-Direct-Connect_Gateway_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/direct-connect.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Direct-Connect_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/elastic-load-balancing-application-load-balancer.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Elastic-Load-Balancing_Application-Load-Balancer_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/elastic-load-balancing-classic-load-balancer.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Elastic-Load-Balancing_Classic-Load-Balancer_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/elastic-load-balancing-gateway-load-balancer.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Elastic-Load-Balancing_Gateway-Load-Balancer_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/elastic-load-balancing-network-load-balancer.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Elastic-Load-Balancing_Network-Load-Balancer_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/elastic-load-balancing.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Elastic-Load-Balancing_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/global-accelerator.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Global-Accelerator_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/route-53-resolver.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-Route-53_Resolver_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/route-53-route-table.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-Route-53_Route-Table_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/route-53.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-Route-53_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/site-to-site-vpn.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Site-to-Site-VPN_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/transit-gateway-attachment.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_AWS-Transit-Gateway_Attachment_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/transit-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Transit-Gateway_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/verified-access.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_AWS-Verified-Access_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-carrier-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Carrier-Gateway_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-customer-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Customer-Gateway_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-elastic-network-interface.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Elastic-Network-Interface_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-endpoints.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Endpoints_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-flow-logs.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Flow-Logs_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-internet-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Internet-Gateway_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-lattice.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/64/Arch_Amazon-VPC-Lattice_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-nat-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_NAT-Gateway_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-network-access-control-list.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Network-Access-Control-List_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-peering-connection.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Peering-Connection_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/networking-content-delivery/vpc-vpn-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_VPN-Gateway_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/quantum-technologies/braket.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Quantum-Technologies/64/Arch_Amazon-Braket_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/satellite/ground-station.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Satellite/64/Arch_AWS-Ground-Station_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/certificate-manager.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Certificate-Manager_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/cloudhsm.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-CloudHSM_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/cognito.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Cognito_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/detective.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Detective_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/directory-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Directory-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/firewall-manager.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Firewall-Manager_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/guardduty.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-GuardDuty_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/iam-identity-center.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-IAM-Identity-Center_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/identity-access-management-iam-access-analyzer.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_IAM-Access-Analyzer_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/identity-access-management-iam-roles-anywhere.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_IAM-Roles-Anywhere_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/identity-access-management-permissions.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_Permissions_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/identity-access-management-role.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_Role_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/identity-access-management-sts.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_AWS-STS_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/identity-and-access-management.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Identity-and-Access-Management_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/inspector.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Inspector_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/key-management-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Key-Management-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/macie.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Macie_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/network-firewall.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Network-Firewall_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/payment-cryptography.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Payment-Cryptography_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/private-certificate-authority.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Private-Certificate-Authority_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/resource-access-manager.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Resource-Access-Manager_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/secrets-manager.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Secrets-Manager_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/security-hub.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Security-Hub_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/security-lake.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Security-Lake_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/shield.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Shield_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/signer.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Signer_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/verified-permissions.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Verified-Permissions_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/waf-rule.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Security-Identity/Res_AWS-WAF_Rule_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/security-identity/waf.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-WAF_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/backup.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_AWS-Backup_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/efs.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-EFS_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/elastic-block-store-snapshot.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Storage/Res_Amazon-Elastic-Block-Store_Snapshot_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/elastic-block-store-volume.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Storage/Res_Amazon-Elastic-Block-Store_Volume_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/elastic-disaster-recovery.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_AWS-Elastic-Disaster-Recovery_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/elastic-file-system-file-system.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Storage/Res_Amazon-Elastic-File-System_File-System_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/fsx-for-lustre.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-FSx-for-Lustre_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/fsx-for-wfs.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-FSx-for-WFS_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/fsx.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-FSx_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/simple-storage-service-directory-bucket.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Storage/Res_Amazon-Simple-Storage-Service_Directory-bucket_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/simple-storage-service-general-access-points.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Storage/Res_Amazon-Simple-Storage-Service_General-Access-Points_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/simple-storage-service-glacier.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service-Glacier_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/simple-storage-service-object.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Storage/Res_Amazon-Simple-Storage-Service_Object_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/simple-storage-service-s3-tables.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Storage/Res_Amazon-Simple-Storage-Service_S3-Tables_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/simple-storage-service-s3-vectors.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Resource-Icons_07312026/Res_Storage/Res_Amazon-Simple-Storage-Service_S3-Vectors_48.svg",
+    "kind": "resource",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/simple-storage-service.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "aws/storage/storage-gateway.png": {
+    "pack": "aws-2026-07-31",
+    "member": "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_AWS-Storage-Gateway_64.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/ai-machine-learning/ai-foundry.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/ai + machine learning/035746832-icon-service-AI-Foundry.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/ai-machine-learning/bot-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/ai + machine learning/10165-icon-service-Bot-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/ai-machine-learning/cognitive-search.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/ai + machine learning/10044-icon-service-Cognitive-Search.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/ai-machine-learning/cognitive-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/ai + machine learning/10162-icon-service-Cognitive-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/ai-machine-learning/machine-learning.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/ai + machine learning/10166-icon-service-Machine-Learning.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/analytics/analysis-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/analytics/10148-icon-service-Analysis-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/analytics/azure-databricks.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/analytics/10787-icon-service-Azure-Databricks.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/analytics/azure-synapse-analytics.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/analytics/00606-icon-service-Azure-Synapse-Analytics.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/analytics/data-factories.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/analytics/10126-icon-service-Data-Factories.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/analytics/event-hub-clusters.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/analytics/10149-icon-service-Event-Hub-Clusters.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/analytics/hd-insight-clusters.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/analytics/10142-icon-service-HD-Insight-Clusters.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/analytics/power-bi-embedded.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/analytics/03332-icon-service-Power-BI-Embedded.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/blockchain/abs-member.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/blockchain/10374-icon-service-ABS-Member.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/app-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10035-icon-service-App-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/application-group.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/00329-icon-service-Application-Group.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/availability-sets.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10025-icon-service-Availability-Sets.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/azure-compute-galleries.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/02864-icon-service-Azure-Compute-Galleries.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/azure-spring-apps.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10370-icon-service-Azure-Spring-Apps.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/batch-accounts.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10031-icon-service-Batch-Accounts.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/cloud-services-classic.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10030-icon-service-Cloud-Services-(Classic).svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/disk-encryption-sets.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/00398-icon-service-Disk-Encryption-Sets.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/disks-snapshots.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10026-icon-service-Disks-Snapshots.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/disks.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10032-icon-service-Disks.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/function-apps.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10029-icon-service-Function-Apps.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/host-groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10346-icon-service-Host-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/host-pools.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/00328-icon-service-Host-Pools.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/hosts.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10347-icon-service-Hosts.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/images.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10033-icon-service-Images.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/kubernetes-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10023-icon-service-Kubernetes-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/shared-image-galleries.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10039-icon-service-Shared-Image-Galleries.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/virtual-machine.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10021-icon-service-Virtual-Machine.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/vm-scale-sets.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/10034-icon-service-VM-Scale-Sets.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/compute/workspaces.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/compute/00330-icon-service-Workspaces.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/containers/azure-red-hat-openshift.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/containers/03331-icon-service-Azure-Red-Hat-OpenShift.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/containers/batch-accounts.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/containers/10031-icon-service-Batch-Accounts.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/containers/container-instances.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/containers/10104-icon-service-Container-Instances.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/containers/container-registries.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/containers/10105-icon-service-Container-Registries.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/containers/kubernetes-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/containers/10023-icon-service-Kubernetes-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/containers/service-fabric-clusters.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/containers/10036-icon-service-Service-Fabric-Clusters.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/azure-cosmos-db.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/azure-data-explorer-clusters.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10145-icon-service-Azure-Data-Explorer-Clusters.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/azure-database-mariadb-server.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10123-icon-service-Azure-Database-MariaDB-Server.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/azure-database-mysql-server.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10122-icon-service-Azure-Database-MySQL-Server.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/azure-database-postgresql-server-group.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/02827-icon-service-Azure-Database-PostgreSQL-Server-Group.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/azure-database-postgresql-server.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10131-icon-service-Azure-Database-PostgreSQL-Server.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/azure-sql-vm.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10124-icon-service-Azure-SQL-VM.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/azure-synapse-analytics.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/00606-icon-service-Azure-Synapse-Analytics.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/cache-redis.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10137-icon-service-Cache-Redis.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/sql-database.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10130-icon-service-SQL-Database.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/sql-elastic-pools.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10134-icon-service-SQL-Elastic-Pools.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/sql-managed-instance.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10136-icon-service-SQL-Managed-Instance.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/databases/sql-server.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/databases/10132-icon-service-SQL-Server.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/devops/devtest-labs.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/devops/10264-icon-service-DevTest-Labs.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/devops/load-testing.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/devops/02423-icon-service-Load-Testing.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/blob-block.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10780-icon-service-Blob-Block.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/dashboard.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10015-icon-service-Dashboard.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/management-groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10011-icon-service-Management-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/mobile.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10822-icon-service-Mobile.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/region-management.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10116-icon-service-Region-Management.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/resource-groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10007-icon-service-Resource-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/storage-container.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10839-icon-service-Storage-Container.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/storage-queue.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10840-icon-service-Storage-Queue.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/subscriptions.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10002-icon-service-Subscriptions.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/table.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10841-icon-service-Table.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/general/website-power.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/general/10847-icon-service-Website-Power.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/hybrid-multicloud/arc-kubernetes.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/hybrid + multicloud/01088-icon-service-Arc-Kubernetes.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/administrative-units.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/00919-icon-service-Administrative-Units.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/app-registrations.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10232-icon-service-App-Registrations.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/azure-ad-b2c.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10228-icon-service-Azure-AD-B2C.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/enterprise-applications.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10225-icon-service-Enterprise-Applications.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/entra-connect-sync.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/03533-icon-service-Entra-Connect-Sync.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/entra-domain-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10222-icon-service-Entra-Domain-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/entra-identity-custom-roles.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/02680-icon-service-Entra-Identity-Custom-Roles.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/entra-identity-roles-and-administrators.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10340-icon-service-Entra-Identity-Roles-and-Administrators.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/external-identities.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/03338-icon-service-External-Identities.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10223-icon-service-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/identity-governance.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10235-icon-service-Identity-Governance.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/managed-identities.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10227-icon-service-Managed-Identities.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/multi-factor-authentication.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/03256-icon-service-Multi-Factor-Authentication.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/identity/users.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/identity/10230-icon-service-Users.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/api-management-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10042-icon-service-API-Management-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/app-configuration.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10219-icon-service-App-Configuration.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/azure-api-for-fhir.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10212-icon-service-Azure-API-for-FHIR.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/azure-data-catalog.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10216-icon-service-Azure-Data-Catalog.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/azure-service-bus.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10836-icon-service-Azure-Service-Bus.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/data-factories.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10126-icon-service-Data-Factories.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/event-grid-domains.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10215-icon-service-Event-Grid-Domains.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/event-grid-topics.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10206-icon-service-Event-Grid-Topics.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/integration-accounts.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10218-icon-service-Integration-Accounts.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/logic-apps.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/02631-icon-service-Logic-Apps.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/relays.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/10209-icon-service-Relays.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/integration/system-topic.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/integration/02073-icon-service-System-Topic.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/azure-cosmos-db.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10121-icon-service-Azure-Cosmos-DB.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/azure-maps-accounts.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10185-icon-service-Azure-Maps-Accounts.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/device-provisioning-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10369-icon-service-Device-Provisioning-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/digital-twins.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/01030-icon-service-Digital-Twins.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/event-grid-subscriptions.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10221-icon-service-Event-Grid-Subscriptions.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/event-hubs.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/00039-icon-service-Event-Hubs.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/function-apps.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10029-icon-service-Function-Apps.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/iot-central-applications.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10184-icon-service-IoT-Central-Applications.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/iot-edge.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10186-icon-service-IoT-Edge.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/iot-hub.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10182-icon-service-IoT-Hub.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/logic-apps.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/02631-icon-service-Logic-Apps.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/notification-hub-namespaces.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/10053-icon-service-Notification-Hub-Namespaces.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/iot/stream-analytics-jobs.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/iot/00042-icon-service-Stream-Analytics-Jobs.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/management-governance/automation-accounts.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/management + governance/00022-icon-service-Automation-Accounts.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/management-governance/monitor.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/management + governance/00001-icon-service-Monitor.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/management-governance/policy.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/management + governance/10316-icon-service-Policy.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/migrate/azure-migrate.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/migrate/10281-icon-service-Azure-Migrate.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/migration/azure-database-migration-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/migration/10133-icon-service-Azure-Database-Migration-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/mobile/notification-hubs.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/mobile/10045-icon-service-Notification-Hubs.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/monitor/activity-log.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/monitor/00007-icon-service-Activity-Log.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/monitor/application-insights.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/monitor/00012-icon-service-Application-Insights.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/monitor/auto-scale.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/monitor/10832-icon-service-Auto-Scale.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/monitor/azure-workbooks.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/monitor/02189-icon-service-Azure-Workbooks.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/monitor/diagnostics-settings.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/monitor/00008-icon-service-Diagnostics-Settings.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/monitor/log-analytics-workspaces.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/monitor/00009-icon-service-Log-Analytics-Workspaces.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/monitor/metrics.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/monitor/00020-icon-service-Metrics.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/monitor/monitor.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/monitor/00001-icon-service-Monitor.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/application-gateways.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10076-icon-service-Application-Gateways.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/azure-firewall-policy.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/00272-icon-service-Azure-Firewall-Policy.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/bastions.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/02422-icon-service-Bastions.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/cdn-profiles.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/00056-icon-service-CDN-Profiles.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/connections.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10081-icon-service-Connections.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/ddos-protection-plans.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10072-icon-service-DDoS-Protection-Plans.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/dns-private-resolver.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/02882-icon-service-DNS-Private-Resolver.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/dns-zones.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10064-icon-service-DNS-Zones.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/expressroute-circuits.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10079-icon-service-ExpressRoute-Circuits.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/firewalls.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10084-icon-service-Firewalls.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/front-door-and-cdn-profiles.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10073-icon-service-Front-Door-and-CDN-Profiles.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/ip-groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/00701-icon-service-IP-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/load-balancers.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10062-icon-service-Load-Balancers.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/local-network-gateways.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10077-icon-service-Local-Network-Gateways.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/nat.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10310-icon-service-NAT.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/network-interfaces.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10080-icon-service-Network-Interfaces.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/network-security-groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10067-icon-service-Network-Security-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/network-watcher.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10066-icon-service-Network-Watcher.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/private-link-service.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/01105-icon-service-Private-Link-Service.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/proximity-placement-groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10365-icon-service-Proximity-Placement-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/public-ip-addresses.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10069-icon-service-Public-IP-Addresses.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/public-ip-prefixes.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10372-icon-service-Public-IP-Prefixes.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/subnet.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/02742-icon-service-Subnet.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/traffic-manager-profiles.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10065-icon-service-Traffic-Manager-Profiles.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/virtual-network-gateways.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10063-icon-service-Virtual-Network-Gateways.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/virtual-networks.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10061-icon-service-Virtual-Networks.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/virtual-router.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/02496-icon-service-Virtual-Router.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/virtual-wan-hub.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/00860-icon-service-Virtual-WAN-Hub.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/virtual-wans.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10353-icon-service-Virtual-WANs.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/networking/web-application-firewall-policies-waf.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/networking/10362-icon-service-Web-Application-Firewall-Policies(WAF).svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/azure-communication-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/00968-icon-service-Azure-Communication-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/azure-managed-grafana.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02905-icon-service-Azure-Managed-Grafana.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/azure-video-indexer.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/01800-icon-service-Azure-Video-Indexer.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/azure-vmware-solution.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/01219-icon-service-Azure-VMware-Solution.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/azureattestation.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/10422-icon-service-AzureAttestation.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/backup-vault.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02361-icon-service-Backup-Vault.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/capacity-reservation-groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02732-icon-service-Capacity-Reservation-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/confidential-ledgers.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02668-icon-service-Confidential-Ledgers.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/container-apps-environments.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02989-icon-service-Container-Apps-Environments.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/custom-ip-prefix.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02654-icon-service-Custom-IP-Prefix.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/dedicated-hsm.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02322-icon-service-Dedicated-HSM.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/device-update-iot-hub.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02475-icon-service-Device-Update-IoT-Hub.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/elastic-san.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/03190-icon-service-Elastic-SAN.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/expressroute-direct.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/00903-icon-service-ExpressRoute-Direct.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/kubernetes-fleet-manager.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/03134-icon-service-Kubernetes-Fleet-Manager.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/microsoft-dev-box.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/03250-icon-service-Microsoft-Dev-Box.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/network-managers.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02237-icon-service-Network-Managers.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/peerings.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/01285-icon-service-Peerings.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/private-endpoints.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02579-icon-service-Private-Endpoints.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/other/worker-container-app.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/other/02884-icon-service-Worker-Container-App.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/security/application-security-groups.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/security/10244-icon-service-Application-Security-Groups.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/security/azure-sentinel.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/security/10248-icon-service-Azure-Sentinel.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/security/conditional-access.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/security/10233-icon-service-Conditional-Access.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/security/key-vaults.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/security/10245-icon-service-Key-Vaults.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/security/microsoft-defender-for-cloud.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/security/10241-icon-service-Microsoft-Defender-for-Cloud.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/storage/azure-fileshares.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/storage/10400-icon-service-Azure-Fileshares.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/storage/azure-netapp-files.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/storage/10096-icon-service-Azure-NetApp-Files.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/storage/data-shares.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/storage/10098-icon-service-Data-Shares.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/storage/recovery-services-vaults.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/storage/00017-icon-service-Recovery-Services-Vaults.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/storage/storage-accounts.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/storage/10086-icon-service-Storage-Accounts.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/storage/storage-sync-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/storage/10093-icon-service-Storage-Sync-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/api-management-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/10042-icon-service-API-Management-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/app-service-certificates.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/00049-icon-service-App-Service-Certificates.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/app-service-environments.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/10047-icon-service-App-Service-Environments.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/app-service-plans.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/00046-icon-service-App-Service-Plans.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/app-services.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/10035-icon-service-App-Services.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/azure-media-service.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/10309-icon-service-Azure-Media-Service.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/front-door-and-cdn-profiles.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/10073-icon-service-Front-Door-and-CDN-Profiles.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/signalr.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/10052-icon-service-SignalR.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "azure/web/static-apps.png": {
+    "pack": "azure-v24",
+    "member": "Azure_Public_Service_Icons/Icons/web/01007-icon-service-Static-Apps.svg",
+    "kind": "service",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/agents.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Agents/SVG/Agents-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/ai-machine-learning.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/AI _ Machine Learning/SVG/AIMachineLearning-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/compute.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Compute/SVG/Compute-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/containers.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Containers/SVG/Containers-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/data-analytics.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Data Analytics/SVG/DataAnalytics-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/databases.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Databases/SVG/Databases-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/developer-tools.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Developer Tools/SVG/Developer_Tools-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/devops.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/DevOps/SVG/DevOps-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/hybrid-multicloud.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Hybrid & Multicloud/SVG/HybridMulticloud-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/integration-services.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Integration Services/SVG/IntegrationServices-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/management-tools.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Management Tools/SVG/ManagementTools-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/media-services.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Media Services/SVG/MediaServices-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/migration.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Migration/SVG/Migration-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/networking.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Networking/SVG/Networking-512-color-rgb.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/observability.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Observability/SVG/Observability-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/security-identity.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Security Identity/SVG/SecurityIdentity-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/serverless-computing.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Serverless Computing/SVG/ServerlessComputing-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/storage.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Storage/SVG/Storage-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/web-mobile.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Web & Mobile/SVG/WebMobile-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/category/web3.png": {
+    "pack": "gcp-category",
+    "member": "Category Icons/Web3/SVG/Web3-512-color.svg",
+    "kind": "category",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/ai-hypercomputer.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/AI Hypercomputer/SVG/AIHypercomputer-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/alloydb.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/AlloyDB/SVG/AlloyDB-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/anthos.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Anthos/SVG/Anthos-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/apigee.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Apigee/SVG/Apigee-512-color-rgb.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/bigquery.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/BigQuery/SVG/BigQuery-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/cloud-run.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Cloud Run/SVG/CloudRun-512-color-rgb.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/cloud-spanner.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Cloud Spanner/SVG/CloudSpanner-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/cloud-sql.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Cloud SQL/SVG/CloudSQL-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/cloud-storage.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Cloud Storage/SVG/Cloud_Storage-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/compute-engine.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Compute Engine/SVG/ComputeEngine-512-color-rgb.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/hyperdisk.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Hyperdisk/SVG/Hyperdisk-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/looker.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Looker/SVG/Looker-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/security-command-center.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Security Command Center/SVG/SecurityCommandCenter-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   },
+   "gcp/unique/vertex-ai.png": {
+    "pack": "gcp-core-products",
+    "member": "Unique Icons/Vertex AI/SVG/VertexAI-512-color.svg",
+    "kind": "unique",
+    "match": "rendered-from-svg"
+   }
+  },
+  "diagrams": {
+   "aws/retired/data-pipeline.png": "resources/aws/analytics/data-pipeline.png",
+   "aws/retired/elastic-transcoder.png": "resources/aws/media/elastic-transcoder.png",
+   "aws/retired/iot-analytics.png": "resources/aws/iot/iot-analytics.png",
+   "aws/retired/opsworks.png": "resources/aws/management/opsworks.png",
+   "aws/retired/quantum-ledger-database-qldb.png": "resources/aws/database/quantum-ledger-database-qldb.png",
+   "aws/retired/robomaker-simulator.png": "resources/aws/robotics/robomaker-simulator.png",
+   "aws/retired/robomaker.png": "resources/aws/robotics/robomaker.png",
+   "aws/retired/sumerian.png": "resources/aws/ar/sumerian.png",
+   "aws/retired/worklink.png": "resources/aws/enduser/worklink.png",
+   "aws/terravision/blank.png": "resources/generic/blank/blank.png",
+   "aws/terravision/codeconnections.png": "resources/aws/devtools/codestar.png",
+   "azure/terravision/active-directory.png": "resources/azure/identity/active-directory.png",
+   "azure/terravision/azure-purview-accounts.png": "resources/azure/databases/azure-purview-accounts.png",
+   "azure/terravision/data-lake-storage.png": "resources/azure/storage/data-lake-storage.png",
+   "azure/terravision/dns-private-zones.png": "resources/azure/network/dns-private-zones.png",
+   "generic/blank/blank.png": "resources/generic/blank/blank.png",
+   "generic/compute/rack.png": "resources/generic/compute/rack.png",
+   "generic/database/sql.png": "resources/generic/database/sql.png",
+   "generic/generic.png": "resources/generic/generic.png",
+   "generic/place/datacenter.png": "resources/generic/place/datacenter.png",
+   "onprem/client/client.png": "resources/onprem/client/client.png"
+  }
+ }
+}
