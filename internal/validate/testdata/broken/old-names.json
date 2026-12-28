@@ -1,0 +1,9 @@
+{
+  "aws_nlb.web": [
+    "aws_fargate.app~1"
+  ],
+  "aws_fargate.app~1": [
+    "aws_rds_mysql.db",
+    "tv_aws_rds_postgres.db"
+  ]
+}

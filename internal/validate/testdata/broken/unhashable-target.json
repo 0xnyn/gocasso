@@ -1,0 +1,10 @@
+{
+  "aws_vpc.main": [
+    [
+      "aws_subnet.a"
+    ],
+    {
+      "x": 1
+    }
+  ]
+}

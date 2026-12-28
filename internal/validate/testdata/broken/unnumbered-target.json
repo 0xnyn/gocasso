@@ -1,0 +1,15 @@
+{
+  "aws_lambda_function.f": [
+    "aws_instance.i"
+  ],
+  "aws_subnet.a": [
+    "aws_instance.i~1",
+    "aws_instance.i~2"
+  ],
+  "aws_sqs_queue.q": [
+    "aws_instance.k"
+  ],
+  "aws_subnet.b": [
+    "aws_instance.k[0]~1"
+  ]
+}

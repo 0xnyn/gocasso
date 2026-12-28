@@ -1,0 +1,12 @@
+{
+  "azurerm_function_app.f": [
+    "azurerm_key_vault.v"
+  ],
+  "azurerm_user_assigned_identity.id": [
+    "azurerm_key_vault.v",
+    "azurerm_storage_account.s"
+  ],
+  "azurerm_storage_account.s": [
+    "azurerm_function_app.f"
+  ]
+}

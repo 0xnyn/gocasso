@@ -1,0 +1,7 @@
+{
+  "aws_lambda_function.Orders-Table": [
+    "aws_sqs_queue.my-queue~1"
+  ],
+  "aws_sqs_queue.ok[\"Not-Me\"]~2": [],
+  "module.My-Mod.aws_sqs_queue.fine": []
+}

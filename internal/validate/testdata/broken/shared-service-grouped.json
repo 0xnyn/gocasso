@@ -1,0 +1,9 @@
+{
+  "aws_group.shared_services": [
+    "aws_kms_key.k"
+  ],
+  "aws_lambda_function.fn": [
+    "aws_kms_key.k",
+    "aws_eip.e"
+  ]
+}

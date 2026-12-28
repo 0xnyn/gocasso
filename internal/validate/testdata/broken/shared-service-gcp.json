@@ -1,0 +1,5 @@
+{
+  "google_cloud_run_service.f": [
+    "google_secret_manager_secret.v"
+  ]
+}

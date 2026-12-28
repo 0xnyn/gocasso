@@ -1,0 +1,15 @@
+{
+  "aws_lambda_function.fn": [
+    "aws_vpc.main",
+    "aws_autoscaling_group.g"
+  ],
+  "aws_vpc.main": [
+    "aws_subnet.a"
+  ],
+  "aws_subnet.a": [
+    "aws_instance.i"
+  ],
+  "aws_autoscaling_group.g": [
+    "aws_instance.j"
+  ]
+}

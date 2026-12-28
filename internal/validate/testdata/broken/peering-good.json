@@ -1,0 +1,12 @@
+{
+  "aws_vpc.a": [
+    "aws_instance.a",
+    "aws_vpc_peering_connection.ab"
+  ],
+  "aws_vpc.b": [
+    "aws_instance.b"
+  ],
+  "aws_vpc_peering_connection.ab": [
+    "aws_vpc.b"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "aws_vpc.main": [
+    "azurerm_subnet.a"
+  ],
+  "tv_gcp_users_icon.u": [
+    "aws_instance.x"
+  ]
+}

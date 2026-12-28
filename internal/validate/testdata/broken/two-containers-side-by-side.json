@@ -1,0 +1,8 @@
+{
+  "aws_subnet.a": [
+    "aws_alb.web"
+  ],
+  "aws_subnet.b": [
+    "aws_alb.web"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "aws_vpc.main": [
+    "aws_subnet",
+    1,
+    1.5,
+    null,
+    true,
+    "aws_subnet.a b",
+    "aws_subnet.ok",
+    1e+20,
+    12345678901234567890
+  ]
+}

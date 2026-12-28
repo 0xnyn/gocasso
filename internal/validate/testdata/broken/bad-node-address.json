@@ -1,0 +1,15 @@
+{
+  "aws_vpc": [],
+  "AWS_vpc.main": [],
+  "aws_vpc.main.extra": [],
+  "aws_vpc.it's": [],
+  "aws_vpc.\"quoted\"": [],
+  "aws_vpc.both'\"": [],
+  "aws_vpc.é": [],
+  "aws_vpc.tab\t": [],
+  "": [],
+  "aws_vpc.main~x": [],
+  "module.a.aws_vpc.main[0]~1": [],
+  "aws_vpc.newline\n": [],
+  "aws_vpc.two\n\n": []
+}

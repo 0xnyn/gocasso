@@ -1,0 +1,15 @@
+{
+  "aws_lambda_function.fn": [
+    "aws_kms_key.k",
+    "aws_ssm_parameter.p"
+  ],
+  "aws_sqs_queue.q": [
+    "aws_kms_key.k"
+  ],
+  "aws_alb.web": [
+    "aws_acm_certificate.c"
+  ],
+  "aws_ecr_repository.r": [
+    "aws_lambda_function.fn"
+  ]
+}

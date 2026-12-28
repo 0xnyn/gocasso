@@ -1,0 +1,1 @@
+{"aws_vpc.main": ["aws_subnet.a"], "aws_lambda_function.f": [], "aws_vpc.main": ["aws_subnet.b"], "aws_subnet.b": ["aws_lambda_function.f"]}

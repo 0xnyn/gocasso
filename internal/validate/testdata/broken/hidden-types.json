@@ -1,0 +1,12 @@
+{
+  "aws_route_table.r": [
+    "aws_subnet.a"
+  ],
+  "aws_subnet.a": [
+    "aws_route_table.r",
+    "aws_instance.i"
+  ],
+  "aws_lambda_function.f": [
+    "aws_lambda_permission.p"
+  ]
+}

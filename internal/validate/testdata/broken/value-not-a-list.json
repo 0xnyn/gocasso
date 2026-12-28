@@ -1,0 +1,8 @@
+{
+  "aws_vpc.main": "aws_subnet.a",
+  "aws_vpc.b": null,
+  "aws_vpc.c": {
+    "aws_subnet.a": []
+  },
+  "aws_vpc.d": 3
+}

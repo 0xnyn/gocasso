@@ -1,0 +1,10 @@
+{
+  "google_sql_instance.f": [
+    "google_function.t"
+  ],
+  "google_compute_instanc.i": [],
+  "tv_gcp_user.x": [
+    "google_compute.x"
+  ],
+  "google_pubsub.y": []
+}

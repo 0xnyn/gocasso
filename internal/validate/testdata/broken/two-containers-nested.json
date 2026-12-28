@@ -1,0 +1,9 @@
+{
+  "aws_vpc.v": [
+    "aws_subnet.a",
+    "aws_instance.i"
+  ],
+  "aws_subnet.a": [
+    "aws_instance.i"
+  ]
+}

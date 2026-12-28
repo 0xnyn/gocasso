@@ -1,0 +1,11 @@
+{
+  "aws_lamda_function.f": [
+    "aws_dynamodb_tabel.t",
+    "aws_zzzzzzzzzz.q"
+  ],
+  "aws_instanc.i": [],
+  "aws_sql_instance.x": [],
+  "random_thing.r": [],
+  "aws_db.x": [],
+  "aws_function.x": []
+}
