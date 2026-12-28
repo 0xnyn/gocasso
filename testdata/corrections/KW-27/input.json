@@ -1,0 +1,43 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_db_instance.db"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_db_instance.db": []
+ },
+ "original_metadata": {
+  "aws_db_instance.db": {
+   "engine": "sqlserver-ex",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_db_instance": {
+     "db": {
+      "engine": "sqlserver-ex",
+      "tags": {
+       "Project": "mysql-migration"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

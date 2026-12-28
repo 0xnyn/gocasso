@@ -1,0 +1,29 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lambda_function.f": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_sqs_queue.q0": [
+        "aws_vpc.main"
+    ],
+    "aws_sqs_queue.q1": [
+        "aws_vpc.main"
+    ],
+    "aws_sqs_queue.q10": [],
+    "aws_sqs_queue.q2": [],
+    "aws_sqs_queue.q3": [],
+    "aws_sqs_queue.q4": [],
+    "aws_sqs_queue.q5": [],
+    "aws_sqs_queue.q6": [],
+    "aws_sqs_queue.q7": [],
+    "aws_sqs_queue.q8": [],
+    "aws_sqs_queue.q9": [],
+    "aws_vpc.main": [
+        "tv_blank.empty~1"
+    ],
+    "tv_blank.empty~1": []
+}

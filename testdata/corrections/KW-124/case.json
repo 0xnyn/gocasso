@@ -1,0 +1,28 @@
+{
+ "title": "The service behind a load balancer in a module is not linked to it, and the arrow of an alarm on it is turned round",
+ "links": [
+  [
+   "aws_alb.elb",
+   "tv_aws_fargate.ecs"
+  ],
+  [
+   "aws_cloudwatch_metric_alarm.errors",
+   "aws_lb.elb"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_alb.elb",
+   "aws_cloudwatch_metric_alarm.errors"
+  ]
+ ],
+ "without": [
+  "KW-05"
+ ],
+ "upstream_links": [
+  [
+   "aws_alb.elb",
+   "aws_cloudwatch_metric_alarm.errors"
+  ]
+ ]
+}

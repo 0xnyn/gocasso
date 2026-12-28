@@ -1,0 +1,9 @@
+{
+ "title": "A bucket tells a function that the plan does not have. The diagram gets a node called like the type",
+ "no_nodes": [
+  "aws_lambda_function"
+ ],
+ "without": [
+  "KW-05"
+ ]
+}

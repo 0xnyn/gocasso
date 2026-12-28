@@ -1,0 +1,9 @@
+{
+ "title": "The annotations list nodes to add, without attributes, which ends the run",
+ "links": [
+  [
+   "aws_sqs_queue.q",
+   "aws_lambda_function.later"
+  ]
+ ]
+}

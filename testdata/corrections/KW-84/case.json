@@ -1,0 +1,24 @@
+{
+ "title": "A function in a module called aws_route53 uses a role. Role arrows go to what uses the role, but the name of the module counts as the type of the function",
+ "links": [
+  [
+   "aws_iam_role.updater",
+   "module.aws_route53.aws_lambda_function.updater"
+  ]
+ ],
+ "no_links": [
+  [
+   "module.aws_route53.aws_lambda_function.updater",
+   "aws_iam_role.updater"
+  ]
+ ],
+ "without": [
+  "KW-03"
+ ],
+ "upstream_links": [
+  [
+   "module.aws_route53.aws_lambda_function.updater",
+   "aws_iam_role.updater"
+  ]
+ ]
+}

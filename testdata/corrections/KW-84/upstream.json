@@ -1,0 +1,17 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_group.iam_roles": [
+        "aws_iam_role.updater"
+    ],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "aws_iam_role.updater": [
+        "module.aws_route53.aws_lambda_function.updater"
+    ],
+    "module.aws_route53.aws_lambda_function.updater": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_role.updater"
+    ]
+}

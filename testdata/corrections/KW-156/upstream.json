@@ -1,0 +1,22 @@
+{
+    "aws_az.availability_zone_unknown": [
+        "aws_subnet.a"
+    ],
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_elasticache_replication_group.cache": [],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lambda_function.reader": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_subnet.a": [
+        "tv_blank.empty~1"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_unknown",
+        "aws_lambda_function.reader"
+    ],
+    "tv_blank.empty~1": []
+}

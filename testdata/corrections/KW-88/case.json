@@ -1,0 +1,24 @@
+{
+ "title": "The queue of module a is meant. The one of module b has the same name inside its module and is linked too",
+ "links": [
+  [
+   "module.app.aws_lambda_function.fn",
+   "module.a.aws_sqs_queue.this"
+  ]
+ ],
+ "no_links": [
+  [
+   "module.app.aws_lambda_function.fn",
+   "module.b.aws_sqs_queue.this"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "module.app.aws_lambda_function.fn",
+   "module.b.aws_sqs_queue.this"
+  ]
+ ],
+ "without": [
+  "KW-197"
+ ]
+}

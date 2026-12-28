@@ -1,0 +1,96 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "google_compute_network.net",
+  "google_compute_subnetwork.s",
+  "google_container_cluster.c",
+  "google_container_node_pool.p"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "google_compute_network.net": [
+   "google_compute_subnetwork.s"
+  ],
+  "google_compute_subnetwork.s": [
+   "google_container_cluster.c"
+  ],
+  "google_container_cluster.c": [
+   "google_container_node_pool.p"
+  ],
+  "google_container_node_pool.p": []
+ },
+ "original_metadata": {
+  "google_compute_network.net": {
+   "name": "net",
+   "module": "main"
+  },
+  "google_compute_subnetwork.s": {
+   "name": "s",
+   "ip_cidr_range": "10.0.0.0/24",
+   "region": "us-central1",
+   "module": "main"
+  },
+  "google_container_cluster.c": {
+   "name": "c",
+   "location": "us-central1",
+   "module": "main"
+  },
+  "google_container_node_pool.p": {
+   "name": "p",
+   "cluster": "c",
+   "location": "us-central1",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "google_compute_network": {
+     "net": {
+      "name": "net"
+     }
+    }
+   },
+   {
+    "google_compute_subnetwork": {
+     "s": {
+      "name": "s",
+      "ip_cidr_range": "10.0.0.0/24",
+      "region": "us-central1",
+      "network": "${google_compute_network.net.id}"
+     }
+    }
+   },
+   {
+    "google_container_cluster": {
+     "c": {
+      "name": "c",
+      "location": "us-central1",
+      "subnetwork": "${google_compute_subnetwork.s.id}"
+     }
+    }
+   },
+   {
+    "google_container_node_pool": {
+     "p": {
+      "name": "p",
+      "cluster": "${google_container_cluster.c.name}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

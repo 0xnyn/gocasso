@@ -1,0 +1,12 @@
+{
+    "aws_group.first": [
+        "aws_lambda_function.a",
+        "aws_lambda_function.b"
+    ],
+    "aws_group.second": [
+        "aws_lambda_function.c"
+    ],
+    "aws_lambda_function.a": [],
+    "aws_lambda_function.b": [],
+    "aws_lambda_function.c": []
+}

@@ -1,0 +1,1721 @@
+{
+ "graphdict": {
+  "aws_lambda_function.api": [
+   "aws_dynamodb_table.orders"
+  ],
+  "aws_dynamodb_table.orders": [],
+  "aws_secretsmanager_secret.db_creds": []
+ },
+ "meta_data": {
+  "aws_sqs_queue.q[0]": {
+   "tags": {
+    "i": "0"
+   }
+  },
+  "aws_sqs_queue.q[1]": {
+   "tags": {
+    "i": "1"
+   }
+  },
+  "aws_sqs_queue.q[2]": {
+   "tags": {
+    "i": "2"
+   }
+  },
+  "aws_sqs_queue.q[3]": {
+   "tags": {
+    "i": "3"
+   }
+  },
+  "aws_sqs_queue.q[4]": {
+   "tags": {
+    "i": "4"
+   }
+  },
+  "aws_sqs_queue.q[5]": {
+   "tags": {
+    "i": "5"
+   }
+  },
+  "aws_sqs_queue.q[6]": {
+   "tags": {
+    "i": "6"
+   }
+  },
+  "aws_sqs_queue.q[7]": {
+   "tags": {
+    "i": "7"
+   }
+  },
+  "aws_sqs_queue.q[8]": {
+   "tags": {
+    "i": "8"
+   }
+  },
+  "aws_sqs_queue.q[9]": {
+   "tags": {
+    "i": "9"
+   }
+  },
+  "aws_sqs_queue.q[10]": {
+   "tags": {
+    "i": "10"
+   }
+  },
+  "aws_sqs_queue.q[11]": {
+   "tags": {
+    "i": "11"
+   }
+  },
+  "aws_sqs_queue.q[12]": {
+   "tags": {
+    "i": "12"
+   }
+  },
+  "aws_sqs_queue.q[13]": {
+   "tags": {
+    "i": "13"
+   }
+  },
+  "aws_sqs_queue.q[14]": {
+   "tags": {
+    "i": "14"
+   }
+  },
+  "aws_sqs_queue.q[15]": {
+   "tags": {
+    "i": "15"
+   }
+  },
+  "aws_sqs_queue.q[16]": {
+   "tags": {
+    "i": "16"
+   }
+  },
+  "aws_sqs_queue.q[17]": {
+   "tags": {
+    "i": "17"
+   }
+  },
+  "aws_sqs_queue.q[18]": {
+   "tags": {
+    "i": "18"
+   }
+  },
+  "aws_sqs_queue.q[19]": {
+   "tags": {
+    "i": "19"
+   }
+  },
+  "aws_sqs_queue.q[20]": {
+   "tags": {
+    "i": "20"
+   }
+  },
+  "aws_sqs_queue.q[21]": {
+   "tags": {
+    "i": "21"
+   }
+  },
+  "aws_sqs_queue.q[22]": {
+   "tags": {
+    "i": "22"
+   }
+  },
+  "aws_sqs_queue.q[23]": {
+   "tags": {
+    "i": "23"
+   }
+  },
+  "aws_sqs_queue.q[24]": {
+   "tags": {
+    "i": "24"
+   }
+  },
+  "aws_sqs_queue.q[25]": {
+   "tags": {
+    "i": "25"
+   }
+  },
+  "aws_sqs_queue.q[26]": {
+   "tags": {
+    "i": "26"
+   }
+  },
+  "aws_sqs_queue.q[27]": {
+   "tags": {
+    "i": "27"
+   }
+  },
+  "aws_sqs_queue.q[28]": {
+   "tags": {
+    "i": "28"
+   }
+  },
+  "aws_sqs_queue.q[29]": {
+   "tags": {
+    "i": "29"
+   }
+  },
+  "aws_sqs_queue.q[30]": {
+   "tags": {
+    "i": "30"
+   }
+  },
+  "aws_sqs_queue.q[31]": {
+   "tags": {
+    "i": "31"
+   }
+  },
+  "aws_sqs_queue.q[32]": {
+   "tags": {
+    "i": "32"
+   }
+  },
+  "aws_sqs_queue.q[33]": {
+   "tags": {
+    "i": "33"
+   }
+  },
+  "aws_sqs_queue.q[34]": {
+   "tags": {
+    "i": "34"
+   }
+  },
+  "aws_sqs_queue.q[35]": {
+   "tags": {
+    "i": "35"
+   }
+  },
+  "aws_sqs_queue.q[36]": {
+   "tags": {
+    "i": "36"
+   }
+  },
+  "aws_sqs_queue.q[37]": {
+   "tags": {
+    "i": "37"
+   }
+  },
+  "aws_sqs_queue.q[38]": {
+   "tags": {
+    "i": "38"
+   }
+  },
+  "aws_sqs_queue.q[39]": {
+   "tags": {
+    "i": "39"
+   }
+  },
+  "aws_sqs_queue.q[40]": {
+   "tags": {
+    "i": "40"
+   }
+  },
+  "aws_sqs_queue.q[41]": {
+   "tags": {
+    "i": "41"
+   }
+  },
+  "aws_sqs_queue.q[42]": {
+   "tags": {
+    "i": "42"
+   }
+  },
+  "aws_sqs_queue.q[43]": {
+   "tags": {
+    "i": "43"
+   }
+  },
+  "aws_sqs_queue.q[44]": {
+   "tags": {
+    "i": "44"
+   }
+  },
+  "aws_sqs_queue.q[45]": {
+   "tags": {
+    "i": "45"
+   }
+  },
+  "aws_sqs_queue.q[46]": {
+   "tags": {
+    "i": "46"
+   }
+  },
+  "aws_sqs_queue.q[47]": {
+   "tags": {
+    "i": "47"
+   }
+  },
+  "aws_sqs_queue.q[48]": {
+   "tags": {
+    "i": "48"
+   }
+  },
+  "aws_sqs_queue.q[49]": {
+   "tags": {
+    "i": "49"
+   }
+  },
+  "aws_sqs_queue.q[50]": {
+   "tags": {
+    "i": "50"
+   }
+  },
+  "aws_sqs_queue.q[51]": {
+   "tags": {
+    "i": "51"
+   }
+  },
+  "aws_sqs_queue.q[52]": {
+   "tags": {
+    "i": "52"
+   }
+  },
+  "aws_sqs_queue.q[53]": {
+   "tags": {
+    "i": "53"
+   }
+  },
+  "aws_sqs_queue.q[54]": {
+   "tags": {
+    "i": "54"
+   }
+  },
+  "aws_sqs_queue.q[55]": {
+   "tags": {
+    "i": "55"
+   }
+  },
+  "aws_sqs_queue.q[56]": {
+   "tags": {
+    "i": "56"
+   }
+  },
+  "aws_sqs_queue.q[57]": {
+   "tags": {
+    "i": "57"
+   }
+  },
+  "aws_sqs_queue.q[58]": {
+   "tags": {
+    "i": "58"
+   }
+  },
+  "aws_sqs_queue.q[59]": {
+   "tags": {
+    "i": "59"
+   }
+  },
+  "aws_sqs_queue.q[60]": {
+   "tags": {
+    "i": "60"
+   }
+  },
+  "aws_sqs_queue.q[61]": {
+   "tags": {
+    "i": "61"
+   }
+  },
+  "aws_sqs_queue.q[62]": {
+   "tags": {
+    "i": "62"
+   }
+  },
+  "aws_sqs_queue.q[63]": {
+   "tags": {
+    "i": "63"
+   }
+  },
+  "aws_sqs_queue.q[64]": {
+   "tags": {
+    "i": "64"
+   }
+  },
+  "aws_sqs_queue.q[65]": {
+   "tags": {
+    "i": "65"
+   }
+  },
+  "aws_sqs_queue.q[66]": {
+   "tags": {
+    "i": "66"
+   }
+  },
+  "aws_sqs_queue.q[67]": {
+   "tags": {
+    "i": "67"
+   }
+  },
+  "aws_sqs_queue.q[68]": {
+   "tags": {
+    "i": "68"
+   }
+  },
+  "aws_sqs_queue.q[69]": {
+   "tags": {
+    "i": "69"
+   }
+  },
+  "aws_sqs_queue.q[70]": {
+   "tags": {
+    "i": "70"
+   }
+  },
+  "aws_sqs_queue.q[71]": {
+   "tags": {
+    "i": "71"
+   }
+  },
+  "aws_sqs_queue.q[72]": {
+   "tags": {
+    "i": "72"
+   }
+  },
+  "aws_sqs_queue.q[73]": {
+   "tags": {
+    "i": "73"
+   }
+  },
+  "aws_sqs_queue.q[74]": {
+   "tags": {
+    "i": "74"
+   }
+  },
+  "aws_sqs_queue.q[75]": {
+   "tags": {
+    "i": "75"
+   }
+  },
+  "aws_sqs_queue.q[76]": {
+   "tags": {
+    "i": "76"
+   }
+  },
+  "aws_sqs_queue.q[77]": {
+   "tags": {
+    "i": "77"
+   }
+  },
+  "aws_sqs_queue.q[78]": {
+   "tags": {
+    "i": "78"
+   }
+  },
+  "aws_sqs_queue.q[79]": {
+   "tags": {
+    "i": "79"
+   }
+  },
+  "aws_sqs_queue.q[80]": {
+   "tags": {
+    "i": "80"
+   }
+  },
+  "aws_sqs_queue.q[81]": {
+   "tags": {
+    "i": "81"
+   }
+  },
+  "aws_sqs_queue.q[82]": {
+   "tags": {
+    "i": "82"
+   }
+  },
+  "aws_sqs_queue.q[83]": {
+   "tags": {
+    "i": "83"
+   }
+  },
+  "aws_sqs_queue.q[84]": {
+   "tags": {
+    "i": "84"
+   }
+  },
+  "aws_sqs_queue.q[85]": {
+   "tags": {
+    "i": "85"
+   }
+  },
+  "aws_sqs_queue.q[86]": {
+   "tags": {
+    "i": "86"
+   }
+  },
+  "aws_sqs_queue.q[87]": {
+   "tags": {
+    "i": "87"
+   }
+  },
+  "aws_sqs_queue.q[88]": {
+   "tags": {
+    "i": "88"
+   }
+  },
+  "aws_sqs_queue.q[89]": {
+   "tags": {
+    "i": "89"
+   }
+  },
+  "aws_sqs_queue.q[90]": {
+   "tags": {
+    "i": "90"
+   }
+  },
+  "aws_sqs_queue.q[91]": {
+   "tags": {
+    "i": "91"
+   }
+  },
+  "aws_sqs_queue.q[92]": {
+   "tags": {
+    "i": "92"
+   }
+  },
+  "aws_sqs_queue.q[93]": {
+   "tags": {
+    "i": "93"
+   }
+  },
+  "aws_sqs_queue.q[94]": {
+   "tags": {
+    "i": "94"
+   }
+  },
+  "aws_sqs_queue.q[95]": {
+   "tags": {
+    "i": "95"
+   }
+  },
+  "aws_sqs_queue.q[96]": {
+   "tags": {
+    "i": "96"
+   }
+  },
+  "aws_sqs_queue.q[97]": {
+   "tags": {
+    "i": "97"
+   }
+  },
+  "aws_sqs_queue.q[98]": {
+   "tags": {
+    "i": "98"
+   }
+  },
+  "aws_sqs_queue.q[99]": {
+   "tags": {
+    "i": "99"
+   }
+  },
+  "aws_sqs_queue.q[100]": {
+   "tags": {
+    "i": "100"
+   }
+  },
+  "aws_sqs_queue.q[101]": {
+   "tags": {
+    "i": "101"
+   }
+  },
+  "aws_sqs_queue.q[102]": {
+   "tags": {
+    "i": "102"
+   }
+  },
+  "aws_sqs_queue.q[103]": {
+   "tags": {
+    "i": "103"
+   }
+  },
+  "aws_sqs_queue.q[104]": {
+   "tags": {
+    "i": "104"
+   }
+  },
+  "aws_sqs_queue.q[105]": {
+   "tags": {
+    "i": "105"
+   }
+  },
+  "aws_sqs_queue.q[106]": {
+   "tags": {
+    "i": "106"
+   }
+  },
+  "aws_sqs_queue.q[107]": {
+   "tags": {
+    "i": "107"
+   }
+  },
+  "aws_sqs_queue.q[108]": {
+   "tags": {
+    "i": "108"
+   }
+  },
+  "aws_sqs_queue.q[109]": {
+   "tags": {
+    "i": "109"
+   }
+  },
+  "aws_sqs_queue.q[110]": {
+   "tags": {
+    "i": "110"
+   }
+  },
+  "aws_sqs_queue.q[111]": {
+   "tags": {
+    "i": "111"
+   }
+  },
+  "aws_sqs_queue.q[112]": {
+   "tags": {
+    "i": "112"
+   }
+  },
+  "aws_sqs_queue.q[113]": {
+   "tags": {
+    "i": "113"
+   }
+  },
+  "aws_sqs_queue.q[114]": {
+   "tags": {
+    "i": "114"
+   }
+  },
+  "aws_sqs_queue.q[115]": {
+   "tags": {
+    "i": "115"
+   }
+  },
+  "aws_sqs_queue.q[116]": {
+   "tags": {
+    "i": "116"
+   }
+  },
+  "aws_sqs_queue.q[117]": {
+   "tags": {
+    "i": "117"
+   }
+  },
+  "aws_sqs_queue.q[118]": {
+   "tags": {
+    "i": "118"
+   }
+  },
+  "aws_sqs_queue.q[119]": {
+   "tags": {
+    "i": "119"
+   }
+  },
+  "aws_sqs_queue.q[120]": {
+   "tags": {
+    "i": "120"
+   }
+  },
+  "aws_sqs_queue.q[121]": {
+   "tags": {
+    "i": "121"
+   }
+  },
+  "aws_sqs_queue.q[122]": {
+   "tags": {
+    "i": "122"
+   }
+  },
+  "aws_sqs_queue.q[123]": {
+   "tags": {
+    "i": "123"
+   }
+  },
+  "aws_sqs_queue.q[124]": {
+   "tags": {
+    "i": "124"
+   }
+  },
+  "aws_sqs_queue.q[125]": {
+   "tags": {
+    "i": "125"
+   }
+  },
+  "aws_sqs_queue.q[126]": {
+   "tags": {
+    "i": "126"
+   }
+  },
+  "aws_sqs_queue.q[127]": {
+   "tags": {
+    "i": "127"
+   }
+  },
+  "aws_sqs_queue.q[128]": {
+   "tags": {
+    "i": "128"
+   }
+  },
+  "aws_sqs_queue.q[129]": {
+   "tags": {
+    "i": "129"
+   }
+  },
+  "aws_sqs_queue.q[130]": {
+   "tags": {
+    "i": "130"
+   }
+  },
+  "aws_sqs_queue.q[131]": {
+   "tags": {
+    "i": "131"
+   }
+  },
+  "aws_sqs_queue.q[132]": {
+   "tags": {
+    "i": "132"
+   }
+  },
+  "aws_sqs_queue.q[133]": {
+   "tags": {
+    "i": "133"
+   }
+  },
+  "aws_sqs_queue.q[134]": {
+   "tags": {
+    "i": "134"
+   }
+  },
+  "aws_sqs_queue.q[135]": {
+   "tags": {
+    "i": "135"
+   }
+  },
+  "aws_sqs_queue.q[136]": {
+   "tags": {
+    "i": "136"
+   }
+  },
+  "aws_sqs_queue.q[137]": {
+   "tags": {
+    "i": "137"
+   }
+  },
+  "aws_sqs_queue.q[138]": {
+   "tags": {
+    "i": "138"
+   }
+  },
+  "aws_sqs_queue.q[139]": {
+   "tags": {
+    "i": "139"
+   }
+  },
+  "aws_sqs_queue.q[140]": {
+   "tags": {
+    "i": "140"
+   }
+  },
+  "aws_sqs_queue.q[141]": {
+   "tags": {
+    "i": "141"
+   }
+  },
+  "aws_sqs_queue.q[142]": {
+   "tags": {
+    "i": "142"
+   }
+  },
+  "aws_sqs_queue.q[143]": {
+   "tags": {
+    "i": "143"
+   }
+  },
+  "aws_sqs_queue.q[144]": {
+   "tags": {
+    "i": "144"
+   }
+  },
+  "aws_sqs_queue.q[145]": {
+   "tags": {
+    "i": "145"
+   }
+  },
+  "aws_sqs_queue.q[146]": {
+   "tags": {
+    "i": "146"
+   }
+  },
+  "aws_sqs_queue.q[147]": {
+   "tags": {
+    "i": "147"
+   }
+  },
+  "aws_sqs_queue.q[148]": {
+   "tags": {
+    "i": "148"
+   }
+  },
+  "aws_sqs_queue.q[149]": {
+   "tags": {
+    "i": "149"
+   }
+  },
+  "aws_sqs_queue.q[150]": {
+   "tags": {
+    "i": "150"
+   }
+  },
+  "aws_sqs_queue.q[151]": {
+   "tags": {
+    "i": "151"
+   }
+  },
+  "aws_sqs_queue.q[152]": {
+   "tags": {
+    "i": "152"
+   }
+  },
+  "aws_sqs_queue.q[153]": {
+   "tags": {
+    "i": "153"
+   }
+  },
+  "aws_sqs_queue.q[154]": {
+   "tags": {
+    "i": "154"
+   }
+  },
+  "aws_sqs_queue.q[155]": {
+   "tags": {
+    "i": "155"
+   }
+  },
+  "aws_sqs_queue.q[156]": {
+   "tags": {
+    "i": "156"
+   }
+  },
+  "aws_sqs_queue.q[157]": {
+   "tags": {
+    "i": "157"
+   }
+  },
+  "aws_sqs_queue.q[158]": {
+   "tags": {
+    "i": "158"
+   }
+  },
+  "aws_sqs_queue.q[159]": {
+   "tags": {
+    "i": "159"
+   }
+  },
+  "aws_sqs_queue.q[160]": {
+   "tags": {
+    "i": "160"
+   }
+  },
+  "aws_sqs_queue.q[161]": {
+   "tags": {
+    "i": "161"
+   }
+  },
+  "aws_sqs_queue.q[162]": {
+   "tags": {
+    "i": "162"
+   }
+  },
+  "aws_sqs_queue.q[163]": {
+   "tags": {
+    "i": "163"
+   }
+  },
+  "aws_sqs_queue.q[164]": {
+   "tags": {
+    "i": "164"
+   }
+  },
+  "aws_sqs_queue.q[165]": {
+   "tags": {
+    "i": "165"
+   }
+  },
+  "aws_sqs_queue.q[166]": {
+   "tags": {
+    "i": "166"
+   }
+  },
+  "aws_sqs_queue.q[167]": {
+   "tags": {
+    "i": "167"
+   }
+  },
+  "aws_sqs_queue.q[168]": {
+   "tags": {
+    "i": "168"
+   }
+  },
+  "aws_sqs_queue.q[169]": {
+   "tags": {
+    "i": "169"
+   }
+  },
+  "aws_sqs_queue.q[170]": {
+   "tags": {
+    "i": "170"
+   }
+  },
+  "aws_sqs_queue.q[171]": {
+   "tags": {
+    "i": "171"
+   }
+  },
+  "aws_sqs_queue.q[172]": {
+   "tags": {
+    "i": "172"
+   }
+  },
+  "aws_sqs_queue.q[173]": {
+   "tags": {
+    "i": "173"
+   }
+  },
+  "aws_sqs_queue.q[174]": {
+   "tags": {
+    "i": "174"
+   }
+  },
+  "aws_sqs_queue.q[175]": {
+   "tags": {
+    "i": "175"
+   }
+  },
+  "aws_sqs_queue.q[176]": {
+   "tags": {
+    "i": "176"
+   }
+  },
+  "aws_sqs_queue.q[177]": {
+   "tags": {
+    "i": "177"
+   }
+  },
+  "aws_sqs_queue.q[178]": {
+   "tags": {
+    "i": "178"
+   }
+  },
+  "aws_sqs_queue.q[179]": {
+   "tags": {
+    "i": "179"
+   }
+  },
+  "aws_sqs_queue.q[180]": {
+   "tags": {
+    "i": "180"
+   }
+  },
+  "aws_sqs_queue.q[181]": {
+   "tags": {
+    "i": "181"
+   }
+  },
+  "aws_sqs_queue.q[182]": {
+   "tags": {
+    "i": "182"
+   }
+  },
+  "aws_sqs_queue.q[183]": {
+   "tags": {
+    "i": "183"
+   }
+  },
+  "aws_sqs_queue.q[184]": {
+   "tags": {
+    "i": "184"
+   }
+  },
+  "aws_sqs_queue.q[185]": {
+   "tags": {
+    "i": "185"
+   }
+  },
+  "aws_sqs_queue.q[186]": {
+   "tags": {
+    "i": "186"
+   }
+  },
+  "aws_sqs_queue.q[187]": {
+   "tags": {
+    "i": "187"
+   }
+  },
+  "aws_sqs_queue.q[188]": {
+   "tags": {
+    "i": "188"
+   }
+  },
+  "aws_sqs_queue.q[189]": {
+   "tags": {
+    "i": "189"
+   }
+  },
+  "aws_sqs_queue.q[190]": {
+   "tags": {
+    "i": "190"
+   }
+  },
+  "aws_sqs_queue.q[191]": {
+   "tags": {
+    "i": "191"
+   }
+  },
+  "aws_sqs_queue.q[192]": {
+   "tags": {
+    "i": "192"
+   }
+  },
+  "aws_sqs_queue.q[193]": {
+   "tags": {
+    "i": "193"
+   }
+  },
+  "aws_sqs_queue.q[194]": {
+   "tags": {
+    "i": "194"
+   }
+  },
+  "aws_sqs_queue.q[195]": {
+   "tags": {
+    "i": "195"
+   }
+  },
+  "aws_sqs_queue.q[196]": {
+   "tags": {
+    "i": "196"
+   }
+  },
+  "aws_sqs_queue.q[197]": {
+   "tags": {
+    "i": "197"
+   }
+  },
+  "aws_sqs_queue.q[198]": {
+   "tags": {
+    "i": "198"
+   }
+  },
+  "aws_sqs_queue.q[199]": {
+   "tags": {
+    "i": "199"
+   }
+  },
+  "aws_sqs_queue.q[200]": {
+   "tags": {
+    "i": "200"
+   }
+  },
+  "aws_sqs_queue.q[201]": {
+   "tags": {
+    "i": "201"
+   }
+  },
+  "aws_sqs_queue.q[202]": {
+   "tags": {
+    "i": "202"
+   }
+  },
+  "aws_sqs_queue.q[203]": {
+   "tags": {
+    "i": "203"
+   }
+  },
+  "aws_sqs_queue.q[204]": {
+   "tags": {
+    "i": "204"
+   }
+  },
+  "aws_sqs_queue.q[205]": {
+   "tags": {
+    "i": "205"
+   }
+  },
+  "aws_sqs_queue.q[206]": {
+   "tags": {
+    "i": "206"
+   }
+  },
+  "aws_sqs_queue.q[207]": {
+   "tags": {
+    "i": "207"
+   }
+  },
+  "aws_sqs_queue.q[208]": {
+   "tags": {
+    "i": "208"
+   }
+  },
+  "aws_sqs_queue.q[209]": {
+   "tags": {
+    "i": "209"
+   }
+  },
+  "aws_sqs_queue.q[210]": {
+   "tags": {
+    "i": "210"
+   }
+  },
+  "aws_sqs_queue.q[211]": {
+   "tags": {
+    "i": "211"
+   }
+  },
+  "aws_sqs_queue.q[212]": {
+   "tags": {
+    "i": "212"
+   }
+  },
+  "aws_sqs_queue.q[213]": {
+   "tags": {
+    "i": "213"
+   }
+  },
+  "aws_sqs_queue.q[214]": {
+   "tags": {
+    "i": "214"
+   }
+  },
+  "aws_sqs_queue.q[215]": {
+   "tags": {
+    "i": "215"
+   }
+  },
+  "aws_sqs_queue.q[216]": {
+   "tags": {
+    "i": "216"
+   }
+  },
+  "aws_sqs_queue.q[217]": {
+   "tags": {
+    "i": "217"
+   }
+  },
+  "aws_sqs_queue.q[218]": {
+   "tags": {
+    "i": "218"
+   }
+  },
+  "aws_sqs_queue.q[219]": {
+   "tags": {
+    "i": "219"
+   }
+  },
+  "aws_sqs_queue.q[220]": {
+   "tags": {
+    "i": "220"
+   }
+  },
+  "aws_sqs_queue.q[221]": {
+   "tags": {
+    "i": "221"
+   }
+  },
+  "aws_sqs_queue.q[222]": {
+   "tags": {
+    "i": "222"
+   }
+  },
+  "aws_sqs_queue.q[223]": {
+   "tags": {
+    "i": "223"
+   }
+  },
+  "aws_sqs_queue.q[224]": {
+   "tags": {
+    "i": "224"
+   }
+  },
+  "aws_sqs_queue.q[225]": {
+   "tags": {
+    "i": "225"
+   }
+  },
+  "aws_sqs_queue.q[226]": {
+   "tags": {
+    "i": "226"
+   }
+  },
+  "aws_sqs_queue.q[227]": {
+   "tags": {
+    "i": "227"
+   }
+  },
+  "aws_sqs_queue.q[228]": {
+   "tags": {
+    "i": "228"
+   }
+  },
+  "aws_sqs_queue.q[229]": {
+   "tags": {
+    "i": "229"
+   }
+  }
+ },
+ "provider_detection": {
+  "primary_provider": "aws",
+  "resource_counts": {
+   "aws": 3
+  }
+ },
+ "tf_comments": {
+  "aws_sqs_queue.q[0]": "queue number 0",
+  "aws_sqs_queue.q[1]": "queue number 1",
+  "aws_sqs_queue.q[2]": "queue number 2",
+  "aws_sqs_queue.q[3]": "queue number 3",
+  "aws_sqs_queue.q[4]": "queue number 4",
+  "aws_sqs_queue.q[5]": "queue number 5",
+  "aws_sqs_queue.q[6]": "queue number 6",
+  "aws_sqs_queue.q[7]": "queue number 7",
+  "aws_sqs_queue.q[8]": "queue number 8",
+  "aws_sqs_queue.q[9]": "queue number 9",
+  "aws_sqs_queue.q[10]": "queue number 10",
+  "aws_sqs_queue.q[11]": "queue number 11",
+  "aws_sqs_queue.q[12]": "queue number 12",
+  "aws_sqs_queue.q[13]": "queue number 13",
+  "aws_sqs_queue.q[14]": "queue number 14",
+  "aws_sqs_queue.q[15]": "queue number 15",
+  "aws_sqs_queue.q[16]": "queue number 16",
+  "aws_sqs_queue.q[17]": "queue number 17",
+  "aws_sqs_queue.q[18]": "queue number 18",
+  "aws_sqs_queue.q[19]": "queue number 19",
+  "aws_sqs_queue.q[20]": "queue number 20",
+  "aws_sqs_queue.q[21]": "queue number 21",
+  "aws_sqs_queue.q[22]": "queue number 22",
+  "aws_sqs_queue.q[23]": "queue number 23",
+  "aws_sqs_queue.q[24]": "queue number 24",
+  "aws_sqs_queue.q[25]": "queue number 25",
+  "aws_sqs_queue.q[26]": "queue number 26",
+  "aws_sqs_queue.q[27]": "queue number 27",
+  "aws_sqs_queue.q[28]": "queue number 28",
+  "aws_sqs_queue.q[29]": "queue number 29",
+  "aws_sqs_queue.q[30]": "queue number 30",
+  "aws_sqs_queue.q[31]": "queue number 31",
+  "aws_sqs_queue.q[32]": "queue number 32",
+  "aws_sqs_queue.q[33]": "queue number 33",
+  "aws_sqs_queue.q[34]": "queue number 34",
+  "aws_sqs_queue.q[35]": "queue number 35",
+  "aws_sqs_queue.q[36]": "queue number 36",
+  "aws_sqs_queue.q[37]": "queue number 37",
+  "aws_sqs_queue.q[38]": "queue number 38",
+  "aws_sqs_queue.q[39]": "queue number 39",
+  "aws_sqs_queue.q[40]": "queue number 40",
+  "aws_sqs_queue.q[41]": "queue number 41",
+  "aws_sqs_queue.q[42]": "queue number 42",
+  "aws_sqs_queue.q[43]": "queue number 43",
+  "aws_sqs_queue.q[44]": "queue number 44",
+  "aws_sqs_queue.q[45]": "queue number 45",
+  "aws_sqs_queue.q[46]": "queue number 46",
+  "aws_sqs_queue.q[47]": "queue number 47",
+  "aws_sqs_queue.q[48]": "queue number 48",
+  "aws_sqs_queue.q[49]": "queue number 49",
+  "aws_sqs_queue.q[50]": "queue number 50",
+  "aws_sqs_queue.q[51]": "queue number 51",
+  "aws_sqs_queue.q[52]": "queue number 52",
+  "aws_sqs_queue.q[53]": "queue number 53",
+  "aws_sqs_queue.q[54]": "queue number 54",
+  "aws_sqs_queue.q[55]": "queue number 55",
+  "aws_sqs_queue.q[56]": "queue number 56",
+  "aws_sqs_queue.q[57]": "queue number 57",
+  "aws_sqs_queue.q[58]": "queue number 58",
+  "aws_sqs_queue.q[59]": "queue number 59",
+  "aws_sqs_queue.q[60]": "queue number 60",
+  "aws_sqs_queue.q[61]": "queue number 61",
+  "aws_sqs_queue.q[62]": "queue number 62",
+  "aws_sqs_queue.q[63]": "queue number 63",
+  "aws_sqs_queue.q[64]": "queue number 64",
+  "aws_sqs_queue.q[65]": "queue number 65",
+  "aws_sqs_queue.q[66]": "queue number 66",
+  "aws_sqs_queue.q[67]": "queue number 67",
+  "aws_sqs_queue.q[68]": "queue number 68",
+  "aws_sqs_queue.q[69]": "queue number 69",
+  "aws_sqs_queue.q[70]": "queue number 70",
+  "aws_sqs_queue.q[71]": "queue number 71",
+  "aws_sqs_queue.q[72]": "queue number 72",
+  "aws_sqs_queue.q[73]": "queue number 73",
+  "aws_sqs_queue.q[74]": "queue number 74",
+  "aws_sqs_queue.q[75]": "queue number 75",
+  "aws_sqs_queue.q[76]": "queue number 76",
+  "aws_sqs_queue.q[77]": "queue number 77",
+  "aws_sqs_queue.q[78]": "queue number 78",
+  "aws_sqs_queue.q[79]": "queue number 79",
+  "aws_sqs_queue.q[80]": "queue number 80",
+  "aws_sqs_queue.q[81]": "queue number 81",
+  "aws_sqs_queue.q[82]": "queue number 82",
+  "aws_sqs_queue.q[83]": "queue number 83",
+  "aws_sqs_queue.q[84]": "queue number 84",
+  "aws_sqs_queue.q[85]": "queue number 85",
+  "aws_sqs_queue.q[86]": "queue number 86",
+  "aws_sqs_queue.q[87]": "queue number 87",
+  "aws_sqs_queue.q[88]": "queue number 88",
+  "aws_sqs_queue.q[89]": "queue number 89",
+  "aws_sqs_queue.q[90]": "queue number 90",
+  "aws_sqs_queue.q[91]": "queue number 91",
+  "aws_sqs_queue.q[92]": "queue number 92",
+  "aws_sqs_queue.q[93]": "queue number 93",
+  "aws_sqs_queue.q[94]": "queue number 94",
+  "aws_sqs_queue.q[95]": "queue number 95",
+  "aws_sqs_queue.q[96]": "queue number 96",
+  "aws_sqs_queue.q[97]": "queue number 97",
+  "aws_sqs_queue.q[98]": "queue number 98",
+  "aws_sqs_queue.q[99]": "queue number 99",
+  "aws_sqs_queue.q[100]": "queue number 100",
+  "aws_sqs_queue.q[101]": "queue number 101",
+  "aws_sqs_queue.q[102]": "queue number 102",
+  "aws_sqs_queue.q[103]": "queue number 103",
+  "aws_sqs_queue.q[104]": "queue number 104",
+  "aws_sqs_queue.q[105]": "queue number 105",
+  "aws_sqs_queue.q[106]": "queue number 106",
+  "aws_sqs_queue.q[107]": "queue number 107",
+  "aws_sqs_queue.q[108]": "queue number 108",
+  "aws_sqs_queue.q[109]": "queue number 109",
+  "aws_sqs_queue.q[110]": "queue number 110",
+  "aws_sqs_queue.q[111]": "queue number 111",
+  "aws_sqs_queue.q[112]": "queue number 112",
+  "aws_sqs_queue.q[113]": "queue number 113",
+  "aws_sqs_queue.q[114]": "queue number 114",
+  "aws_sqs_queue.q[115]": "queue number 115",
+  "aws_sqs_queue.q[116]": "queue number 116",
+  "aws_sqs_queue.q[117]": "queue number 117",
+  "aws_sqs_queue.q[118]": "queue number 118",
+  "aws_sqs_queue.q[119]": "queue number 119",
+  "aws_sqs_queue.q[120]": "queue number 120",
+  "aws_sqs_queue.q[121]": "queue number 121",
+  "aws_sqs_queue.q[122]": "queue number 122",
+  "aws_sqs_queue.q[123]": "queue number 123",
+  "aws_sqs_queue.q[124]": "queue number 124",
+  "aws_sqs_queue.q[125]": "queue number 125",
+  "aws_sqs_queue.q[126]": "queue number 126",
+  "aws_sqs_queue.q[127]": "queue number 127",
+  "aws_sqs_queue.q[128]": "queue number 128",
+  "aws_sqs_queue.q[129]": "queue number 129",
+  "aws_sqs_queue.q[130]": "queue number 130",
+  "aws_sqs_queue.q[131]": "queue number 131",
+  "aws_sqs_queue.q[132]": "queue number 132",
+  "aws_sqs_queue.q[133]": "queue number 133",
+  "aws_sqs_queue.q[134]": "queue number 134",
+  "aws_sqs_queue.q[135]": "queue number 135",
+  "aws_sqs_queue.q[136]": "queue number 136",
+  "aws_sqs_queue.q[137]": "queue number 137",
+  "aws_sqs_queue.q[138]": "queue number 138",
+  "aws_sqs_queue.q[139]": "queue number 139",
+  "aws_sqs_queue.q[140]": "queue number 140",
+  "aws_sqs_queue.q[141]": "queue number 141",
+  "aws_sqs_queue.q[142]": "queue number 142",
+  "aws_sqs_queue.q[143]": "queue number 143",
+  "aws_sqs_queue.q[144]": "queue number 144",
+  "aws_sqs_queue.q[145]": "queue number 145",
+  "aws_sqs_queue.q[146]": "queue number 146",
+  "aws_sqs_queue.q[147]": "queue number 147",
+  "aws_sqs_queue.q[148]": "queue number 148",
+  "aws_sqs_queue.q[149]": "queue number 149",
+  "aws_sqs_queue.q[150]": "queue number 150",
+  "aws_sqs_queue.q[151]": "queue number 151",
+  "aws_sqs_queue.q[152]": "queue number 152",
+  "aws_sqs_queue.q[153]": "queue number 153",
+  "aws_sqs_queue.q[154]": "queue number 154",
+  "aws_sqs_queue.q[155]": "queue number 155",
+  "aws_sqs_queue.q[156]": "queue number 156",
+  "aws_sqs_queue.q[157]": "queue number 157",
+  "aws_sqs_queue.q[158]": "queue number 158",
+  "aws_sqs_queue.q[159]": "queue number 159",
+  "aws_sqs_queue.q[160]": "queue number 160",
+  "aws_sqs_queue.q[161]": "queue number 161",
+  "aws_sqs_queue.q[162]": "queue number 162",
+  "aws_sqs_queue.q[163]": "queue number 163",
+  "aws_sqs_queue.q[164]": "queue number 164",
+  "aws_sqs_queue.q[165]": "queue number 165",
+  "aws_sqs_queue.q[166]": "queue number 166",
+  "aws_sqs_queue.q[167]": "queue number 167",
+  "aws_sqs_queue.q[168]": "queue number 168",
+  "aws_sqs_queue.q[169]": "queue number 169",
+  "aws_sqs_queue.q[170]": "queue number 170",
+  "aws_sqs_queue.q[171]": "queue number 171",
+  "aws_sqs_queue.q[172]": "queue number 172",
+  "aws_sqs_queue.q[173]": "queue number 173",
+  "aws_sqs_queue.q[174]": "queue number 174",
+  "aws_sqs_queue.q[175]": "queue number 175",
+  "aws_sqs_queue.q[176]": "queue number 176",
+  "aws_sqs_queue.q[177]": "queue number 177",
+  "aws_sqs_queue.q[178]": "queue number 178",
+  "aws_sqs_queue.q[179]": "queue number 179",
+  "aws_sqs_queue.q[180]": "queue number 180",
+  "aws_sqs_queue.q[181]": "queue number 181",
+  "aws_sqs_queue.q[182]": "queue number 182",
+  "aws_sqs_queue.q[183]": "queue number 183",
+  "aws_sqs_queue.q[184]": "queue number 184",
+  "aws_sqs_queue.q[185]": "queue number 185",
+  "aws_sqs_queue.q[186]": "queue number 186",
+  "aws_sqs_queue.q[187]": "queue number 187",
+  "aws_sqs_queue.q[188]": "queue number 188",
+  "aws_sqs_queue.q[189]": "queue number 189",
+  "aws_sqs_queue.q[190]": "queue number 190",
+  "aws_sqs_queue.q[191]": "queue number 191",
+  "aws_sqs_queue.q[192]": "queue number 192",
+  "aws_sqs_queue.q[193]": "queue number 193",
+  "aws_sqs_queue.q[194]": "queue number 194",
+  "aws_sqs_queue.q[195]": "queue number 195",
+  "aws_sqs_queue.q[196]": "queue number 196",
+  "aws_sqs_queue.q[197]": "queue number 197",
+  "aws_sqs_queue.q[198]": "queue number 198",
+  "aws_sqs_queue.q[199]": "queue number 199",
+  "aws_sqs_queue.q[200]": "queue number 200",
+  "aws_sqs_queue.q[201]": "queue number 201",
+  "aws_sqs_queue.q[202]": "queue number 202",
+  "aws_sqs_queue.q[203]": "queue number 203",
+  "aws_sqs_queue.q[204]": "queue number 204",
+  "aws_sqs_queue.q[205]": "queue number 205",
+  "aws_sqs_queue.q[206]": "queue number 206",
+  "aws_sqs_queue.q[207]": "queue number 207",
+  "aws_sqs_queue.q[208]": "queue number 208",
+  "aws_sqs_queue.q[209]": "queue number 209",
+  "aws_sqs_queue.q[210]": "queue number 210",
+  "aws_sqs_queue.q[211]": "queue number 211",
+  "aws_sqs_queue.q[212]": "queue number 212",
+  "aws_sqs_queue.q[213]": "queue number 213",
+  "aws_sqs_queue.q[214]": "queue number 214",
+  "aws_sqs_queue.q[215]": "queue number 215",
+  "aws_sqs_queue.q[216]": "queue number 216",
+  "aws_sqs_queue.q[217]": "queue number 217",
+  "aws_sqs_queue.q[218]": "queue number 218",
+  "aws_sqs_queue.q[219]": "queue number 219",
+  "aws_sqs_queue.q[220]": "queue number 220",
+  "aws_sqs_queue.q[221]": "queue number 221",
+  "aws_sqs_queue.q[222]": "queue number 222",
+  "aws_sqs_queue.q[223]": "queue number 223",
+  "aws_sqs_queue.q[224]": "queue number 224",
+  "aws_sqs_queue.q[225]": "queue number 225",
+  "aws_sqs_queue.q[226]": "queue number 226",
+  "aws_sqs_queue.q[227]": "queue number 227",
+  "aws_sqs_queue.q[228]": "queue number 228",
+  "aws_sqs_queue.q[229]": "queue number 229",
+  "aws_sqs_queue.q[230]": "queue number 230",
+  "aws_sqs_queue.q[231]": "queue number 231",
+  "aws_sqs_queue.q[232]": "queue number 232",
+  "aws_sqs_queue.q[233]": "queue number 233",
+  "aws_sqs_queue.q[234]": "queue number 234",
+  "aws_sqs_queue.q[235]": "queue number 235",
+  "aws_sqs_queue.q[236]": "queue number 236",
+  "aws_sqs_queue.q[237]": "queue number 237",
+  "aws_sqs_queue.q[238]": "queue number 238",
+  "aws_sqs_queue.q[239]": "queue number 239",
+  "aws_sqs_queue.q[240]": "queue number 240",
+  "aws_sqs_queue.q[241]": "queue number 241",
+  "aws_sqs_queue.q[242]": "queue number 242",
+  "aws_sqs_queue.q[243]": "queue number 243",
+  "aws_sqs_queue.q[244]": "queue number 244",
+  "aws_sqs_queue.q[245]": "queue number 245",
+  "aws_sqs_queue.q[246]": "queue number 246",
+  "aws_sqs_queue.q[247]": "queue number 247",
+  "aws_sqs_queue.q[248]": "queue number 248",
+  "aws_sqs_queue.q[249]": "queue number 249"
+ },
+ "tf_unattached_comments": [
+  "note 0",
+  "note 1",
+  "note 2",
+  "note 3",
+  "note 4",
+  "note 5",
+  "note 6",
+  "note 7",
+  "note 8",
+  "note 9",
+  "note 10",
+  "note 11",
+  "note 12",
+  "note 13",
+  "note 14",
+  "note 15",
+  "note 16",
+  "note 17",
+  "note 18",
+  "note 19",
+  "note 20",
+  "note 21",
+  "note 22",
+  "note 23",
+  "note 24",
+  "note 25",
+  "note 26",
+  "note 27",
+  "note 28",
+  "note 29",
+  "note 30",
+  "note 31",
+  "note 32",
+  "note 33",
+  "note 34",
+  "note 35",
+  "note 36",
+  "note 37",
+  "note 38",
+  "note 39",
+  "note 40",
+  "note 41",
+  "note 42",
+  "note 43",
+  "note 44",
+  "note 45",
+  "note 46",
+  "note 47",
+  "note 48",
+  "note 49",
+  "note 50",
+  "note 51",
+  "note 52",
+  "note 53",
+  "note 54",
+  "note 55",
+  "note 56",
+  "note 57",
+  "note 58",
+  "note 59",
+  "note 60",
+  "note 61",
+  "note 62",
+  "note 63",
+  "note 64",
+  "note 65",
+  "note 66",
+  "note 67",
+  "note 68",
+  "note 69",
+  "note 70",
+  "note 71",
+  "note 72",
+  "note 73",
+  "note 74",
+  "note 75",
+  "note 76",
+  "note 77",
+  "note 78",
+  "note 79",
+  "note 80",
+  "note 81",
+  "note 82",
+  "note 83",
+  "note 84",
+  "note 85",
+  "note 86",
+  "note 87",
+  "note 88",
+  "note 89",
+  "note 90",
+  "note 91",
+  "note 92",
+  "note 93",
+  "note 94",
+  "note 95",
+  "note 96",
+  "note 97",
+  "note 98",
+  "note 99",
+  "note 100",
+  "note 101",
+  "note 102",
+  "note 103",
+  "note 104",
+  "note 105",
+  "note 106",
+  "note 107",
+  "note 108",
+  "note 109",
+  "note 110",
+  "note 111",
+  "note 112",
+  "note 113",
+  "note 114",
+  "note 115",
+  "note 116",
+  "note 117",
+  "note 118",
+  "note 119",
+  "note 0",
+  "note 1",
+  "note 2",
+  "note 3",
+  "note 4",
+  "note 5",
+  "note 6",
+  "note 7",
+  "note 8",
+  "note 9",
+  "note 10",
+  "note 11",
+  "note 12",
+  "note 13",
+  "note 14",
+  "note 15",
+  "note 16",
+  "note 17",
+  "note 18",
+  "note 19",
+  "note 20",
+  "note 21",
+  "note 22",
+  "note 23",
+  "note 24",
+  "note 25",
+  "note 26",
+  "note 27",
+  "note 28",
+  "note 29",
+  "note 30",
+  "note 31",
+  "note 32",
+  "note 33",
+  "note 34",
+  "note 35",
+  "note 36",
+  "note 37",
+  "note 38",
+  "note 39",
+  "note 40",
+  "note 41",
+  "note 42",
+  "note 43",
+  "note 44",
+  "note 45",
+  "note 46",
+  "note 47",
+  "note 48",
+  "note 49",
+  "note 50",
+  "note 51",
+  "note 52",
+  "note 53",
+  "note 54",
+  "note 55",
+  "note 56",
+  "note 57",
+  "note 58",
+  "note 59",
+  "note 60",
+  "note 61",
+  "note 62",
+  "note 63",
+  "note 64",
+  "note 65",
+  "note 66",
+  "note 67",
+  "note 68",
+  "note 69",
+  "note 70",
+  "note 71",
+  "note 72",
+  "note 73",
+  "note 74",
+  "note 75",
+  "note 76",
+  "note 77",
+  "note 78",
+  "note 79",
+  "note 80",
+  "note 81",
+  "note 82",
+  "note 83",
+  "note 84",
+  "note 85",
+  "note 86",
+  "note 87",
+  "note 88",
+  "note 89",
+  "note 90",
+  "note 91",
+  "note 92",
+  "note 93",
+  "note 94",
+  "note 95",
+  "note 96",
+  "note 97",
+  "note 98",
+  "note 99",
+  "note 100",
+  "note 101",
+  "note 102",
+  "note 103",
+  "note 104",
+  "note 105",
+  "note 106",
+  "note 107",
+  "note 108",
+  "note 109",
+  "note 110",
+  "note 111",
+  "note 112",
+  "note 113",
+  "note 114",
+  "note 115",
+  "note 116",
+  "note 117",
+  "note 118",
+  "note 119",
+  "note 0",
+  "note 1",
+  "note 2",
+  "note 3",
+  "note 4",
+  "note 5",
+  "note 6",
+  "note 7",
+  "note 8",
+  "note 9",
+  "note 10",
+  "note 11",
+  "note 12",
+  "note 13",
+  "note 14",
+  "note 15",
+  "note 16",
+  "note 17",
+  "note 18",
+  "note 19",
+  "note 20",
+  "note 21",
+  "note 22",
+  "note 23",
+  "note 24",
+  "note 25",
+  "note 26",
+  "note 27",
+  "note 28",
+  "note 29",
+  "note 30",
+  "note 31",
+  "note 32",
+  "note 33",
+  "note 34",
+  "note 35",
+  "note 36",
+  "note 37",
+  "note 38",
+  "note 39",
+  "note 40",
+  "note 41",
+  "note 42",
+  "note 43",
+  "note 44",
+  "note 45",
+  "note 46",
+  "note 47",
+  "note 48",
+  "note 49",
+  "note 50",
+  "note 51",
+  "note 52",
+  "note 53",
+  "note 54",
+  "note 55",
+  "note 56",
+  "note 57",
+  "note 58",
+  "note 59"
+ ]
+}

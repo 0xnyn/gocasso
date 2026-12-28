@@ -1,0 +1,16 @@
+{
+ "title": "The log group is not in the plan, but the export has it like any other node",
+ "upstream_links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_cloudwatch_log_group.cloudwatch"
+  ]
+ ],
+ "nodes": [
+  "aws_lambda_function.fn"
+ ],
+ "no_nodes": [
+  "aws_cloudwatch_log_group.cloudwatch",
+  "aws_group.shared_services"
+ ]
+}

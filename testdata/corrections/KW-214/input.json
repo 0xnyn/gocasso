@@ -1,0 +1,478 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.public_a",
+  "aws_subnet.public_b",
+  "aws_subnet.private_a",
+  "aws_subnet.private_b",
+  "aws_subnet.isolated",
+  "aws_subnet.elsewhere",
+  "aws_internet_gateway.main",
+  "aws_nat_gateway.a",
+  "aws_nat_gateway.b",
+  "aws_route_table.public",
+  "aws_route_table.private_a",
+  "aws_route_table.private_b",
+  "aws_route.private_b",
+  "aws_route_table_association.public_a",
+  "aws_route_table_association.public_b",
+  "aws_route_table_association.private_a",
+  "aws_route_table_association.private_b",
+  "aws_route_table_association.elsewhere",
+  "aws_instance.bastion",
+  "aws_instance.app",
+  "aws_instance.worker",
+  "aws_instance.batch",
+  "aws_instance.legacy"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.public_a",
+   "aws_subnet.public_b",
+   "aws_subnet.private_a",
+   "aws_subnet.private_b",
+   "aws_subnet.isolated",
+   "aws_subnet.elsewhere"
+  ],
+  "aws_subnet.public_a": [
+   "aws_instance.bastion"
+  ],
+  "aws_subnet.public_b": [],
+  "aws_subnet.private_a": [
+   "aws_instance.app"
+  ],
+  "aws_subnet.private_b": [
+   "aws_instance.worker"
+  ],
+  "aws_subnet.isolated": [
+   "aws_instance.batch"
+  ],
+  "aws_subnet.elsewhere": [
+   "aws_instance.legacy"
+  ],
+  "aws_internet_gateway.main": [],
+  "aws_nat_gateway.a": [],
+  "aws_nat_gateway.b": [],
+  "aws_route_table.public": [],
+  "aws_route_table.private_a": [],
+  "aws_route_table.private_b": [],
+  "aws_route.private_b": [],
+  "aws_route_table_association.public_a": [],
+  "aws_route_table_association.public_b": [],
+  "aws_route_table_association.private_a": [],
+  "aws_route_table_association.private_b": [],
+  "aws_route_table_association.elsewhere": [],
+  "aws_instance.bastion": [],
+  "aws_instance.app": [],
+  "aws_instance.worker": [],
+  "aws_instance.batch": [],
+  "aws_instance.legacy": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "id": true,
+   "cidr_block": "10.0.0.0/16",
+   "module": "main"
+  },
+  "aws_subnet.public_a": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.public_b": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.2.0/24",
+   "availability_zone": "us-east-1b",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.private_a": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.11.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.private_b": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.12.0/24",
+   "availability_zone": "us-east-1b",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.isolated": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.21.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.elsewhere": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.31.0/24",
+   "availability_zone": "us-east-1b",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_internet_gateway.main": {
+   "id": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_nat_gateway.a": {
+   "id": true,
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_nat_gateway.b": {
+   "id": true,
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_route_table.public": {
+   "id": true,
+   "vpc_id": true,
+   "route": [
+    {
+     "cidr_block": "0.0.0.0/0",
+     "gateway_id": true,
+     "nat_gateway_id": ""
+    }
+   ],
+   "module": "main"
+  },
+  "aws_route_table.private_a": {
+   "id": true,
+   "vpc_id": true,
+   "route": [
+    {
+     "cidr_block": "0.0.0.0/0",
+     "gateway_id": "",
+     "nat_gateway_id": true
+    }
+   ],
+   "module": "main"
+  },
+  "aws_route_table.private_b": {
+   "id": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_route.private_b": {
+   "id": true,
+   "route_table_id": true,
+   "destination_cidr_block": "0.0.0.0/0",
+   "nat_gateway_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.public_a": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.public_b": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.private_a": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.private_b": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.elsewhere": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_instance.bastion": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_instance.app": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_instance.worker": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_instance.batch": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_instance.legacy": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {
+  "/src/main.tf": [
+   {
+    "table": {}
+   }
+  ]
+ },
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "public_a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "public_b": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.2.0/24",
+      "availability_zone": "us-east-1b"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "private_a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.11.0/24",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "private_b": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.12.0/24",
+      "availability_zone": "us-east-1b"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "isolated": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.21.0/24",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "elsewhere": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.31.0/24",
+      "availability_zone": "us-east-1b"
+     }
+    }
+   },
+   {
+    "aws_internet_gateway": {
+     "main": {
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_nat_gateway": {
+     "a": {
+      "subnet_id": "${aws_subnet.public_a.id}"
+     }
+    }
+   },
+   {
+    "aws_nat_gateway": {
+     "b": {
+      "subnet_id": "${aws_subnet.public_b.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table": {
+     "public": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "route": [
+       {
+        "cidr_block": "0.0.0.0/0",
+        "gateway_id": "${aws_internet_gateway.main.id}",
+        "nat_gateway_id": ""
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_route_table": {
+     "private_a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "route": [
+       {
+        "cidr_block": "0.0.0.0/0",
+        "gateway_id": "",
+        "nat_gateway_id": "${aws_nat_gateway.a.id}"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_route_table": {
+     "private_b": {
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_route": {
+     "private_b": {
+      "route_table_id": "${aws_route_table.private_b.id}",
+      "destination_cidr_block": "0.0.0.0/0",
+      "nat_gateway_id": "${aws_nat_gateway.b.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "public_a": {
+      "subnet_id": "${aws_subnet.public_a.id}",
+      "route_table_id": "${aws_route_table.public.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "public_b": {
+      "subnet_id": "${aws_subnet.public_b.id}",
+      "route_table_id": "${aws_route_table.public.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "private_a": {
+      "subnet_id": "${aws_subnet.private_a.id}",
+      "route_table_id": "${aws_route_table.private_a.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "private_b": {
+      "subnet_id": "${aws_subnet.private_b.id}",
+      "route_table_id": "${aws_route_table.private_b.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "elsewhere": {
+      "subnet_id": "${aws_subnet.elsewhere.id}",
+      "route_table_id": "${var.table}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "bastion": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.public_a.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "app": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.private_a.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "worker": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.private_b.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "batch": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.isolated.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "legacy": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.elsewhere.id}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

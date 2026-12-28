@@ -1,0 +1,8 @@
+aws/waf-alb
+aws_internet_gateway.igw -> tv_aws_internet.internet
+
+aws_internet_gateway.igw -> tv_aws_internet.internet
+  Status: in the graph: an arrow with two heads
+  History:
+    08 add_annotations (automatic annotations)
+       aws_internet_gateway.igw -> tv_aws_internet.internet is added: added for each aws_internet_gateway, such as aws_internet_gateway.igw

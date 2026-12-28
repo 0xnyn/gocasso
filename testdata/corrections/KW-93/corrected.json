@@ -1,0 +1,9 @@
+{
+    "aws_ecr_repository.g": [],
+    "aws_group.shared_services": [
+        "aws_ecr_repository.g"
+    ],
+    "aws_sns_topic.m": [
+        "aws_ecr_repository.g"
+    ]
+}

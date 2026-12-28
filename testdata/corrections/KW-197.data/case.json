@@ -1,0 +1,9 @@
+{
+ "title": "A DNS record names its zone, and a load balancer whose certificate needs the zone too. Terraform's graph leaves out the first link, as there is another way, and the record is drawn apart from its zone",
+ "nodes": [
+  "aws_route53_zone.z"
+ ],
+ "no_nodes": [
+  "aws_route53_record.www"
+ ]
+}

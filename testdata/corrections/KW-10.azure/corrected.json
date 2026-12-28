@@ -1,0 +1,7 @@
+{
+    "azurerm_subnet.s": [],
+    "azurerm_virtual_network.app": [],
+    "azurerm_virtual_network.app2": [
+        "azurerm_subnet.s"
+    ]
+}

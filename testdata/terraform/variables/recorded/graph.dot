@@ -1,0 +1,7 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "random_id.aws_subnet" [label="random_id.aws_subnet"];
+  "random_pet.aws_vpc" [label="random_pet.aws_vpc"];
+  "random_id.aws_subnet" -> "random_pet.aws_vpc";
+}

@@ -1,0 +1,20 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] provider[\"registry.opentofu.org/hashicorp/random\"]" [label = "provider[\"registry.opentofu.org/hashicorp/random\"]", shape = "diamond"]
+		"[root] random_id.aws_subnet (expand)" [label = "random_id.aws_subnet", shape = "box"]
+		"[root] random_pet.aws_vpc (expand)" [label = "random_pet.aws_vpc", shape = "box"]
+		"[root] var.copies" [label = "var.copies", shape = "note"]
+		"[root] var.region" [label = "var.region", shape = "note"]
+		"[root] provider[\"registry.opentofu.org/hashicorp/random\"] (close)" -> "[root] random_id.aws_subnet (expand)"
+		"[root] random_id.aws_subnet (expand)" -> "[root] random_pet.aws_vpc (expand)"
+		"[root] random_id.aws_subnet (expand)" -> "[root] var.copies (expand, reference)"
+		"[root] random_pet.aws_vpc (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/random\"]"
+		"[root] random_pet.aws_vpc (expand)" -> "[root] var.region (expand, reference)"
+		"[root] root" -> "[root] provider[\"registry.opentofu.org/hashicorp/random\"] (close)"
+		"[root] var.copies (expand, reference)" -> "[root] var.copies"
+		"[root] var.region (expand, reference)" -> "[root] var.region"
+	}
+}
+

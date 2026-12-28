@@ -1,0 +1,81 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {
+  "prior_state": {
+   "values": {
+    "root_module": {
+     "resources": [
+      {
+       "address": "data.aws_subnet.a",
+       "mode": "data",
+       "type": "aws_subnet",
+       "name": "a",
+       "values": {
+        "id": "subnet-1",
+        "vpc_id": "vpc-9",
+        "cidr_block": "10.7.3.0/24",
+        "availability_zone": "us-east-1a"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tf_resources_created": [],
+ "tfgraph": {
+  "objects": [
+   {
+    "_gvid": 0,
+    "name": "aws_instance.web",
+    "label": "aws_instance.web"
+   },
+   {
+    "_gvid": 1,
+    "name": "data.aws_subnet.a",
+    "label": "data.aws_subnet.a"
+   }
+  ],
+  "edges": [
+   {
+    "_gvid": 0,
+    "tail": 0,
+    "head": 1
+   }
+  ]
+ },
+ "all_output": {},
+ "node_list": [
+  "aws_instance.web"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_instance.web": []
+ },
+ "original_metadata": {
+  "aws_instance.web": {
+   "instance_type": "t3.micro",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_instance": {
+     "web": {
+      "subnet_id": "${data.aws_subnet.a.id}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

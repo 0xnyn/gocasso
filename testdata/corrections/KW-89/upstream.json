@@ -1,0 +1,16 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_dynamodb_table.t": [],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lambda_function.fn": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_sqs_queue.shared": [
+        "aws_dynamodb_table.t",
+        "aws_lambda_function.fn",
+        "aws_sqs_queue.shared"
+    ]
+}

@@ -1,0 +1,71 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] module.part.null_resource.aws_named (expand)" [label = "module.part.null_resource.aws_named", shape = "box"]
+		"[root] null_resource.aws_constant (expand)" [label = "null_resource.aws_constant", shape = "box"]
+		"[root] null_resource.aws_first (expand)" [label = "null_resource.aws_first", shape = "box"]
+		"[root] null_resource.aws_included (expand)" [label = "null_resource.aws_included", shape = "box"]
+		"[root] null_resource.aws_peer (expand)" [label = "null_resource.aws_peer", shape = "box"]
+		"[root] null_resource.aws_record (expand)" [label = "null_resource.aws_record", shape = "box"]
+		"[root] null_resource.aws_server (expand)" [label = "null_resource.aws_server", shape = "box"]
+		"[root] null_resource.aws_worker (expand)" [label = "null_resource.aws_worker", shape = "box"]
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"]" [label = "provider[\"registry.opentofu.org/hashicorp/null\"]", shape = "diamond"]
+		"[root] var.constant" [label = "var.constant", shape = "note"]
+		"[root] var.first_subnet" [label = "var.first_subnet", shape = "note"]
+		"[root] var.label" [label = "var.label", shape = "note"]
+		"[root] var.name" [label = "var.name", shape = "note"]
+		"[root] var.peers" [label = "var.peers", shape = "note"]
+		"[root] var.settings" [label = "var.settings", shape = "note"]
+		"[root] var.store_endpoint" [label = "var.store_endpoint", shape = "note"]
+		"[root] var.subnet_id" [label = "var.subnet_id", shape = "note"]
+		"[root] var.unused" [label = "var.unused", shape = "note"]
+		"[root] local.store (expand)" -> "[root] var.settings (expand, reference)"
+		"[root] module.part (close)" -> "[root] module.part.null_resource.aws_named (expand)"
+		"[root] module.part.null_resource.aws_named (expand)" -> "[root] module.part.var.name (expand, reference)"
+		"[root] module.part.null_resource.aws_named (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] module.part.var.name (expand, input)" -> "[root] module.part (expand)"
+		"[root] module.part.var.name (expand, input)" -> "[root] var.name (expand, reference)"
+		"[root] module.part.var.name (expand, reference)" -> "[root] module.part.var.name (expand, input)"
+		"[root] null_resource.aws_constant (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_constant (expand)" -> "[root] var.constant (expand, reference)"
+		"[root] null_resource.aws_first (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_first (expand)" -> "[root] var.first_subnet (expand, reference)"
+		"[root] null_resource.aws_included (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_included (expand)" -> "[root] var.store_endpoint (expand, reference)"
+		"[root] null_resource.aws_peer (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_peer (expand)" -> "[root] var.peers (expand, reference)"
+		"[root] null_resource.aws_record (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_record (expand)" -> "[root] var.settings (expand, reference)"
+		"[root] null_resource.aws_server (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_server (expand)" -> "[root] var.label (expand, reference)"
+		"[root] null_resource.aws_server (expand)" -> "[root] var.subnet_id (expand, reference)"
+		"[root] null_resource.aws_worker (expand)" -> "[root] local.store (expand)"
+		"[root] null_resource.aws_worker (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] output.server_id (expand)" -> "[root] null_resource.aws_server (expand)"
+		"[root] output.vpc_name (expand)" -> "[root] var.name (expand, reference)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] module.part.null_resource.aws_named (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_constant (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_first (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_included (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_peer (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_record (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_server (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_worker (expand)"
+		"[root] root" -> "[root] module.part (close)"
+		"[root] root" -> "[root] output.server_id (expand)"
+		"[root] root" -> "[root] output.vpc_name (expand)"
+		"[root] root" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)"
+		"[root] root" -> "[root] var.unused (expand, reference)"
+		"[root] var.constant (expand, reference)" -> "[root] var.constant"
+		"[root] var.first_subnet (expand, reference)" -> "[root] var.first_subnet"
+		"[root] var.label (expand, reference)" -> "[root] var.label"
+		"[root] var.name (expand, reference)" -> "[root] var.name"
+		"[root] var.peers (expand, reference)" -> "[root] var.peers"
+		"[root] var.settings (expand, reference)" -> "[root] var.settings"
+		"[root] var.store_endpoint (expand, reference)" -> "[root] var.store_endpoint"
+		"[root] var.subnet_id (expand, reference)" -> "[root] var.subnet_id"
+		"[root] var.unused (expand, reference)" -> "[root] var.unused"
+	}
+}
+

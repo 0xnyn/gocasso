@@ -1,0 +1,28 @@
+{
+    "aws_alb.front~1": [],
+    "aws_alb.front~2": [],
+    "aws_az.availability_zone_unknown": [
+        "aws_subnet.a",
+        "aws_subnet.b"
+    ],
+    "aws_security_group.web_db_db": [
+        "tv_aws_rds_postgres.db"
+    ],
+    "aws_security_group.web_front~1": [
+        "aws_alb.front~1"
+    ],
+    "aws_security_group.web_front~2": [
+        "aws_alb.front~2"
+    ],
+    "aws_subnet.a": [
+        "aws_security_group.web_front~1"
+    ],
+    "aws_subnet.b": [
+        "aws_security_group.web_front~2"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_unknown",
+        "aws_security_group.web_db_db"
+    ],
+    "tv_aws_rds_postgres.db": []
+}

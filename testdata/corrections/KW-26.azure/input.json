@@ -1,0 +1,84 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "azurerm_virtual_network.hub",
+  "azurerm_subnet.s",
+  "azurerm_virtual_network_gateway.hub",
+  "azurerm_virtual_network_peering.hub"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "azurerm_virtual_network.hub": [
+   "azurerm_subnet.s",
+   "azurerm_virtual_network_peering.hub"
+  ],
+  "azurerm_subnet.s": [],
+  "azurerm_virtual_network_gateway.hub": [],
+  "azurerm_virtual_network_peering.hub": []
+ },
+ "original_metadata": {
+  "azurerm_virtual_network.hub": {
+   "name": "hub",
+   "module": "main"
+  },
+  "azurerm_subnet.s": {
+   "name": "s",
+   "module": "main"
+  },
+  "azurerm_virtual_network_gateway.hub": {
+   "name": "gw",
+   "module": "main"
+  },
+  "azurerm_virtual_network_peering.hub": {
+   "name": "p",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "azurerm_virtual_network": {
+     "hub": {
+      "name": "hub"
+     }
+    }
+   },
+   {
+    "azurerm_subnet": {
+     "s": {
+      "name": "s",
+      "virtual_network_name": "${azurerm_virtual_network.hub.name}"
+     }
+    }
+   },
+   {
+    "azurerm_virtual_network_gateway": {
+     "hub": {
+      "name": "gw"
+     }
+    }
+   },
+   {
+    "azurerm_virtual_network_peering": {
+     "hub": {
+      "name": "p",
+      "virtual_network_name": "${azurerm_virtual_network.hub.name}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

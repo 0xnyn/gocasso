@@ -1,0 +1,19 @@
+gcp/gcp-us10-lb-http
+module.gce-lb-http.google_compute_backend_service.default["default"]
+
+module.gce-lb-http.google_compute_backend_service.default["default"][default]~1
+  Status: in the graph
+  Stands for: module.gce-lb-http.google_compute_backend_service.default["default"]
+  History:
+    00 base graph
+       module.gce-lb-http.google_compute_backend_service.default["default"][default] is added: the resource module.gce-lb-http.google_compute_backend_service.default["default"] in the plan (create)
+    12 create_multiple_resources
+       module.gce-lb-http.google_compute_backend_service.default["default"][default]~1 is a copy of module.gce-lb-http.google_compute_backend_service.default["default"][default]: one copy for each instance, by count, for_each or the size of a group
+  Inside:
+    tv_gcp_load_balancer.http_load_balancer
+       since 10 handle_special_resources: rule: Box a load balancer's parts (forwarding rule, proxies, URL map, backend service, health check, address) together
+  Arrows:
+    module.gce-lb-http.google_compute_backend_service.default["default"][default]~1 -> google_compute_instance_group_manager.backend~1
+       since 05 add_relations: the attribute for_each of module.gce-lb-http.google_compute_backend_service.default["default"][default] refers to google_compute_instance_group_manager.backend
+    module.gce-lb-http.google_compute_backend_service.default["default"][default]~1 -> module.gce-lb-http.google_compute_health_check.default["default"][default]~1
+       since 05 add_relations: the attribute health_checks of module.gce-lb-http.google_compute_backend_service.default["default"][default] refers to module.gce-lb-http.google_compute_health_check.default["default"][default]

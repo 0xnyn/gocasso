@@ -1,0 +1,40 @@
+{
+    "azurerm_linux_virtual_machine.data[0]~1": [
+        "azurerm_network_interface.data[0]~1"
+    ],
+    "azurerm_linux_virtual_machine.data[1]~2": [
+        "azurerm_network_interface.data[1]~2"
+    ],
+    "azurerm_linux_virtual_machine.web[0]~1": [
+        "azurerm_network_interface.web[0]~1"
+    ],
+    "azurerm_linux_virtual_machine.web[1]~2": [
+        "azurerm_network_interface.web[1]~2"
+    ],
+    "azurerm_network_interface.data[0]~1": [],
+    "azurerm_network_interface.data[1]~2": [],
+    "azurerm_network_interface.web[0]~1": [],
+    "azurerm_network_interface.web[1]~2": [],
+    "azurerm_subnet.data": [
+        "azurerm_network_interface.data[0]~1",
+        "azurerm_network_interface.data[1]~2",
+        "tv_azurerm_zone.zone_1~2"
+    ],
+    "azurerm_subnet.web": [
+        "azurerm_network_interface.web[0]~1",
+        "azurerm_network_interface.web[1]~2",
+        "tv_azurerm_zone.zone_1"
+    ],
+    "azurerm_virtual_network.v": [
+        "azurerm_subnet.data",
+        "azurerm_subnet.web"
+    ],
+    "tv_azurerm_zone.zone_1": [
+        "azurerm_linux_virtual_machine.web[0]~1",
+        "azurerm_linux_virtual_machine.web[1]~2"
+    ],
+    "tv_azurerm_zone.zone_1~2": [
+        "azurerm_linux_virtual_machine.data[0]~1",
+        "azurerm_linux_virtual_machine.data[1]~2"
+    ]
+}

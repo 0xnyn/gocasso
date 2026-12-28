@@ -1,0 +1,6 @@
+{
+ "title": "A target that may be scaled down to zero is gone from the diagram",
+ "nodes": [
+  "aws_appautoscaling_target.api"
+ ]
+}

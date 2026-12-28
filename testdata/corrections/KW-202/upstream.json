@@ -1,0 +1,28 @@
+{
+    "aws_alb.elb": [],
+    "aws_az.availability_zone_us_east_1a~1": [
+        "module.net.aws_subnet.public[0]~1"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "module.net.aws_subnet.public[1]~2"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_lb.elb": [
+        "aws_alb.elb"
+    ],
+    "module.net.aws_subnet.public[0]~1": [
+        "module.web.aws_security_group.lb_elb"
+    ],
+    "module.net.aws_subnet.public[1]~2": [
+        "module.web.aws_security_group.lb_elb"
+    ],
+    "module.net.aws_vpc.this": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2"
+    ],
+    "module.web.aws_security_group.lb_elb": [
+        "aws_lb.elb"
+    ]
+}

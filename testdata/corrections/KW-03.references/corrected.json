@@ -1,0 +1,8 @@
+{
+    "aws_cloudwatch_event_rule.nightly": [],
+    "aws_lambda_function.f": [],
+    "aws_lambda_permission.p": [
+        "aws_cloudwatch_event_rule.nightly",
+        "aws_lambda_function.f"
+    ]
+}

@@ -1,0 +1,7 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "aws_sqs_queue.q" [label="aws_sqs_queue.q"];
+  "aws_kms_key.k" [label="aws_kms_key.k"];
+  "aws_sqs_queue.q" -> "aws_kms_key.k";
+}

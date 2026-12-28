@@ -1,0 +1,2 @@
+app: module.part.null_resource.aws_group -> network: random_pet.aws_vpc (triggers)
+app: null_resource.aws_server -> network: random_id.aws_subnet (triggers)

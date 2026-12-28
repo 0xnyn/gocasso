@@ -1,0 +1,9 @@
+{
+    "aws_customer_gateway.this": [
+        "aws_dx_connection.c"
+    ],
+    "aws_dx_connection.c": [],
+    "tv_aws_onprem.corporate_datacenter": [
+        "aws_customer_gateway.this"
+    ]
+}

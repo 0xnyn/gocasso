@@ -1,0 +1,22 @@
+{
+ "title": "A task mounts a file system with two mount targets. The arrow goes to a mount target without index, which is no node (KW-31)",
+ "links": [
+  [
+   "aws_ecs_service.ecs",
+   "aws_efs_mount_target.m[0]~1"
+  ],
+  [
+   "aws_ecs_service.ecs",
+   "aws_efs_mount_target.m[1]~2"
+  ]
+ ],
+ "without": [
+  "KW-05"
+ ],
+ "upstream_links": [
+  [
+   "aws_ecs_service.ecs",
+   "aws_efs_mount_target.m"
+  ]
+ ]
+}

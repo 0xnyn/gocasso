@@ -1,0 +1,28 @@
+{
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.s[\"a\"][a]"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "aws_subnet.s[\"b\"][b]"
+    ],
+    "aws_az.availability_zone_us_east_1c~3": [
+        "aws_subnet.s[\"c\"][c]"
+    ],
+    "aws_subnet.s[\"a\"][a]": [
+        "tv_blank.empty~1"
+    ],
+    "aws_subnet.s[\"b\"][b]": [
+        "aws_vpc_endpoint.logs~1"
+    ],
+    "aws_subnet.s[\"c\"][c]": [
+        "aws_vpc_endpoint.logs~2"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2",
+        "aws_az.availability_zone_us_east_1c~3"
+    ],
+    "aws_vpc_endpoint.logs~1": [],
+    "aws_vpc_endpoint.logs~2": [],
+    "tv_blank.empty~1": []
+}

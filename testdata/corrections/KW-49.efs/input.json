@@ -1,0 +1,138 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.s[0]~1",
+  "aws_subnet.s[1]~2",
+  "aws_efs_file_system.data",
+  "aws_efs_mount_target.m[0]~1",
+  "aws_efs_mount_target.m[1]~2",
+  "aws_ecs_task_definition.t"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.s[0]~1",
+   "aws_subnet.s[1]~2"
+  ],
+  "aws_subnet.s[0]~1": [
+   "aws_efs_mount_target.m[0]~1"
+  ],
+  "aws_subnet.s[1]~2": [
+   "aws_efs_mount_target.m[1]~2"
+  ],
+  "aws_efs_file_system.data": [
+   "aws_efs_mount_target.m[0]~1",
+   "aws_efs_mount_target.m[1]~2",
+   "aws_ecs_task_definition.t"
+  ],
+  "aws_efs_mount_target.m[0]~1": [],
+  "aws_efs_mount_target.m[1]~2": [],
+  "aws_ecs_task_definition.t": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[0]~1": {
+   "cidr_block": "10.0.0.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0000",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[1]~2": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1b",
+   "region": "us-east-1",
+   "id": "subnet-0001",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_efs_file_system.data": {
+   "creation_token": "d",
+   "module": "main"
+  },
+  "aws_efs_mount_target.m[0]~1": {
+   "subnet_id": "subnet-0000",
+   "module": "main"
+  },
+  "aws_efs_mount_target.m[1]~2": {
+   "subnet_id": "subnet-0001",
+   "module": "main"
+  },
+  "aws_ecs_task_definition.t": {
+   "family": "t",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "s": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.0.0/24",
+      "count": 2
+     }
+    }
+   },
+   {
+    "aws_efs_file_system": {
+     "data": {
+      "creation_token": "d"
+     }
+    }
+   },
+   {
+    "aws_efs_mount_target": {
+     "m": {
+      "count": 2,
+      "file_system_id": "${aws_efs_file_system.data.id}",
+      "subnet_id": "${aws_subnet.s[count.index].id}"
+     }
+    }
+   },
+   {
+    "aws_ecs_task_definition": {
+     "t": {
+      "family": "t",
+      "volume": [
+       {
+        "name": "data",
+        "efs_volume_configuration": [
+         {
+          "file_system_id": "${aws_efs_file_system.data.id}"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

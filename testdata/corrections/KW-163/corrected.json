@@ -1,0 +1,7 @@
+{
+    "aws_group.iam_policies": [
+        "aws_iam_policy.p"
+    ],
+    "aws_iam_policy.p": [],
+    "aws_lambda_function.f": []
+}

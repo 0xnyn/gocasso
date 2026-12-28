@@ -1,0 +1,49 @@
+{
+ "format_version": "1.2",
+ "resource_changes": [
+  {
+   "address": "aws_sqs_queue.jobs",
+   "mode": "managed",
+   "type": "aws_sqs_queue",
+   "name": "jobs",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "jobs"
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "aws_lambda_function.worker",
+   "mode": "managed",
+   "type": "aws_lambda_function",
+   "name": "worker",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "function_name": "worker"
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "module.old.aws_sqs_queue.jobs",
+   "mode": "managed",
+   "type": "aws_sqs_queue",
+   "name": "jobs",
+   "change": {
+    "actions": [
+     "delete"
+    ],
+    "after": null,
+    "after_unknown": {}
+   },
+   "module_address": "module.old"
+  }
+ ]
+}

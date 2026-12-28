@@ -1,0 +1,18 @@
+{
+ "title": "A queue in a module called aws_subnets is taken for a subnet and put into a zone box",
+ "no_links": [
+  [
+   "aws_az.availability_zone_unknown",
+   "module.aws_subnets.aws_sqs_queue.q"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_az.availability_zone_unknown",
+   "module.aws_subnets.aws_sqs_queue.q"
+  ]
+ ],
+ "nodes": [
+  "module.aws_subnets.aws_sqs_queue.q"
+ ]
+}

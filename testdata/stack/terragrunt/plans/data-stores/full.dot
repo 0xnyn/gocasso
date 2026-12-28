@@ -1,0 +1,17 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] null_resource.aws_db_instance (expand)" [label = "null_resource.aws_db_instance", shape = "box"]
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"]" [label = "provider[\"registry.opentofu.org/hashicorp/null\"]", shape = "diamond"]
+		"[root] var.vpc_id" [label = "var.vpc_id", shape = "note"]
+		"[root] null_resource.aws_db_instance (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_db_instance (expand)" -> "[root] var.vpc_id (expand, reference)"
+		"[root] output.endpoint (expand)" -> "[root] null_resource.aws_db_instance (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_db_instance (expand)"
+		"[root] root" -> "[root] output.endpoint (expand)"
+		"[root] root" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)"
+		"[root] var.vpc_id (expand, reference)" -> "[root] var.vpc_id"
+	}
+}
+

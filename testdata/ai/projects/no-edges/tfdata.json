@@ -1,0 +1,10 @@
+{
+ "graphdict": {
+  "azurerm_dns_zone.z": [],
+  "azurerm_dns_a_record.r[\"é.b\"]": []
+ },
+ "meta_data": {},
+ "provider_detection": {
+  "primary_provider": "azure"
+ }
+}

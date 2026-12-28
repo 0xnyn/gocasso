@@ -1,0 +1,14 @@
+{
+    "aws_kms_key.data": [
+        "aws_lambda_function.web_admin",
+        "aws_sqs_queue.jobs"
+    ],
+    "aws_lambda_function.web_admin": [],
+    "aws_sqs_queue.jobs[0]~1": [],
+    "aws_sqs_queue.jobs_dead": [],
+    "aws_vpc.main": [],
+    "module.dns.aws_route53_record.www": [],
+    "module.dns.aws_route53_zone.zone": [
+        "module.dns.aws_route53_record.www"
+    ]
+}

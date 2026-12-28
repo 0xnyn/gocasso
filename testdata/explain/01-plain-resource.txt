@@ -1,0 +1,16 @@
+aws/s3-notification-lambda
+aws_s3_bucket.uploads
+
+aws_s3_bucket.uploads
+  Status: in the graph
+  Stands for: aws_s3_bucket.uploads
+  History:
+    00 base graph
+       aws_s3_bucket.uploads is added: the resource aws_s3_bucket.uploads in the plan (create)
+  Arrows:
+    aws_s3_bucket.uploads -> aws_lambda_function.image_processor
+       since 10 handle_special_resources: rule: Link S3 notifications to targets + create transitive S3 bucket → target links
+    aws_s3_bucket.uploads <-> aws_lambda_permission.allow_s3
+       since 00 base graph: Terraform's graph: aws_lambda_permission.allow_s3 depends on aws_s3_bucket.uploads
+    aws_s3_bucket_notification.upload_notification -> aws_s3_bucket.uploads
+       since 05 add_relations: the attribute bucket of aws_s3_bucket_notification.upload_notification refers to aws_s3_bucket.uploads

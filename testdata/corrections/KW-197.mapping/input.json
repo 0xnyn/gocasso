@@ -1,0 +1,121 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.a",
+  "aws_sqs_queue.b",
+  "aws_lambda_function.a",
+  "aws_lambda_function.b",
+  "aws_lambda_event_source_mapping.m[\"a\"][a]",
+  "aws_lambda_event_source_mapping.m[\"b\"][b]"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_sqs_queue.a": [
+   "aws_lambda_event_source_mapping.m[\"a\"][a]",
+   "aws_lambda_event_source_mapping.m[\"b\"][b]"
+  ],
+  "aws_sqs_queue.b": [
+   "aws_lambda_event_source_mapping.m[\"a\"][a]",
+   "aws_lambda_event_source_mapping.m[\"b\"][b]"
+  ],
+  "aws_lambda_function.a": [
+   "aws_lambda_event_source_mapping.m[\"a\"][a]",
+   "aws_lambda_event_source_mapping.m[\"b\"][b]"
+  ],
+  "aws_lambda_function.b": [
+   "aws_lambda_event_source_mapping.m[\"a\"][a]",
+   "aws_lambda_event_source_mapping.m[\"b\"][b]"
+  ],
+  "aws_lambda_event_source_mapping.m[\"a\"][a]": [],
+  "aws_lambda_event_source_mapping.m[\"b\"][b]": []
+ },
+ "original_metadata": {
+  "aws_sqs_queue.a": {
+   "name": "a",
+   "module": "main"
+  },
+  "aws_sqs_queue.b": {
+   "name": "b",
+   "module": "main"
+  },
+  "aws_lambda_function.a": {
+   "function_name": "a",
+   "module": "main"
+  },
+  "aws_lambda_function.b": {
+   "function_name": "b",
+   "module": "main"
+  },
+  "aws_lambda_event_source_mapping.m[\"a\"][a]": {
+   "batch_size": 10,
+   "module": "main"
+  },
+  "aws_lambda_event_source_mapping.m[\"b\"][b]": {
+   "batch_size": 10,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "a": {
+      "name": "a"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "b": {
+      "name": "b"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "a": {
+      "function_name": "a"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "b": {
+      "function_name": "b"
+     }
+    }
+   },
+   {
+    "aws_lambda_event_source_mapping": {
+     "m": {
+      "for_each": {
+       "a": {
+        "queue": "${aws_sqs_queue.a.arn}",
+        "fn": "${aws_lambda_function.a.arn}"
+       },
+       "b": {
+        "queue": "${aws_sqs_queue.b.arn}",
+        "fn": "${aws_lambda_function.b.arn}"
+       }
+      },
+      "event_source_arn": "${each.value.queue}",
+      "function_name": "${each.value.fn}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

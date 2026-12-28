@@ -1,0 +1,85 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "module.net.aws_vpc.this"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [],
+  "module.net.aws_vpc.this": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "module.net.aws_vpc.this": {
+   "cidr_block": "10.1.0.0/16",
+   "id": "vpc-2",
+   "module": "net"
+  }
+ },
+ "module_source_dict": {
+  "net": "/src/modules/net"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "net": {
+     "source": "./modules/net",
+     "providers": {
+      "aws": "${aws.west}"
+     }
+    }
+   }
+  ]
+ },
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   }
+  ],
+  "/src/modules/net/main.tf": [
+   {
+    "aws_vpc": {
+     "this": {
+      "cidr_block": "10.1.0.0/16"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": [],
+ "all_provider": {
+  "/src/main.tf": [
+   {
+    "aws": {
+     "region": "us-east-1"
+    }
+   },
+   {
+    "aws": {
+     "alias": "west",
+     "region": "us-west-2"
+    }
+   }
+  ]
+ }
+}

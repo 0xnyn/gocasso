@@ -1,0 +1,145 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.a",
+  "aws_subnet.b",
+  "aws_security_group.web",
+  "aws_security_group.web_db",
+  "aws_db_instance.db",
+  "aws_lb.front"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.a",
+   "aws_subnet.b",
+   "aws_security_group.web",
+   "aws_security_group.web_db"
+  ],
+  "aws_subnet.a": [
+   "aws_lb.front"
+  ],
+  "aws_subnet.b": [
+   "aws_lb.front"
+  ],
+  "aws_security_group.web": [
+   "aws_lb.front"
+  ],
+  "aws_security_group.web_db": [
+   "aws_db_instance.db"
+  ],
+  "aws_db_instance.db": [],
+  "aws_lb.front": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": true,
+   "module": "main"
+  },
+  "aws_subnet.a": {
+   "cidr_block": "10.0.1.0/24",
+   "id": true,
+   "module": "main"
+  },
+  "aws_subnet.b": {
+   "cidr_block": "10.0.2.0/24",
+   "id": true,
+   "module": "main"
+  },
+  "aws_security_group.web": {
+   "name": "web",
+   "module": "main"
+  },
+  "aws_security_group.web_db": {
+   "name": "web_db",
+   "module": "main"
+  },
+  "aws_db_instance.db": {
+   "engine": "postgres",
+   "module": "main"
+  },
+  "aws_lb.front": {
+   "name": "front",
+   "load_balancer_type": "application",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "b": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.2.0/24"
+     }
+    }
+   },
+   {
+    "aws_security_group": {
+     "web": {
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_security_group": {
+     "web_db": {
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_db_instance": {
+     "db": {
+      "vpc_security_group_ids": [
+       "${aws_security_group.web_db.id}"
+      ]
+     }
+    }
+   },
+   {
+    "aws_lb": {
+     "front": {
+      "subnets": [
+       "${aws_subnet.a.id}",
+       "${aws_subnet.b.id}"
+      ],
+      "security_groups": [
+       "${aws_security_group.web.id}"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.13.3",
+  "values": {
+    "outputs": {"dsn": {"sensitive": true, "value": "dsn-from-an-output"}},
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_db_instance.main", "mode": "managed", "type": "aws_db_instance", "name": "main",
+          "values": {
+            "endpoint": "db.example.internal:5432", "password": "hunter2-do-not-show", "tags": {"team": "data"},
+            "description": "see dsn-from-an-output", "replicas": [{"host": "r1", "key": "marked-in-a-list"}]
+          },
+          "sensitive_values": {"password": true, "replicas": [{"key": true}], "tags": {}}
+        },
+        {
+          "address": "data.aws_caller_identity.me", "mode": "data", "type": "aws_caller_identity", "name": "me",
+          "values": {"account_id": "123456789012"}, "sensitive_values": {}
+        },
+        {"address": "aws_subnet.p[0]", "mode": "managed", "type": "aws_subnet", "name": "p", "index": 0, "values": {"id": "subnet-0"}, "sensitive_values": {}},
+        {"address": "aws_subnet.p[1]", "mode": "managed", "type": "aws_subnet", "name": "p", "index": 1, "values": {"id": "subnet-1"}, "sensitive_values": {}}
+      ],
+      "child_modules": [
+        {
+          "address": "module.app[\"web\"]",
+          "resources": [
+            {
+              "address": "module.app[\"web\"].aws_s3_bucket.site[\"eu.west\"]", "mode": "managed", "type": "aws_s3_bucket", "name": "site", "index": "eu.west",
+              "values": {"arn": "arn:aws:s3:::site"}, "sensitive_values": {}
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

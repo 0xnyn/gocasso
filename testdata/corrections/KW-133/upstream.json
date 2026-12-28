@@ -1,0 +1,10 @@
+{
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_mq_broker.b": [],
+    "aws_vpc.main": [
+        "tv_blank.empty~1"
+    ],
+    "tv_blank.empty~1": []
+}

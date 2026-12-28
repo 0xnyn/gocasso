@@ -1,0 +1,81 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "module.a.module.b.aws_sqs_queue.q",
+  "module.a.module.b.aws_lambda_function.fn"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "module.a.module.b.aws_sqs_queue.q": [
+   "module.a.module.b.aws_lambda_function.fn"
+  ],
+  "module.a.module.b.aws_lambda_function.fn": []
+ },
+ "original_metadata": {
+  "module.a.module.b.aws_sqs_queue.q": {
+   "name": "q",
+   "id": "https://sqs/q",
+   "module": "b"
+  },
+  "module.a.module.b.aws_lambda_function.fn": {
+   "function_name": "fn",
+   "module": "b"
+  }
+ },
+ "module_source_dict": {
+  "a": "/src/modules/a",
+  "b": "/src/modules/a/modules/b"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "a": {
+     "source": "./modules/a"
+    }
+   }
+  ],
+  "/src/modules/a/main.tf": [
+   {
+    "b": {
+     "source": "./modules/b"
+    }
+   }
+  ]
+ },
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/modules/a/modules/b/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "q": {
+      "name": "q"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "fn": {
+      "function_name": "fn",
+      "environment": [
+       {
+        "variables": {
+         "QUEUE": "${aws_sqs_queue.q.url}"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

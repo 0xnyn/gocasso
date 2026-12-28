@@ -1,0 +1,7 @@
+{
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "module.a.aws_db_instance.this": [],
+    "module.b.aws_db_instance.this": []
+}

@@ -1,0 +1,33 @@
+{
+ "title": "A parameter with the id of the one route table of six subnets is linked to four of the copies that are drawn",
+ "links": [
+  [
+   "aws_ssm_parameter.ssmparam",
+   "aws_route_table.private~1"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_ssm_parameter.ssmparam",
+   "aws_route_table.private~2"
+  ],
+  [
+   "aws_ssm_parameter.ssmparam",
+   "aws_route_table.private~3"
+  ],
+  [
+   "aws_ssm_parameter.ssmparam",
+   "aws_route_table.private~4"
+  ]
+ ],
+ "without": [
+  "KW-03",
+  "KW-05"
+ ],
+ "upstream_links": [
+  [
+   "aws_ssm_parameter.ssmparam",
+   "aws_route_table.private~4"
+  ]
+ ]
+}

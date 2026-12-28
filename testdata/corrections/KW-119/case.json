@@ -1,0 +1,19 @@
+{
+ "title": "Two file systems with a mount target each. With a node for each file system, both mount targets are linked to both",
+ "links": [
+  [
+   "aws_efs_mount_target.a",
+   "aws_efs_file_system.a"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_efs_mount_target.a",
+   "aws_efs_file_system.b"
+  ],
+  [
+   "aws_efs_mount_target.b",
+   "aws_efs_file_system.a"
+  ]
+ ]
+}

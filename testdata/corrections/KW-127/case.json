@@ -1,0 +1,9 @@
+{
+ "title": "A database in a module called aws_subnets is in no subnet. Its place in the network is taken for a link to a subnet and removed",
+ "links": [
+  [
+   "aws_vpc.main",
+   "module.aws_subnets.tv_aws_rds_postgres.db"
+  ]
+ ]
+}

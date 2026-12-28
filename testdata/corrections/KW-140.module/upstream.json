@@ -1,0 +1,11 @@
+{
+    "azurerm_subnet.s": [
+        "module.web.azurerm_linux_virtual_machine_scale_set.ss~1",
+        "module.web.azurerm_linux_virtual_machine_scale_set.ss~2"
+    ],
+    "azurerm_virtual_network.v": [
+        "azurerm_subnet.s"
+    ],
+    "module.web.azurerm_linux_virtual_machine_scale_set.ss~1": [],
+    "module.web.azurerm_linux_virtual_machine_scale_set.ss~2": []
+}

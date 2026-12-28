@@ -1,0 +1,9 @@
+{
+ "title": "A cluster in one zone is in a region that has the name of the zone",
+ "nodes": [
+  "tv_gcp_region.us_central1"
+ ],
+ "no_nodes": [
+  "tv_gcp_region.us_central1_a"
+ ]
+}

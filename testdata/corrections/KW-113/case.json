@@ -1,0 +1,13 @@
+{
+ "title": "A function in a module called aws_subnets uses an endpoint in two subnets. It is taken for a subnet and linked to one copy at most",
+ "links": [
+  [
+   "aws_vpc_endpoint.logs~1",
+   "module.aws_subnets.aws_lambda_function.check"
+  ],
+  [
+   "aws_vpc_endpoint.logs~2",
+   "module.aws_subnets.aws_lambda_function.check"
+  ]
+ ]
+}

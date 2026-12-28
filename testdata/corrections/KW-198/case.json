@@ -1,0 +1,43 @@
+{
+ "title": "An Azure AI Foundry agent system. The projects and models point at the account that they are part of, nothing says that they belong together, and models have no icon",
+ "links": [
+  [
+   "azurerm_group.ai_foundry",
+   "azurerm_cognitive_account.foundry"
+  ],
+  [
+   "azurerm_resource_group.agents",
+   "azurerm_group.ai_foundry"
+  ],
+  [
+   "azurerm_cognitive_account.foundry",
+   "azurerm_cognitive_account_project.support"
+  ],
+  [
+   "azurerm_cognitive_account_project.support",
+   "azurerm_cognitive_deployment.chat"
+  ],
+  [
+   "azurerm_ai_foundry.hub",
+   "azurerm_ai_foundry_project.research"
+  ],
+  [
+   "azurerm_linux_function_app.api",
+   "azurerm_cognitive_account.foundry"
+  ]
+ ],
+ "no_links": [
+  [
+   "azurerm_cognitive_deployment.chat",
+   "azurerm_cognitive_account.foundry"
+  ],
+  [
+   "azurerm_resource_group.agents",
+   "azurerm_cognitive_account.foundry"
+  ],
+  [
+   "azurerm_group.ai_foundry",
+   "azurerm_search_service.knowledge"
+  ]
+ ]
+}

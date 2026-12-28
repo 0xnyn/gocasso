@@ -1,0 +1,27 @@
+{
+ "title": "A mapping with for_each feeds two functions from two queues, each from its own. The reference links every queue to every function",
+ "links": [
+  [
+   "aws_sqs_queue.a",
+   "aws_lambda_function.a"
+  ],
+  [
+   "aws_sqs_queue.b",
+   "aws_lambda_function.b"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_sqs_queue.a",
+   "aws_lambda_function.b"
+  ],
+  [
+   "aws_sqs_queue.b",
+   "aws_lambda_function.a"
+  ]
+ ],
+ "no_nodes": [
+  "aws_lambda_event_source_mapping.m[\"a\"][a]",
+  "aws_lambda_event_source_mapping.m[\"b\"][b]"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+    "aws_instance.app": [
+        "aws_nat_gateway.a"
+    ],
+    "aws_instance.bastion": [],
+    "aws_instance.batch": [],
+    "aws_instance.legacy": [
+        "aws_nat_gateway.a",
+        "aws_nat_gateway.b"
+    ],
+    "aws_instance.worker": [
+        "aws_nat_gateway.b"
+    ],
+    "aws_internet_gateway.main": [
+        "tv_aws_internet.internet"
+    ],
+    "aws_nat_gateway.a": [
+        "aws_internet_gateway.main"
+    ],
+    "aws_nat_gateway.b": [
+        "aws_internet_gateway.main"
+    ],
+    "tv_aws_internet.internet": []
+}

@@ -1,0 +1,21 @@
+{
+ "title": "The output of terraform graph has an object without a name that uses a data source. The data source is linked to every node",
+ "links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.shared"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_sqs_queue.shared",
+   "aws_dynamodb_table.t"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_sqs_queue.shared",
+   "aws_dynamodb_table.t"
+  ]
+ ]
+}

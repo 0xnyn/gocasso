@@ -1,0 +1,13 @@
+{
+ "title": "The count of a subnet goes from 2 to 1. The one to be deleted has no attributes in the plan, and its zone in the code is a data source, which gives a zone box called UNKNOWN",
+ "links": [
+  [
+   "aws_vpc.main",
+   "aws_az.availability_zone_2~2"
+  ],
+  [
+   "aws_az.availability_zone_2~2",
+   "aws_subnet.app[1]~2"
+  ]
+ ]
+}

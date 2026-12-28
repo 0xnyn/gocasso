@@ -1,0 +1,14 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "data.archive_file.existing" [label="data.archive_file.existing"];
+  "data.archive_file.new" [label="data.archive_file.new"];
+  "random_id.aws_function" [label="random_id.aws_function"];
+  subgraph "cluster_module.shared" {
+    label = "module.shared"
+    fontname = "sans-serif"
+    "module.shared.data.archive_file.shared" [label="data.archive_file.shared"];
+  }
+  "random_id.aws_function" -> "data.archive_file.existing";
+  "random_id.aws_function" -> "data.archive_file.new";
+}

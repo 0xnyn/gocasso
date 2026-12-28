@@ -1,0 +1,16 @@
+aws/waf-alb
+aws_wafv2_web_acl.waf -> aws_alb.elb~1
+
+aws_wafv2_web_acl.waf -> aws_alb.elb~1
+  Status: in the graph: an arrow
+  History:
+    00 base graph
+       aws_lb.main -> aws_wafv2_web_acl_association.alb is added: Terraform's graph: aws_wafv2_web_acl_association.alb depends on aws_lb.main
+    07 consolidate_nodes
+       aws_lb.elb -> aws_wafv2_web_acl.waf continues aws_lb.main -> aws_wafv2_web_acl_association.alb
+    10 handle_special_resources (handler aws_lb, function aws_handle_lb)
+       aws_alb.elb -> aws_wafv2_web_acl.waf continues aws_lb.elb -> aws_wafv2_web_acl.waf
+    12 create_multiple_resources
+       aws_alb.elb~1 -> aws_wafv2_web_acl.waf continues aws_alb.elb -> aws_wafv2_web_acl.waf
+    14 reverse_relations
+       aws_alb.elb~1 -> aws_wafv2_web_acl.waf is turned round to aws_wafv2_web_acl.waf -> aws_alb.elb~1: TerraVision has a rule that arrows start at a resource whose type starts with aws_wafv2_web_acl

@@ -1,0 +1,6 @@
+{
+    "aws_appautoscaling_target.api": [
+        "aws_ssm_parameter.size"
+    ],
+    "aws_ssm_parameter.size": []
+}

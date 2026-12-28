@@ -1,0 +1,18 @@
+{
+ "title": "A group of machines holds the logging sink that the reference makes up for the group",
+ "links": [
+  [
+   "google_compute_instance_group.g",
+   "google_compute_instance.vm[\"a\"][a]"
+  ]
+ ],
+ "no_links": [
+  [
+   "google_compute_instance_group.g",
+   "google_logging_project_sink.logging"
+  ]
+ ],
+ "without": [
+  "KW-07"
+ ]
+}

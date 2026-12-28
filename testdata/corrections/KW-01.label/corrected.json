@@ -1,0 +1,6 @@
+{
+    "aws_dynamodb_table.orders": [],
+    "aws_lambda_function.worker": [
+        "aws_dynamodb_table.orders"
+    ]
+}

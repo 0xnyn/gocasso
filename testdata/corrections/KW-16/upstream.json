@@ -1,0 +1,9 @@
+{
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_instance.web": [
+        "tv_aws_rds_postgres.main"
+    ],
+    "tv_aws_rds_postgres.main": []
+}

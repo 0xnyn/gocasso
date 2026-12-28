@@ -1,0 +1,93 @@
+{
+ "title": "Five machines and a NAT gateway in each of two zones, with --simplified. The one in the public subnet goes to the internet by itself, those in private subnets by the gateway of their zone, and one is in a subnet with the main route table, which leads nowhere. The table of the last is not in the code, so it keeps the links to both",
+ "simplified": true,
+ "without": [
+  "KW-215"
+ ],
+ "links": [
+  [
+   "aws_instance.app",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.worker",
+   "aws_nat_gateway.b"
+  ],
+  [
+   "aws_instance.legacy",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.legacy",
+   "aws_nat_gateway.b"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_instance.bastion",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.bastion",
+   "aws_nat_gateway.b"
+  ],
+  [
+   "aws_instance.app",
+   "aws_nat_gateway.b"
+  ],
+  [
+   "aws_instance.worker",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.batch",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.batch",
+   "aws_nat_gateway.b"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_instance.bastion",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.bastion",
+   "aws_nat_gateway.b"
+  ],
+  [
+   "aws_instance.app",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.app",
+   "aws_nat_gateway.b"
+  ],
+  [
+   "aws_instance.worker",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.worker",
+   "aws_nat_gateway.b"
+  ],
+  [
+   "aws_instance.batch",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.batch",
+   "aws_nat_gateway.b"
+  ],
+  [
+   "aws_instance.legacy",
+   "aws_nat_gateway.a"
+  ],
+  [
+   "aws_instance.legacy",
+   "aws_nat_gateway.b"
+  ]
+ ]
+}

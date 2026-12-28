@@ -1,0 +1,6 @@
+{
+    "aws_group.shared_services": [
+        "aws_kms_key.k"
+    ],
+    "aws_kms_key.k": []
+}

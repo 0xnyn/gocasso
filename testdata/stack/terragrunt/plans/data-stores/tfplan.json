@@ -1,0 +1,128 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.13.13",
+ "variables": {
+  "vpc_id": {
+   "value": "mock-vpc"
+  }
+ },
+ "planned_values": {
+  "outputs": {
+   "endpoint": {
+    "sensitive": false
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "null_resource.aws_db_instance",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_db_instance",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "vpc": "mock-vpc"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    }
+   ]
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "null_resource.aws_db_instance",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_db_instance",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "vpc": "mock-vpc"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  }
+ ],
+ "output_changes": {
+  "endpoint": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after_unknown": true,
+   "before_sensitive": false,
+   "after_sensitive": false
+  }
+ },
+ "configuration": {
+  "provider_config": {
+   "null": {
+    "name": "null",
+    "full_name": "registry.opentofu.org/hashicorp/null"
+   }
+  },
+  "root_module": {
+   "outputs": {
+    "endpoint": {
+     "expression": {
+      "references": [
+       "null_resource.aws_db_instance.id",
+       "null_resource.aws_db_instance"
+      ]
+     }
+    }
+   },
+   "resources": [
+    {
+     "address": "null_resource.aws_db_instance",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_db_instance",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "var.vpc_id"
+       ]
+      }
+     },
+     "schema_version": 0
+    }
+   ],
+   "variables": {
+    "vpc_id": {
+     "type": "string",
+     "required": true
+    }
+   }
+  }
+ },
+ "relevant_attributes": [
+  {
+   "resource": "null_resource.aws_db_instance",
+   "attribute": [
+    "id"
+   ]
+  }
+ ],
+ "timestamp": "2026-01-01T00:00:00Z",
+ "errored": false
+}

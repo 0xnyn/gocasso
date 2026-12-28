@@ -1,0 +1,16 @@
+{
+ "title": "A pattern among the targets of an arrow becomes a node called aws_lambda_function.*, and a pattern in remove empties the diagram",
+ "links": [
+  [
+   "aws_sqs_queue.q",
+   "aws_lambda_function.a"
+  ],
+  [
+   "aws_sqs_queue.q",
+   "aws_lambda_function.b"
+  ]
+ ],
+ "no_nodes": [
+  "aws_lambda_function.*"
+ ]
+}

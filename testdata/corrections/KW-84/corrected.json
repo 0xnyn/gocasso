@@ -1,0 +1,9 @@
+{
+    "aws_group.iam_roles": [
+        "aws_iam_role.updater"
+    ],
+    "aws_iam_role.updater": [
+        "module.aws_route53.aws_lambda_function.updater"
+    ],
+    "module.aws_route53.aws_lambda_function.updater": []
+}

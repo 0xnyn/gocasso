@@ -1,0 +1,58 @@
+{
+    "azurerm_ai_foundry.hub": [
+        "azurerm_ai_foundry_project.research",
+        "azurerm_key_vault.keyvault",
+        "azurerm_storage_account.files"
+    ],
+    "azurerm_ai_foundry_project.research": [
+        "azurerm_ai_foundry.hub"
+    ],
+    "azurerm_cognitive_account.foundry": [
+        "azurerm_cognitive_account_project.support",
+        "azurerm_cognitive_deployment.chat",
+        "azurerm_cognitive_deployment.embedding",
+        "azurerm_linux_function_app.api",
+        "azurerm_user_assigned_identity.agent"
+    ],
+    "azurerm_cognitive_account_project.support": [
+        "azurerm_cognitive_account.foundry"
+    ],
+    "azurerm_cognitive_deployment.chat": [
+        "azurerm_cognitive_account.foundry"
+    ],
+    "azurerm_cognitive_deployment.embedding": [
+        "azurerm_cognitive_account.foundry"
+    ],
+    "azurerm_group.shared_services": [
+        "azurerm_key_vault.keyvault",
+        "azurerm_storage_account.files"
+    ],
+    "azurerm_key_vault.keyvault": [
+        "azurerm_ai_foundry.hub"
+    ],
+    "azurerm_linux_function_app.api": [
+        "azurerm_cognitive_account.foundry",
+        "azurerm_search_service.knowledge",
+        "azurerm_storage_account.files"
+    ],
+    "azurerm_resource_group.agents": [
+        "azurerm_ai_foundry.hub",
+        "azurerm_cognitive_account.foundry",
+        "azurerm_cognitive_account_project.support",
+        "azurerm_key_vault.keyvault",
+        "azurerm_linux_function_app.api",
+        "azurerm_search_service.knowledge",
+        "azurerm_storage_account.files",
+        "azurerm_user_assigned_identity.agent"
+    ],
+    "azurerm_search_service.knowledge": [
+        "azurerm_linux_function_app.api"
+    ],
+    "azurerm_storage_account.files": [
+        "azurerm_ai_foundry.hub",
+        "azurerm_linux_function_app.api"
+    ],
+    "azurerm_user_assigned_identity.agent": [
+        "azurerm_cognitive_account.foundry"
+    ]
+}

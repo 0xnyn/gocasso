@@ -1,0 +1,15 @@
+{
+    "aws_ecs_cluster.ecs": [],
+    "aws_ecs_service.ecs": [
+        "aws_ecs_cluster.ecs",
+        "module.a.aws_ecr_repository.app",
+        "module.b.aws_ecr_repository.other"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services",
+        "module.a.aws_ecr_repository.app",
+        "module.b.aws_ecr_repository.other"
+    ],
+    "module.a.aws_ecr_repository.app": [],
+    "module.b.aws_ecr_repository.other": []
+}

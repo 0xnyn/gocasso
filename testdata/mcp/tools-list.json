@@ -1,0 +1,600 @@
+[
+  {
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "app"
+        ]
+      }
+    },
+    "annotations": {
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Return a rendered diagram file's contents to the gocasso view.\n\nUsed by the diagram view in chat apps to load the SVG and the graph JSON. Agents do not need it: read the paths in the result yourself. Returns {\"name\", \"mimeType\", \"text\"} for text files, or {\"name\", \"mimeType\", \"blob\"} with base64 content.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "A path from the \"files\" of a diagram result.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "name": "diagram_file"
+  },
+  {
+    "annotations": {
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read this once before calling render_graph.\n\nReturns the graph rules (types to prefer, containers, what is drawn and what is hidden), worked example graphs, every node type for the provider, and in \"setup\" whether Git and Terraform are installed; graphs need neither. Base your graph on the closest example and keep its level of detail: availability zones, public and private subnets, NAT gateways routed to the internet, and shared services in their group. It also lists the gallery, about 20 architect-designed diagrams per cloud (streaming, MLOps, IoT, hybrid networks, multi-region, SaaS, payments, security and more); call again with example to get one with its CIDR ranges, labels and flows. And it lists patterns (EKS, SageMaker, Step Functions, GKE, AKS and more) drawn from real Terraform; call again with pattern to get one.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "example": {
+          "description": "Name of a design from the \"gallery\" list, to fetch its graph with its title, CIDR ranges, arrow labels and flows as render_graph arguments.",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "Name of a pattern from the \"patterns\" list, to fetch that graph.",
+          "type": "string"
+        },
+        "provider": {
+          "description": "\"aws\", \"azure\" or \"gcp\". One provider per diagram.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider"
+      ],
+      "type": "object"
+    },
+    "name": "diagram_guide",
+    "title": "Read how to write a graph"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "description": "Extract the cloud architecture of Terraform code as structured data.\n\nRuns Terraform, resolves variables, expands count and for_each, groups resources into their VPCs, subnets and availability zones, and infers the connections between them. Use it to reason about an architecture; the diagram tools render this same graph. A graph file or tfdata.json as the source skips Terraform and returns in seconds.\n\nReturns {\"graphdict\", \"node_count\", \"edge_count\", \"provider\"}, where graphdict maps each Terraform resource address to the addresses it connects to or contains; with services_only, {\"services\", \"count\", \"provider\"}.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "annotate": {
+          "default": "",
+          "description": "Path to a terravision.yml annotation file.",
+          "type": "string"
+        },
+        "compat": {
+          "default": "",
+          "description": "Leave empty for a graph with TerraVision's known mistakes corrected. 'terravision' reproduces TerraVision exactly, mistakes included, to compare with its diagrams.",
+          "type": "string"
+        },
+        "corrections": {
+          "description": "Corrections to switch on or off, for example [\"KW-03=on\"]. \"corrections\" in the result says which were on and which made a difference.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "graphfile": {
+          "default": "",
+          "description": "Path to an existing `terraform graph` DOT file.",
+          "type": "string"
+        },
+        "group_by": {
+          "default": "",
+          "description": "'unit' draws a box for each unit of a stack, to see who owns what and what depends on it. Leave empty to draw resources in their networks, whichever unit they are from.",
+          "type": "string"
+        },
+        "mockcreds": {
+          "default": false,
+          "description": "Plan AWS, Google Cloud or Azure Terraform with placeholder credentials, for a sandbox with no cloud access. Also tried automatically when a plan fails for lack of credentials. Data sources that look up existing resources still need real credentials, and so do the providers azuread and azapi.",
+          "type": "boolean"
+        },
+        "planfile": {
+          "default": "",
+          "description": "Path to an existing plan JSON (terraform show -json). With graphfile, Terraform is never run and no cloud credentials are needed.",
+          "type": "string"
+        },
+        "redact": {
+          "default": "",
+          "description": "How much to hide. 'standard' hides what Terraform marks as sensitive and what looks like a secret. 'strict' shows no texts from the plan or the code but names, sizes, places, address ranges, ports and versions, and replaces for_each keys by key-1, key-2: use it when the user wants to share the result or says that values are confidential. A server that was started in strict mode stays in it.",
+          "type": "string"
+        },
+        "services_only": {
+          "default": false,
+          "description": "Return just the deduplicated list of cloud service types instead of the full graph. Much smaller; use this first when you only need to know what a stack is built from.",
+          "type": "boolean"
+        },
+        "simplified": {
+          "default": false,
+          "description": "Drop networking containers (VPCs, subnets, security groups) and show only the services.",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "Terraform directory, Git URL, .tvg.json graph file or tfdata.json replay file. Relative paths start from the folder the server was launched in. Add //folder to a Git URL for a folder inside the repository, e.g. \"https://github.com/org/repo//examples\". A repository whose root is a reusable module plans no resources: draw a folder that uses it instead (examples/, an environment).",
+          "type": "string"
+        },
+        "stack": {
+          "default": "",
+          "description": "Draw several root modules as one diagram with exact links between them: a YAML manifest that lists each with its plan, or a folder of Terragrunt units. It wins over source; give source the same path. A folder with several Terragrunt units as source works the same way.",
+          "type": "string"
+        },
+        "stack_map": {
+          "default": "",
+          "description": "YAML file that says which outputs feed which units, where the code does not: whose state a terraform_remote_state reads, for one.",
+          "type": "string"
+        },
+        "stack_plans": {
+          "default": "",
+          "description": "Folder with a plan JSON for each Terragrunt unit, as `terragrunt run --all --json-out-dir DIR plan` writes it. Nothing is planned then, and no credentials are needed.",
+          "type": "string"
+        },
+        "upgrade": {
+          "default": false,
+          "description": "Run `terraform init -upgrade` to refresh modules.",
+          "type": "boolean"
+        },
+        "varfile": {
+          "description": "Paths to .tfvars files; different var files can produce different architectures from the same code.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workspace": {
+          "default": "default",
+          "description": "Terraform workspace to select.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "name": "generate_architecture_graph",
+    "title": "Read Terraform code as a graph"
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://gocasso/diagram-HASH.html",
+        "visibility": [
+          "model",
+          "app"
+        ]
+      },
+      "ui/resourceUri": "ui://gocasso/diagram-HASH.html"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "description": "Render an architecture diagram from Terraform code to files.\n\nBecause the diagram is derived from \"terraform plan\", it reflects what the code actually deploys rather than an approximation. Runs \"terraform init\" and \"terraform plan\" unless planfile and graphfile are given, so a first call can take minutes; nothing is ever applied. Any environment can be drawn from its variables file (varfile) without access to its account, except code that looks things up while planning (data sources reading existing resources, terraform_remote_state, assume_role). A plan with no usable credentials is retried with placeholder ones (mockcreds=true forces this). A .tvg.json graph file or a tfdata.json works as the source too, without Terraform.\n\nReturns {\"path\", \"format\", \"provider\", \"title\", \"files\"}, plus a preview image. \"files\" holds the PNG, SVG, draw.io file and the graph as .tvg.json, which can be edited and drawn again; \"path\" is the file in the requested format.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "annotate": {
+          "default": "",
+          "description": "Path to a terravision.yml annotation file.",
+          "type": "string"
+        },
+        "compat": {
+          "default": "",
+          "description": "Leave empty for a graph with TerraVision's known mistakes corrected. 'terravision' reproduces TerraVision exactly, mistakes included, to compare with its diagrams.",
+          "type": "string"
+        },
+        "corrections": {
+          "description": "Corrections to switch on or off, for example [\"KW-03=on\"]. \"corrections\" in the result says which were on and which made a difference.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "detail": {
+          "default": "full",
+          "description": "How much to show: 'full', 'standard' (the same as simplified) or 'services' (one icon for each type of resource in a network or region, with their number; for an overview of a large system).",
+          "type": "string"
+        },
+        "edge_labels": {
+          "description": "Optional text on arrows the graph already has, to say what each connection does: {\"aws_ecs_fargate.app~1 -\u003e tv_aws_rds_sqlserver.db\": \"Reads orders\"}. Either direction names the arrow; a label never adds one. Keep labels to a few words; offer them with the flows rather than adding them unasked. Name nodes as in the .tvg.json graph of an earlier render.",
+          "type": "object"
+        },
+        "flows": {
+          "description": "Optional numbered steps drawn as badges on the diagram, with a legend. Keyed by flow name: {\"order_request\": {\"description\": \"A customer places an order\", \"steps\": [{\"resource\": \"tv_aws_users.users\", \"detail\": \"Customer opens the app\"}, {\"resource\": \"aws_alb.api~1 -\u003e aws_ecs_fargate.app~1\", \"detail\": \"Request routed to a task\"}]}}. A step names a node, or an arrow as \"\u003cnode\u003e -\u003e \u003cnode\u003e\" in either direction; use the numbered copy (aws_alb.api~1), not the bare name. Steps are numbered across flows. Add flows when the user asks how requests or data move; otherwise offer them after delivering. Some apps sort flow names: use one flow, or prefix names \"1_\", \"2_\" in reading order. Name nodes as they appear in the .tvg.json graph of an earlier render, which can differ from the Terraform addresses.",
+          "type": "object"
+        },
+        "fontsize": {
+          "description": "Label font size in points.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "format": {
+          "default": "png",
+          "description": "File that \"path\" points to: svg, png, pdf, drawio. drawio is editable in draw.io and Lucidchart. A PNG, an SVG, a draw.io file and the graph are always saved; use \"svg\" to embed in Markdown.",
+          "type": "string"
+        },
+        "graphfile": {
+          "default": "",
+          "description": "Path to an existing `terraform graph` DOT file.",
+          "type": "string"
+        },
+        "group_by": {
+          "default": "",
+          "description": "'unit' draws a box for each unit of a stack, to see who owns what and what depends on it. Leave empty to draw resources in their networks, whichever unit they are from.",
+          "type": "string"
+        },
+        "iconsize": {
+          "description": "Icon size in points.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mockcreds": {
+          "default": false,
+          "description": "Plan AWS, Google Cloud or Azure Terraform with placeholder credentials, for a sandbox with no cloud access. Also tried automatically when a plan fails for lack of credentials. Data sources that look up existing resources still need real credentials, and so do the providers azuread and azapi.",
+          "type": "boolean"
+        },
+        "outfile": {
+          "default": "architecture",
+          "description": "Output file name without extension, e.g. \"three_tier\". Files always go to the server's output folder; from a path, only the last part is used. The same name again replaces that diagram, unless its files were edited; without a name, nothing is replaced and the diagram gets a number. For Terraform code the cloud provider is appended: \"architecture\" becomes \"architecture-aws\".",
+          "type": "string"
+        },
+        "planfile": {
+          "default": "",
+          "description": "Path to an existing plan JSON (terraform show -json). With graphfile, Terraform is never run and no cloud credentials are needed.",
+          "type": "string"
+        },
+        "preview": {
+          "default": true,
+          "description": "Include a preview image of the diagram in the result.",
+          "type": "boolean"
+        },
+        "redact": {
+          "default": "",
+          "description": "How much to hide. 'standard' hides what Terraform marks as sensitive and what looks like a secret. 'strict' shows no texts from the plan or the code but names, sizes, places, address ranges, ports and versions, and replaces for_each keys by key-1, key-2: use it when the user wants to share the result or says that values are confidential. A server that was started in strict mode stays in it.",
+          "type": "string"
+        },
+        "simplified": {
+          "default": false,
+          "description": "Drop networking containers (VPCs, subnets, security groups) and show only the services.",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "Terraform directory, Git URL, .tvg.json graph file or tfdata.json replay file. Relative paths start from the folder the server was launched in. Add //folder to a Git URL for a folder inside the repository, e.g. \"https://github.com/org/repo//examples\". A repository whose root is a reusable module plans no resources: draw a folder that uses it instead (examples/, an environment).",
+          "type": "string"
+        },
+        "stack": {
+          "default": "",
+          "description": "Draw several root modules as one diagram with exact links between them: a YAML manifest that lists each with its plan, or a folder of Terragrunt units. It wins over source; give source the same path. A folder with several Terragrunt units as source works the same way.",
+          "type": "string"
+        },
+        "stack_map": {
+          "default": "",
+          "description": "YAML file that says which outputs feed which units, where the code does not: whose state a terraform_remote_state reads, for one.",
+          "type": "string"
+        },
+        "stack_plans": {
+          "default": "",
+          "description": "Folder with a plan JSON for each Terragrunt unit, as `terragrunt run --all --json-out-dir DIR plan` writes it. Nothing is planned then, and no credentials are needed.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading shown above the diagram, e.g. \"Order Platform - Production\". Defaults to \"Cloud Architecture Diagram\". Overrides a title in the annotation file.",
+          "type": "string"
+        },
+        "upgrade": {
+          "default": false,
+          "description": "Run `terraform init -upgrade` to refresh modules.",
+          "type": "boolean"
+        },
+        "use_resource_names": {
+          "default": false,
+          "description": "Label nodes with the resource names in the code.",
+          "type": "boolean"
+        },
+        "use_tf_names": {
+          "default": false,
+          "description": "Label nodes with full Terraform resource names.",
+          "type": "boolean"
+        },
+        "varfile": {
+          "description": "Paths to .tfvars files; different var files can produce different architectures from the same code.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workspace": {
+          "default": "default",
+          "description": "Terraform workspace to select.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "name": "generate_diagram",
+    "title": "Draw Terraform code"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "readOnlyHint": false
+    },
+    "description": "Render a self-contained interactive HTML diagram for a human to open.\n\nThe page embeds the diagram, every resource's metadata and its own JavaScript, so it works offline with no server. Nodes are clickable and searchable. Produce this when someone wants to explore an architecture themselves rather than look at a static picture. Best from Terraform code; a JSON graph has no attributes to show.\n\nOffer statefile when the user has Terraform state (deployed values in each details panel) and security for a review (Checkov or Trivy findings on the diagram); the result's next_step says what to offer.\n\nReturns {\"path\", \"provider\"} pointing at the generated .html file, \"messages\" about the source, the state file and the security scan, and \"next_step\".",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "annotate": {
+          "default": "",
+          "description": "Path to a terravision.yml annotation file.",
+          "type": "string"
+        },
+        "compat": {
+          "default": "",
+          "description": "Leave empty for a graph with TerraVision's known mistakes corrected. 'terravision' reproduces TerraVision exactly, mistakes included, to compare with its diagrams.",
+          "type": "string"
+        },
+        "corrections": {
+          "description": "Corrections to switch on or off, for example [\"KW-03=on\"]. \"corrections\" in the result says which were on and which made a difference.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "detail": {
+          "default": "full",
+          "description": "How much to show: 'full', 'standard' (the same as simplified) or 'services' (one icon for each type of resource in a network or region, with their number; for an overview of a large system).",
+          "type": "string"
+        },
+        "fontsize": {
+          "description": "Label font size in points.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "graphfile": {
+          "default": "",
+          "description": "Path to an existing `terraform graph` DOT file.",
+          "type": "string"
+        },
+        "group_by": {
+          "default": "",
+          "description": "'unit' draws a box for each unit of a stack, to see who owns what and what depends on it. Leave empty to draw resources in their networks, whichever unit they are from.",
+          "type": "string"
+        },
+        "iconsize": {
+          "description": "Icon size in points.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mockcreds": {
+          "default": false,
+          "description": "Plan AWS, Google Cloud or Azure Terraform with placeholder credentials, for a sandbox with no cloud access. Also tried automatically when a plan fails for lack of credentials. Data sources that look up existing resources still need real credentials, and so do the providers azuread and azapi.",
+          "type": "boolean"
+        },
+        "outfile": {
+          "default": "architecture",
+          "description": "Output file name without extension, e.g. \"three_tier\". Files always go to the server's output folder; from a path, only the last part is used. The same name again replaces that diagram, unless its files were edited; without a name, nothing is replaced and the diagram gets a number. For Terraform code the cloud provider is appended: \"architecture\" becomes \"architecture-aws\".",
+          "type": "string"
+        },
+        "planfile": {
+          "default": "",
+          "description": "Path to an existing plan JSON (terraform show -json). With graphfile, Terraform is never run and no cloud credentials are needed.",
+          "type": "string"
+        },
+        "redact": {
+          "default": "",
+          "description": "How much to hide. 'standard' hides what Terraform marks as sensitive and what looks like a secret. 'strict' shows no texts from the plan or the code but names, sizes, places, address ranges, ports and versions, and replaces for_each keys by key-1, key-2: use it when the user wants to share the result or says that values are confidential. A server that was started in strict mode stays in it.",
+          "type": "string"
+        },
+        "security": {
+          "default": "",
+          "description": "Optional security scan of the plan, with findings marked on the diagram for a reviewer: 'auto' (Checkov if installed, else Trivy), 'checkov' or 'trivy'. Leave empty to skip. The scanner must be installed on the user's machine.",
+          "type": "string"
+        },
+        "simplified": {
+          "default": false,
+          "description": "Drop networking containers (VPCs, subnets, security groups) and show only the services.",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "Terraform directory, Git URL, .tvg.json graph file or tfdata.json replay file. Relative paths start from the folder the server was launched in. Add //folder to a Git URL for a folder inside the repository, e.g. \"https://github.com/org/repo//examples\". A repository whose root is a reusable module plans no resources: draw a folder that uses it instead (examples/, an environment).",
+          "type": "string"
+        },
+        "stack": {
+          "default": "",
+          "description": "Draw several root modules as one diagram with exact links between them: a YAML manifest that lists each with its plan, or a folder of Terragrunt units. It wins over source; give source the same path. A folder with several Terragrunt units as source works the same way.",
+          "type": "string"
+        },
+        "stack_map": {
+          "default": "",
+          "description": "YAML file that says which outputs feed which units, where the code does not: whose state a terraform_remote_state reads, for one.",
+          "type": "string"
+        },
+        "stack_plans": {
+          "default": "",
+          "description": "Folder with a plan JSON for each Terragrunt unit, as `terragrunt run --all --json-out-dir DIR plan` writes it. Nothing is planned then, and no credentials are needed.",
+          "type": "string"
+        },
+        "statefile": {
+          "default": "",
+          "description": "Optional path to Terraform state (the output of `terraform show -json` or `terraform state pull`), to show each resource's deployed values in its details panel. Secrets are hidden. gocasso never fetches state itself.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Heading shown on the page. Overrides a title in the annotation file.",
+          "type": "string"
+        },
+        "upgrade": {
+          "default": false,
+          "description": "Run `terraform init -upgrade` to refresh modules.",
+          "type": "boolean"
+        },
+        "use_resource_names": {
+          "default": false,
+          "description": "Label nodes with the resource names in the code.",
+          "type": "boolean"
+        },
+        "use_tf_names": {
+          "default": false,
+          "description": "Label nodes with full Terraform resource names.",
+          "type": "boolean"
+        },
+        "varfile": {
+          "description": "Paths to .tfvars files; different var files can produce different architectures from the same code.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "workspace": {
+          "default": "default",
+          "description": "Terraform workspace to select.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "name": "generate_interactive_html",
+    "title": "Make an interactive page"
+  },
+  {
+    "_meta": {
+      "ui": {
+        "visibility": [
+          "model",
+          "app"
+        ]
+      }
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Open a rendered diagram file for the user on their own computer.\n\nOpens the file in its default app: the image viewer for .png, draw.io for .drawio, the browser for .html. With reveal, opens the folder that holds it instead. Only files that gocasso made can be opened. Call it when the user asks, or when a diagram result's \"display\" says the app has no diagram view; never when \"display\" says the app is already showing the diagram.\n\nReturns {\"opened\", \"reveal\"}. If the file cannot be opened, the error has its path to give to the user.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "A path from the \"files\" of a diagram result.",
+          "type": "string"
+        },
+        "reveal": {
+          "default": false,
+          "description": "Show the file in its folder instead of opening it.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "name": "open_diagram_file",
+    "title": "Open a diagram"
+  },
+  {
+    "_meta": {
+      "ui": {
+        "resourceUri": "ui://gocasso/diagram-HASH.html",
+        "visibility": [
+          "model",
+          "app"
+        ]
+      },
+      "ui/resourceUri": "ui://gocasso/diagram-HASH.html"
+    },
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Draw a cloud architecture diagram from a plain JSON graph.\n\nUse this whenever the user asks to draw or diagram a system on AWS, Azure or Google Cloud, or one built from their services (Lambda, DynamoDB, Azure Functions, Cloud Run...), and there is no Terraform code, even if they never say \"cloud\" or \"diagram\"; prefer it over Mermaid. Call diagram_guide first for the rules, examples and node types. Each resource is drawn with its icon inside the VPC, subnet, zone or resource group it is nested in. Use the most specific types: aws_ecs_fargate, tv_aws_rds_sqlserver, aws_alb (not aws_ecs_service, aws_db_instance, aws_lb).\n\nReturns the saved files (PNG, SVG, draw.io, .tvg.json graph, and annotations YAML when flows, labels or attributes were given) and a preview image: check it before presenting the diagram. Fix any \"warnings\" and call again. \"next_step\" says what to offer the user afterwards.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "description": "Optional attributes set on nodes the graph already has, as an annotation file's update section sets them. Use it to give networks and subnets realistic CIDR ranges, shown in their box labels: {\"aws_vpc.main\": {\"cidr_block\": \"10.0.0.0/16\"}, \"aws_subnet.public~1\": {\"cidr_block\": \"10.0.1.0/24\"}}. The attribute is cidr_block for aws_vpc and aws_subnet, address_space for azurerm_virtual_network, address_prefixes for azurerm_subnet (lists allowed) and ip_cidr_range for google_compute_subnetwork. A label attribute replaces a node's label or a box's caption: {\"aws_vpc.main\": {\"label\": \"Core Network\"}}. Name numbered copies (aws_subnet.public~1); an attribute never adds a node.",
+          "type": "object"
+        },
+        "edge_labels": {
+          "description": "Optional text on arrows the graph already has, to say what each connection does: {\"aws_ecs_fargate.app~1 -\u003e tv_aws_rds_sqlserver.db\": \"Reads orders\"}. Either direction names the arrow; a label never adds one. Keep labels to a few words; offer them with the flows rather than adding them unasked.",
+          "type": "object"
+        },
+        "flows": {
+          "description": "Optional numbered steps drawn as badges on the diagram, with a legend. Keyed by flow name: {\"order_request\": {\"description\": \"A customer places an order\", \"steps\": [{\"resource\": \"tv_aws_users.users\", \"detail\": \"Customer opens the app\"}, {\"resource\": \"aws_alb.api~1 -\u003e aws_ecs_fargate.app~1\", \"detail\": \"Request routed to a task\"}]}}. A step names a node, or an arrow as \"\u003cnode\u003e -\u003e \u003cnode\u003e\" in either direction; use the numbered copy (aws_alb.api~1), not the bare name. Steps are numbered across flows. Add flows when the user asks how requests or data move; otherwise offer them after delivering. Some apps sort flow names: use one flow, or prefix names \"1_\", \"2_\" in reading order.",
+          "type": "object"
+        },
+        "fontsize": {
+          "description": "Label font size in points.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "format": {
+          "default": "png",
+          "description": "File that \"path\" points to: svg, png, pdf, drawio. drawio is editable in draw.io and Lucidchart. A PNG, an SVG, a draw.io file and the graph are always saved; use \"svg\" to embed in Markdown.",
+          "type": "string"
+        },
+        "graph": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Object mapping each node address to the node addresses it connects to or contains. Addresses are \"\u003cterraform_resource_type\u003e.\u003cname\u003e\", e.g. \"aws_lambda_function.orders\". Containers (aws_vpc, aws_subnet, tv_aws_az, azurerm_resource_group, tv_gcp_region and more) list their children. Use \"~1\", \"~2\" for numbered copies. External actors: tv_aws_users, tv_aws_internet, tv_azurerm_users, tv_gcp_users_icon and others. Leaf nodes may be omitted as keys. One cloud provider per graph. Drawn as written: arrows to containers or to shared services (log groups, ECR, Key Vault) are not drawn; list those in aws_group.shared_services or azurerm_group.shared_services. Example: {\"tv_aws_users.users\": [\"aws_cloudfront_distribution.cdn\"], \"aws_vpc.main\": [\"aws_subnet.app\"], \"aws_subnet.app\": [\"aws_lambda_function.api\"], \"aws_lambda_function.api\": [\"aws_dynamodb_table.orders\"]}",
+          "type": "object"
+        },
+        "iconsize": {
+          "description": "Icon size in points.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "outfile": {
+          "default": "architecture",
+          "description": "Output file name without extension, e.g. \"three_tier\". Files always go to the server's output folder; from a path, only the last part is used. The same name again replaces that diagram, unless its files were edited; without a name, nothing is replaced and the diagram gets a number.",
+          "type": "string"
+        },
+        "preview": {
+          "default": true,
+          "description": "Include a preview image of the diagram in the result.",
+          "type": "boolean"
+        },
+        "title": {
+          "description": "Heading shown above the diagram, e.g. \"Order Platform - Production\". Defaults to \"Cloud Architecture Diagram\".",
+          "type": "string"
+        }
+      },
+      "required": [
+        "graph"
+      ],
+      "type": "object"
+    },
+    "name": "render_graph",
+    "title": "Draw a diagram"
+  }
+]

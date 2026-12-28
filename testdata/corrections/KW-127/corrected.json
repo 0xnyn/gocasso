@@ -1,0 +1,22 @@
+{
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.a"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "aws_subnet.b"
+    ],
+    "aws_db_subnet_group.g": [],
+    "aws_subnet.a": [
+        "aws_db_subnet_group.g"
+    ],
+    "aws_subnet.b": [
+        "tv_blank.empty~1"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2",
+        "module.aws_subnets.tv_aws_rds_postgres.db"
+    ],
+    "module.aws_subnets.tv_aws_rds_postgres.db": [],
+    "tv_blank.empty~1": []
+}

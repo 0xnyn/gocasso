@@ -1,0 +1,7 @@
+{
+ "title": "A resource that the plan deletes has no attributes, and as the parent of a copy it ends the run",
+ "nodes": [
+  "aws_batch_job_queue.j~1",
+  "aws_batch_job_queue.j~2"
+ ]
+}

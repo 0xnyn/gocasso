@@ -1,0 +1,19 @@
+{
+ "title": "The annotations take away the arrow from a queue to its function, which a later step draws",
+ "no_links": [
+  [
+   "aws_sqs_queue.q",
+   "aws_lambda_function.worker"
+  ],
+  [
+   "aws_lambda_function.worker",
+   "aws_sqs_queue.q"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_sqs_queue.q",
+   "aws_lambda_function.worker"
+  ]
+ ]
+}

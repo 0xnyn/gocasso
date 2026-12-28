@@ -1,0 +1,108 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {
+  "prior_state": {
+   "values": {
+    "root_module": {
+     "resources": [
+      {
+       "mode": "data",
+       "type": "aws_sqs_queue",
+       "address": "data.aws_sqs_queue.shared",
+       "values": {
+        "name": "shared",
+        "url": "https://sqs/shared"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tf_resources_created": [],
+ "tfgraph": {
+  "objects": [
+   {
+    "_gvid": 0,
+    "name": "data.aws_sqs_queue.shared",
+    "label": "data.aws_sqs_queue.shared"
+   },
+   {
+    "_gvid": 1,
+    "name": "",
+    "label": ""
+   },
+   {
+    "_gvid": 2,
+    "name": "aws_lambda_function.fn",
+    "label": "aws_lambda_function.fn"
+   }
+  ],
+  "edges": [
+   {
+    "_gvid": 0,
+    "tail": 1,
+    "head": 0
+   },
+   {
+    "_gvid": 1,
+    "tail": 2,
+    "head": 0
+   }
+  ]
+ },
+ "all_output": {},
+ "node_list": [
+  "aws_lambda_function.fn",
+  "aws_dynamodb_table.t"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_lambda_function.fn": [],
+  "aws_dynamodb_table.t": []
+ },
+ "original_metadata": {
+  "aws_lambda_function.fn": {
+   "function_name": "fn",
+   "module": "main"
+  },
+  "aws_dynamodb_table.t": {
+   "name": "t",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_lambda_function": {
+     "fn": {
+      "function_name": "fn",
+      "environment": [
+       {
+        "variables": {
+         "QUEUE": "${data.aws_sqs_queue.shared.url}"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_dynamodb_table": {
+     "t": {
+      "name": "t"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

@@ -1,0 +1,141 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.private_a",
+  "aws_subnet.private_b",
+  "aws_eks_cluster.c",
+  "aws_eks_node_group.app",
+  "aws_eks_node_group.jobs",
+  "helm_release.karpenter"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.private_a",
+   "aws_subnet.private_b"
+  ],
+  "aws_subnet.private_a": [],
+  "aws_subnet.private_b": [],
+  "aws_eks_cluster.c": [
+   "aws_eks_node_group.app",
+   "aws_eks_node_group.jobs"
+  ],
+  "aws_eks_node_group.app": [],
+  "aws_eks_node_group.jobs": [],
+  "helm_release.karpenter": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.private_a": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0001",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.private_b": {
+   "cidr_block": "10.0.2.0/24",
+   "availability_zone": "us-east-1b",
+   "region": "us-east-1",
+   "id": "subnet-0002",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_eks_cluster.c": {
+   "name": "c",
+   "module": "main"
+  },
+  "aws_eks_node_group.app": {
+   "node_group_name": "app",
+   "cluster_name": "c",
+   "module": "main"
+  },
+  "aws_eks_node_group.jobs": {
+   "node_group_name": "jobs",
+   "cluster_name": "c",
+   "module": "main"
+  },
+  "helm_release.karpenter": {
+   "name": "karpenter",
+   "chart": "karpenter",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "private_a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "private_b": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.2.0/24"
+     }
+    }
+   },
+   {
+    "aws_eks_cluster": {
+     "c": {
+      "name": "c"
+     }
+    }
+   },
+   {
+    "aws_eks_node_group": {
+     "app": {
+      "node_group_name": "app",
+      "cluster_name": "${aws_eks_cluster.c.name}"
+     }
+    }
+   },
+   {
+    "aws_eks_node_group": {
+     "jobs": {
+      "node_group_name": "jobs",
+      "cluster_name": "${aws_eks_cluster.c.name}"
+     }
+    }
+   },
+   {
+    "helm_release": {
+     "karpenter": {
+      "name": "karpenter",
+      "chart": "karpenter"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

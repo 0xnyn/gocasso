@@ -1,0 +1,7 @@
+{
+ "title": "Of two repositories in the project the first is dropped as if it were made up",
+ "nodes": [
+  "aws_ecr_repository.api",
+  "aws_ecr_repository.web"
+ ]
+}

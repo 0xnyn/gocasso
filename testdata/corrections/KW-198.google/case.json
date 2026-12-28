@@ -1,0 +1,43 @@
+{
+ "title": "A Vertex AI agent and a Dialogflow CX agent with its flow, playbook, tool and webhook, which all point at the agent that they are part of",
+ "links": [
+  [
+   "tv_gcp_logical_group.vertex_ai_agents",
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  [
+   "tv_gcp_logical_group.vertex_ai_agents",
+   "google_vertex_ai_endpoint.model"
+  ],
+  [
+   "google_vertex_ai_reasoning_engine.support",
+   "google_vertex_ai_endpoint.model"
+  ],
+  [
+   "google_dialogflow_cx_agent.desk",
+   "google_dialogflow_cx_playbook.answers"
+  ],
+  [
+   "google_dialogflow_cx_playbook.answers",
+   "google_dialogflow_cx_tool.kb"
+  ],
+  [
+   "google_dialogflow_cx_tool.kb",
+   "google_discovery_engine_data_store.docs"
+  ]
+ ],
+ "no_links": [
+  [
+   "google_dialogflow_cx_flow.main",
+   "google_dialogflow_cx_agent.desk"
+  ],
+  [
+   "google_dialogflow_cx_agent.desk",
+   "google_dialogflow_cx_tool.kb"
+  ],
+  [
+   "tv_gcp_logical_group.vertex_ai_agents",
+   "google_storage_bucket.staging"
+  ]
+ ]
+}

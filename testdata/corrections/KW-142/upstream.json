@@ -1,0 +1,18 @@
+{
+    "google_compute_instance.i": [],
+    "google_compute_network.n": [
+        "tv_gcp_region.us_central1"
+    ],
+    "google_compute_subnetwork.s": [
+        "tv_gcp_zone.None"
+    ],
+    "google_logging_project_sink.logging": [
+        "google_compute_instance.i"
+    ],
+    "tv_gcp_region.us_central1": [
+        "google_compute_subnetwork.s"
+    ],
+    "tv_gcp_zone.None": [
+        "google_compute_instance.i"
+    ]
+}

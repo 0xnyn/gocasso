@@ -1,0 +1,9 @@
+{
+ "title": "The least number of instances is an expression, which reads as one. The plan has the number",
+ "nodes": [
+  "aws_appautoscaling_target.api~4"
+ ],
+ "no_nodes": [
+  "aws_appautoscaling_target.api~5"
+ ]
+}

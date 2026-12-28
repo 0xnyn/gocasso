@@ -1,0 +1,81 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "azurerm_virtual_network.app",
+  "azurerm_virtual_network.app2",
+  "azurerm_subnet.s"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "azurerm_virtual_network.app": [],
+  "azurerm_virtual_network.app2": [
+   "azurerm_subnet.s"
+  ],
+  "azurerm_subnet.s": []
+ },
+ "original_metadata": {
+  "azurerm_virtual_network.app": {
+   "name": "vnet-a",
+   "address_space": [
+    "10.0.0.0/16"
+   ],
+   "module": "main"
+  },
+  "azurerm_virtual_network.app2": {
+   "name": "vnet-b",
+   "address_space": [
+    "10.0.0.0/16"
+   ],
+   "module": "main"
+  },
+  "azurerm_subnet.s": {
+   "name": "s",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "azurerm_virtual_network": {
+     "app": {
+      "name": "vnet-a",
+      "address_space": [
+       "10.0.0.0/16"
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_virtual_network": {
+     "app2": {
+      "name": "vnet-b",
+      "address_space": [
+       "10.0.0.0/16"
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_subnet": {
+     "s": {
+      "name": "s",
+      "virtual_network_name": "${azurerm_virtual_network.app2.name}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

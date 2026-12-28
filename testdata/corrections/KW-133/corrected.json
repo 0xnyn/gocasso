@@ -1,0 +1,9 @@
+{
+    "aws_mq_broker.b": [],
+    "aws_security_group.web_b": [
+        "aws_mq_broker.b"
+    ],
+    "aws_vpc.main": [
+        "aws_security_group.web_b"
+    ]
+}

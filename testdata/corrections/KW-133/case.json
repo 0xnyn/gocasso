@@ -1,0 +1,13 @@
+{
+ "title": "A broker is in a security group of the VPC and in no known subnet. The group disappears, and the broker is in no box",
+ "links": [
+  [
+   "aws_vpc.main",
+   "aws_security_group.web_b"
+  ],
+  [
+   "aws_security_group.web_b",
+   "aws_mq_broker.b"
+  ]
+ ]
+}

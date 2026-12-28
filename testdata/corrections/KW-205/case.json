@@ -1,0 +1,16 @@
+{
+ "title": "The count of the subnets goes from 3 to 2. The database is put in the subnet that is deleted",
+ "links": [
+  [
+   "aws_subnet.db[0]~1",
+   "tv_aws_rds_postgres.main~1"
+  ],
+  [
+   "aws_subnet.db[1]~2",
+   "tv_aws_rds_postgres.main~2"
+  ]
+ ],
+ "no_nodes": [
+  "tv_aws_rds_postgres.main~3"
+ ]
+}

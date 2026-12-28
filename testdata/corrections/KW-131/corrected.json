@@ -1,0 +1,16 @@
+{
+    "aws_vpc.main": [
+        "tv_blank.empty~1"
+    ],
+    "module.net.aws_vpc.this": [
+        "tv_blank.empty~2"
+    ],
+    "tv_aws_region.us-east-1": [
+        "aws_vpc.main"
+    ],
+    "tv_aws_region.us-west-2": [
+        "module.net.aws_vpc.this"
+    ],
+    "tv_blank.empty~1": [],
+    "tv_blank.empty~2": []
+}

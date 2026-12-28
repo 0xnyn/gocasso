@@ -1,0 +1,23 @@
+{
+ "title": "A function is given one of two queues, through the output of a module and an index, and another one of two tables, through a local map. The search in text cannot tell which",
+ "links": [
+  [
+   "aws_lambda_function.first",
+   "module.q.aws_sqs_queue.this[1]~2"
+  ],
+  [
+   "aws_lambda_function.second",
+   "aws_dynamodb_table.b"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_lambda_function.first",
+   "module.q.aws_sqs_queue.this[0]~1"
+  ],
+  [
+   "aws_lambda_function.second",
+   "aws_dynamodb_table.a"
+  ]
+ ]
+}

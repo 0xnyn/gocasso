@@ -1,0 +1,34 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "azurerm_ai_foundry.hub" [label="azurerm_ai_foundry.hub"];
+  "azurerm_ai_foundry_project.research" [label="azurerm_ai_foundry_project.research"];
+  "azurerm_cognitive_account.foundry" [label="azurerm_cognitive_account.foundry"];
+  "azurerm_cognitive_account_project.support" [label="azurerm_cognitive_account_project.support"];
+  "azurerm_cognitive_deployment.chat" [label="azurerm_cognitive_deployment.chat"];
+  "azurerm_cognitive_deployment.embedding" [label="azurerm_cognitive_deployment.embedding"];
+  "azurerm_key_vault.secrets" [label="azurerm_key_vault.secrets"];
+  "azurerm_linux_function_app.api" [label="azurerm_linux_function_app.api"];
+  "azurerm_resource_group.agents" [label="azurerm_resource_group.agents"];
+  "azurerm_search_service.knowledge" [label="azurerm_search_service.knowledge"];
+  "azurerm_storage_account.files" [label="azurerm_storage_account.files"];
+  "azurerm_user_assigned_identity.agent" [label="azurerm_user_assigned_identity.agent"];
+  "azurerm_user_assigned_identity.agent" -> "azurerm_resource_group.agents";
+  "azurerm_storage_account.files" -> "azurerm_resource_group.agents";
+  "azurerm_key_vault.secrets" -> "azurerm_resource_group.agents";
+  "azurerm_search_service.knowledge" -> "azurerm_resource_group.agents";
+  "azurerm_cognitive_account.foundry" -> "azurerm_resource_group.agents";
+  "azurerm_cognitive_account.foundry" -> "azurerm_user_assigned_identity.agent";
+  "azurerm_cognitive_account_project.support" -> "azurerm_cognitive_account.foundry";
+  "azurerm_cognitive_account_project.support" -> "azurerm_resource_group.agents";
+  "azurerm_cognitive_deployment.chat" -> "azurerm_cognitive_account.foundry";
+  "azurerm_cognitive_deployment.embedding" -> "azurerm_cognitive_account.foundry";
+  "azurerm_ai_foundry.hub" -> "azurerm_key_vault.secrets";
+  "azurerm_ai_foundry.hub" -> "azurerm_resource_group.agents";
+  "azurerm_ai_foundry.hub" -> "azurerm_storage_account.files";
+  "azurerm_ai_foundry_project.research" -> "azurerm_ai_foundry.hub";
+  "azurerm_linux_function_app.api" -> "azurerm_cognitive_account.foundry";
+  "azurerm_linux_function_app.api" -> "azurerm_resource_group.agents";
+  "azurerm_linux_function_app.api" -> "azurerm_search_service.knowledge";
+  "azurerm_linux_function_app.api" -> "azurerm_storage_account.files";
+}

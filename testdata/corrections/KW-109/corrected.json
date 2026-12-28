@@ -1,0 +1,7 @@
+{
+    "aws_appautoscaling_target.api": [],
+    "aws_group.iam_roles": [
+        "aws_iam_role.api"
+    ],
+    "aws_iam_role.api": []
+}

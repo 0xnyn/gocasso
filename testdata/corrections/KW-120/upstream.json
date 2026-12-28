@@ -1,0 +1,32 @@
+{
+    "aws_account.eks_control_plane_a": [
+        "aws_eks_cluster.a"
+    ],
+    "aws_account.eks_control_plane_batch": [
+        "aws_eks_cluster.batch"
+    ],
+    "aws_ecr_repository.ecr": [],
+    "aws_eks_cluster.a": [
+        "aws_ecr_repository.ecr",
+        "aws_eks_node_group.one",
+        "aws_eks_node_group.two"
+    ],
+    "aws_eks_cluster.batch": [
+        "aws_ecr_repository.ecr",
+        "aws_eks_node_group.two"
+    ],
+    "aws_eks_node_group.one": [
+        "aws_eks_cluster.a"
+    ],
+    "aws_eks_node_group.two": [
+        "aws_eks_cluster.batch"
+    ],
+    "aws_eks_service.eks": [
+        "aws_eks_cluster.a",
+        "aws_eks_cluster.batch"
+    ],
+    "aws_group.shared_services": [
+        "aws_ecr_repository.ecr",
+        "aws_iam_group.of_services"
+    ]
+}

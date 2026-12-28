@@ -1,0 +1,22 @@
+{
+    "aws_account.eks_control_plane_main": [
+        "aws_eks_cluster.main"
+    ],
+    "aws_ecr_repository.ecr": [],
+    "aws_eks_cluster.main": [
+        "aws_ecr_repository.ecr"
+    ],
+    "aws_eks_service.eks": [
+        "aws_eks_cluster.main"
+    ],
+    "aws_group.iam_roles": [
+        "aws_iam_role.eks"
+    ],
+    "aws_group.shared_services": [
+        "aws_ecr_repository.ecr",
+        "aws_iam_group.of_services"
+    ],
+    "aws_iam_role.eks": [
+        "aws_eks_cluster.main"
+    ]
+}

@@ -1,0 +1,60 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.logs",
+  "aws_sqs_queue.orders"
+ ],
+ "hidden": {},
+ "annotations": {
+  "format": "0.2",
+  "remove": [
+   "*.logs"
+  ]
+ },
+ "original_graphdict": {
+  "aws_sqs_queue.logs": [],
+  "aws_sqs_queue.orders": []
+ },
+ "original_metadata": {
+  "aws_sqs_queue.logs": {
+   "name": "logs",
+   "id": "https://sqs/logs",
+   "module": "main"
+  },
+  "aws_sqs_queue.orders": {
+   "name": "orders",
+   "id": "https://sqs/orders",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "logs": {
+      "name": "logs"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "orders": {
+      "name": "orders"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

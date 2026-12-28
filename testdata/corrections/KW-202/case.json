@@ -1,0 +1,20 @@
+{
+ "title": "A load balancer in a module gets its subnets from the output of another. It is drawn once, and not in each subnet as it is if all is written in one folder",
+ "links": [
+  [
+   "module.net.aws_subnet.public[0]~1",
+   "module.web.aws_security_group.lb_elb~1"
+  ],
+  [
+   "module.net.aws_subnet.public[1]~2",
+   "module.web.aws_security_group.lb_elb~2"
+  ],
+  [
+   "module.web.aws_security_group.lb_elb~2",
+   "aws_alb.elb~2"
+  ]
+ ],
+ "without": [
+  "KW-05"
+ ]
+}

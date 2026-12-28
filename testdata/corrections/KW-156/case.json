@@ -1,0 +1,28 @@
+{
+ "title": "A Lambda function names the security group of the cache in a block, next to its subnet; the block is searched as one text, so the function is in no group",
+ "links": [
+  [
+   "aws_security_group.cache_reader",
+   "aws_lambda_function.reader"
+  ],
+  [
+   "aws_vpc.main",
+   "aws_security_group.cache_reader"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_vpc.main",
+   "aws_lambda_function.reader"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_vpc.main",
+   "aws_lambda_function.reader"
+  ]
+ ],
+ "without": [
+  "KW-197"
+ ]
+}

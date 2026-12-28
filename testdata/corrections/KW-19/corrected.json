@@ -1,0 +1,4 @@
+{
+    "tv_aws_rds_postgres.this[\"eu.main\"]": [],
+    "tv_aws_rds_postgres.this[\"eu.replica\"]": []
+}

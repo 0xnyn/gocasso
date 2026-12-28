@@ -1,0 +1,2664 @@
+{
+ "rules": {
+  "name": "aws",
+  "constants": {
+   "AWS_ACRONYMS_LIST": [
+    "acm",
+    "acm",
+    "alb",
+    "api",
+    "cdn",
+    "db",
+    "dx",
+    "ebs",
+    "ec2",
+    "ecr",
+    "ecs",
+    "efs",
+    "eip",
+    "eks",
+    "elb",
+    "etl",
+    "igw",
+    "iam",
+    "ip",
+    "kms",
+    "lb",
+    "nat",
+    "nlb",
+    "rds",
+    "s3",
+    "sns",
+    "sqs",
+    "vpc",
+    "vpn",
+    "waf"
+   ],
+   "AWS_ALWAYS_DRAW_LINE": [
+    "aws_lb",
+    "aws_iam_role",
+    "aws_volume_attachment",
+    "aws_alb",
+    "aws_nlb",
+    "aws_gwlb",
+    "aws_efs_access_point",
+    "aws_efs_mount_target",
+    "aws_ecs_service",
+    "aws_rds_aurora",
+    "aws_rds_mysql",
+    "aws_rds_postgres"
+   ],
+   "AWS_AUTO_ANNOTATIONS": [
+    {
+     "aws_route53": {
+      "link": [
+       "tv_aws_users.users"
+      ],
+      "arrow": "reverse"
+     }
+    },
+    {
+     "aws_cloudfront_distribution": {
+      "link": [
+       "tv_aws_users.users"
+      ],
+      "arrow": "reverse"
+     }
+    },
+    {
+     "aws_dx_connection": {
+      "link": [
+       "aws_customer_gateway.*"
+      ],
+      "arrow": "reverse"
+     }
+    },
+    {
+     "aws_internet_gateway": {
+      "link": [
+       "tv_aws_internet.internet"
+      ],
+      "delete": [
+       "aws_nat_gateway."
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "aws_eks_cluster": {
+      "link": [
+       "aws_eks_service.eks"
+      ],
+      "arrow": "reverse"
+     }
+    },
+    {
+     "aws_nat_gateway": {
+      "link": [
+       "aws_internet_gateway.*"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "aws_ecs_service": {
+      "link": [
+       "aws_ecr_repository.ecr"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "aws_eks_cluster": {
+      "link": [
+       "aws_ecr_repository.ecr"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "aws_api_gateway": {
+      "link": [
+       "tv_aws_mobile_client.mobile"
+      ],
+      "arrow": "reverse"
+     }
+    },
+    {
+     "aws_ecs_": {
+      "link": [
+       "aws_ecs_cluster.ecs"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "aws_lambda": {
+      "link": [
+       "aws_cloudwatch_log_group.cloudwatch"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "aws_bedrockagentcore_agent_runtime.": {
+      "link": [
+       "aws_bedrockagentcore_workload_identity.*"
+      ],
+      "arrow": "reverse",
+      "follow_forced_origin": true
+     }
+    },
+    {
+     "aws_bedrockagentcore_gateway.": {
+      "link": [
+       "aws_bedrockagentcore_workload_identity.*"
+      ],
+      "arrow": "reverse",
+      "follow_forced_origin": true
+     }
+    },
+    {
+     "aws_bedrockagentcore_token_vault_cmk.": {
+      "link": [
+       "aws_bedrockagentcore_workload_identity.*"
+      ],
+      "arrow": "reverse",
+      "follow_forced_origin": true
+     }
+    },
+    {
+     "aws_bedrockagentcore_token_vault_cmk.": {
+      "link": [
+       "aws_kms_key.*"
+      ],
+      "arrow": "forward",
+      "follow_forced_origin": true
+     }
+    },
+    {
+     "aws_cognito_user_pool.": {
+      "link": [
+       "tv_aws_users.users"
+      ],
+      "arrow": "reverse",
+      "follow_forced_origin": true
+     }
+    },
+    {
+     "aws_lambda_function_url.": {
+      "link": [
+       "tv_aws_users.users"
+      ],
+      "arrow": "reverse",
+      "follow_forced_origin": true
+     }
+    },
+    {
+     "aws_rolesanywhere_trust_anchor.": {
+      "link": [
+       "tv_aws_client.workstation"
+      ],
+      "arrow": "reverse",
+      "follow_forced_origin": true
+     }
+    }
+   ],
+   "AWS_BIDIRECTIONAL_NODES": [
+    "tv_aws_internet",
+    "tv_aws_onprem"
+   ],
+   "AWS_BOX_LINK_MINIMUM": 3,
+   "AWS_BOX_LINK_SKIP": [
+    "shared_services"
+   ],
+   "AWS_CONSOLIDATED_NODES": [
+    {
+     "aws_route53": {
+      "resource_name": "aws_route53_record.route_53",
+      "import_location": "resource_classes.aws.network"
+     }
+    },
+    {
+     "aws_cloudwatch_log": {
+      "resource_name": "aws_cloudwatch_log_group.cloudwatch",
+      "import_location": "resource_classes.aws.management"
+     }
+    },
+    {
+     "aws_cloudwatch_event": {
+      "resource_name": "aws_cloudwatch_event_rule.eventbridge",
+      "import_location": "resource_classes.aws.integration"
+     }
+    },
+    {
+     "aws_sns_topic": {
+      "resource_name": "aws_sns_topic.sns",
+      "import_location": "resource_classes.aws.integration"
+     }
+    },
+    {
+     "aws_api_gateway": {
+      "resource_name": "aws_api_gateway_integration.gateway",
+      "import_location": "resource_classes.aws.network"
+     }
+    },
+    {
+     "aws_acm": {
+      "resource_name": "aws_acm_certificate.acm",
+      "import_location": "resource_classes.aws.security"
+     }
+    },
+    {
+     "aws_ssm_parameter": {
+      "resource_name": "aws_ssm_parameter.ssmparam",
+      "import_location": "resource_classes.aws.management"
+     }
+    },
+    {
+     "aws_dx_gateway": {
+      "resource_name": "aws_dx_gateway.directconnect",
+      "import_location": "resource_classes.aws.network"
+     }
+    },
+    {
+     "aws_dx": {
+      "resource_name": "aws_dx_connection.directconnect",
+      "import_location": "resource_classes.aws.network"
+     }
+    },
+    {
+     "aws_lb": {
+      "resource_name": "aws_lb.elb",
+      "import_location": "resource_classes.aws.network"
+     }
+    },
+    {
+     "aws_ecs": {
+      "resource_name": "aws_ecs_service.ecs",
+      "import_location": "resource_classes.aws.compute"
+     }
+    },
+    {
+     "aws_internet_gateway": {
+      "resource_name": "aws_internet_gateway.igw",
+      "import_location": "resource_classes.aws.network"
+     }
+    },
+    {
+     "aws_efs_file_system": {
+      "resource_name": "aws_efs_file_system.efs",
+      "import_location": "resource_classes.aws.storage"
+     }
+    },
+    {
+     "aws_kms": {
+      "resource_name": "aws_kms_key.kms",
+      "import_location": "resource_classes.aws.kms"
+     }
+    },
+    {
+     "aws_eip": {
+      "resource_name": "aws_eip.elastic_ip",
+      "import_location": "resource_classes.eip.eip"
+     }
+    },
+    {
+     "aws_autoscaling_policy": {
+      "resource_name": "aws_autoscaling_policy.autoscaling_policy",
+      "import_location": "resource_classes.aws.compute"
+     }
+    },
+    {
+     "aws_sagemaker_endpoint": {
+      "resource_name": "aws_sagemaker_endpoint.endpoint",
+      "import_location": "resource_classes.aws.ml"
+     }
+    },
+    {
+     "aws_appsync_graphql_api": {
+      "resource_name": "aws_appsync_graphql_api.graphql_api",
+      "import_location": "resource_classes.aws.network"
+     }
+    },
+    {
+     "aws_secretsmanager_secret": {
+      "resource_name": "aws_secretsmanager_secret.secretsmanager",
+      "import_location": "resource_classes.aws.security"
+     }
+    },
+    {
+     "aws_cognito": {
+      "resource_name": "aws_cognito_user_pool.cognito",
+      "import_location": "resource_classes.aws.security"
+     }
+    },
+    {
+     "aws_wafv2": {
+      "resource_name": "aws_wafv2_web_acl.waf",
+      "import_location": "resource_classes.aws.security"
+     }
+    },
+    {
+     "aws_waf": {
+      "resource_name": "aws_waf_web_acl.waf",
+      "import_location": "resource_classes.aws.security"
+     }
+    }
+   ],
+   "AWS_DISCONNECT_LIST": [],
+   "AWS_DRAW_ORDER": [
+    [
+     "tv_aws_users",
+     "tv_aws_internet",
+     "tv_aws_device",
+     "tv_aws_onprem",
+     "tv_aws_mobile_client",
+     "tv_aws_server",
+     "tv_aws_database",
+     "tv_aws_client",
+     "tv_aws_iot_sensor",
+     "tv_aws_user",
+     "tv_aws_authenticated_user",
+     "tv_aws_office_building",
+     "tv_aws_management_console",
+     "tv_aws_globe",
+     "tv_aws_email"
+    ],
+    [
+     "aws_route53",
+     "aws_cloudfront_distribution",
+     "aws_internet_gateway",
+     "aws_api_gateway",
+     "aws_apigateway",
+     "aws_cloudwatch_event",
+     "aws_sns_topic",
+     "aws_cognito",
+     "aws_wafv2",
+     "aws_waf",
+     "aws_appsync"
+    ],
+    [
+     "aws_vpc",
+     "aws_az",
+     "tv_aws_az",
+     "aws_group",
+     "aws_account",
+     "aws_appautoscaling_target",
+     "aws_autoscaling_group",
+     "aws_subnet",
+     "aws_security_group",
+     "tv_aws_onprem",
+     "tv_aws_region"
+    ],
+    [
+     {
+      "aws_route53": {
+       "resource_name": "aws_route53_record.route_53",
+       "import_location": "resource_classes.aws.network"
+      }
+     },
+     {
+      "aws_cloudwatch_log": {
+       "resource_name": "aws_cloudwatch_log_group.cloudwatch",
+       "import_location": "resource_classes.aws.management"
+      }
+     },
+     {
+      "aws_cloudwatch_event": {
+       "resource_name": "aws_cloudwatch_event_rule.eventbridge",
+       "import_location": "resource_classes.aws.integration"
+      }
+     },
+     {
+      "aws_sns_topic": {
+       "resource_name": "aws_sns_topic.sns",
+       "import_location": "resource_classes.aws.integration"
+      }
+     },
+     {
+      "aws_api_gateway": {
+       "resource_name": "aws_api_gateway_integration.gateway",
+       "import_location": "resource_classes.aws.network"
+      }
+     },
+     {
+      "aws_acm": {
+       "resource_name": "aws_acm_certificate.acm",
+       "import_location": "resource_classes.aws.security"
+      }
+     },
+     {
+      "aws_ssm_parameter": {
+       "resource_name": "aws_ssm_parameter.ssmparam",
+       "import_location": "resource_classes.aws.management"
+      }
+     },
+     {
+      "aws_dx_gateway": {
+       "resource_name": "aws_dx_gateway.directconnect",
+       "import_location": "resource_classes.aws.network"
+      }
+     },
+     {
+      "aws_dx": {
+       "resource_name": "aws_dx_connection.directconnect",
+       "import_location": "resource_classes.aws.network"
+      }
+     },
+     {
+      "aws_lb": {
+       "resource_name": "aws_lb.elb",
+       "import_location": "resource_classes.aws.network"
+      }
+     },
+     {
+      "aws_ecs": {
+       "resource_name": "aws_ecs_service.ecs",
+       "import_location": "resource_classes.aws.compute"
+      }
+     },
+     {
+      "aws_internet_gateway": {
+       "resource_name": "aws_internet_gateway.igw",
+       "import_location": "resource_classes.aws.network"
+      }
+     },
+     {
+      "aws_efs_file_system": {
+       "resource_name": "aws_efs_file_system.efs",
+       "import_location": "resource_classes.aws.storage"
+      }
+     },
+     {
+      "aws_kms": {
+       "resource_name": "aws_kms_key.kms",
+       "import_location": "resource_classes.aws.kms"
+      }
+     },
+     {
+      "aws_eip": {
+       "resource_name": "aws_eip.elastic_ip",
+       "import_location": "resource_classes.eip.eip"
+      }
+     },
+     {
+      "aws_autoscaling_policy": {
+       "resource_name": "aws_autoscaling_policy.autoscaling_policy",
+       "import_location": "resource_classes.aws.compute"
+      }
+     },
+     {
+      "aws_sagemaker_endpoint": {
+       "resource_name": "aws_sagemaker_endpoint.endpoint",
+       "import_location": "resource_classes.aws.ml"
+      }
+     },
+     {
+      "aws_appsync_graphql_api": {
+       "resource_name": "aws_appsync_graphql_api.graphql_api",
+       "import_location": "resource_classes.aws.network"
+      }
+     },
+     {
+      "aws_secretsmanager_secret": {
+       "resource_name": "aws_secretsmanager_secret.secretsmanager",
+       "import_location": "resource_classes.aws.security"
+      }
+     },
+     {
+      "aws_cognito": {
+       "resource_name": "aws_cognito_user_pool.cognito",
+       "import_location": "resource_classes.aws.security"
+      }
+     },
+     {
+      "aws_wafv2": {
+       "resource_name": "aws_wafv2_web_acl.waf",
+       "import_location": "resource_classes.aws.security"
+      }
+     },
+     {
+      "aws_waf": {
+       "resource_name": "aws_waf_web_acl.waf",
+       "import_location": "resource_classes.aws.security"
+      }
+     }
+    ],
+    [
+     ""
+    ]
+   ],
+   "AWS_EDGE_NODES": [
+    "aws_route53",
+    "aws_cloudfront_distribution",
+    "aws_internet_gateway",
+    "aws_api_gateway",
+    "aws_apigateway",
+    "aws_cloudwatch_event",
+    "aws_sns_topic",
+    "aws_cognito",
+    "aws_wafv2",
+    "aws_waf",
+    "aws_appsync"
+   ],
+   "AWS_FORCED_DEST": [
+    "aws_rds",
+    "aws_instance",
+    "aws_elasticache"
+   ],
+   "AWS_FORCED_ORIGIN": [
+    "aws_route53",
+    "aws_cloudfront_distribution",
+    "aws_cloudwatch_event",
+    "aws_sns_topic",
+    "aws_sfn_state_machine",
+    "aws_s3_bucket_notification",
+    "aws_wafv2_web_acl",
+    "aws_waf_web_acl",
+    "aws_bedrockagentcore_gateway_target.",
+    "aws_bedrockagentcore_gateway.",
+    "aws_bedrockagentcore_agent_runtime.",
+    "aws_bedrockagentcore_workload_identity."
+   ],
+   "AWS_GROUP_LINKS": [
+    {
+     "resource_type": "aws_vpc_peering_connection",
+     "local_attribute": "vpc_id",
+     "icon": "resource_images/aws/networking-content-delivery/vpc-peering-connection.png",
+     "remote_attribute": "peer_vpc_id",
+     "label": "peering"
+    }
+   ],
+   "AWS_GROUP_NODES": [
+    "aws_vpc",
+    "aws_az",
+    "tv_aws_az",
+    "aws_group",
+    "aws_account",
+    "aws_appautoscaling_target",
+    "aws_autoscaling_group",
+    "aws_subnet",
+    "aws_security_group",
+    "tv_aws_onprem",
+    "tv_aws_region"
+   ],
+   "AWS_HIDE_NODES": [
+    "aws_security_group_rule",
+    "aws_route",
+    "aws_route_table",
+    "aws_ec2_transit_gateway_route",
+    "aws_ec2_transit_gateway_route_table",
+    "aws_ec2_transit_gateway_route_table_association",
+    "aws_ec2_transit_gateway_route_table_propagation",
+    "aws_networkfirewall_firewall_policy",
+    "aws_networkfirewall_rule_group",
+    "aws_vpc_dhcp_options",
+    "aws_vpc_dhcp_options_association",
+    "aws_iam_instance_profile",
+    "aws_default_route_table",
+    "aws_default_network_acl",
+    "aws_default_security_group",
+    "aws_s3_bucket_lifecycle_configuration",
+    "aws_s3_bucket_logging",
+    "aws_s3_bucket_policy",
+    "aws_s3_bucket_server_side_encryption_configuration",
+    "aws_s3_bucket_versioning",
+    "aws_vpc_security_group_egress_rule",
+    "aws_vpc_security_group_ingress_rule",
+    "aws_appautoscaling_policy",
+    "aws_ecr_lifecycle_policy",
+    "random_password",
+    "aws_s3_bucket_public_access_block",
+    "aws_s3_bucket_website_configuration",
+    "aws_s3_bucket_acl",
+    "aws_s3_bucket_notification",
+    "aws_s3_bucket_replication_configuration",
+    "aws_lambda_permission",
+    "aws_sqs_queue_policy",
+    "aws_iam_group_policy_attachment",
+    "aws_db_subnet_group",
+    "aws_elasticache_subnet_group",
+    "aws_iam_account_password_policy",
+    "aws_iam_account_alias",
+    "aws_iam_access_key",
+    "aws_iam_user_login_profile"
+   ],
+   "AWS_IMPLIED_CONNECTIONS": {
+    "certificate_arn": "aws_acm_certificate",
+    "container_definitions": "aws_ecr_repository"
+   },
+   "AWS_LOGICAL_GROUP_NODES": [
+    "aws_group"
+   ],
+   "AWS_MULTI_INSTANCE_PATTERNS": [
+    {
+     "resource_types": [
+      "aws_lb",
+      "aws_alb",
+      "aws_nlb",
+      "aws_gwlb"
+     ],
+     "trigger_attributes": [
+      "subnets"
+     ],
+     "also_expand_attributes": [
+      "security_groups"
+     ],
+     "resource_pattern": "\\$\\{(aws_\\w+\\.\\w+)",
+     "description": "ALB/NLB spanning multiple subnets"
+    },
+    {
+     "resource_types": [
+      "aws_ecs_service"
+     ],
+     "trigger_attributes": [
+      "subnets"
+     ],
+     "also_expand_attributes": [
+      "security_groups"
+     ],
+     "resource_pattern": "\\$\\{(aws_\\w+\\.\\w+)",
+     "description": "ECS service spanning multiple subnets"
+    },
+    {
+     "resource_types": [
+      "aws_ec2_transit_gateway_vpc_attachment"
+     ],
+     "trigger_attributes": [
+      "subnet_ids"
+     ],
+     "also_expand_attributes": [],
+     "resource_pattern": "\\$\\{(aws_subnet\\.\\w+)",
+     "link_referenced_instances": true,
+     "description": "Transit Gateway attachment with a subnet in each zone"
+    },
+    {
+     "resource_types": [
+      "aws_networkfirewall_firewall"
+     ],
+     "trigger_attributes": [
+      "subnet_mapping",
+      "dynamic"
+     ],
+     "also_expand_attributes": [],
+     "resource_pattern": "\\$\\{(aws_subnet\\.\\w+)",
+     "link_referenced_instances": true,
+     "description": "Network Firewall with an endpoint in each subnet"
+    },
+    {
+     "resource_types": [
+      "aws_vpc_endpoint"
+     ],
+     "trigger_attributes": [
+      "subnet_ids"
+     ],
+     "also_expand_attributes": [],
+     "resource_pattern": "\\$\\{(aws_subnet\\.\\w+)",
+     "link_referenced_instances": true,
+     "description": "Interface VPC endpoint with a network interface in each subnet"
+    },
+    {
+     "resource_types": [
+      "aws_directory_service_directory"
+     ],
+     "trigger_attributes": [
+      "vpc_settings",
+      "connect_settings"
+     ],
+     "also_expand_attributes": [],
+     "resource_pattern": "\\$\\{(aws_subnet\\.\\w+)",
+     "link_referenced_instances": true,
+     "description": "Directory Service with domain controllers in two subnets"
+    },
+    {
+     "resource_types": [
+      "aws_bedrockagentcore_agent_runtime",
+      "aws_bedrockagentcore_code_interpreter",
+      "aws_bedrockagentcore_browser"
+     ],
+     "trigger_attributes": [
+      "network_configuration"
+     ],
+     "also_expand_attributes": [],
+     "resource_pattern": "\\$\\{(aws_subnet\\.\\w+)",
+     "link_referenced_instances": true,
+     "description": "AgentCore runtime, code interpreter or browser in VPC mode, with a network interface in each subnet"
+    }
+   ],
+   "AWS_NAME_REPLACEMENTS": {
+    "az": "Availability Zone",
+    "alb": "App Load Balancer",
+    "appautoscaling_target": "Auto Scaling",
+    "route_table_association": "Route Table",
+    "ecs_service_fargate": "Fargate",
+    "eip": "Elastic IP",
+    "instance": "EC2",
+    "lambda_function": "Lambda",
+    "iam_role": "Role",
+    "dx": "Direct Connect",
+    "cloudfront_distribution": "Cloudfront",
+    "iam_policy": "policy",
+    "lb": "ELB Service",
+    "gwlb": "Gateway Load Balancer",
+    "bedrockagentcore": "AgentCore",
+    "bedrockagentcore_agent_runtime": "AgentCore Runtime",
+    "bedrockagentcore_workload_identity": "AgentCore Identity",
+    "bedrockagentcore_token_vault_cmk": "AgentCore Token Vault Key",
+    "bedrockagent": "Bedrock Agent",
+    "bedrockagent_knowledge_base": "Knowledge Base",
+    "s3tables": "S3 Tables",
+    "s3tables_table_bucket": "S3 Table Bucket",
+    "s3vectors": "S3 Vectors",
+    "s3vectors_vector_bucket": "S3 Vector Bucket",
+    "this": ""
+   },
+   "AWS_NEVER_DRAW_LINE": [],
+   "AWS_NODE_VARIANTS": {
+    "aws_ecs_service": {
+     "FARGATE": "aws_fargate",
+     "EC2": "aws_ec2ecs"
+    },
+    "aws_eks_cluster": {
+     "compute_config": "aws_eks_cluster_auto"
+    },
+    "aws_lb": {
+     "attribute": "load_balancer_type",
+     "default": "application",
+     "values": {
+      "application": "aws_alb",
+      "network": "aws_nlb",
+      "gateway": "aws_gwlb"
+     }
+    },
+    "aws_rds": {
+     "aurora-mysql": "aws_rds_aurora_mysql",
+     "aurora-postgresql": "aws_rds_aurora_postgres",
+     "aurora": "aws_rds_aurora",
+     "mysql": "aws_rds_mysql",
+     "postgres": "aws_rds_postgres",
+     "mariadb": "aws_rds_mariadb",
+     "oracle": "aws_rds_oracle",
+     "sqlserver": "aws_rds_sqlserver"
+    },
+    "aws_db_instance": {
+     "aurora-mysql": "aws_rds_aurora_mysql",
+     "aurora-postgresql": "aws_rds_aurora_postgres",
+     "aurora": "aws_rds_aurora",
+     "mysql": "aws_rds_mysql",
+     "postgres": "aws_rds_postgres",
+     "mariadb": "aws_rds_mariadb",
+     "oracle": "aws_rds_oracle",
+     "sqlserver": "aws_rds_sqlserver"
+    }
+   },
+   "AWS_OUTER_NODES": [
+    "tv_aws_users",
+    "tv_aws_internet",
+    "tv_aws_device",
+    "tv_aws_onprem",
+    "tv_aws_mobile_client",
+    "tv_aws_server",
+    "tv_aws_database",
+    "tv_aws_client",
+    "tv_aws_iot_sensor",
+    "tv_aws_user",
+    "tv_aws_authenticated_user",
+    "tv_aws_office_building",
+    "tv_aws_management_console",
+    "tv_aws_globe",
+    "tv_aws_email"
+   ],
+   "AWS_REPEATED_TYPE_BOX_MINIMUM": 10,
+   "AWS_REVERSE_ARROW_LIST": [
+    "aws_route53",
+    "aws_cloudfront",
+    "aws_cloudwatch_event",
+    "aws_sfn_state_machine",
+    "aws_vpc.",
+    "aws_subnet.",
+    "aws_appautoscaling_target",
+    "aws_iam_role.",
+    "aws_rds_aurora"
+   ],
+   "AWS_SHARED_SERVICES": [
+    "aws_acm_certificate",
+    "aws_cloudwatch_log_group",
+    "aws_ecr_repository",
+    "aws_efs_file_system",
+    "aws_ssm_parameter",
+    "aws_kms_key",
+    "aws_eip",
+    "aws_secretsmanager"
+   ],
+   "AWS_SIMPLIFIED_COMPUTE_TYPES": [
+    "aws_instance",
+    "aws_fargate",
+    "aws_ecs_service",
+    "aws_lambda_function",
+    "aws_eks_cluster"
+   ],
+   "AWS_SIMPLIFIED_GATEWAY_TYPES": [
+    "aws_nat_gateway"
+   ],
+   "AWS_SIMPLIFIED_INTERNET_GATEWAY_TYPES": [
+    "aws_internet_gateway"
+   ],
+   "AWS_SIMPLIFIED_REMOVE_NODES": [
+    "aws_vpc",
+    "aws_az",
+    "tv_aws_az",
+    "aws_subnet",
+    "aws_security_group",
+    "aws_account",
+    "tv_aws_region",
+    "aws_route_table",
+    "aws_route_table_association",
+    "aws_route",
+    "aws_eip",
+    "aws_db_subnet_group",
+    "aws_default_network_acl",
+    "aws_default_route_table",
+    "aws_default_security_group",
+    "aws_security_group_rule",
+    "aws_network_interface",
+    "aws_iam_role",
+    "aws_iam_policy",
+    "aws_iam_role_policy_attachment",
+    "aws_iam_role_policy",
+    "aws_iam_instance_profile",
+    "aws_iam_group",
+    "aws_iam_policy_attachment",
+    "aws_lambda_layer_version",
+    "aws_bedrockagentcore_agent_runtime_endpoint",
+    "aws_bedrockagentcore_memory_strategy",
+    "aws_bedrockagentcore_gateway_target",
+    "aws_bedrockagentcore_gateway_rule",
+    "aws_bedrockagentcore_policy",
+    "aws_bedrockagentcore_browser_profile",
+    "aws_bedrockagentcore_resource_policy",
+    "aws_bedrockagentcore_token_vault_cmk",
+    "aws_s3vectors_vector_bucket_policy"
+   ],
+   "AWS_SIMPLIFIED_SUMMARY": [
+    {
+     "types": [
+      "aws_iam_role"
+     ],
+     "label": "IAM roles",
+     "box": "aws_group.iam",
+     "link_users": true
+    },
+    {
+     "types": [
+      "aws_iam_policy",
+      "aws_iam_role_policy",
+      "aws_iam_role_policy_attachment",
+      "aws_iam_policy_attachment"
+     ],
+     "label": "IAM policies",
+     "box": "aws_group.iam"
+    }
+   ],
+   "AWS_SKIP_SINGULAR_EXPANSION": [
+    "aws_eks_fargate_profile",
+    "aws_eks_node_group"
+   ],
+   "ICON_LIBRARY": "aws",
+   "OLLAMA_HOST": "http://localhost:11434",
+   "OLLAMA_MODEL": "llama3",
+   "PROVIDER_NAME": "AWS",
+   "PROVIDER_PREFIX": [
+    "aws_"
+   ]
+  },
+  "handlers": {
+   "aws_eks_node_group": {
+    "description": "Pure Config-Driven: Expand EKS node groups to numbered instances per subnet",
+    "transformations": [
+     {
+      "operation": "expand_to_numbered_instances",
+      "params": {
+       "resource_pattern": "aws_eks_node_group",
+       "subnet_key": "subnet_ids",
+       "skip_if_numbered": true
+      }
+     }
+    ]
+   },
+   "aws_eks_fargate_profile": {
+    "description": "Pure Config-Driven: Expand Fargate profiles to numbered instances per subnet",
+    "transformations": [
+     {
+      "operation": "expand_to_numbered_instances",
+      "params": {
+       "resource_pattern": "aws_eks_fargate_profile",
+       "subnet_key": "subnet_ids",
+       "skip_if_numbered": true
+      }
+     }
+    ]
+   },
+   "aws_iam_instance_profile": {
+    "description": "Pure Config-Driven: Bridge IAM role connections through instance profiles to target resources (launch templates, EC2, etc.)",
+    "transformations": [
+     {
+      "operation": "create_transitive_links",
+      "params": {
+       "source_pattern": "aws_iam_role",
+       "intermediate_pattern": "aws_iam_instance_profile",
+       "target_pattern": "aws_",
+       "remove_intermediate": false
+      }
+     }
+    ]
+   },
+   "aws_iam_role_policy_attachment": {
+    "description": "Pure Config-Driven: Bridge IAM role connections through policy attachments to target policy",
+    "transformations": [
+     {
+      "operation": "link_via_common_connection",
+      "params": {
+       "source_pattern": "aws_iam_role.",
+       "target_pattern": "aws_iam_policy",
+       "remove_shared_connection": false
+      }
+     },
+     {
+      "operation": "delete_nodes",
+      "params": {
+       "resource_pattern": "aws_iam_role_policy_attachment",
+       "remove_from_parents": true
+      }
+     }
+    ]
+   },
+   "aws_autoscaling_group": {
+    "description": "Pure Function: Expand autoscaling groups, launch templates and policies to numbered instances per subnet",
+    "additional_handler_function": "expand_autoscaling_groups_to_subnets"
+   },
+   "random_string": {
+    "description": "Pure Config-Driven: Remove random string resources",
+    "transformations": [
+     {
+      "operation": "delete_nodes",
+      "params": {
+       "resource_pattern": "random_string.",
+       "remove_from_parents": true
+      }
+     }
+    ]
+   },
+   "aws_customer_gateway": {
+    "description": "Pure Config-Driven: Draw customer gateways, the AWS record of a router on the customer's premises, inside a corporate data centre box outside the AWS Cloud",
+    "transformations": [
+     {
+      "operation": "move_into_group",
+      "params": {
+       "resource_pattern": "aws_customer_gateway",
+       "group_name": "tv_aws_onprem.corporate_datacenter"
+      }
+     }
+    ]
+   },
+   "aws_db_subnet_group": {
+    "description": "Pure Config-Driven: Move DB subnet groups from subnets to VPC, redirect to security groups",
+    "transformations": [
+     {
+      "operation": "move_to_vpc_parent",
+      "params": {
+       "resource_pattern": "aws_db_subnet_group"
+      }
+     },
+     {
+      "operation": "redirect_to_security_group",
+      "params": {
+       "resource_pattern": "aws_db_subnet_group"
+      }
+     }
+    ]
+   },
+   "aws_cloudfront_distribution": {
+    "description": "Pure Config-Driven: Connect CloudFront to the load balancers and other origins it serves",
+    "transformations": [
+     {
+      "operation": "link_via_shared_child",
+      "params": {
+       "source_pattern": "aws_cloudfront",
+       "target_pattern": "aws_lb",
+       "remove_intermediate": false
+      }
+     },
+     {
+      "operation": "link_by_metadata_pattern",
+      "params": {
+       "source_pattern": "aws_cloudfront",
+       "target_resource": "aws_acm_certificate.acm",
+       "metadata_key": "viewer_certificate",
+       "metadata_value_pattern": "acm_certificate_arn"
+      }
+     }
+    ]
+   },
+   "aws_api_gateway_rest_api": {
+    "description": "Pure Config-Driven: Link consolidated API Gateway to Lambda via shared lambda_permission connection",
+    "transformations": [
+     {
+      "operation": "link_via_common_connection",
+      "params": {
+       "source_pattern": "aws_api_gateway_integration",
+       "target_pattern": "aws_lambda_function",
+       "remove_shared_connection": false
+      }
+     }
+    ]
+   },
+   "aws_route_table": {
+    "description": "Pure Config-Driven: Give each subnet its own copy of a route table shared with its siblings - a node can only be drawn in one cluster, so sharing leaves the other subnets empty and they drift out of their parent",
+    "transformations": [
+     {
+      "operation": "expand_shared_children",
+      "params": {
+       "parent_pattern": "aws_subnet.",
+       "child_pattern": "aws_route_table."
+      }
+     }
+    ]
+   },
+   "aws_subnet": {
+    "description": "Pure Config-Driven: Give each subnet its own copy of a shared NAT gateway, then create availability zone nodes and link to subnets, reading each subnet's zone from the plan",
+    "transformations": [
+     {
+      "operation": "expand_shared_children",
+      "params": {
+       "parent_pattern": "aws_subnet.",
+       "child_pattern": "aws_nat_gateway."
+      }
+     },
+     {
+      "operation": "insert_intermediate_node",
+      "params": {
+       "parent_pattern": "aws_vpc",
+       "child_pattern": "aws_subnet",
+       "intermediate_node_generator": "generate_az_node_name",
+       "plan_metadata_keys": [
+        "availability_zone",
+        "availability_zone_id",
+        "region"
+       ],
+       "create_if_missing": true,
+       "one_per_parent": true
+      }
+     }
+    ]
+   },
+   "aws_lambda_function": {
+    "description": "Pure Config-Driven: Move Lambda functions from subnets to VPC level to avoid duplication",
+    "transformations": [
+     {
+      "operation": "move_to_vpc_parent",
+      "params": {
+       "resource_pattern": "aws_lambda_function"
+      }
+     }
+    ]
+   },
+   "aws_appautoscaling_target": {
+    "description": "Hybrid: Number an autoscaling target and its service per subnet, and draw the target in the subnet in place of the service",
+    "handler_execution_order": "before",
+    "additional_handler_function": "aws_handle_autoscaling",
+    "transformations": [
+     {
+      "operation": "link_via_common_connection",
+      "params": {
+       "source_pattern": "aws_subnet",
+       "target_pattern": "aws_appautoscaling_target",
+       "remove_shared_connection": true
+      }
+     }
+    ]
+   },
+   "aws_efs_file_system": {
+    "description": "Hybrid: Handle EFS mount targets and file system relationships",
+    "additional_handler_function": "aws_handle_efs",
+    "transformations": [
+     {
+      "operation": "bidirectional_link",
+      "params": {
+       "source_pattern": "aws_efs_mount_target",
+       "target_pattern": "aws_efs_file_system",
+       "cleanup_reverse": true
+      }
+     }
+    ]
+   },
+   "aws_security_group": {
+    "description": "Pure Function: Process security group relationships and reverse connections",
+    "additional_handler_function": "aws_handle_sg"
+   },
+   "aws_lb": {
+    "description": "Pure Function: Handle load balancer type variants and connections",
+    "additional_handler_function": "aws_handle_lb"
+   },
+   "aws_eks": {
+    "description": "Pure Function: Handle EKS cluster and node group configurations",
+    "additional_handler_function": "aws_handle_eks"
+   },
+   "helm_release": {
+    "description": "Pure Function: Handle helm release resources",
+    "additional_handler_function": "helm_release_handler"
+   },
+   "aws_elasticache_replication_group": {
+    "description": "Pure Config-Driven: Expand replication groups to numbered instances per subnet",
+    "transformations": [
+     {
+      "operation": "expand_to_numbered_instances",
+      "params": {
+       "resource_pattern": "aws_elasticache_replication_group",
+       "subnet_key": "subnet_group_name",
+       "skip_if_numbered": true,
+       "inherit_connections": false
+      }
+     },
+     {
+      "operation": "move_to_vpc_parent",
+      "params": {
+       "resource_pattern": "aws_elasticache_subnet_group"
+      }
+     },
+     {
+      "operation": "redirect_to_security_group",
+      "params": {
+       "resource_pattern": "aws_elasticache_subnet_group"
+      }
+     }
+    ]
+   },
+   "aws_elasticache_cluster": {
+    "description": "Pure Config-Driven: Expand ElastiCache clusters to numbered instances per subnet",
+    "transformations": [
+     {
+      "operation": "expand_to_numbered_instances",
+      "params": {
+       "resource_pattern": "aws_elasticache_cluster",
+       "subnet_key": "subnet_group_name",
+       "skip_if_numbered": true,
+       "inherit_connections": false
+      }
+     }
+    ]
+   },
+   "aws_sagemaker_endpoint": {
+    "description": "Pure Config-Driven: Delete endpoint_configuration (consolidation via AWS_CONSOLIDATED_NODES)",
+    "transformations": [
+     {
+      "operation": "delete_nodes",
+      "params": {
+       "resource_pattern": "aws_sagemaker_endpoint_configuration",
+       "remove_from_parents": true
+      }
+     }
+    ]
+   },
+   "aws_vpc": {
+    "description": "Pure Function: Draw each VPC in a box for its region when the VPCs span more than one region (single-region diagrams get no region box)",
+    "additional_handler_function": "aws_handle_vpc_region_grouping"
+   },
+   "aws_s3_bucket": {
+    "description": "Pure Function: Group S3 buckets by region for cross-region replication scenarios",
+    "additional_handler_function": "aws_handle_s3_cross_region_grouping"
+   },
+   "aws_s3_bucket_notification": {
+    "description": "Pure Config-Driven: Link S3 notifications to targets + create transitive S3 bucket → target links",
+    "transformations": [
+     {
+      "operation": "link_by_metadata_pattern",
+      "params": {
+       "source_pattern": "aws_s3_bucket_notification",
+       "target_resource": "aws_lambda_function",
+       "metadata_key": "lambda_function",
+       "metadata_value_pattern": "arn:aws:lambda"
+      }
+     },
+     {
+      "operation": "link_by_metadata_pattern",
+      "params": {
+       "source_pattern": "aws_s3_bucket_notification",
+       "target_resource": "aws_sns_topic",
+       "metadata_key": "topic",
+       "metadata_value_pattern": "arn:aws:sns"
+      }
+     },
+     {
+      "operation": "link_by_metadata_pattern",
+      "params": {
+       "source_pattern": "aws_s3_bucket_notification",
+       "target_resource": "aws_sqs_queue",
+       "metadata_key": "queue",
+       "metadata_value_pattern": "arn:aws:sqs"
+      }
+     },
+     {
+      "operation": "create_transitive_links",
+      "params": {
+       "source_pattern": "aws_s3_bucket",
+       "intermediate_pattern": "aws_s3_bucket_notification",
+       "target_pattern": "aws_lambda_function",
+       "remove_intermediate": false
+      }
+     },
+     {
+      "operation": "create_transitive_links",
+      "params": {
+       "source_pattern": "aws_s3_bucket",
+       "intermediate_pattern": "aws_s3_bucket_notification",
+       "target_pattern": "aws_sns_topic",
+       "remove_intermediate": false
+      }
+     },
+     {
+      "operation": "create_transitive_links",
+      "params": {
+       "source_pattern": "aws_s3_bucket",
+       "intermediate_pattern": "aws_s3_bucket_notification",
+       "target_pattern": "aws_sqs_queue",
+       "remove_intermediate": false
+      }
+     }
+    ]
+   },
+   "aws_secretsmanager_secret": {
+    "description": "Pure Config-Driven: Link Secrets Manager to rotation Lambda functions",
+    "transformations": [
+     {
+      "operation": "link_by_metadata_pattern",
+      "params": {
+       "source_pattern": "aws_secretsmanager_secret_rotation",
+       "target_resource": "aws_lambda_function",
+       "metadata_key": "rotation_lambda_arn",
+       "metadata_value_pattern": "function:"
+      }
+     }
+    ]
+   },
+   "aws_glue_catalog_table": {
+    "description": "Pure Config-Driven: Link Glue Catalog tables to the S3 buckets they read (tables reach their databases through the Terraform graph)",
+    "transformations": [
+     {
+      "operation": "link_by_metadata_pattern",
+      "params": {
+       "source_pattern": "aws_glue_catalog_table",
+       "target_resource": "aws_s3_bucket",
+       "metadata_key": "storage_descriptor",
+       "metadata_value_pattern": "s3://"
+      }
+     }
+    ]
+   },
+   "aws_appsync_graphql_api": {
+    "description": "Pure Config-Driven: Consolidate AppSync resources + delete resolver nodes (consolidation via AWS_CONSOLIDATED_NODES)",
+    "transformations": [
+     {
+      "operation": "delete_nodes",
+      "params": {
+       "resource_pattern": "aws_appsync_resolver",
+       "remove_from_parents": true
+      }
+     }
+    ]
+   },
+   "aws_bedrockagentcore_gateway_target": {
+    "description": "Pure Function: Link a gateway target to the Lambda it calls when its ARN is written out literally (AWS_FORCED_ORIGIN sets the arrow directions)",
+    "additional_handler_function": "aws_handle_agentcore_gateway_targets"
+   },
+   "aws_bedrockagentcore_": {
+    "description": "Hybrid: Link AgentCore Identity to the user pool a runtime's or gateway's JWT authorizer validates tokens against, and mark MCP and A2A parts",
+    "additional_handler_function": "aws_handle_agentcore_labels",
+    "transformations": [
+     {
+      "operation": "link_via_common_connection",
+      "params": {
+       "source_pattern": "aws_cognito_user_pool.",
+       "target_pattern": "aws_bedrockagentcore_workload_identity.",
+       "remove_shared_connection": true
+      }
+     }
+    ]
+   },
+   "aws_lambda_event_source_mapping": {
+    "description": "Pure Config-Driven: Draw each event source (SQS, Kinesis, DynamoDB Streams) straight to the Lambda function it triggers, without the mapping node",
+    "transformations": [
+     {
+      "operation": "link_peers_via_intermediary",
+      "params": {
+       "intermediary_pattern": "aws_lambda_event_source_mapping",
+       "source_pattern": "aws_sqs_queue",
+       "target_pattern": "aws_lambda_function",
+       "remove_intermediary": true
+      }
+     },
+     {
+      "operation": "link_peers_via_intermediary",
+      "params": {
+       "intermediary_pattern": "aws_lambda_event_source_mapping",
+       "source_pattern": "aws_kinesis_stream",
+       "target_pattern": "aws_lambda_function",
+       "remove_intermediary": true
+      }
+     },
+     {
+      "operation": "link_peers_via_intermediary",
+      "params": {
+       "intermediary_pattern": "aws_lambda_event_source_mapping",
+       "source_pattern": "aws_dynamodb_table",
+       "target_pattern": "aws_lambda_function",
+       "remove_intermediary": true
+      }
+     }
+    ]
+   },
+   "aws_": {
+    "description": "Pure Config-Driven: Group shared services and auto-group duplicated resource types (runs last)",
+    "transformations": [
+     {
+      "operation": "group_shared_services",
+      "params": {
+       "service_patterns": [
+        "aws_acm_certificate",
+        "aws_cloudwatch_log_group",
+        "aws_ecr_repository",
+        "aws_efs_file_system",
+        "aws_ssm_parameter",
+        "aws_kms_key",
+        "aws_eip",
+        "aws_secretsmanager"
+       ],
+       "group_name": "aws_group.shared_services"
+      }
+     },
+     {
+      "operation": "group_shared_services",
+      "params": {
+       "service_patterns": [
+        "aws_bedrockagentcore_",
+        "tv_aws_agentcore_"
+       ],
+       "group_name": "aws_group.bedrock_agentcore",
+       "always_include": "",
+       "skip_contained": true,
+       "minimum": 2
+      }
+     },
+     {
+      "operation": "group_shared_services",
+      "params": {
+       "service_patterns": [
+        "aws_iam_role."
+       ],
+       "group_name": "aws_group.iam_roles",
+       "always_include": ""
+      }
+     },
+     {
+      "operation": "group_shared_services",
+      "params": {
+       "service_patterns": [
+        "aws_iam_policy.",
+        "aws_iam_role_policy.",
+        "aws_iam_role_policy_attachment.",
+        "aws_iam_policy_attachment."
+       ],
+       "group_name": "aws_group.iam_policies",
+       "always_include": "",
+       "skip_contained": true
+      }
+     },
+     {
+      "operation": "auto_group_by_type",
+      "params": {
+       "resource_types": [
+        "aws_dynamodb_table",
+        "aws_lambda_function",
+        "aws_cloudwatch_metric_alarm"
+       ],
+       "threshold": 3
+      }
+     }
+    ]
+   }
+  },
+  "handler_functions": [
+   "handle_special_cases",
+   "aws_handle_autoscaling",
+   "generate_az_node_name",
+   "aws_handle_efs",
+   "handle_indirect_sg_rules",
+   "handle_sg_relationships",
+   "duplicate_sg_connections",
+   "aws_handle_sg",
+   "aws_handle_lb",
+   "aws_handle_agentcore_labels",
+   "aws_handle_agentcore_gateway_targets",
+   "expand_autoscaling_groups_to_subnets",
+   "is_eks_auto_mode",
+   "aws_handle_eks",
+   "expand_eks_auto_mode_clusters",
+   "handle_eks_cluster_grouping",
+   "link_eks_control_plane_to_nodes",
+   "match_node_groups_to_subnets",
+   "link_node_groups_to_worker_nodes",
+   "match_fargate_profiles_to_subnets",
+   "helm_release_handler",
+   "match_resources",
+   "place_regional_nat_gateways",
+   "link_lb_to_ecs_services",
+   "place_databases",
+   "place_gateway_endpoints",
+   "place_resources_in_subnets",
+   "link_ec2_to_iam_roles",
+   "link_sqs_queue_policy",
+   "match_sg_to_subnets",
+   "aws_handle_vpc_region_grouping",
+   "aws_handle_s3_cross_region_grouping"
+  ],
+  "derived": {
+   "SPECIAL_RESOURCES": {
+    "aws_eks_node_group": "config_handler_aws_eks_node_group",
+    "aws_eks_fargate_profile": "config_handler_aws_eks_fargate_profile",
+    "aws_iam_instance_profile": "config_handler_aws_iam_instance_profile",
+    "aws_iam_role_policy_attachment": "config_handler_aws_iam_role_policy_attachment",
+    "aws_autoscaling_group": "expand_autoscaling_groups_to_subnets",
+    "random_string": "config_handler_random_string",
+    "aws_customer_gateway": "config_handler_aws_customer_gateway",
+    "aws_db_subnet_group": "config_handler_aws_db_subnet_group",
+    "aws_cloudfront_distribution": "config_handler_aws_cloudfront_distribution",
+    "aws_api_gateway_rest_api": "config_handler_aws_api_gateway_rest_api",
+    "aws_route_table": "config_handler_aws_route_table",
+    "aws_subnet": "config_handler_aws_subnet",
+    "aws_lambda_function": "config_handler_aws_lambda_function",
+    "aws_appautoscaling_target": "aws_handle_autoscaling",
+    "aws_efs_file_system": "aws_handle_efs",
+    "aws_security_group": "aws_handle_sg",
+    "aws_lb": "aws_handle_lb",
+    "aws_eks": "aws_handle_eks",
+    "helm_release": "helm_release_handler",
+    "aws_elasticache_replication_group": "config_handler_aws_elasticache_replication_group",
+    "aws_elasticache_cluster": "config_handler_aws_elasticache_cluster",
+    "aws_sagemaker_endpoint": "config_handler_aws_sagemaker_endpoint",
+    "aws_vpc": "aws_handle_vpc_region_grouping",
+    "aws_s3_bucket": "aws_handle_s3_cross_region_grouping",
+    "aws_s3_bucket_notification": "config_handler_aws_s3_bucket_notification",
+    "aws_secretsmanager_secret": "config_handler_aws_secretsmanager_secret",
+    "aws_glue_catalog_table": "config_handler_aws_glue_catalog_table",
+    "aws_appsync_graphql_api": "config_handler_aws_appsync_graphql_api",
+    "aws_bedrockagentcore_gateway_target": "aws_handle_agentcore_gateway_targets",
+    "aws_bedrockagentcore_": "aws_handle_agentcore_labels",
+    "aws_lambda_event_source_mapping": "config_handler_aws_lambda_event_source_mapping",
+    "aws_": "config_handler_aws_"
+   }
+  }
+ },
+ "icons": {
+  "icons": {
+   "aws_accessanalyzer_analyzer": "security-identity/identity-access-management-iam-access-analyzer",
+   "aws_acm": "security-identity/certificate-manager",
+   "aws_acm_certificate": "security-identity/certificate-manager",
+   "aws_acm_certificate_validation": "security-identity/certificate-manager",
+   "aws_acmpca_certificate_authority": "security-identity/private-certificate-authority",
+   "aws_alb": "networking-content-delivery/elastic-load-balancing-application-load-balancer",
+   "aws_ami": "compute/ec2-ami",
+   "aws_amplify_app": "front-end-web-mobile/amplify",
+   "aws_amplify_branch": "front-end-web-mobile/amplify",
+   "aws_api_gateway_deployment": "networking-content-delivery/api-gateway",
+   "aws_api_gateway_integration": "networking-content-delivery/api-gateway",
+   "aws_api_gateway_method": "networking-content-delivery/api-gateway",
+   "aws_api_gateway_resource": "networking-content-delivery/api-gateway",
+   "aws_api_gateway_rest_api": "networking-content-delivery/api-gateway",
+   "aws_api_gateway_stage": "networking-content-delivery/api-gateway",
+   "aws_apigatewayv2_api": "networking-content-delivery/api-gateway",
+   "aws_apigatewayv2_integration": "networking-content-delivery/api-gateway",
+   "aws_apigatewayv2_route": "networking-content-delivery/api-gateway",
+   "aws_apigatewayv2_stage": "networking-content-delivery/api-gateway",
+   "aws_appconfig_application": "management-tools/appconfig",
+   "aws_appflow_flow": "application-integration/appflow",
+   "aws_appmesh_gateway_route": "networking-content-delivery/app-mesh",
+   "aws_appmesh_mesh": "networking-content-delivery/app-mesh-mesh",
+   "aws_appmesh_virtual_gateway": "networking-content-delivery/app-mesh-virtual-gateway",
+   "aws_appmesh_virtual_node": "networking-content-delivery/app-mesh-virtual-node",
+   "aws_appmesh_virtual_router": "networking-content-delivery/app-mesh-virtual-router",
+   "aws_appmesh_virtual_service": "networking-content-delivery/app-mesh-virtual-service",
+   "aws_apprunner_service": "compute/app-runner",
+   "aws_appstream_fleet": "end-user-computing/workspaces",
+   "aws_appstream_stack": "end-user-computing/workspaces",
+   "aws_appsync_api": "application-integration/appsync",
+   "aws_appsync_datasource": "application-integration/appsync",
+   "aws_appsync_function": "application-integration/appsync",
+   "aws_appsync_graphql_api": "application-integration/appsync",
+   "aws_athena_database": "analytics/athena",
+   "aws_athena_workgroup": "analytics/athena",
+   "aws_backup_plan": "storage/backup",
+   "aws_backup_selection": "storage/backup",
+   "aws_backup_vault": "storage/backup",
+   "aws_batch_compute_environment": "compute/batch",
+   "aws_bedrock_custom_model": "artificial-intelligence/bedrock",
+   "aws_bedrock_guardrail": "artificial-intelligence/bedrock",
+   "aws_bedrock_provisioned_model_throughput": "artificial-intelligence/bedrock",
+   "aws_bedrockagent_agent": "artificial-intelligence/bedrock",
+   "aws_bedrockagent_data_source": "artificial-intelligence/bedrock",
+   "aws_bedrockagent_flow": "artificial-intelligence/bedrock",
+   "aws_bedrockagent_knowledge_base": "artificial-intelligence/bedrock",
+   "aws_bedrockagentcore_agent_runtime": "terravision/bedrock-agentcore-runtime",
+   "aws_bedrockagentcore_agent_runtime_endpoint": "terravision/bedrock-agentcore-runtime",
+   "aws_bedrockagentcore_api_key_credential_provider": "terravision/bedrock-agentcore-identity",
+   "aws_bedrockagentcore_browser": "artificial-intelligence/bedrock-agentcore",
+   "aws_bedrockagentcore_browser_profile": "artificial-intelligence/bedrock-agentcore",
+   "aws_bedrockagentcore_code_interpreter": "artificial-intelligence/bedrock-agentcore",
+   "aws_bedrockagentcore_evaluator": "terravision/bedrock-agentcore-observability",
+   "aws_bedrockagentcore_gateway": "terravision/bedrock-agentcore-gateway",
+   "aws_bedrockagentcore_gateway_rule": "terravision/bedrock-agentcore-gateway",
+   "aws_bedrockagentcore_gateway_target": "terravision/bedrock-agentcore-gateway",
+   "aws_bedrockagentcore_harness": "artificial-intelligence/bedrock-agentcore",
+   "aws_bedrockagentcore_memory": "terravision/bedrock-agentcore-memory",
+   "aws_bedrockagentcore_memory_strategy": "terravision/bedrock-agentcore-memory",
+   "aws_bedrockagentcore_oauth2_credential_provider": "terravision/bedrock-agentcore-identity",
+   "aws_bedrockagentcore_online_evaluation_config": "terravision/bedrock-agentcore-observability",
+   "aws_bedrockagentcore_policy": "security-identity/verified-permissions",
+   "aws_bedrockagentcore_policy_engine": "artificial-intelligence/bedrock-agentcore",
+   "aws_bedrockagentcore_registry": "artificial-intelligence/bedrock-agentcore",
+   "aws_bedrockagentcore_resource_policy": "security-identity/identity-access-management-permissions",
+   "aws_bedrockagentcore_token_vault_cmk": "security-identity/key-management-service",
+   "aws_bedrockagentcore_workload_identity": "terravision/bedrock-agentcore-identity",
+   "aws_braket_job": "quantum-technologies/braket",
+   "aws_budgets_budget": "cloud-financial-management/budgets",
+   "aws_ce_cost_category": "cloud-financial-management/cost-explorer",
+   "aws_chatbot_slack_channel_configuration": "management-tools/chatbot",
+   "aws_chime_voice_connector": "business-applications/chime",
+   "aws_cleanrooms_collaboration": "analytics/clean-rooms",
+   "aws_cloud9_environment_ec2": "developer-tools/cloud9",
+   "aws_cloudformation_stack": "management-tools/cloudformation",
+   "aws_cloudformation_stack_set": "management-tools/cloudformation",
+   "aws_cloudfront_distribution": "networking-content-delivery/cloudfront",
+   "aws_cloudhsm_v2_cluster": "security-identity/cloudhsm",
+   "aws_cloudhsm_v2_hsm": "security-identity/cloudhsm",
+   "aws_cloudsearch_domain": "analytics/cloudsearch",
+   "aws_cloudtrail": "management-tools/cloudtrail",
+   "aws_cloudwatch": "management-tools/cloudwatch",
+   "aws_cloudwatch_composite_alarm": "management-tools/cloudwatch",
+   "aws_cloudwatch_dashboard": "management-tools/cloudwatch",
+   "aws_cloudwatch_event": "application-integration/eventbridge",
+   "aws_cloudwatch_event_bus": "application-integration/eventbridge",
+   "aws_cloudwatch_event_rule": "application-integration/eventbridge",
+   "aws_cloudwatch_event_target": "application-integration/eventbridge",
+   "aws_cloudwatch_log": "management-tools/cloudwatch",
+   "aws_cloudwatch_log_destination": "management-tools/cloudwatch",
+   "aws_cloudwatch_log_destination_policy": "management-tools/cloudwatch",
+   "aws_cloudwatch_log_group": "management-tools/cloudwatch",
+   "aws_cloudwatch_log_metric_filter": "management-tools/cloudwatch",
+   "aws_cloudwatch_log_resource_policy": "management-tools/cloudwatch",
+   "aws_cloudwatch_log_stream": "management-tools/cloudwatch",
+   "aws_cloudwatch_log_subscription_filter": "management-tools/cloudwatch",
+   "aws_cloudwatch_metric_alarm": "management-governance/cloudwatch-alarm",
+   "aws_cloudwatch_query_definition": "management-tools/cloudwatch",
+   "aws_codeartifact_domain": "developer-tools/codeartifact",
+   "aws_codeartifact_repository": "developer-tools/codeartifact",
+   "aws_codebuild_project": "developer-tools/codebuild",
+   "aws_codecommit_repository": "developer-tools/codecommit",
+   "aws_codeconnections_connection": "terravision/codeconnections",
+   "aws_codedeploy_app": "developer-tools/codedeploy",
+   "aws_codepipeline": "developer-tools/codepipeline",
+   "aws_codestarconnections_connection": "terravision/codeconnections",
+   "aws_cognito_identity_pool": "security-identity/cognito",
+   "aws_cognito_user_pool": "security-identity/cognito",
+   "aws_cognito_user_pool_client": "security-identity/cognito",
+   "aws_comprehend_document_classifier": "artificial-intelligence/comprehend",
+   "aws_config_config_rule": "management-tools/config",
+   "aws_config_configuration_recorder": "management-tools/config",
+   "aws_connect_instance": "business-applications/connect",
+   "aws_controltower_control": "management-tools/control-tower",
+   "aws_cur_report_definition": "cloud-financial-management/cost-and-usage-report",
+   "aws_customer_gateway": "networking-content-delivery/vpc-customer-gateway",
+   "aws_datapipeline_pipeline": "retired/data-pipeline",
+   "aws_datasync_agent": "migration-modernization/datasync-agent",
+   "aws_datasync_location_s3": "migration-modernization/datasync",
+   "aws_datasync_task": "migration-modernization/datasync",
+   "aws_datazone_domain": "analytics/datazone",
+   "aws_datazone_project": "analytics/datazone",
+   "aws_dax_cluster": "databases/dynamodb-dynamodb-accelerator",
+   "aws_db_instance": "databases/rds",
+   "aws_db_proxy": "databases/rds",
+   "aws_detective_graph": "security-identity/detective",
+   "aws_devicefarm_project": "front-end-web-mobile/device-farm",
+   "aws_devopsguru_resource_collection": "artificial-intelligence/devops-guru",
+   "aws_directory_service_directory": "security-identity/directory-service",
+   "aws_dms_endpoint": "databases/database-migration-service",
+   "aws_dms_replication_instance": "databases/database-migration-service",
+   "aws_dms_replication_task": "databases/database-migration-service",
+   "aws_docdb_cluster": "databases/documentdb",
+   "aws_docdbelastic_cluster": "databases/documentdb",
+   "aws_drs_replication_configuration_template": "storage/elastic-disaster-recovery",
+   "aws_dsql_cluster": "databases/aurora-instance",
+   "aws_dx": "networking-content-delivery/direct-connect",
+   "aws_dx_connection": "networking-content-delivery/direct-connect",
+   "aws_dx_gateway": "networking-content-delivery/direct-connect-gateway",
+   "aws_dx_gateway_association": "networking-content-delivery/direct-connect",
+   "aws_dx_gateway_association_proposal": "networking-content-delivery/direct-connect",
+   "aws_dynamodb_global_table": "databases/dynamodb",
+   "aws_dynamodb_table": "databases/dynamodb-table",
+   "aws_ebs_snapshot": "storage/elastic-block-store-snapshot",
+   "aws_ebs_volume": "storage/elastic-block-store-volume",
+   "aws_ec2_carrier_gateway": "networking-content-delivery/vpc-carrier-gateway",
+   "aws_ec2_client_vpn_endpoint": "networking-content-delivery/client-vpn",
+   "aws_ec2_fleet": "compute/ec2",
+   "aws_ec2_transit_gateway": "networking-content-delivery/transit-gateway",
+   "aws_ec2_transit_gateway_vpc_attachment": "networking-content-delivery/transit-gateway-attachment",
+   "aws_ec2ecs": "compute/ec2-instance",
+   "aws_ecr_repository": "containers/elastic-container-registry",
+   "aws_ecrpublic_repository": "containers/elastic-container-registry",
+   "aws_ecs": "containers/elastic-container-service",
+   "aws_ecs_cluster": "containers/elastic-container-service",
+   "aws_ecs_ec2": "compute/ec2-instance",
+   "aws_ecs_fargate": "containers/fargate",
+   "aws_ecs_service": "containers/elastic-container-service",
+   "aws_efs": "storage/efs",
+   "aws_efs_access_point": "storage/elastic-file-system-file-system",
+   "aws_efs_file_system": "storage/efs",
+   "aws_efs_mount_target": "networking-content-delivery/vpc-elastic-network-interface",
+   "aws_egress_only_internet_gateway": "networking-content-delivery/vpc-internet-gateway",
+   "aws_eip": "compute/ec2-elastic-ip-address",
+   "aws_eks_cluster": "compute/ec2-instances",
+   "aws_eks_cluster_auto": "compute/ec2",
+   "aws_eks_fargate_profile": "containers/fargate",
+   "aws_eks_node_group": "compute/ec2-instances",
+   "aws_eks_service": "containers/elastic-kubernetes-service",
+   "aws_elastic_beanstalk_application": "compute/elastic-beanstalk",
+   "aws_elastic_beanstalk_environment": "compute/elastic-beanstalk",
+   "aws_elasticache_cluster": "databases/elasticache",
+   "aws_elasticache_replication_group": "databases/elasticache",
+   "aws_elasticache_serverless_cache": "databases/elasticache",
+   "aws_elasticsearch_domain": "analytics/opensearch-service",
+   "aws_elastictranscoder_pipeline": "retired/elastic-transcoder",
+   "aws_elastictranscoder_preset": "retired/elastic-transcoder",
+   "aws_elb": "networking-content-delivery/elastic-load-balancing-classic-load-balancer",
+   "aws_emr_cluster": "analytics/emr",
+   "aws_emr_studio": "analytics/emr",
+   "aws_emrcontainers_virtual_cluster": "analytics/emr",
+   "aws_emrserverless_application": "analytics/emr",
+   "aws_fargate": "containers/fargate",
+   "aws_finspace_kx_cluster": "analytics/finspace",
+   "aws_finspace_kx_database": "analytics/finspace",
+   "aws_finspace_kx_environment": "analytics/finspace",
+   "aws_flow_log": "networking-content-delivery/vpc-flow-logs",
+   "aws_fms_admin_account": "security-identity/firewall-manager",
+   "aws_fms_policy": "security-identity/firewall-manager",
+   "aws_forecast_dataset": "artificial-intelligence/forecast",
+   "aws_fsx_lustre_file_system": "storage/fsx-for-lustre",
+   "aws_fsx_ontap_file_system": "storage/fsx",
+   "aws_fsx_openzfs_file_system": "storage/fsx",
+   "aws_fsx_windows_file_system": "storage/fsx-for-wfs",
+   "aws_gamelift_alias": "games/gamelift-servers",
+   "aws_gamelift_build": "games/gamelift-servers",
+   "aws_gamelift_fleet": "games/gamelift-servers",
+   "aws_glacier_vault": "storage/simple-storage-service-glacier",
+   "aws_globalaccelerator_accelerator": "networking-content-delivery/global-accelerator",
+   "aws_globalaccelerator_listener": "networking-content-delivery/global-accelerator",
+   "aws_glue_catalog_database": "analytics/glue-data-catalog",
+   "aws_glue_catalog_table": "analytics/glue-data-catalog",
+   "aws_glue_crawler": "analytics/glue-crawler",
+   "aws_glue_job": "analytics/glue",
+   "aws_glue_trigger": "analytics/glue",
+   "aws_glue_workflow": "analytics/glue",
+   "aws_grafana_workspace": "management-tools/managed-grafana",
+   "aws_greengrass_core_definition": "internet-of-things/iot-greengrass",
+   "aws_greengrass_group": "internet-of-things/iot-greengrass",
+   "aws_groundstation_config": "satellite/ground-station",
+   "aws_groundstation_mission_profile": "satellite/ground-station",
+   "aws_guardduty_detector": "security-identity/guardduty",
+   "aws_guardduty_member": "security-identity/guardduty",
+   "aws_gwlb": "networking-content-delivery/elastic-load-balancing-gateway-load-balancer",
+   "aws_iam_access_analyzer": "security-identity/identity-access-management-iam-access-analyzer",
+   "aws_iam_group": "security-identity/identity-and-access-management",
+   "aws_iam_openid_connect_provider": "security-identity/identity-access-management-sts",
+   "aws_iam_policy": "security-identity/identity-access-management-permissions",
+   "aws_iam_policy_attachment": "security-identity/identity-access-management-permissions",
+   "aws_iam_role": "security-identity/identity-access-management-role",
+   "aws_iam_role_policy": "security-identity/identity-access-management-permissions",
+   "aws_iam_role_policy_attachment": "security-identity/identity-access-management-permissions",
+   "aws_iam_user": "security-identity/identity-and-access-management",
+   "aws_imagebuilder_image_pipeline": "compute/ec2-image-builder",
+   "aws_inspector2_enabler": "security-identity/inspector",
+   "aws_inspector_assessment_target": "security-identity/inspector",
+   "aws_inspector_assessment_template": "security-identity/inspector",
+   "aws_instance": "compute/ec2-instance",
+   "aws_internet_gateway": "networking-content-delivery/vpc-internet-gateway",
+   "aws_internetmonitor_monitor": "management-tools/cloudwatch",
+   "aws_iot_analytics_channel": "retired/iot-analytics",
+   "aws_iot_analytics_dataset": "retired/iot-analytics",
+   "aws_iot_certificate": "iot/iot-certificate",
+   "aws_iot_policy": "iot/iot-policy",
+   "aws_iot_thing": "category/internet-of-things",
+   "aws_iot_thing_type": "category/internet-of-things",
+   "aws_iot_topic_rule": "iot/iot-topic",
+   "aws_iotevents_detector_model": "internet-of-things/iot-events",
+   "aws_kendra_index": "artificial-intelligence/kendra",
+   "aws_keyspaces_keyspace": "databases/keyspaces",
+   "aws_keyspaces_table": "databases/keyspaces",
+   "aws_kinesis_analytics_application": "analytics/managed-service-for-apache-flink",
+   "aws_kinesis_firehose_delivery_stream": "analytics/data-firehose",
+   "aws_kinesis_stream": "analytics/kinesis-data-streams",
+   "aws_kinesis_video_stream": "analytics/kinesis-video-streams",
+   "aws_kinesisanalyticsv2_application": "analytics/managed-service-for-apache-flink",
+   "aws_kms_alias": "security-identity/key-management-service",
+   "aws_kms_grant": "security-identity/key-management-service",
+   "aws_kms_key": "security-identity/key-management-service",
+   "aws_lakeformation_permissions": "analytics/lake-formation",
+   "aws_lakeformation_resource": "analytics/lake-formation",
+   "aws_lambda_function": "compute/lambda",
+   "aws_lambda_function_url": "compute/lambda-lambda-function",
+   "aws_lambda_layer_version": "compute/lambda-lambda-function",
+   "aws_launch_template": "compute/ec2",
+   "aws_lb": "networking-content-delivery/elastic-load-balancing",
+   "aws_lb_alb": "networking-content-delivery/elastic-load-balancing-application-load-balancer",
+   "aws_lb_listener": "networking-content-delivery/elastic-load-balancing",
+   "aws_lb_nlb": "networking-content-delivery/elastic-load-balancing-network-load-balancer",
+   "aws_lb_target_group": "networking-content-delivery/elastic-load-balancing",
+   "aws_lex_bot": "artificial-intelligence/lex",
+   "aws_lex_intent": "artificial-intelligence/lex",
+   "aws_lexv2models_bot": "artificial-intelligence/lex",
+   "aws_licensemanager_license_configuration": "management-tools/license-manager",
+   "aws_lightsail_bucket": "compute/lightsail",
+   "aws_lightsail_container_service": "compute/lightsail",
+   "aws_lightsail_database": "compute/lightsail",
+   "aws_lightsail_distribution": "compute/lightsail",
+   "aws_lightsail_instance": "compute/lightsail",
+   "aws_lightsail_lb": "compute/lightsail",
+   "aws_macie2_account": "security-identity/macie",
+   "aws_macie_member_account_association": "security-identity/macie",
+   "aws_macie_s3_bucket_association": "security-identity/macie",
+   "aws_managed_blockchain_network": "blockchain/managed-blockchain",
+   "aws_managed_blockchain_node": "blockchain/managed-blockchain",
+   "aws_media_convert_queue": "media-services/elemental-mediaconvert",
+   "aws_media_live_channel": "media-services/elemental-medialive",
+   "aws_media_package_channel": "media-services/elemental-mediapackage",
+   "aws_media_store_container": "media-services/elemental-mediastore",
+   "aws_medialive_channel": "media-services/elemental-medialive",
+   "aws_memorydb_cluster": "databases/memorydb",
+   "aws_mq_broker": "application-integration/mq",
+   "aws_mq_configuration": "application-integration/mq",
+   "aws_msk_cluster": "analytics/managed-streaming-for-apache-kafka",
+   "aws_msk_serverless_cluster": "analytics/managed-streaming-for-apache-kafka",
+   "aws_mskconnect_connector": "analytics/managed-streaming-for-apache-kafka",
+   "aws_mwaa_environment": "application-integration/managed-workflows-for-apache-airflow",
+   "aws_nat_gateway": "networking-content-delivery/vpc-nat-gateway",
+   "aws_neptune_cluster": "databases/neptune",
+   "aws_neptunegraph_graph": "databases/neptune",
+   "aws_network_acl": "networking-content-delivery/vpc-network-access-control-list",
+   "aws_network_acl_rule": "networking-content-delivery/vpc-network-access-control-list",
+   "aws_network_interface": "networking-content-delivery/vpc-elastic-network-interface",
+   "aws_networkfirewall_firewall": "security-identity/network-firewall",
+   "aws_nlb": "networking-content-delivery/elastic-load-balancing-network-load-balancer",
+   "aws_opensearch_domain": "analytics/opensearch-service",
+   "aws_opensearchserverless_collection": "analytics/opensearch-service",
+   "aws_opsworks_application": "retired/opsworks",
+   "aws_opsworks_stack": "retired/opsworks",
+   "aws_organizations_account": "management-governance/organizations-account",
+   "aws_organizations_organization": "management-tools/organizations",
+   "aws_organizations_organizational_unit": "management-governance/organizations-organizational-unit",
+   "aws_osis_pipeline": "analytics/opensearch-service",
+   "aws_paymentcryptography_key": "security-identity/payment-cryptography",
+   "aws_personalize_dataset": "artificial-intelligence/personalize",
+   "aws_personalize_solution": "artificial-intelligence/personalize",
+   "aws_pinpoint_app": "business-applications/pinpoint",
+   "aws_pinpointsmsvoicev2_phone_number": "business-applications/pinpoint",
+   "aws_pipes_pipe": "application-integration/eventbridge-pipes",
+   "aws_prometheus_scraper": "management-tools/managed-service-for-prometheus",
+   "aws_prometheus_workspace": "management-tools/managed-service-for-prometheus",
+   "aws_qbusiness_application": "artificial-intelligence/q",
+   "aws_qldb_ledger": "retired/quantum-ledger-database-qldb",
+   "aws_quicksight_data_source": "business-applications/quick",
+   "aws_quicksight_user": "business-applications/quick",
+   "aws_ram_principal_association": "security-identity/resource-access-manager",
+   "aws_ram_resource_association": "security-identity/resource-access-manager",
+   "aws_ram_resource_share": "security-identity/resource-access-manager",
+   "aws_rds": "databases/rds",
+   "aws_rds_aurora": "databases/aurora-instance",
+   "aws_rds_aurora_mysql": "databases/aurora-instance",
+   "aws_rds_aurora_postgres": "databases/aurora-instance",
+   "aws_rds_cluster": "databases/rds",
+   "aws_rds_cluster_instance": "databases/aurora-instance",
+   "aws_rds_mariadb": "databases/aurora-mariadb-instance",
+   "aws_rds_mysql": "databases/aurora-mysql-instance",
+   "aws_rds_oracle": "databases/aurora-oracle-instance",
+   "aws_rds_postgres": "databases/aurora-postgresql-instance",
+   "aws_rds_sqlserver": "databases/aurora-sql-server-instance",
+   "aws_redshift_cluster": "analytics/redshift",
+   "aws_redshiftserverless_namespace": "analytics/redshift",
+   "aws_redshiftserverless_workgroup": "analytics/redshift",
+   "aws_rekognition_collection": "artificial-intelligence/rekognition",
+   "aws_robomaker_robot_application": "retired/robomaker",
+   "aws_robomaker_simulation_application": "retired/robomaker-simulator",
+   "aws_robomaker_simulation_job": "retired/robomaker-simulator",
+   "aws_rolesanywhere_profile": "security-identity/identity-access-management-iam-roles-anywhere",
+   "aws_rolesanywhere_trust_anchor": "security-identity/identity-access-management-iam-roles-anywhere",
+   "aws_route53_health_check": "networking-content-delivery/route-53",
+   "aws_route53_record": "networking-content-delivery/route-53",
+   "aws_route53_resolver_endpoint": "networking-content-delivery/route-53-resolver",
+   "aws_route53_resolver_rule": "networking-content-delivery/route-53-resolver",
+   "aws_route53_zone": "networking-content-delivery/route-53",
+   "aws_route_table_association": "networking-content-delivery/route-53-route-table",
+   "aws_rum_app_monitor": "management-tools/cloudwatch",
+   "aws_s3_access_point": "storage/simple-storage-service-general-access-points",
+   "aws_s3_bucket": "storage/simple-storage-service",
+   "aws_s3_bucket_object": "storage/simple-storage-service",
+   "aws_s3_directory_bucket": "storage/simple-storage-service-directory-bucket",
+   "aws_s3_object": "storage/simple-storage-service-object",
+   "aws_s3control_multi_region_access_point": "storage/simple-storage-service-general-access-points",
+   "aws_s3tables_table_bucket": "storage/simple-storage-service-s3-tables",
+   "aws_s3vectors_index": "storage/simple-storage-service-s3-vectors",
+   "aws_s3vectors_vector_bucket": "storage/simple-storage-service-s3-vectors",
+   "aws_s3vectors_vector_bucket_policy": "security-identity/identity-access-management-permissions",
+   "aws_sagemaker_app": "artificial-intelligence/sagemaker-ai",
+   "aws_sagemaker_domain": "artificial-intelligence/sagemaker-ai",
+   "aws_sagemaker_endpoint": "artificial-intelligence/sagemaker-ai",
+   "aws_sagemaker_feature_group": "artificial-intelligence/sagemaker-ai",
+   "aws_sagemaker_model": "artificial-intelligence/sagemaker-ai-model",
+   "aws_sagemaker_model_package_group": "artificial-intelligence/sagemaker-ai-model",
+   "aws_sagemaker_notebook_instance": "artificial-intelligence/sagemaker-ai-notebook",
+   "aws_sagemaker_pipeline": "artificial-intelligence/sagemaker-ai",
+   "aws_scheduler_schedule": "application-integration/eventbridge",
+   "aws_scheduler_schedule_group": "application-integration/eventbridge",
+   "aws_schemas_registry": "application-integration/eventbridge-schema-registry",
+   "aws_secretsmanager_secret": "security-identity/secrets-manager",
+   "aws_secretsmanager_secret_version": "security-identity/secrets-manager",
+   "aws_security_group_rule": "terravision/blank",
+   "aws_securityhub_account": "security-identity/security-hub",
+   "aws_securityhub_standards_subscription": "security-identity/security-hub",
+   "aws_securitylake_data_lake": "security-identity/security-lake",
+   "aws_serverlessapplicationrepository_cloudformation_stack": "compute/serverless-application-repository",
+   "aws_service_discovery_service": "networking-content-delivery/cloud-map-service",
+   "aws_servicecatalog_portfolio": "management-tools/service-catalog",
+   "aws_servicecatalog_product": "management-tools/service-catalog",
+   "aws_servicecatalogappregistry_application": "management-tools/service-catalog",
+   "aws_ses_configuration_set": "business-applications/simple-email-service",
+   "aws_ses_domain_identity": "business-applications/simple-email-service",
+   "aws_ses_email_identity": "business-applications/simple-email-service",
+   "aws_sesv2_configuration_set": "business-applications/simple-email-service",
+   "aws_sesv2_email_identity": "business-applications/simple-email-service",
+   "aws_sfn_activity": "application-integration/step-functions",
+   "aws_sfn_state_machine": "application-integration/step-functions",
+   "aws_shield_protection": "security-identity/shield",
+   "aws_shield_protection_group": "security-identity/shield",
+   "aws_signer_signing_profile": "security-identity/signer",
+   "aws_sns_platform_application": "application-integration/simple-notification-service",
+   "aws_sns_topic": "application-integration/simple-notification-service",
+   "aws_sns_topic_subscription": "application-integration/simple-notification-service",
+   "aws_spot_fleet_request": "compute/ec2-spot-instance",
+   "aws_spot_instance_request": "compute/ec2-spot-instance",
+   "aws_sqs_queue": "application-integration/simple-queue-service",
+   "aws_ssm_association": "management-tools/systems-manager",
+   "aws_ssm_document": "management-tools/systems-manager",
+   "aws_ssm_maintenance_window": "management-tools/systems-manager",
+   "aws_ssm_parameter": "management-governance/systems-manager-parameter-store",
+   "aws_ssm_patch_baseline": "management-tools/systems-manager",
+   "aws_ssmcontacts_contact": "management-tools/systems-manager",
+   "aws_ssmincidents_response_plan": "management-tools/systems-manager",
+   "aws_ssoadmin_account_assignment": "security-identity/iam-identity-center",
+   "aws_ssoadmin_permission_set": "security-identity/iam-identity-center",
+   "aws_storagegateway_gateway": "storage/storage-gateway",
+   "aws_storagegateway_nfs_file_share": "storage/storage-gateway",
+   "aws_storagegateway_smb_file_share": "storage/storage-gateway",
+   "aws_sumerian_scene": "retired/sumerian",
+   "aws_synthetics_canary": "management-tools/cloudwatch",
+   "aws_timestreaminfluxdb_db_instance": "databases/timestream",
+   "aws_timestreamwrite_database": "databases/timestream",
+   "aws_transcribe_vocabulary": "artificial-intelligence/transcribe",
+   "aws_transfer_server": "migration-modernization/transfer-family",
+   "aws_transfer_user": "migration-modernization/transfer-family",
+   "aws_verifiedaccess_endpoint": "networking-content-delivery/verified-access",
+   "aws_verifiedaccess_instance": "networking-content-delivery/verified-access",
+   "aws_verifiedpermissions_policy_store": "security-identity/verified-permissions",
+   "aws_vpc_endpoint": "networking-content-delivery/vpc-endpoints",
+   "aws_vpc_endpoint_service": "networking-content-delivery/vpc-endpoints",
+   "aws_vpc_flow_log": "networking-content-delivery/vpc-flow-logs",
+   "aws_vpc_peering_connection": "networking-content-delivery/vpc-peering-connection",
+   "aws_vpc_peering_connection_accepter": "networking-content-delivery/vpc-peering-connection",
+   "aws_vpclattice_resource_gateway": "networking-content-delivery/vpc-lattice",
+   "aws_vpclattice_service": "networking-content-delivery/vpc-lattice",
+   "aws_vpclattice_service_network": "networking-content-delivery/vpc-lattice",
+   "aws_vpn_connection": "networking-content-delivery/site-to-site-vpn",
+   "aws_vpn_gateway": "networking-content-delivery/vpc-vpn-gateway",
+   "aws_waf_rule": "security-identity/waf-rule",
+   "aws_waf_rule_group": "security-identity/waf",
+   "aws_waf_web_acl": "security-identity/waf",
+   "aws_wafregional_rule_group": "security-identity/waf",
+   "aws_wafregional_web_acl": "security-identity/waf",
+   "aws_wafv2_ip_set": "security-identity/waf",
+   "aws_wafv2_web_acl": "security-identity/waf",
+   "aws_workdocs_user": "business-applications/workdocs",
+   "aws_worklink_fleet": "retired/worklink",
+   "aws_workmail_organization": "business-applications/workmail",
+   "aws_workmail_user": "business-applications/workmail",
+   "aws_workspaces_directory": "end-user-computing/workspaces",
+   "aws_workspaces_workspace": "end-user-computing/workspaces",
+   "aws_workspacesweb_portal": "end-user-computing/workspaces",
+   "aws_xray_group": "developer-tools/x-ray",
+   "tv_aws_agentcore_config_bundle": "artificial-intelligence/bedrock-agentcore",
+   "tv_aws_alert": "general-icons/alert",
+   "tv_aws_authenticated_user": "general-icons/authenticated-user",
+   "tv_aws_bedrock_model": "artificial-intelligence/bedrock",
+   "tv_aws_camera": "general-icons/camera",
+   "tv_aws_chat": "general-icons/chat",
+   "tv_aws_client": "general-icons/client",
+   "tv_aws_cold_storage": "general-icons/cold-storage",
+   "tv_aws_credentials": "general-icons/credentials",
+   "tv_aws_data_stream": "general-icons/data-stream",
+   "tv_aws_data_table": "general-icons/data-table",
+   "tv_aws_database": "general-icons/database",
+   "tv_aws_disk": "general-icons/disk",
+   "tv_aws_document": "general-icons/document",
+   "tv_aws_documents": "general-icons/documents",
+   "tv_aws_email": "general-icons/email",
+   "tv_aws_firewall": "general-icons/firewall",
+   "tv_aws_folder": "general-icons/folder",
+   "tv_aws_forums": "general-icons/forums",
+   "tv_aws_generic_application": "general-icons/generic-application",
+   "tv_aws_git_repository": "general-icons/git-repository",
+   "tv_aws_globe": "general-icons/globe",
+   "tv_aws_internet": "general-icons/internet-alt1",
+   "tv_aws_iot_sensor": "iot/iot-sensor",
+   "tv_aws_json_script": "general-icons/json-script",
+   "tv_aws_logs": "general-icons/logs",
+   "tv_aws_management_console": "general-icons/management-console",
+   "tv_aws_marketplace": "general-icons/marketplace-light",
+   "tv_aws_metrics": "general-icons/metrics",
+   "tv_aws_mobile_client": "general-icons/mobile-client",
+   "tv_aws_multimedia": "general-icons/multimedia",
+   "tv_aws_office_building": "general-icons/office-building",
+   "tv_aws_saml_token": "general-icons/saml-token",
+   "tv_aws_sdk": "general-icons/sdk",
+   "tv_aws_server": "general-icons/server",
+   "tv_aws_servers": "general-icons/servers",
+   "tv_aws_shield": "general-icons/shield",
+   "tv_aws_source_code": "general-icons/source-code",
+   "tv_aws_ssl_padlock": "general-icons/ssl-padlock",
+   "tv_aws_tape_storage": "general-icons/tape-storage",
+   "tv_aws_toolkit": "general-icons/toolkit",
+   "tv_aws_user": "general-icons/user",
+   "tv_aws_users": "general-icons/users",
+   "tv_blank": "terravision/blank",
+   "tv_empty": "terravision/blank",
+   "tv_karpenter": "terravision/karpenter"
+  },
+  "container_classes": {
+   "VPCgroup": {
+    "default_label": null,
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"94\" HEIGHT=\"94\"><IMG SCALE=\"TRUE\" SRC=\"resource_images/aws/group/virtual-private-cloud-vpc.png\"/></TD><TD>{label}</TD></TR></TABLE>>",
+    "attrs": {
+     "style": "solid",
+     "margin": "50",
+     "pencolor": "#8c4fff",
+     "rank": "same"
+    }
+   },
+   "RegionGroup": {
+    "default_label": null,
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"94\" HEIGHT=\"94\"><IMG SCALE=\"TRUE\" SRC=\"resource_images/aws/group/region.png\"/></TD><TD>{label}</TD></TR></TABLE>>",
+    "attrs": {
+     "style": "solid",
+     "margin": "50",
+     "pencolor": "#00a4a6",
+     "rank": "same"
+    }
+   },
+   "SubnetGroup": {
+    "default_label": null,
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"51\" HEIGHT=\"51\"><IMG SCALE=\"TRUE\" SRC=\"resource_images/aws/group/private-subnet.png\"/></TD><TD>{label}</TD></TR></TABLE>>",
+    "attrs": {
+     "style": "solid",
+     "margin": "50",
+     "pencolor": "#147EBA",
+     "_shift": "1"
+    },
+    "variants": [
+     {
+      "label_contains": "Public",
+      "direction": "LR",
+      "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"51\" HEIGHT=\"51\"><IMG SCALE=\"TRUE\" SRC=\"resource_images/aws/group/public-subnet.png\"/></TD><TD>{label}</TD></TR></TABLE>>",
+      "attrs": {
+       "style": "solid",
+       "margin": "50",
+       "pencolor": "#248814",
+       "_shift": "1"
+      }
+     }
+    ]
+   },
+   "SecurityGroup": {
+    "default_label": "Security Group",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD><FONT color=\"red\">{label}</FONT></TD></TR></TABLE>>",
+    "attrs": {
+     "style": "solid",
+     "margin": "50",
+     "pencolor": "red",
+     "center": "true",
+     "labeljust": "c",
+     "_shift": "0"
+    }
+   },
+   "GenericAutoScalingGroup": {
+    "default_label": "AWS AutoScaling",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"94\" HEIGHT=\"94\"><IMG SCALE=\"TRUE\" SRC=\"resource_images/aws/group/auto-scaling-group.png\"/></TD></TR><TR><TD>{label}</TD></TR></TABLE>>",
+    "attrs": {
+     "style": "dashed",
+     "margin": "50",
+     "color": "#deebf7",
+     "pencolor": "pink",
+     "labeljust": "c",
+     "_shift": "0"
+    }
+   },
+   "GenericGroup": {
+    "default_label": "Shared Services",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "{label}",
+    "attrs": {
+     "style": "dashed",
+     "margin": "100",
+     "pencolor": "black"
+    }
+   },
+   "AvailabilityZone": {
+    "default_label": "Availability Zone",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD><FONT point-size=\"44\" color=\"#3399ff\">{label}</FONT></TD></TR></TABLE>>",
+    "attrs": {
+     "style": "dashed",
+     "margin": "100",
+     "pencolor": "#3399ff",
+     "center": "true",
+     "labeljust": "c",
+     "_shift": "0"
+    }
+   },
+   "AWSGroup": {
+    "default_label": "AWS Cloud",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"94\" HEIGHT=\"94\"><IMG SCALE=\"TRUE\" SRC=\"resource_images/aws/group/cloud-logo.png\"/></TD><TD>{label}</TD></TR></TABLE>>",
+    "attrs": {
+     "style": "solid",
+     "pencolor": "black",
+     "margin": "100",
+     "ordering": "in",
+     "penwidth": "2",
+     "center": "true",
+     "labeljust": "l",
+     "_shift": "1",
+     "_cloudgroup": "1"
+    }
+   },
+   "AWSAccount": {
+    "default_label": "AWS Account",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"94\" HEIGHT=\"94\"><IMG SCALE=\"TRUE\" SRC=\"resource_images/aws/group/account.png\"/></TD><TD>{label}</TD></TR></TABLE>>",
+    "attrs": {
+     "style": "solid",
+     "pencolor": "#e7157b",
+     "margin": "100",
+     "ordering": "in",
+     "penwidth": "2",
+     "center": "true",
+     "labeljust": "l",
+     "_shift": "1"
+    }
+   },
+   "OnPrem": {
+    "default_label": "Corporate Datacenter",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD FIXEDSIZE=\"TRUE\" WIDTH=\"90\" HEIGHT=\"90\"><IMG SCALE=\"TRUE\" SRC=\"resource_images/aws/group/corporate-data-center.png\"/></TD><TD>{label}</TD></TR></TABLE>>",
+    "attrs": {
+     "style": "solid",
+     "pencolor": "black",
+     "margin": "100",
+     "ordering": "in",
+     "center": "true",
+     "labeljust": "l",
+     "_shift": "1"
+    }
+   }
+  },
+  "container_types": {
+   "aws_vpc": "VPCgroup",
+   "aws_group": "GenericGroup",
+   "aws_account": "AWSAccount",
+   "aws_security_group": "SecurityGroup",
+   "aws_subnet": "SubnetGroup",
+   "aws_appautoscaling_target": "GenericAutoScalingGroup",
+   "aws_autoscaling_group": "GenericAutoScalingGroup",
+   "tv_aws_onprem": "OnPrem",
+   "aws_az": "AvailabilityZone",
+   "tv_aws_az": "AvailabilityZone",
+   "tv_aws_region": "RegionGroup",
+   "aws_region": "RegionGroup"
+  },
+  "derived": {
+   "shared_icon_files": {}
+  },
+  "drawio_icon_shapes": {
+   "analytics/athena.png": "mxgraph.aws4.athena",
+   "analytics/clean-rooms.png": "mxgraph.aws4.clean_rooms",
+   "analytics/cloudsearch.png": "mxgraph.aws4.cloudsearch2",
+   "analytics/data-firehose.png": "mxgraph.aws4.kinesis_data_firehose",
+   "analytics/datazone.png": "mxgraph.aws4.datazone",
+   "analytics/emr.png": "mxgraph.aws4.emr",
+   "analytics/finspace.png": "mxgraph.aws4.finspace",
+   "analytics/glue-crawler.png": "mxgraph.aws4.glue_crawlers",
+   "analytics/glue-data-catalog.png": "mxgraph.aws4.glue_data_catalog",
+   "analytics/glue.png": "mxgraph.aws4.glue",
+   "analytics/kinesis-data-streams.png": "mxgraph.aws4.kinesis_data_streams",
+   "analytics/kinesis-video-streams.png": "mxgraph.aws4.kinesis_video_streams",
+   "analytics/lake-formation.png": "mxgraph.aws4.lake_formation",
+   "analytics/managed-service-for-apache-flink.png": "mxgraph.aws4.managed_service_for_apache_flink",
+   "analytics/managed-streaming-for-apache-kafka.png": "mxgraph.aws4.managed_streaming_for_kafka",
+   "analytics/opensearch-service.png": "mxgraph.aws4.opensearch_service_index",
+   "analytics/redshift.png": "mxgraph.aws4.redshift",
+   "application-integration/appflow.png": "mxgraph.aws4.appflow",
+   "application-integration/appsync.png": "mxgraph.aws4.appsync",
+   "application-integration/eventbridge-pipes.png": "mxgraph.aws4.eventbridge_pipes",
+   "application-integration/eventbridge-schema-registry.png": "mxgraph.aws4.eventbridge_schema_registry",
+   "application-integration/eventbridge.png": "mxgraph.aws4.eventbridge",
+   "application-integration/managed-workflows-for-apache-airflow.png": "mxgraph.aws4.managed_workflows_for_apache_airflow",
+   "application-integration/mq.png": "mxgraph.aws4.mq",
+   "application-integration/simple-notification-service.png": "mxgraph.aws4.sns",
+   "application-integration/simple-queue-service.png": "mxgraph.aws4.sqs",
+   "application-integration/step-functions.png": "mxgraph.aws4.step_functions",
+   "artificial-intelligence/bedrock-agentcore.png": "mxgraph.aws4.bedrock_agentcore",
+   "artificial-intelligence/bedrock.png": "mxgraph.aws4.bedrock",
+   "artificial-intelligence/comprehend.png": "mxgraph.aws4.comprehend",
+   "artificial-intelligence/devops-guru.png": "mxgraph.aws4.devops_guru",
+   "artificial-intelligence/forecast.png": "mxgraph.aws4.forecast",
+   "artificial-intelligence/kendra.png": "mxgraph.aws4.kendra",
+   "artificial-intelligence/lex.png": "mxgraph.aws4.lex",
+   "artificial-intelligence/personalize.png": "mxgraph.aws4.personalize",
+   "artificial-intelligence/q.png": "mxgraph.aws4.q",
+   "artificial-intelligence/rekognition.png": "mxgraph.aws4.rekognition_2",
+   "artificial-intelligence/sagemaker-ai-model.png": "mxgraph.aws4.sagemaker_model",
+   "artificial-intelligence/sagemaker-ai-notebook.png": "mxgraph.aws4.sagemaker_notebook",
+   "artificial-intelligence/sagemaker-ai.png": "mxgraph.aws4.sagemaker",
+   "artificial-intelligence/transcribe.png": "mxgraph.aws4.transcribe",
+   "blockchain/managed-blockchain.png": "mxgraph.aws4.managed_blockchain",
+   "business-applications/chime.png": "mxgraph.aws4.chime",
+   "business-applications/connect.png": "mxgraph.aws4.connect",
+   "business-applications/pinpoint.png": "mxgraph.aws4.pinpoint",
+   "business-applications/quick.png": "mxgraph.aws4.quicksight",
+   "business-applications/simple-email-service.png": "mxgraph.aws4.simple_email_service",
+   "business-applications/workdocs.png": "mxgraph.aws4.workdocs",
+   "business-applications/workmail.png": "mxgraph.aws4.workmail",
+   "category/internet-of-things.png": "mxgraph.aws4.internet_of_things",
+   "cloud-financial-management/budgets.png": "mxgraph.aws4.budgets_2",
+   "cloud-financial-management/cost-and-usage-report.png": "mxgraph.aws4.cost_and_usage_report",
+   "cloud-financial-management/cost-explorer.png": "mxgraph.aws4.cost_explorer",
+   "compute/app-runner.png": "mxgraph.aws4.app_runner",
+   "compute/batch.png": "mxgraph.aws4.batch",
+   "compute/ec2-ami.png": "mxgraph.aws4.ami",
+   "compute/ec2-elastic-ip-address.png": "mxgraph.aws4.elastic_ip_address",
+   "compute/ec2-image-builder.png": "mxgraph.aws4.ec2_image_builder",
+   "compute/ec2-instance.png": "mxgraph.aws4.instance2",
+   "compute/ec2-instances.png": "mxgraph.aws4.instances",
+   "compute/ec2-spot-instance.png": "mxgraph.aws4.spot_instance",
+   "compute/ec2.png": "mxgraph.aws4.ec2",
+   "compute/elastic-beanstalk.png": "mxgraph.aws4.elastic_beanstalk",
+   "compute/lambda.png": "mxgraph.aws4.lambda",
+   "compute/lightsail.png": "mxgraph.aws4.lightsail",
+   "compute/serverless-application-repository.png": "mxgraph.aws4.serverless_application_repository",
+   "containers/elastic-container-registry.png": "mxgraph.aws4.ecr",
+   "containers/elastic-container-service.png": "mxgraph.aws4.ecs",
+   "containers/elastic-kubernetes-service.png": "mxgraph.aws4.eks",
+   "containers/fargate.png": "mxgraph.aws4.fargate",
+   "databases/aurora-instance.png": "mxgraph.aws4.aurora_instance",
+   "databases/aurora-mariadb-instance.png": "mxgraph.aws4.rds_mariadb_instance",
+   "databases/aurora-mysql-instance.png": "mxgraph.aws4.rds_mysql_instance",
+   "databases/aurora-oracle-instance.png": "mxgraph.aws4.rds_oracle_instance",
+   "databases/aurora-postgresql-instance.png": "mxgraph.aws4.rds_postgresql_instance",
+   "databases/aurora-sql-server-instance.png": "mxgraph.aws4.rds_sql_server_instance",
+   "databases/database-migration-service.png": "mxgraph.aws4.database_migration_service",
+   "databases/documentdb.png": "mxgraph.aws4.documentdb_with_mongodb_compatibility",
+   "databases/dynamodb-dynamodb-accelerator.png": "mxgraph.aws4.dynamodb_dax",
+   "databases/dynamodb-table.png": "mxgraph.aws4.table",
+   "databases/dynamodb.png": "mxgraph.aws4.dynamodb",
+   "databases/elasticache.png": "mxgraph.aws4.elasticache",
+   "databases/keyspaces.png": "mxgraph.aws4.keyspaces",
+   "databases/memorydb.png": "mxgraph.aws4.elasticache_for_redis",
+   "databases/neptune.png": "mxgraph.aws4.neptune",
+   "databases/rds.png": "mxgraph.aws4.rds",
+   "databases/timestream.png": "mxgraph.aws4.timestream",
+   "developer-tools/cloud9.png": "mxgraph.aws4.cloud9",
+   "developer-tools/codeartifact.png": "mxgraph.aws4.codeartifact",
+   "developer-tools/codebuild.png": "mxgraph.aws4.codebuild",
+   "developer-tools/codecommit.png": "mxgraph.aws4.codecommit",
+   "developer-tools/codedeploy.png": "mxgraph.aws4.codedeploy",
+   "developer-tools/codepipeline.png": "mxgraph.aws4.codepipeline",
+   "developer-tools/x-ray.png": "mxgraph.aws4.xray",
+   "end-user-computing/workspaces.png": "mxgraph.aws4.workspaces",
+   "front-end-web-mobile/amplify.png": "mxgraph.aws4.amplify",
+   "front-end-web-mobile/device-farm.png": "mxgraph.aws4.device_farm",
+   "games/gamelift-servers.png": "mxgraph.aws4.gamelift_2",
+   "general-icons/alert.png": "mxgraph.aws4.alert",
+   "general-icons/authenticated-user.png": "mxgraph.aws4.authenticated_user",
+   "general-icons/camera.png": "mxgraph.aws4.camera",
+   "general-icons/chat.png": "mxgraph.aws4.chat",
+   "general-icons/client.png": "mxgraph.aws4.client",
+   "general-icons/cold-storage.png": "mxgraph.aws4.cold_storage",
+   "general-icons/credentials.png": "mxgraph.aws4.credentials",
+   "general-icons/data-stream.png": "mxgraph.aws4.data_stream",
+   "general-icons/data-table.png": "mxgraph.aws4.data_table",
+   "general-icons/database.png": "mxgraph.aws4.database",
+   "general-icons/disk.png": "mxgraph.aws4.disk",
+   "general-icons/document.png": "mxgraph.aws4.document",
+   "general-icons/documents.png": "mxgraph.aws4.documents",
+   "general-icons/email.png": "mxgraph.aws4.email",
+   "general-icons/folder.png": "mxgraph.aws4.folder",
+   "general-icons/forums.png": "mxgraph.aws4.forums",
+   "general-icons/generic-application.png": "mxgraph.aws4.generic_application",
+   "general-icons/git-repository.png": "mxgraph.aws4.git_repository",
+   "general-icons/globe.png": "mxgraph.aws4.globe",
+   "general-icons/internet-alt1.png": "mxgraph.aws4.internet_alt1",
+   "general-icons/json-script.png": "mxgraph.aws4.json_script",
+   "general-icons/logs.png": "mxgraph.aws4.logs",
+   "general-icons/management-console.png": "mxgraph.aws4.management_console",
+   "general-icons/metrics.png": "mxgraph.aws4.metrics",
+   "general-icons/mobile-client.png": "mxgraph.aws4.mobile_client",
+   "general-icons/multimedia.png": "mxgraph.aws4.multimedia",
+   "general-icons/office-building.png": "mxgraph.aws4.office_building",
+   "general-icons/saml-token.png": "mxgraph.aws4.saml_token",
+   "general-icons/server.png": "mxgraph.aws4.traditional_server",
+   "general-icons/servers.png": "mxgraph.aws4.servers",
+   "general-icons/shield.png": "mxgraph.aws4.shield",
+   "general-icons/source-code.png": "mxgraph.aws4.source_code",
+   "general-icons/ssl-padlock.png": "mxgraph.aws4.ssl_padlock",
+   "general-icons/tape-storage.png": "mxgraph.aws4.tape_storage",
+   "general-icons/user.png": "mxgraph.aws4.user",
+   "general-icons/users.png": "mxgraph.aws4.users",
+   "internet-of-things/iot-events.png": "mxgraph.aws4.iot_events",
+   "internet-of-things/iot-greengrass.png": "mxgraph.aws4.greengrass",
+   "iot/iot-policy.png": "mxgraph.aws4.policy",
+   "iot/iot-topic.png": "mxgraph.aws4.topic",
+   "management-governance/cloudwatch-alarm.png": "mxgraph.aws4.alarm",
+   "management-governance/organizations-account.png": "mxgraph.aws4.organizations_account",
+   "management-governance/organizations-organizational-unit.png": "mxgraph.aws4.organizations_organizational_unit",
+   "management-governance/systems-manager-parameter-store.png": "mxgraph.aws4.parameter_store",
+   "management-tools/appconfig.png": "mxgraph.aws4.app_config",
+   "management-tools/chatbot.png": "mxgraph.aws4.chatbot",
+   "management-tools/cloudformation.png": "mxgraph.aws4.cloudformation",
+   "management-tools/cloudtrail.png": "mxgraph.aws4.cloudtrail",
+   "management-tools/cloudwatch.png": "mxgraph.aws4.cloudwatch_2",
+   "management-tools/config.png": "mxgraph.aws4.config",
+   "management-tools/control-tower.png": "mxgraph.aws4.control_tower",
+   "management-tools/license-manager.png": "mxgraph.aws4.license_manager",
+   "management-tools/managed-grafana.png": "mxgraph.aws4.managed_service_for_grafana",
+   "management-tools/managed-service-for-prometheus.png": "mxgraph.aws4.managed_service_for_prometheus",
+   "management-tools/organizations.png": "mxgraph.aws4.organizations",
+   "management-tools/service-catalog.png": "mxgraph.aws4.service_catalog",
+   "management-tools/systems-manager.png": "mxgraph.aws4.systems_manager",
+   "media-services/elemental-mediaconvert.png": "mxgraph.aws4.elemental_mediaconvert",
+   "media-services/elemental-medialive.png": "mxgraph.aws4.elemental_medialive",
+   "media-services/elemental-mediapackage.png": "mxgraph.aws4.elemental_mediapackage",
+   "media-services/elemental-mediastore.png": "mxgraph.aws4.elemental_mediastore",
+   "migration-modernization/datasync.png": "mxgraph.aws4.datasync",
+   "migration-modernization/transfer-family.png": "mxgraph.aws4.transfer_family",
+   "networking-content-delivery/api-gateway.png": "mxgraph.aws4.api_gateway",
+   "networking-content-delivery/app-mesh-mesh.png": "mxgraph.aws4.mesh",
+   "networking-content-delivery/app-mesh-virtual-gateway.png": "mxgraph.aws4.virtual_gateway",
+   "networking-content-delivery/app-mesh-virtual-node.png": "mxgraph.aws4.virtual_node",
+   "networking-content-delivery/app-mesh-virtual-router.png": "mxgraph.aws4.virtual_router",
+   "networking-content-delivery/app-mesh-virtual-service.png": "mxgraph.aws4.virtual_service",
+   "networking-content-delivery/app-mesh.png": "mxgraph.aws4.app_mesh",
+   "networking-content-delivery/client-vpn.png": "mxgraph.aws4.client_vpn",
+   "networking-content-delivery/cloudfront.png": "mxgraph.aws4.cloudfront",
+   "networking-content-delivery/direct-connect-gateway.png": "mxgraph.aws4.gateway",
+   "networking-content-delivery/direct-connect.png": "mxgraph.aws4.direct_connect",
+   "networking-content-delivery/elastic-load-balancing-application-load-balancer.png": "mxgraph.aws4.application_load_balancer",
+   "networking-content-delivery/elastic-load-balancing-classic-load-balancer.png": "mxgraph.aws4.classic_load_balancer",
+   "networking-content-delivery/elastic-load-balancing-gateway-load-balancer.png": "mxgraph.aws4.gateway_load_balancer",
+   "networking-content-delivery/elastic-load-balancing-network-load-balancer.png": "mxgraph.aws4.network_load_balancer",
+   "networking-content-delivery/elastic-load-balancing.png": "mxgraph.aws4.elastic_load_balancing",
+   "networking-content-delivery/global-accelerator.png": "mxgraph.aws4.global_accelerator",
+   "networking-content-delivery/route-53-resolver.png": "mxgraph.aws4.route_53_resolver",
+   "networking-content-delivery/route-53-route-table.png": "mxgraph.aws4.route_table",
+   "networking-content-delivery/route-53.png": "mxgraph.aws4.route_53",
+   "networking-content-delivery/site-to-site-vpn.png": "mxgraph.aws4.site_to_site_vpn",
+   "networking-content-delivery/transit-gateway-attachment.png": "mxgraph.aws4.transit_gateway_attachment",
+   "networking-content-delivery/transit-gateway.png": "mxgraph.aws4.transit_gateway",
+   "networking-content-delivery/verified-access.png": "mxgraph.aws4.verified_access",
+   "networking-content-delivery/vpc-carrier-gateway.png": "mxgraph.aws4.vpc_carrier_gateway",
+   "networking-content-delivery/vpc-customer-gateway.png": "mxgraph.aws4.customer_gateway",
+   "networking-content-delivery/vpc-elastic-network-interface.png": "mxgraph.aws4.elastic_network_interface",
+   "networking-content-delivery/vpc-endpoints.png": "mxgraph.aws4.endpoint",
+   "networking-content-delivery/vpc-flow-logs.png": "mxgraph.aws4.flow_logs",
+   "networking-content-delivery/vpc-internet-gateway.png": "mxgraph.aws4.internet_gateway",
+   "networking-content-delivery/vpc-lattice.png": "mxgraph.aws4.vpc_lattice",
+   "networking-content-delivery/vpc-nat-gateway.png": "mxgraph.aws4.nat_gateway",
+   "networking-content-delivery/vpc-network-access-control-list.png": "mxgraph.aws4.network_access_control_list",
+   "networking-content-delivery/vpc-peering-connection.png": "mxgraph.aws4.peering",
+   "networking-content-delivery/vpc-vpn-gateway.png": "mxgraph.aws4.vpn_gateway",
+   "quantum-technologies/braket.png": "mxgraph.aws4.braket",
+   "retired/data-pipeline.png": "mxgraph.aws4.data_pipeline",
+   "retired/elastic-transcoder.png": "mxgraph.aws4.elastic_transcoder",
+   "retired/iot-analytics.png": "mxgraph.aws4.iot_analytics",
+   "retired/opsworks.png": "mxgraph.aws4.opsworks",
+   "retired/quantum-ledger-database-qldb.png": "mxgraph.aws4.quantum_ledger_database",
+   "retired/robomaker-simulator.png": "mxgraph.aws4.simulator",
+   "retired/robomaker.png": "mxgraph.aws4.robomaker",
+   "retired/sumerian.png": "mxgraph.aws4.sumerian",
+   "retired/worklink.png": "mxgraph.aws4.worklink",
+   "satellite/ground-station.png": "mxgraph.aws4.ground_station",
+   "security-identity/certificate-manager.png": "mxgraph.aws4.certificate_manager",
+   "security-identity/cloudhsm.png": "mxgraph.aws4.cloudhsm",
+   "security-identity/cognito.png": "mxgraph.aws4.cognito",
+   "security-identity/detective.png": "mxgraph.aws4.detective",
+   "security-identity/directory-service.png": "mxgraph.aws4.directory_service",
+   "security-identity/firewall-manager.png": "mxgraph.aws4.firewall_manager",
+   "security-identity/guardduty.png": "mxgraph.aws4.guardduty",
+   "security-identity/iam-identity-center.png": "mxgraph.aws4.single_sign_on",
+   "security-identity/identity-access-management-iam-access-analyzer.png": "mxgraph.aws4.access_analyzer",
+   "security-identity/identity-access-management-permissions.png": "mxgraph.aws4.permissions",
+   "security-identity/identity-access-management-role.png": "mxgraph.aws4.role",
+   "security-identity/identity-access-management-sts.png": "mxgraph.aws4.sts",
+   "security-identity/identity-and-access-management.png": "mxgraph.aws4.identity_and_access_management",
+   "security-identity/inspector.png": "mxgraph.aws4.inspector",
+   "security-identity/key-management-service.png": "mxgraph.aws4.key_management_service",
+   "security-identity/macie.png": "mxgraph.aws4.macie",
+   "security-identity/network-firewall.png": "mxgraph.aws4.network_firewall",
+   "security-identity/payment-cryptography.png": "mxgraph.aws4.payment_cryptography",
+   "security-identity/private-certificate-authority.png": "mxgraph.aws4.private_certificate_authority",
+   "security-identity/resource-access-manager.png": "mxgraph.aws4.resource_access_manager",
+   "security-identity/secrets-manager.png": "mxgraph.aws4.secrets_manager",
+   "security-identity/security-hub.png": "mxgraph.aws4.security_hub",
+   "security-identity/security-lake.png": "mxgraph.aws4.security_lake",
+   "security-identity/shield.png": "mxgraph.aws4.shield",
+   "security-identity/signer.png": "mxgraph.aws4.signer",
+   "security-identity/verified-permissions.png": "mxgraph.aws4.verified_permissions",
+   "security-identity/waf-rule.png": "mxgraph.aws4.waf_rule",
+   "security-identity/waf.png": "mxgraph.aws4.waf",
+   "storage/backup.png": "mxgraph.aws4.backup",
+   "storage/efs.png": "mxgraph.aws4.elastic_file_system",
+   "storage/elastic-disaster-recovery.png": "mxgraph.aws4.cloudendure_disaster_recovery",
+   "storage/elastic-file-system-file-system.png": "mxgraph.aws4.file_system",
+   "storage/fsx-for-lustre.png": "mxgraph.aws4.fsx_for_lustre",
+   "storage/fsx-for-wfs.png": "mxgraph.aws4.fsx_for_windows_file_server",
+   "storage/fsx.png": "mxgraph.aws4.fsx",
+   "storage/simple-storage-service-directory-bucket.png": "mxgraph.aws4.s3_express_one_zone",
+   "storage/simple-storage-service-general-access-points.png": "mxgraph.aws4.general_access_points",
+   "storage/simple-storage-service-glacier.png": "mxgraph.aws4.glacier",
+   "storage/simple-storage-service-object.png": "mxgraph.aws4.object",
+   "storage/simple-storage-service-s3-tables.png": "mxgraph.aws4.s3_tables",
+   "storage/simple-storage-service-s3-vectors.png": "mxgraph.aws4.s3_vectors",
+   "storage/simple-storage-service.png": "mxgraph.aws4.s3",
+   "storage/storage-gateway.png": "mxgraph.aws4.storage_gateway",
+   "terravision/codeconnections.png": "mxgraph.aws4.codestar"
+  },
+  "drawio_shape_map": {
+   "CloudHSM": "mxgraph.aws4..cloudhsm",
+   "ElastiCache": "mxgraph.aws4..elasticache",
+   "FSx": "mxgraph.aws4..fsx",
+   "FreeRTOS": "mxgraph.aws4..freertos",
+   "OfficeBuilding": "mxgraph.aws4.office_building",
+   "ParameterStore": "mxgraph.aws4.parameter_store",
+   "S3": "mxgraph.aws4..s3",
+   "SNS": "mxgraph.aws4..sns",
+   "SQS": "mxgraph.aws4..sqs",
+   "aws_acm_certificate": "mxgraph.aws4.certificate manager",
+   "aws_alb": "mxgraph.aws4.application load balancer",
+   "aws_amplify_app": "mxgraph.aws4..amplify",
+   "aws_amplify_branch": "mxgraph.aws4..amplify",
+   "aws_api_gateway_deployment": "mxgraph.aws4..api_gateway",
+   "aws_api_gateway_integration": "mxgraph.aws4..api_gateway",
+   "aws_api_gateway_method": "mxgraph.aws4..api_gateway",
+   "aws_api_gateway_resource": "mxgraph.aws4..api_gateway",
+   "aws_api_gateway_rest_api": "mxgraph.aws4.api gateway",
+   "aws_api_gateway_stage": "mxgraph.aws4..api_gateway",
+   "aws_apigatewayv2_api": "mxgraph.aws4.api gateway",
+   "aws_appautoscaling_target": "mxgraph.aws4.application auto scaling",
+   "aws_appmesh_gateway_route": "mxgraph.aws4..app_mesh",
+   "aws_appmesh_mesh": "mxgraph.aws4..app_mesh",
+   "aws_appmesh_virtual_node": "mxgraph.aws4..app_mesh",
+   "aws_appsync_datasource": "mxgraph.aws4..appsync",
+   "aws_appsync_function": "mxgraph.aws4..appsync",
+   "aws_appsync_graphql_api": "mxgraph.aws4..appsync",
+   "aws_athena_database": "mxgraph.aws4..athena",
+   "aws_athena_workgroup": "mxgraph.aws4..athena",
+   "aws_autoscaling_group": "mxgraph.aws4.auto scaling2",
+   "aws_backup_plan": "mxgraph.aws4.backup",
+   "aws_backup_selection": "mxgraph.aws4..backup",
+   "aws_backup_vault": "mxgraph.aws4.backup_vault",
+   "aws_batch_compute_environment": "mxgraph.aws4..batch",
+   "aws_braket_job": "mxgraph.aws4..braket",
+   "aws_ce_cost_category": "mxgraph.aws4.cost explorer",
+   "aws_chime_voice_connector": "mxgraph.aws4..chime",
+   "aws_cloud9_environment_ec2": "mxgraph.aws4.cloud9",
+   "aws_cloudformation_stack": "mxgraph.aws4..cloudformation",
+   "aws_cloudformation_stack_set": "mxgraph.aws4..cloudformation",
+   "aws_cloudfront_distribution": "mxgraph.aws4.cloudfront",
+   "aws_cloudhsm_v2_cluster": "mxgraph.aws4..cloudhsm",
+   "aws_cloudhsm_v2_hsm": "mxgraph.aws4..cloudhsm",
+   "aws_cloudtrail": "mxgraph.aws4..cloudtrail",
+   "aws_cloudwatch_event_rule": "mxgraph.aws4.eventbridge",
+   "aws_cloudwatch_log_group": "mxgraph.aws4.cloudwatch logs",
+   "aws_cloudwatch_metric_alarm": "mxgraph.aws4.cloudwatch",
+   "aws_codebuild_project": "mxgraph.aws4.codebuild",
+   "aws_codecommit_repository": "mxgraph.aws4.codecommit",
+   "aws_codedeploy_app": "mxgraph.aws4.codedeploy",
+   "aws_codepipeline": "mxgraph.aws4.codepipeline",
+   "aws_cognito_identity_pool": "mxgraph.aws4..cognito",
+   "aws_cognito_user_pool": "mxgraph.aws4.cognito",
+   "aws_cognito_user_pool_client": "mxgraph.aws4..cognito",
+   "aws_comprehend_document_classifier": "mxgraph.aws4..comprehend",
+   "aws_config_config_rule": "mxgraph.aws4..config",
+   "aws_config_configuration_recorder": "mxgraph.aws4..config",
+   "aws_connect_instance": "mxgraph.aws4..connect",
+   "aws_controltower_control": "mxgraph.aws4..control_tower",
+   "aws_cur_report_definition": "mxgraph.aws4.cost and usage report",
+   "aws_customer_gateway": "mxgraph.aws4.customer_gateway",
+   "aws_datapipeline_pipeline": "mxgraph.aws4..data_pipeline",
+   "aws_datasync_agent": "mxgraph.aws4..datasync",
+   "aws_datasync_location_s3": "mxgraph.aws4..datasync",
+   "aws_datasync_task": "mxgraph.aws4..datasync",
+   "aws_db_instance": "mxgraph.aws4.rds instance",
+   "aws_detective_graph": "mxgraph.aws4..detective",
+   "aws_devicefarm_project": "mxgraph.aws4..device_farm",
+   "aws_directory_service_directory": "mxgraph.aws4..directory_service",
+   "aws_dms_endpoint": "mxgraph.aws4.database migration service",
+   "aws_dx_connection": "mxgraph.aws4.direct connect",
+   "aws_dx_gateway": "mxgraph.aws4.gateway",
+   "aws_dynamodb_global_table": "mxgraph.aws4..dynamodb",
+   "aws_dynamodb_table": "mxgraph.aws4.dynamodb",
+   "aws_ebs_snapshot": "mxgraph.aws4.elastic block store snapshot",
+   "aws_ebs_volume": "mxgraph.aws4.elastic block store",
+   "aws_ec2_client_vpn_endpoint": "mxgraph.aws4.client_vpn",
+   "aws_ec2_transit_gateway": "mxgraph.aws4.transit_gateway",
+   "aws_ec2_transit_gateway_vpc_attachment": "mxgraph.aws4.transit_gateway_attachment",
+   "aws_ecr_repository": "mxgraph.aws4.elastic container registry",
+   "aws_ecs": "mxgraph.aws4..ecs",
+   "aws_ecs_cluster": "mxgraph.aws4.ecs",
+   "aws_ecs_ec2": "mxgraph.aws4..ecs",
+   "aws_ecs_fargate": "mxgraph.aws4..ecs",
+   "aws_ecs_service": "mxgraph.aws4.ecs service",
+   "aws_efs_file_system": "mxgraph.aws4.elastic file system",
+   "aws_egress_only_internet_gateway": "mxgraph.aws4.internet gateway",
+   "aws_eip": "mxgraph.aws4.elastic ip address",
+   "aws_eks_cluster": "mxgraph.aws4.eks",
+   "aws_eks_cluster_auto": "mxgraph.aws4..eks",
+   "aws_eks_fargate_profile": "mxgraph.aws4..eks",
+   "aws_eks_node_group": "mxgraph.aws4..eks",
+   "aws_eks_service": "mxgraph.aws4..eks",
+   "aws_elastic_beanstalk_application": "mxgraph.aws4..elastic_beanstalk",
+   "aws_elasticache_cluster": "mxgraph.aws4.elasticache",
+   "aws_elasticache_replication_group": "mxgraph.aws4.elasticache for redis",
+   "aws_elastictranscoder_pipeline": "mxgraph.aws4..elastic_transcoder",
+   "aws_elastictranscoder_preset": "mxgraph.aws4..elastic_transcoder",
+   "aws_elb": "mxgraph.aws4.classic load balancer",
+   "aws_emr_cluster": "mxgraph.aws4..emr",
+   "aws_fargate": "mxgraph.aws4.fargate",
+   "aws_forecast_dataset": "mxgraph.aws4..forecast",
+   "aws_fsx_lustre_file_system": "mxgraph.aws4..fsx",
+   "aws_fsx_ontap_file_system": "mxgraph.aws4..fsx",
+   "aws_fsx_openzfs_file_system": "mxgraph.aws4..fsx",
+   "aws_fsx_windows_file_system": "mxgraph.aws4..fsx",
+   "aws_glacier_vault": "mxgraph.aws4.glacier",
+   "aws_globalaccelerator_accelerator": "mxgraph.aws4..global_accelerator",
+   "aws_globalaccelerator_listener": "mxgraph.aws4..global_accelerator",
+   "aws_glue_catalog_database": "mxgraph.aws4.glue data catalog",
+   "aws_glue_catalog_table": "mxgraph.aws4..glue",
+   "aws_glue_crawler": "mxgraph.aws4..glue",
+   "aws_glue_job": "mxgraph.aws4.glue",
+   "aws_greengrass_core_definition": "mxgraph.aws4..greengrass",
+   "aws_greengrass_group": "mxgraph.aws4..greengrass",
+   "aws_groundstation_config": "mxgraph.aws4..ground_station",
+   "aws_groundstation_mission_profile": "mxgraph.aws4..ground_station",
+   "aws_guardduty_detector": "mxgraph.aws4..guardduty",
+   "aws_guardduty_member": "mxgraph.aws4..guardduty",
+   "aws_iam_group": "mxgraph.aws4.identity_and_access_management",
+   "aws_iam_openid_connect_provider": "mxgraph.aws4.sts",
+   "aws_iam_policy": "mxgraph.aws4.identity_and_access_management",
+   "aws_iam_policy_attachment": "mxgraph.aws4.identity_and_access_management",
+   "aws_iam_role": "mxgraph.aws4.role",
+   "aws_iam_role_policy": "mxgraph.aws4.role",
+   "aws_iam_role_policy_attachment": "mxgraph.aws4.role",
+   "aws_iam_user": "mxgraph.aws4.identity_and_access_management",
+   "aws_inspector_assessment_target": "mxgraph.aws4..inspector",
+   "aws_inspector_assessment_template": "mxgraph.aws4..inspector",
+   "aws_instance": "mxgraph.aws4.ec2",
+   "aws_internet_gateway": "mxgraph.aws4.internet_gateway",
+   "aws_iot_analytics_channel": "mxgraph.aws4.iot_analytics_channel",
+   "aws_iot_analytics_dataset": "mxgraph.aws4..iot_analytics",
+   "aws_iotevents_detector_model": "mxgraph.aws4..iot_events",
+   "aws_kinesis_analytics_application": "mxgraph.aws4..kinesis",
+   "aws_kinesis_firehose_delivery_stream": "mxgraph.aws4.kinesis data firehose",
+   "aws_kinesis_stream": "mxgraph.aws4.kinesis",
+   "aws_kinesis_video_stream": "mxgraph.aws4..kinesis",
+   "aws_kms_key": "mxgraph.aws4.kms",
+   "aws_lakeformation_permissions": "mxgraph.aws4..lake_formation",
+   "aws_lakeformation_resource": "mxgraph.aws4..lake_formation",
+   "aws_lambda_function": "mxgraph.aws4.lambda function",
+   "aws_launch_template": "mxgraph.aws4.ec2",
+   "aws_lb": "mxgraph.aws4.elastic load balancing",
+   "aws_lb_alb": "mxgraph.aws4.application load balancer",
+   "aws_lb_listener": "mxgraph.aws4.elastic load balancing",
+   "aws_lb_nlb": "mxgraph.aws4.network load balancer",
+   "aws_lb_target_group": "mxgraph.aws4.elastic load balancing",
+   "aws_lex_bot": "mxgraph.aws4..lex",
+   "aws_lex_intent": "mxgraph.aws4..lex",
+   "aws_licensemanager_license_configuration": "mxgraph.aws4..license_manager",
+   "aws_lightsail_instance": "mxgraph.aws4..lightsail",
+   "aws_macie_member_account_association": "mxgraph.aws4..macie",
+   "aws_macie_s3_bucket_association": "mxgraph.aws4..macie",
+   "aws_managed_blockchain_network": "mxgraph.aws4..managed_blockchain",
+   "aws_managed_blockchain_node": "mxgraph.aws4..managed_blockchain",
+   "aws_mq_broker": "mxgraph.aws4.mq",
+   "aws_mq_configuration": "mxgraph.aws4..mq",
+   "aws_msk_cluster": "mxgraph.aws4.managed streaming for apache kafka",
+   "aws_nat_gateway": "mxgraph.aws4.nat_gateway",
+   "aws_neptune_cluster": "mxgraph.aws4..neptune",
+   "aws_network_acl": "mxgraph.aws4.network access control list",
+   "aws_network_interface": "mxgraph.aws4.elastic network interface",
+   "aws_nlb": "mxgraph.aws4.network load balancer",
+   "aws_opsworks_application": "mxgraph.aws4..opsworks",
+   "aws_opsworks_stack": "mxgraph.aws4..opsworks",
+   "aws_organizations_account": "mxgraph.aws4.organizations_account",
+   "aws_organizations_organization": "mxgraph.aws4..organizations",
+   "aws_organizations_organizational_unit": "mxgraph.aws4.organizations_organizational_unit",
+   "aws_personalize_dataset": "mxgraph.aws4..personalize",
+   "aws_personalize_solution": "mxgraph.aws4..personalize",
+   "aws_pinpoint_app": "mxgraph.aws4..pinpoint",
+   "aws_quicksight_data_source": "mxgraph.aws4..quicksight",
+   "aws_quicksight_user": "mxgraph.aws4..quicksight",
+   "aws_rds": "mxgraph.aws4..rds",
+   "aws_rds_aurora": "mxgraph.aws4..rds",
+   "aws_rds_aurora_mysql": "mxgraph.aws4..rds",
+   "aws_rds_aurora_postgres": "mxgraph.aws4..rds",
+   "aws_rds_cluster": "mxgraph.aws4.rds",
+   "aws_rds_mariadb": "mxgraph.aws4..rds",
+   "aws_rds_mysql": "mxgraph.aws4..rds",
+   "aws_rds_oracle": "mxgraph.aws4..rds",
+   "aws_rds_postgres": "mxgraph.aws4..rds",
+   "aws_rds_sqlserver": "mxgraph.aws4..rds",
+   "aws_redshift_cluster": "mxgraph.aws4.redshift",
+   "aws_robomaker_robot_application": "mxgraph.aws4..robomaker",
+   "aws_robomaker_simulation_application": "mxgraph.aws4..robomaker",
+   "aws_robomaker_simulation_job": "mxgraph.aws4..robomaker",
+   "aws_route53_health_check": "mxgraph.aws4..route_53",
+   "aws_route53_record": "mxgraph.aws4.route 53",
+   "aws_route53_zone": "mxgraph.aws4.route 53",
+   "aws_route_table_association": "mxgraph.aws4.route_table",
+   "aws_s3_bucket": "mxgraph.aws4.s3",
+   "aws_s3_bucket_object": "mxgraph.aws4..s3",
+   "aws_s3_object": "mxgraph.aws4..s3",
+   "aws_sagemaker_app": "mxgraph.aws4..sagemaker",
+   "aws_sagemaker_domain": "mxgraph.aws4..sagemaker",
+   "aws_sagemaker_endpoint": "mxgraph.aws4.sagemaker",
+   "aws_sagemaker_model": "mxgraph.aws4.sagemaker_model",
+   "aws_sagemaker_notebook_instance": "mxgraph.aws4.sagemaker notebook",
+   "aws_scheduler_schedule": "mxgraph.aws4.eventbridge scheduler",
+   "aws_secretsmanager_secret": "mxgraph.aws4.secrets manager",
+   "aws_secretsmanager_secret_version": "mxgraph.aws4..secrets_manager",
+   "aws_security_group": "mxgraph.aws4.security group",
+   "aws_securityhub_account": "mxgraph.aws4..security_hub",
+   "aws_securityhub_standards_subscription": "mxgraph.aws4..security_hub",
+   "aws_service_discovery_service": "mxgraph.aws4.service",
+   "aws_servicecatalog_portfolio": "mxgraph.aws4..service_catalog",
+   "aws_servicecatalog_product": "mxgraph.aws4..service_catalog",
+   "aws_ses_domain_identity": "mxgraph.aws4.simple email service",
+   "aws_sfn_state_machine": "mxgraph.aws4.step functions",
+   "aws_shield_protection": "mxgraph.aws4..shield",
+   "aws_shield_protection_group": "mxgraph.aws4..shield",
+   "aws_sns_platform_application": "mxgraph.aws4..sns",
+   "aws_sns_topic": "mxgraph.aws4.sns",
+   "aws_sns_topic_subscription": "mxgraph.aws4..sns",
+   "aws_sqs_queue": "mxgraph.aws4.sqs",
+   "aws_ssm_document": "mxgraph.aws4.systems manager documents",
+   "aws_ssm_parameter": "mxgraph.aws4.systems manager parameter store",
+   "aws_storagegateway_gateway": "mxgraph.aws4..storage_gateway",
+   "aws_storagegateway_nfs_file_share": "mxgraph.aws4..storage_gateway",
+   "aws_storagegateway_smb_file_share": "mxgraph.aws4..storage_gateway",
+   "aws_subnet": "mxgraph.aws4.subnet",
+   "aws_sumerian_scene": "mxgraph.aws4..sumerian",
+   "aws_transcribe_vocabulary": "mxgraph.aws4..transcribe",
+   "aws_transfer_server": "mxgraph.aws4.transfer family",
+   "aws_vpc": "mxgraph.aws4..vpc",
+   "aws_vpc_endpoint": "mxgraph.aws4..vpc",
+   "aws_vpc_endpoint_service": "mxgraph.aws4..vpc",
+   "aws_vpc_flow_log": "mxgraph.aws4..vpc",
+   "aws_vpc_peering_connection": "mxgraph.aws4..vpc",
+   "aws_vpc_peering_connection_accepter": "mxgraph.aws4..vpc",
+   "aws_vpn_connection": "mxgraph.aws4.vpn_connection",
+   "aws_vpn_gateway": "mxgraph.aws4.vpn_gateway",
+   "aws_waf_rule": "mxgraph.aws4.waf_rule",
+   "aws_waf_rule_group": "mxgraph.aws4.waf_rule",
+   "aws_waf_web_acl": "mxgraph.aws4.waf",
+   "aws_wafv2_web_acl": "mxgraph.aws4.waf",
+   "aws_workdocs_user": "mxgraph.aws4..workdocs",
+   "aws_worklink_fleet": "mxgraph.aws4..worklink",
+   "aws_workmail_organization": "mxgraph.aws4..workmail",
+   "aws_workmail_user": "mxgraph.aws4..workmail",
+   "aws_workspaces_directory": "mxgraph.aws4..workspaces",
+   "aws_workspaces_workspace": "mxgraph.aws4..workspaces",
+   "aws_xray_group": "mxgraph.aws4..xray",
+   "tv_aws_internet": "mxgraph.aws4.internet",
+   "tv_aws_mobile_client": "mxgraph.aws4.mobile_client",
+   "tv_aws_users": "mxgraph.aws4.users"
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "module.a.azurerm_user_assigned_identity.app",
+  "module.a.azurerm_storage_account.data",
+  "module.a.azurerm_role_assignment.r",
+  "module.b.azurerm_user_assigned_identity.app",
+  "module.b.azurerm_storage_account.data",
+  "module.b.azurerm_role_assignment.r"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "module.a.azurerm_user_assigned_identity.app": [
+   "module.a.azurerm_role_assignment.r"
+  ],
+  "module.a.azurerm_storage_account.data": [
+   "module.a.azurerm_role_assignment.r"
+  ],
+  "module.a.azurerm_role_assignment.r": [],
+  "module.b.azurerm_user_assigned_identity.app": [
+   "module.b.azurerm_role_assignment.r"
+  ],
+  "module.b.azurerm_storage_account.data": [
+   "module.b.azurerm_role_assignment.r"
+  ],
+  "module.b.azurerm_role_assignment.r": []
+ },
+ "original_metadata": {
+  "module.a.azurerm_user_assigned_identity.app": {
+   "name": "app-a",
+   "module": "a"
+  },
+  "module.a.azurerm_storage_account.data": {
+   "name": "dataa",
+   "module": "a"
+  },
+  "module.a.azurerm_role_assignment.r": {
+   "role_definition_name": "Storage Blob Data Reader",
+   "module": "a"
+  },
+  "module.b.azurerm_user_assigned_identity.app": {
+   "name": "app-b",
+   "module": "b"
+  },
+  "module.b.azurerm_storage_account.data": {
+   "name": "datab",
+   "module": "b"
+  },
+  "module.b.azurerm_role_assignment.r": {
+   "role_definition_name": "Storage Blob Data Reader",
+   "module": "b"
+  }
+ },
+ "module_source_dict": {
+  "a": "/src/modules/a",
+  "b": "/src/modules/b"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "a": {
+     "source": "./modules/a"
+    }
+   },
+   {
+    "b": {
+     "source": "./modules/b"
+    }
+   }
+  ]
+ },
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/modules/a/main.tf": [
+   {
+    "azurerm_user_assigned_identity": {
+     "app": {
+      "name": "app-a"
+     }
+    }
+   },
+   {
+    "azurerm_storage_account": {
+     "data": {
+      "name": "dataa"
+     }
+    }
+   },
+   {
+    "azurerm_role_assignment": {
+     "r": {
+      "principal_id": "${azurerm_user_assigned_identity.app.principal_id}",
+      "scope": "${azurerm_storage_account.data.id}",
+      "role_definition_name": "Storage Blob Data Reader"
+     }
+    }
+   }
+  ],
+  "/src/modules/b/main.tf": [
+   {
+    "azurerm_user_assigned_identity": {
+     "app": {
+      "name": "app-b"
+     }
+    }
+   },
+   {
+    "azurerm_storage_account": {
+     "data": {
+      "name": "datab"
+     }
+    }
+   },
+   {
+    "azurerm_role_assignment": {
+     "r": {
+      "principal_id": "${azurerm_user_assigned_identity.app.principal_id}",
+      "scope": "${azurerm_storage_account.data.id}",
+      "role_definition_name": "Storage Blob Data Reader"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

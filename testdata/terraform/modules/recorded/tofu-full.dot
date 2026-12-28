@@ -1,0 +1,71 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] module.again.null_resource.aws_local (expand)" [label = "module.again.null_resource.aws_local", shape = "box"]
+		"[root] module.local.null_resource.aws_local (expand)" [label = "module.local.null_resource.aws_local", shape = "box"]
+		"[root] module.net.module.leaf.null_resource.aws_leaf (expand)" [label = "module.net.module.leaf.null_resource.aws_leaf", shape = "box"]
+		"[root] module.net.module.sub-net.null_resource.aws_sub-net (expand)" [label = "module.net.module.sub-net.null_resource.aws_sub-net", shape = "box"]
+		"[root] module.net.random_id.aws_vpc (expand)" [label = "module.net.random_id.aws_vpc", shape = "box"]
+		"[root] module.tools.null_resource.aws_leaf (expand)" [label = "module.tools.null_resource.aws_leaf", shape = "box"]
+		"[root] null_resource.aws_app (expand)" [label = "null_resource.aws_app", shape = "box"]
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"]" [label = "provider[\"registry.opentofu.org/hashicorp/null\"]", shape = "diamond"]
+		"[root] provider[\"registry.opentofu.org/hashicorp/random\"]" [label = "provider[\"registry.opentofu.org/hashicorp/random\"]", shape = "diamond"]
+		"[root] random_pet.aws_zone (expand)" [label = "random_pet.aws_zone", shape = "box"]
+		"[root] module.again (close)" -> "[root] module.again.output.id (expand)"
+		"[root] module.again (expand)" -> "[root] module.tools (close)"
+		"[root] module.again.null_resource.aws_local (expand)" -> "[root] module.again.var.input (expand, reference)"
+		"[root] module.again.output.id (expand)" -> "[root] module.again.null_resource.aws_local (expand)"
+		"[root] module.again.var.input (expand, input)" -> "[root] module.again (expand)"
+		"[root] module.again.var.input (expand, reference)" -> "[root] module.again.var.input (expand, input)"
+		"[root] module.local (close)" -> "[root] module.local.output.id (expand)"
+		"[root] module.local.null_resource.aws_local (expand)" -> "[root] module.local.var.input (expand, reference)"
+		"[root] module.local.output.id (expand)" -> "[root] module.local.null_resource.aws_local (expand)"
+		"[root] module.local.var.input (expand, input)" -> "[root] module.local (expand)"
+		"[root] module.local.var.input (expand, input)" -> "[root] module.net.output.leaves (expand)"
+		"[root] module.local.var.input (expand, reference)" -> "[root] module.local.var.input (expand, input)"
+		"[root] module.net (close)" -> "[root] module.net.module.sub-net (close)"
+		"[root] module.net (close)" -> "[root] module.net.output.id (expand)"
+		"[root] module.net (close)" -> "[root] module.net.output.leaves (expand)"
+		"[root] module.net.module.leaf (close)" -> "[root] module.net.module.leaf.output.id (expand)"
+		"[root] module.net.module.leaf (expand)" -> "[root] module.net.var.copies (expand, reference)"
+		"[root] module.net.module.leaf.null_resource.aws_leaf (expand)" -> "[root] module.net.module.leaf.var.input (expand, reference)"
+		"[root] module.net.module.leaf.null_resource.aws_leaf (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] module.net.module.leaf.output.id (expand)" -> "[root] module.net.module.leaf.null_resource.aws_leaf (expand)"
+		"[root] module.net.module.leaf.var.input (expand, input)" -> "[root] module.net.module.leaf (expand)"
+		"[root] module.net.module.leaf.var.input (expand, input)" -> "[root] module.net.random_id.aws_vpc (expand)"
+		"[root] module.net.module.leaf.var.input (expand, reference)" -> "[root] module.net.module.leaf.var.input (expand, input)"
+		"[root] module.net.module.sub-net (close)" -> "[root] module.net.module.sub-net.null_resource.aws_sub-net (expand)"
+		"[root] module.net.module.sub-net (expand)" -> "[root] module.net (expand)"
+		"[root] module.net.module.sub-net.null_resource.aws_sub-net (expand)" -> "[root] module.net.module.sub-net.var.input (expand, reference)"
+		"[root] module.net.module.sub-net.var.input (expand, input)" -> "[root] module.net.module.leaf.output.id (expand)"
+		"[root] module.net.module.sub-net.var.input (expand, input)" -> "[root] module.net.module.sub-net (expand)"
+		"[root] module.net.module.sub-net.var.input (expand, reference)" -> "[root] module.net.module.sub-net.var.input (expand, input)"
+		"[root] module.net.output.id (expand)" -> "[root] module.net.random_id.aws_vpc (expand)"
+		"[root] module.net.output.leaves (expand)" -> "[root] module.net.module.leaf (close)"
+		"[root] module.net.random_id.aws_vpc (expand)" -> "[root] module.net.var.zone (expand, reference)"
+		"[root] module.net.var.copies (expand, input)" -> "[root] module.net (expand)"
+		"[root] module.net.var.copies (expand, reference)" -> "[root] module.net.var.copies (expand, input)"
+		"[root] module.net.var.zone (expand, input)" -> "[root] module.net (expand)"
+		"[root] module.net.var.zone (expand, input)" -> "[root] random_pet.aws_zone (expand)"
+		"[root] module.net.var.zone (expand, reference)" -> "[root] module.net.var.zone (expand, input)"
+		"[root] module.tools (close)" -> "[root] module.tools.output.id (expand)"
+		"[root] module.tools.null_resource.aws_leaf (expand)" -> "[root] module.tools.var.input (expand, reference)"
+		"[root] module.tools.null_resource.aws_leaf (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] module.tools.output.id (expand)" -> "[root] module.tools.null_resource.aws_leaf (expand)"
+		"[root] module.tools.var.input (expand, input)" -> "[root] module.net.output.id (expand)"
+		"[root] module.tools.var.input (expand, input)" -> "[root] module.tools (expand)"
+		"[root] module.tools.var.input (expand, reference)" -> "[root] module.tools.var.input (expand, input)"
+		"[root] null_resource.aws_app (expand)" -> "[root] module.local.output.id (expand)"
+		"[root] null_resource.aws_app (expand)" -> "[root] module.net (close)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] module.again.null_resource.aws_local (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_app (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/random\"] (close)" -> "[root] module.net.random_id.aws_vpc (expand)"
+		"[root] random_pet.aws_zone (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/random\"]"
+		"[root] root" -> "[root] module.again (close)"
+		"[root] root" -> "[root] module.local (close)"
+		"[root] root" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)"
+		"[root] root" -> "[root] provider[\"registry.opentofu.org/hashicorp/random\"] (close)"
+	}
+}
+

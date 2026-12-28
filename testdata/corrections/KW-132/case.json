@@ -1,0 +1,29 @@
+{
+ "title": "Three resources of different types are called app. The copies of their security group have one name, and the last replaces the one before, which is then in no box",
+ "links": [
+  [
+   "aws_security_group.web_app",
+   "aws_db_proxy.app"
+  ],
+  [
+   "aws_security_group.web_aws_instance_app",
+   "aws_instance.app"
+  ],
+  [
+   "aws_security_group.web_aws_mq_broker_app",
+   "aws_mq_broker.app"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_security_group.web_app",
+   "aws_mq_broker.app"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_security_group.web_app",
+   "aws_mq_broker.app"
+  ]
+ ]
+}

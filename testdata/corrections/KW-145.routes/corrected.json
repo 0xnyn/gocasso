@@ -1,0 +1,14 @@
+{
+    "azurerm_route_table.r~1": [],
+    "azurerm_route_table.r~2": [],
+    "azurerm_subnet.s": [
+        "azurerm_route_table.r~1"
+    ],
+    "azurerm_subnet.t": [
+        "azurerm_route_table.r~2"
+    ],
+    "azurerm_virtual_network.v": [
+        "azurerm_subnet.s",
+        "azurerm_subnet.t"
+    ]
+}

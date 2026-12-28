@@ -1,0 +1,127 @@
+{
+ "format_version": "1.2",
+ "resource_changes": [
+  {
+   "address": "aws_vpc.main",
+   "mode": "managed",
+   "type": "aws_vpc",
+   "name": "main",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "main"
+    },
+    "after_unknown": {
+     "id": true
+    }
+   }
+  },
+  {
+   "address": "aws_sqs_queue.jobs_dead",
+   "mode": "managed",
+   "type": "aws_sqs_queue",
+   "name": "jobs_dead",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "jobs_dead"
+    },
+    "after_unknown": {
+     "id": true
+    }
+   }
+  },
+  {
+   "address": "aws_sqs_queue.jobs[0]",
+   "mode": "managed",
+   "type": "aws_sqs_queue",
+   "name": "jobs",
+   "index": 0,
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "jobs"
+    },
+    "after_unknown": {
+     "id": true
+    }
+   }
+  },
+  {
+   "address": "aws_kms_key.data",
+   "mode": "managed",
+   "type": "aws_kms_key",
+   "name": "data",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "data"
+    },
+    "after_unknown": {
+     "id": true
+    }
+   }
+  },
+  {
+   "address": "aws_lambda_function.web_admin",
+   "mode": "managed",
+   "type": "aws_lambda_function",
+   "name": "web_admin",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "web_admin"
+    },
+    "after_unknown": {
+     "id": true
+    }
+   }
+  },
+  {
+   "address": "module.dns.aws_route53_record.www",
+   "mode": "managed",
+   "type": "aws_route53_record",
+   "name": "www",
+   "module_address": "module.dns",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "www"
+    },
+    "after_unknown": {
+     "id": true
+    }
+   }
+  },
+  {
+   "address": "module.dns.aws_route53_zone.zone",
+   "mode": "managed",
+   "type": "aws_route53_zone",
+   "name": "zone",
+   "module_address": "module.dns",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "zone"
+    },
+    "after_unknown": {
+     "id": true
+    }
+   }
+  }
+ ]
+}

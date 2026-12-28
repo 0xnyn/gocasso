@@ -1,0 +1,6 @@
+{
+    "aws_lambda_function.fn": [],
+    "aws_lambda_permission.p": [
+        "aws_lambda_function.fn"
+    ]
+}

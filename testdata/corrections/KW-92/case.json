@@ -1,0 +1,33 @@
+{
+ "title": "Two networks have the same range, as copies of one environment do. Each gets the subnets of both",
+ "links": [
+  [
+   "aws_vpc.blue",
+   "aws_subnet.blue"
+  ],
+  [
+   "aws_vpc.green",
+   "aws_subnet.green"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_vpc.blue",
+   "aws_subnet.green"
+  ],
+  [
+   "aws_vpc.green",
+   "aws_subnet.blue"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_vpc.blue",
+   "aws_subnet.green"
+  ],
+  [
+   "aws_vpc.green",
+   "aws_subnet.blue"
+  ]
+ ]
+}

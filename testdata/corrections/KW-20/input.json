@@ -1,0 +1,208 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.s[0]~1",
+  "aws_subnet.s[1]~2",
+  "aws_subnet.s[2]~3",
+  "aws_subnet.s[3]~4",
+  "aws_subnet.s[4]~5",
+  "aws_subnet.s[5]~6",
+  "aws_subnet.s[6]~7",
+  "aws_subnet.s[7]~8",
+  "aws_subnet.s[8]~9",
+  "aws_subnet.s[9]~10",
+  "aws_subnet.s[10]~11",
+  "aws_eks_node_group.ng"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.s[0]~1",
+   "aws_subnet.s[1]~2",
+   "aws_subnet.s[2]~3",
+   "aws_subnet.s[3]~4",
+   "aws_subnet.s[4]~5",
+   "aws_subnet.s[5]~6",
+   "aws_subnet.s[6]~7",
+   "aws_subnet.s[7]~8",
+   "aws_subnet.s[8]~9",
+   "aws_subnet.s[9]~10",
+   "aws_subnet.s[10]~11"
+  ],
+  "aws_subnet.s[0]~1": [],
+  "aws_subnet.s[1]~2": [],
+  "aws_subnet.s[2]~3": [],
+  "aws_subnet.s[3]~4": [],
+  "aws_subnet.s[4]~5": [],
+  "aws_subnet.s[5]~6": [],
+  "aws_subnet.s[6]~7": [],
+  "aws_subnet.s[7]~8": [],
+  "aws_subnet.s[8]~9": [],
+  "aws_subnet.s[9]~10": [],
+  "aws_subnet.s[10]~11": [],
+  "aws_eks_node_group.ng": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[0]~1": {
+   "cidr_block": "10.0.0.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0000",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[1]~2": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0001",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[2]~3": {
+   "cidr_block": "10.0.2.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0002",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[3]~4": {
+   "cidr_block": "10.0.3.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0003",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[4]~5": {
+   "cidr_block": "10.0.4.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0004",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[5]~6": {
+   "cidr_block": "10.0.5.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0005",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[6]~7": {
+   "cidr_block": "10.0.6.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0006",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[7]~8": {
+   "cidr_block": "10.0.7.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0007",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[8]~9": {
+   "cidr_block": "10.0.8.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0008",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[9]~10": {
+   "cidr_block": "10.0.9.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0009",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.s[10]~11": {
+   "cidr_block": "10.0.10.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0010",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_eks_node_group.ng": {
+   "subnet_ids": [
+    "subnet-0000",
+    "subnet-0001",
+    "subnet-0002",
+    "subnet-0003",
+    "subnet-0004",
+    "subnet-0005",
+    "subnet-0006",
+    "subnet-0007",
+    "subnet-0008",
+    "subnet-0009",
+    "subnet-0010"
+   ],
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "s": {
+      "count": 11,
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_eks_node_group": {
+     "ng": {
+      "subnet_ids": [
+       "subnet-0000",
+       "subnet-0001",
+       "subnet-0002",
+       "subnet-0003",
+       "subnet-0004",
+       "subnet-0005",
+       "subnet-0006",
+       "subnet-0007",
+       "subnet-0008",
+       "subnet-0009",
+       "subnet-0010"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

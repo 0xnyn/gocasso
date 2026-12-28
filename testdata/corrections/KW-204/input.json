@@ -1,0 +1,70 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "google_compute_instance.vm[\"a\"][a]",
+  "google_compute_instance.vm[\"b\"][b]",
+  "google_compute_instance_group.g"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "google_compute_instance.vm[\"a\"][a]": [
+   "google_compute_instance_group.g"
+  ],
+  "google_compute_instance.vm[\"b\"][b]": [
+   "google_compute_instance_group.g"
+  ],
+  "google_compute_instance_group.g": []
+ },
+ "original_metadata": {
+  "google_compute_instance.vm[\"a\"][a]": {
+   "name": "vm",
+   "zone": "us-central1-a",
+   "module": "main"
+  },
+  "google_compute_instance.vm[\"b\"][b]": {
+   "name": "vm",
+   "zone": "us-central1-a",
+   "module": "main"
+  },
+  "google_compute_instance_group.g": {
+   "name": "g",
+   "zone": "us-central1-a",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "google_compute_instance": {
+     "vm": {
+      "for_each": "${toset([\"a\", \"b\"])}",
+      "name": "vm-${each.key}",
+      "zone": "us-central1-a"
+     }
+    }
+   },
+   {
+    "google_compute_instance_group": {
+     "g": {
+      "name": "g",
+      "zone": "us-central1-a",
+      "instances": "${[for v in google_compute_instance.vm : v.self_link]}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

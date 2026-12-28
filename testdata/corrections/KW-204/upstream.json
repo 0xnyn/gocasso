@@ -1,0 +1,17 @@
+{
+    "google_compute_instance.vm[\"a\"][a]~1": [],
+    "google_compute_instance.vm[\"b\"][b]~1": [],
+    "google_compute_instance_group.g": [
+        "google_compute_instance.vm[\"a\"][a]~1",
+        "google_compute_instance.vm[\"b\"][b]~1",
+        "google_logging_project_sink.logging"
+    ],
+    "google_logging_project_sink.logging": [
+        "google_compute_instance.vm[\"a\"][a]~1",
+        "google_compute_instance.vm[\"b\"][b]~1"
+    ],
+    "tv_gcp_zone.us_central1_a": [
+        "google_compute_instance.vm[\"a\"][a]~1",
+        "google_compute_instance.vm[\"b\"][b]~1"
+    ]
+}

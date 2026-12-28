@@ -1,0 +1,13 @@
+{
+    "aws_efs_file_system.efs": [],
+    "aws_efs_mount_target.a": [
+        "aws_efs_file_system.efs"
+    ],
+    "aws_efs_mount_target.b": [
+        "aws_efs_file_system.efs"
+    ],
+    "aws_group.shared_services": [
+        "aws_efs_file_system.efs",
+        "aws_iam_group.of_services"
+    ]
+}

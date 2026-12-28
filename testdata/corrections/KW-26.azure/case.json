@@ -1,0 +1,24 @@
+{
+ "title": "A gateway and a peering count as networks, as their types contain that of a network (KW-138)",
+ "links": [
+  [
+   "azurerm_virtual_network.hub",
+   "azurerm_subnet.s"
+  ]
+ ],
+ "no_links": [
+  [
+   "azurerm_virtual_network_peering.hub",
+   "azurerm_subnet.s"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "azurerm_virtual_network_peering.hub",
+   "azurerm_subnet.s"
+  ]
+ ],
+ "without": [
+  "KW-10"
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "azurerm_virtual_network.v",
+  "azurerm_subnet.web",
+  "azurerm_network_interface.web[0]~1",
+  "azurerm_linux_virtual_machine.web[0]~1",
+  "azurerm_network_interface.web[1]~2",
+  "azurerm_linux_virtual_machine.web[1]~2",
+  "azurerm_subnet.data",
+  "azurerm_network_interface.data[0]~1",
+  "azurerm_linux_virtual_machine.data[0]~1",
+  "azurerm_network_interface.data[1]~2",
+  "azurerm_linux_virtual_machine.data[1]~2"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "azurerm_virtual_network.v": [
+   "azurerm_subnet.web",
+   "azurerm_subnet.data"
+  ],
+  "azurerm_subnet.web": [
+   "azurerm_network_interface.web[0]~1",
+   "azurerm_network_interface.web[1]~2"
+  ],
+  "azurerm_network_interface.web[0]~1": [
+   "azurerm_linux_virtual_machine.web[0]~1"
+  ],
+  "azurerm_linux_virtual_machine.web[0]~1": [],
+  "azurerm_network_interface.web[1]~2": [
+   "azurerm_linux_virtual_machine.web[1]~2"
+  ],
+  "azurerm_linux_virtual_machine.web[1]~2": [],
+  "azurerm_subnet.data": [
+   "azurerm_network_interface.data[0]~1",
+   "azurerm_network_interface.data[1]~2"
+  ],
+  "azurerm_network_interface.data[0]~1": [
+   "azurerm_linux_virtual_machine.data[0]~1"
+  ],
+  "azurerm_linux_virtual_machine.data[0]~1": [],
+  "azurerm_network_interface.data[1]~2": [
+   "azurerm_linux_virtual_machine.data[1]~2"
+  ],
+  "azurerm_linux_virtual_machine.data[1]~2": []
+ },
+ "original_metadata": {
+  "azurerm_virtual_network.v": {
+   "name": "v",
+   "address_space": [
+    "10.0.0.0/16"
+   ],
+   "module": "main"
+  },
+  "azurerm_subnet.web": {
+   "name": "web",
+   "virtual_network_name": "v",
+   "module": "main"
+  },
+  "azurerm_network_interface.web[0]~1": {
+   "name": "web",
+   "module": "main"
+  },
+  "azurerm_linux_virtual_machine.web[0]~1": {
+   "name": "vm",
+   "zone": "1",
+   "module": "main"
+  },
+  "azurerm_network_interface.web[1]~2": {
+   "name": "web",
+   "module": "main"
+  },
+  "azurerm_linux_virtual_machine.web[1]~2": {
+   "name": "vm",
+   "zone": "1",
+   "module": "main"
+  },
+  "azurerm_subnet.data": {
+   "name": "data",
+   "virtual_network_name": "v",
+   "module": "main"
+  },
+  "azurerm_network_interface.data[0]~1": {
+   "name": "data",
+   "module": "main"
+  },
+  "azurerm_linux_virtual_machine.data[0]~1": {
+   "name": "vm",
+   "zone": "1",
+   "module": "main"
+  },
+  "azurerm_network_interface.data[1]~2": {
+   "name": "data",
+   "module": "main"
+  },
+  "azurerm_linux_virtual_machine.data[1]~2": {
+   "name": "vm",
+   "zone": "1",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "azurerm_virtual_network": {
+     "v": {
+      "name": "v",
+      "address_space": [
+       "10.0.0.0/16"
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_subnet": {
+     "web": {
+      "name": "web",
+      "virtual_network_name": "${azurerm_virtual_network.v.name}"
+     }
+    }
+   },
+   {
+    "azurerm_network_interface": {
+     "web": {
+      "name": "web",
+      "count": 2,
+      "ip_configuration": [
+       {
+        "subnet_id": "${azurerm_subnet.web.id}"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_linux_virtual_machine": {
+     "web": {
+      "name": "vm",
+      "count": 2,
+      "zone": "1",
+      "network_interface_ids": [
+       "${azurerm_network_interface.web[count.index].id}"
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_subnet": {
+     "data": {
+      "name": "data",
+      "virtual_network_name": "${azurerm_virtual_network.v.name}"
+     }
+    }
+   },
+   {
+    "azurerm_network_interface": {
+     "data": {
+      "name": "data",
+      "count": 2,
+      "ip_configuration": [
+       {
+        "subnet_id": "${azurerm_subnet.data.id}"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_linux_virtual_machine": {
+     "data": {
+      "name": "vm",
+      "count": 2,
+      "zone": "1",
+      "network_interface_ids": [
+       "${azurerm_network_interface.data[count.index].id}"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

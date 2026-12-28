@@ -1,0 +1,7 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "terraform_data.one" [label="terraform_data.one"];
+  "terraform_data.two" [label="terraform_data.two"];
+  "terraform_data.two" -> "terraform_data.one";
+}

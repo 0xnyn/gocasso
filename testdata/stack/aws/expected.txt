@@ -1,0 +1,5 @@
+app: aws_instance.web -> network: aws_subnet.public (subnet_id)
+app: aws_instance.web -> security: aws_security_group.web (vpc_security_group_ids)
+database: aws_db_subnet_group.main -> network: aws_subnet.private (subnet_ids)
+database: aws_db_subnet_group.main -> network: aws_subnet.spare (subnet_ids)
+security: aws_security_group.web -> network: aws_vpc.main (vpc_id)

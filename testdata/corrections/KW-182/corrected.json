@@ -1,0 +1,7 @@
+{
+    "aws_lambda_function.worker": [],
+    "aws_sqs_queue.jobs": [
+        "aws_lambda_function.worker"
+    ],
+    "module.old.aws_sqs_queue.jobs": []
+}

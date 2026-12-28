@@ -1,0 +1,14 @@
+{
+    "aws_dynamodb_table.t": [
+        "aws_dynamodb_table.t"
+    ],
+    "aws_dynamodb_table.u": [
+        "aws_dynamodb_table.t"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_sns_topic.sns": [
+        "aws_sqs_queue.q"
+    ]
+}

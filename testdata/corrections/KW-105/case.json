@@ -1,0 +1,11 @@
+{
+ "title": "An endpoint in the two subnets of the network gets four copies, because a module has two subnets of the same name",
+ "nodes": [
+  "aws_vpc_endpoint.logs~1",
+  "aws_vpc_endpoint.logs~2"
+ ],
+ "no_nodes": [
+  "aws_vpc_endpoint.logs~3",
+  "aws_vpc_endpoint.logs~4"
+ ]
+}

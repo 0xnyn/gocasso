@@ -1,0 +1,5 @@
+{
+    "aws_sqs_queue.q": [],
+    "module.a.aws_dynamodb_table.t": [],
+    "module.b.aws_lambda_function.fn": []
+}

@@ -1,0 +1,12 @@
+{
+    "aws_subnet.blue": [],
+    "aws_subnet.green": [],
+    "aws_vpc.blue": [
+        "aws_subnet.blue",
+        "aws_subnet.green"
+    ],
+    "aws_vpc.green": [
+        "aws_subnet.green",
+        "aws_subnet.blue"
+    ]
+}

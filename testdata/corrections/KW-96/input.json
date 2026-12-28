@@ -1,0 +1,70 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_cloudwatch_log_group.old",
+  "aws_cloudwatch_log_group.new",
+  "aws_lambda_function.fn",
+  "aws_cloudwatch_metric_alarm.a"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_cloudwatch_log_group.old": [],
+  "aws_cloudwatch_log_group.new": [],
+  "aws_lambda_function.fn": [],
+  "aws_cloudwatch_metric_alarm.a": [
+   "aws_cloudwatch_log_group.old"
+  ]
+ },
+ "original_metadata": {
+  "aws_cloudwatch_log_group.new": {
+   "name": "new",
+   "module": "main"
+  },
+  "aws_lambda_function.fn": {
+   "function_name": "fn",
+   "module": "main"
+  },
+  "aws_cloudwatch_metric_alarm.a": {
+   "alarm_name": "a",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_cloudwatch_log_group": {
+     "new": {
+      "name": "new"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "fn": {
+      "function_name": "fn"
+     }
+    }
+   },
+   {
+    "aws_cloudwatch_metric_alarm": {
+     "a": {
+      "alarm_name": "a"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

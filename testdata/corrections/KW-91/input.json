@@ -1,0 +1,128 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {
+  "prior_state": {
+   "values": {
+    "root_module": {
+     "resources": [
+      {
+       "address": "data.aws_subnet.a",
+       "mode": "data",
+       "type": "aws_subnet",
+       "name": "a",
+       "values": {
+        "id": "subnet-a",
+        "vpc_id": "vpc-9",
+        "cidr_block": "10.7.97.0/24",
+        "availability_zone": "us-east-1a"
+       }
+      },
+      {
+       "address": "data.aws_subnet.b",
+       "mode": "data",
+       "type": "aws_subnet",
+       "name": "b",
+       "values": {
+        "id": "subnet-b",
+        "vpc_id": "vpc-9",
+        "cidr_block": "10.7.98.0/24",
+        "availability_zone": "us-east-1b"
+       }
+      },
+      {
+       "address": "data.aws_lb.edge",
+       "mode": "data",
+       "type": "aws_lb",
+       "name": "edge",
+       "values": {
+        "name": "edge",
+        "id": "lb-1",
+        "subnets": [
+         "subnet-a",
+         "subnet-b"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tf_resources_created": [],
+ "tfgraph": {
+  "objects": [
+   {
+    "_gvid": 0,
+    "name": "aws_instance.web",
+    "label": "aws_instance.web"
+   },
+   {
+    "_gvid": 1,
+    "name": "data.aws_lb.edge",
+    "label": "data.aws_lb.edge"
+   },
+   {
+    "_gvid": 2,
+    "name": "data.aws_subnet.a",
+    "label": "data.aws_subnet.a"
+   },
+   {
+    "_gvid": 3,
+    "name": "data.aws_subnet.b",
+    "label": "data.aws_subnet.b"
+   }
+  ],
+  "edges": [
+   {
+    "_gvid": 0,
+    "tail": 0,
+    "head": 1
+   },
+   {
+    "_gvid": 1,
+    "tail": 0,
+    "head": 2
+   },
+   {
+    "_gvid": 2,
+    "tail": 0,
+    "head": 3
+   }
+  ]
+ },
+ "all_output": {},
+ "node_list": [
+  "aws_instance.web"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_instance.web": []
+ },
+ "original_metadata": {
+  "aws_instance.web": {
+   "instance_type": "t3.micro",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_instance": {
+     "web": {
+      "subnet_id": "${data.aws_subnet.a.id}",
+      "user_data": "${data.aws_lb.edge.dns_name} ${data.aws_subnet.b.id}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

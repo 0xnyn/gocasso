@@ -1,0 +1,15 @@
+{
+    "google_compute_instance.i": [],
+    "google_compute_network.n": [
+        "tv_gcp_region.us_central1"
+    ],
+    "google_compute_subnetwork.s": [
+        "tv_gcp_zone.unknown_zone"
+    ],
+    "tv_gcp_region.us_central1": [
+        "google_compute_subnetwork.s"
+    ],
+    "tv_gcp_zone.unknown_zone": [
+        "google_compute_instance.i"
+    ]
+}

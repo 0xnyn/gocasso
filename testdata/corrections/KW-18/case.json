@@ -1,0 +1,28 @@
+{
+ "title": "Both functions use the second queue. The first one gets no link, because its number is another",
+ "links": [
+  [
+   "aws_lambda_function.fn[0]~1",
+   "aws_sqs_queue.q[1]~2"
+  ],
+  [
+   "aws_lambda_function.fn[1]~2",
+   "aws_sqs_queue.q[1]~2"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_lambda_function.fn[0]~1",
+   "aws_sqs_queue.q[0]~1"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_lambda_function.fn[1]~2",
+   "aws_sqs_queue.q[1]~2"
+  ]
+ ],
+ "without": [
+  "KW-197"
+ ]
+}

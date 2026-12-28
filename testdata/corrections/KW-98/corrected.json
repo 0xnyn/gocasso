@@ -1,0 +1,6 @@
+{
+    "aws_lambda_function.fn": [
+        "tv_aws_rds_postgres.db"
+    ],
+    "tv_aws_rds_postgres.db": []
+}

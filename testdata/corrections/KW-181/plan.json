@@ -1,0 +1,36 @@
+{
+ "format_version": "1.2",
+ "resource_changes": [
+  {
+   "address": "aws_sqs_queue.q[\"say \\\"hi\\\"\"]",
+   "mode": "managed",
+   "type": "aws_sqs_queue",
+   "name": "q",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "name": "q"
+    },
+    "after_unknown": {}
+   },
+   "index": "say \"hi\""
+  },
+  {
+   "address": "aws_kms_key.k",
+   "mode": "managed",
+   "type": "aws_kms_key",
+   "name": "k",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "description": "k"
+    },
+    "after_unknown": {}
+   }
+  }
+ ]
+}

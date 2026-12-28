@@ -1,0 +1,19 @@
+aws/waf-alb
+aws_security_group.alb_elb~1
+
+aws_security_group.alb_elb~1
+  Status: in the graph
+  Stands for: aws_security_group.alb
+  History:
+    00 base graph
+       aws_security_group.alb is added: the resource aws_security_group.alb in the plan (create)
+    10 handle_special_resources (handler aws_security_group, function aws_handle_sg)
+       aws_security_group.alb_elb is a copy of aws_security_group.alb: rule: Process security group relationships and reverse connections
+    12 create_multiple_resources
+       aws_security_group.alb_elb~1 is a copy of aws_security_group.alb_elb: one copy for each instance, by count, for_each or the size of a group
+  Inside:
+    aws_subnet.public_a
+       since 10 handle_special_resources: rule: Process security group relationships and reverse connections
+  Holds:
+    aws_alb.elb~1
+       since 00 base graph: Terraform's graph: aws_lb.main depends on aws_security_group.alb

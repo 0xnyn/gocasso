@@ -1,0 +1,10 @@
+{
+ "title": "Keys are cut at a dot, so two databases become one node with a broken name",
+ "nodes": [
+  "tv_aws_rds_postgres.this[\"eu.main\"]",
+  "tv_aws_rds_postgres.this[\"eu.replica\"]"
+ ],
+ "no_nodes": [
+  "tv_aws_rds_postgres.this[\"eu"
+ ]
+}

@@ -1,0 +1,6 @@
+{
+    "google_container_cluster.c": [],
+    "tv_gcp_region.us_central1": [
+        "google_container_cluster.c"
+    ]
+}

@@ -1,0 +1,14 @@
+{
+ "graphdict": {
+  "google_compute_address.a": [
+   "google_compute_instance.b"
+  ],
+  "google_compute_instance.b": []
+ },
+ "meta_data": {},
+ "tf_comments": {},
+ "tf_unattached_comments": [],
+ "provider_detection": {
+  "primary_provider": "gcp"
+ }
+}

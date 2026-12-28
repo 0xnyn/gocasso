@@ -1,0 +1,14 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "module.app.aws_lambda_function.fn": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "module.data.aws_db_instance.db"
+    ],
+    "module.data.aws_db_instance.db": [
+        "module.app.aws_lambda_function.fn"
+    ]
+}

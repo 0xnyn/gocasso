@@ -1,0 +1,9 @@
+{
+ "title": "A function in a module uses a database in another, which is drawn as Postgres. The arrow keeps the old name (KW-99)",
+ "links": [
+  [
+   "module.app.aws_lambda_function.fn",
+   "module.data.tv_aws_rds_postgres.db"
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "title": "A machine and its security group are in a module. The plan knows the subnet by its id, so the machine is put there late, and its group is gone by then",
+ "links": [
+  [
+   "module.net.aws_subnet.private",
+   "module.web.aws_security_group.web"
+  ],
+  [
+   "module.web.aws_security_group.web",
+   "module.web.aws_instance.web"
+  ]
+ ]
+}

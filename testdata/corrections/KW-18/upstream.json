@@ -1,0 +1,16 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lambda_function.fn[0]~1": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_lambda_function.fn[1]~2": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_sqs_queue.q[1]~2"
+    ],
+    "aws_sqs_queue.q[0]~1": [],
+    "aws_sqs_queue.q[1]~2": []
+}

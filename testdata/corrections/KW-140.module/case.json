@@ -1,0 +1,9 @@
+{
+ "title": "A scale set in a module has two zones. It is put in none",
+ "links": [
+  [
+   "azurerm_subnet.s",
+   "tv_azurerm_zone.zone_1"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "title": "The annotations put one function in two groups. The later group takes it from the first, without a warning that names both",
+ "links": [
+  [
+   "aws_group.first",
+   "aws_lambda_function.b"
+  ],
+  [
+   "aws_group.second",
+   "aws_lambda_function.c"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_group.second",
+   "aws_lambda_function.b"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_group.second",
+   "aws_lambda_function.b"
+  ]
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "title": "Karpenter runs next to two node groups. It is linked to the first only",
+ "links": [
+  [
+   "tv_karpenter.karpenter~1",
+   "aws_eks_node_group.app~1"
+  ],
+  [
+   "tv_karpenter.karpenter~1",
+   "aws_eks_node_group.jobs~1"
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "title": "Two modules have an identity with a grant on a storage account, under the same names. Each identity seems to have access to both accounts",
+ "links": [
+  [
+   "module.a.azurerm_user_assigned_identity.app",
+   "module.a.azurerm_storage_account.data"
+  ],
+  [
+   "module.b.azurerm_user_assigned_identity.app",
+   "module.b.azurerm_storage_account.data"
+  ]
+ ],
+ "no_links": [
+  [
+   "module.a.azurerm_user_assigned_identity.app",
+   "module.b.azurerm_storage_account.data"
+  ],
+  [
+   "module.b.azurerm_user_assigned_identity.app",
+   "module.a.azurerm_storage_account.data"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "module.a.azurerm_user_assigned_identity.app",
+   "module.b.azurerm_storage_account.data"
+  ]
+ ]
+}

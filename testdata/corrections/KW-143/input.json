@@ -1,0 +1,67 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_subnet.a",
+  "aws_lambda_function.fn"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_subnet.a": [
+   "aws_lambda_function.fn"
+  ],
+  "aws_lambda_function.fn": []
+ },
+ "original_metadata": {
+  "aws_subnet.a": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0001",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_lambda_function.fn": {
+   "function_name": "fn",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_subnet": {
+     "a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "fn": {
+      "function_name": "fn",
+      "vpc_config": [
+       {
+        "subnet_ids": [
+         "${aws_subnet.a.id}"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

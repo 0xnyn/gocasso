@@ -1,0 +1,232 @@
+{
+ "aws/agentcore": {
+  "sha256": "6e91b143b8ce836039b0e3bcdec139180f203892e4b84a534e237a34007f1dbd",
+  "characters": 12873,
+  "context": "### Project Comments\nAn agent on Amazon Bedrock AgentCore, all in Terraform: a runtime with a\nlive endpoint, a gateway whose targets are Lambda tools, memory with a\nstrategy, a code interpreter, a browser, API key credentials, online\nevaluation and an S3 Vectors index. Fixture for issue #315.\nA code interpreter in VPC mode, with a subnet in each of two zones made\nwith for_each: drawn as one copy per subnet (issue #313)."
+ },
+ "aws/api-gateway-rest-lambda": {
+  "sha256": "b324e702945c0c354184d8c3628b1ccfcae3fb2bef528fb78f9712dd560bbbfa",
+  "characters": 7795,
+  "context": "(no additional context available)"
+ },
+ "aws/bastion": {
+  "sha256": "f3054fb2ea909dd4e126e599f6f5ae36a13b59bccb84169d1d408e66cd2c8a26",
+  "characters": 14229,
+  "context": "(no additional context available)"
+ },
+ "aws/cognito-api-gateway": {
+  "sha256": "cefa603c72ff91d79bb9e3c47c0f044440ae1a6e577e053bf8b386d0e7db984e",
+  "characters": 8060,
+  "context": "(no additional context available)"
+ },
+ "aws/dynamodb-streams-lambda": {
+  "sha256": "44d458c065fa2273ed069317ed5e0f6a7293536838f75c9b45e53739b87d4f1a",
+  "characters": 8708,
+  "context": "(no additional context available)"
+ },
+ "aws/eks-automode": {
+  "sha256": "c8eaeada664dbc87fef5755c2ee719eee8b50c4ec2a264d51b2b426b8803fc46",
+  "characters": 8036,
+  "context": "(no additional context available)"
+ },
+ "aws/eks-basic": {
+  "sha256": "026933e0a3810d0dadff32db1b962e9b6966956397a1b21c9689180d3369a0b0",
+  "characters": 10215,
+  "context": "(no additional context available)"
+ },
+ "aws/eks-fargate": {
+  "sha256": "75d26960444c2844d70d8d8556edcf5b3d1f526534659bd6d71ceadb12ec014e",
+  "characters": 8690,
+  "context": "(no additional context available)"
+ },
+ "aws/eks-karpenter": {
+  "sha256": "2b33ca1a13fe7ddb8eadb3ae812a12a15605e8e81d26cb78d984e36d57d4b9ba",
+  "characters": 9042,
+  "context": "(no additional context available)"
+ },
+ "aws/eks-managed-nodes": {
+  "sha256": "067a4415650ace81a3bdeead4608256fa5277150f9b83efc499861b73e5723b9",
+  "characters": 8614,
+  "context": "### Resource Comments\naws_iam_role.cluster_autoscaler: Cluster Autoscaler IAM Role (IRSA)"
+ },
+ "aws/eks-self-managed": {
+  "sha256": "6f813b4970d83bd4b0c2593c14b817c09d1fb7861f11b3425d2f4ea9a3757c86",
+  "characters": 8853,
+  "context": "### Project Comments\n!/bin/bash"
+ },
+ "aws/elasticache-redis": {
+  "sha256": "5dbc81db2582e6a071af597adfb0bf34320c50fcfb913b50ec03ceafe8e51579",
+  "characters": 8025,
+  "context": "(no additional context available)"
+ },
+ "aws/elasticache-replication": {
+  "sha256": "ec22d614f9e5648d4189d30c8629600a7020628e88e668449315bddd498d6dd4",
+  "characters": 8507,
+  "context": "(no additional context available)"
+ },
+ "aws/eventbridge-lambda": {
+  "sha256": "7bed779a12e64023025e9f74550d7899ceb67c529131c0d9f4a567cba1698783",
+  "characters": 7545,
+  "context": "(no additional context available)"
+ },
+ "aws/firehose-lambda": {
+  "sha256": "9a97cf16fa100b538d348ed05a970649d9087c1c8df4eb0f869cca73d0e682cd",
+  "characters": 8299,
+  "context": "(no additional context available)"
+ },
+ "aws/glue-s3": {
+  "sha256": "0169c5683cecd462465aed0849e586233cf9ad74897f4d93669fd78d440c06d0",
+  "characters": 8354,
+  "context": "(no additional context available)"
+ },
+ "aws/module-count-in-foreach": {
+  "sha256": "c97162a802a00ef193486e4b633a59fc49914d6c2856a0e2c09b92d95e66ef39",
+  "characters": 13241,
+  "context": "(no additional context available)"
+ },
+ "aws/module-sources": {
+  "sha256": "f5d71407b332ee7ac501766ec42dda6b2b72531f861fd71696ec808d78664a28",
+  "characters": 14927,
+  "context": "(no additional context available)"
+ },
+ "aws/multi-call-module": {
+  "sha256": "0e7dc80f0020e82dd0bbdfb403b231b67571ce3bdf01f8cd85f3f5b1c6dfbf7b",
+  "characters": 7756,
+  "context": "(no additional context available)"
+ },
+ "aws/nested-modules": {
+  "sha256": "f2d02e0d12cf8dcf18bcd32d1d618c7dc9a110d793331daac8f1d5087074f9d5",
+  "characters": 29825,
+  "context": "(no additional context available)"
+ },
+ "aws/s3-notification-lambda": {
+  "sha256": "7ce61defadf40f3ca801236ea107dc028b7063adee53afc53b9903871a9045e2",
+  "characters": 7713,
+  "context": "(no additional context available)"
+ },
+ "aws/s3-replication": {
+  "sha256": "a184a674d1e61314dcc996baff4157d36b8d10af3c90437670bddb20d73f12cc",
+  "characters": 8532,
+  "context": "(no additional context available)"
+ },
+ "aws/sagemaker-endpoint": {
+  "sha256": "eb2546c4f3c2ccc9b797857d8521b35a164abc59d5bc1f1fae56d8899995accc",
+  "characters": 8063,
+  "context": "(no additional context available)"
+ },
+ "aws/sagemaker-notebook-vpc": {
+  "sha256": "079e0be7ac0eb7429c56a2ceedca1904f1bed1c510df66841d713bbcca35f21e",
+  "characters": 7334,
+  "context": "(no additional context available)"
+ },
+ "aws/secretsmanager-lambda": {
+  "sha256": "a2c0afef15cafc4f187fa2daef9f3a315fddc0e6971736bcad7d16642220e7f9",
+  "characters": 7721,
+  "context": "(no additional context available)"
+ },
+ "aws/secretsmanager-rds": {
+  "sha256": "9ee991fdab638d59f529ba061198401e3a01a8eb4cdad80e7ad037fd7bc5fb75",
+  "characters": 8262,
+  "context": "(no additional context available)"
+ },
+ "aws/sns-sqs-lambda": {
+  "sha256": "c395e93c242bc10d8d6e9abc53e1f2dc910dabc8d281fabf7f0d7243440559d5",
+  "characters": 8364,
+  "context": "(no additional context available)"
+ },
+ "aws/static-website": {
+  "sha256": "9ba907af1c418598482c0548591cd57b713fdb8149bfd3da65942aa2730d7901",
+  "characters": 7615,
+  "context": "(no additional context available)"
+ },
+ "aws/stepfunctions-lambda": {
+  "sha256": "53f6a78d31df92dd5a9b73037cc72dbff3cb405552ec8d9f7018e65cee616995",
+  "characters": 8100,
+  "context": "(no additional context available)"
+ },
+ "aws/stepfunctions-multi-service": {
+  "sha256": "b823f2b8e1bfc7f53fa65a65c3be0a8f1da53ee35f177db01b96505dbe951424",
+  "characters": 7620,
+  "context": "(no additional context available)"
+ },
+ "aws/waf-alb": {
+  "sha256": "b928c668df2883166bedf0b0ffebaa02c6db0c24a5d7f4c0528c1ddc1e65beb9",
+  "characters": 8292,
+  "context": "(no additional context available)"
+ },
+ "aws/wordpress": {
+  "sha256": "21fad00cd8f8d624e568eb66c52a67eb902f9ceb4a26982124598b18d7568a16",
+  "characters": 23896,
+  "context": "### Resource Comments\naws_route53_record.ipv4: # Route53 Add an IPv4 DNS record pointing to the CloudFront distribution\naws_route53_record.ipv6: Add an IPv6 DNS record pointing to the CloudFront distribution\naws_iam_role.task_execution_role: Ref - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html\naws_vpc.this: ############################################################################### VPC ###############################################################################\naws_vpc_dhcp_options.this: ############################################################################### DHCP Options Set ###############################################################################\naws_network_acl.public: ############################################################################### Public Network ACLs ###############################################################################\naws_route_table.private: There are as many routing tables as the number of NAT gateways\naws_internet_gateway.this: ############################################################################### Internet Gateway ###############################################################################\naws_customer_gateway.this: ############################################################################### Customer Gateways ###############################################################################\naws_vpn_gateway.this: ############################################################################### VPN Gateway ###############################################################################\naws_default_vpc.this: ############################################################################### Default VPC ###############################################################################\naws_default_network_acl.this: ############################################################################### Default Network ACLs ###############################################################################\naws_default_route_table.default: ############################################################################### Default Route ###############################################################################\naws_flow_log.this: ############################################################################### Flow Log ###############################################################################\naws_cloudwatch_log_group.flow_log: ############################################################################### Flow Log CloudWatch ###############################################################################\n\n### Project Comments\nACM\nname = replace(var.site_domain, \"/.*\\\\b(\\\\w+\\\\.\\\\w+)\\\\.?$/\", \"$1\") # gets domain from subdomain e.g. \"foo.example.com\" => \"example.com\"\nzone_id = \"Z1017156O279JAVBAIZ3\"\nCache behavior with precedence 0\nCache behavior with precedence 1\nBy default, cloudfront caches error for five minutes. There can be situation when a developer has accidentally broken the website and you would not want to wait for five minutes for the error response to be cached.\nhttps://docs.aws.amazon.com/AmazonS3/latest/dev/CustomErrorDocSupport.html\nGet distinct list of domains and SANs\nCopy domain_validation_options for the distinct domain names\nSee notes in README (ref: https://github.com/terraform-providers/terraform-provider-aws/issues/7987)\nMerge the target group index into a product map of the targets so we\ncan figure out what target group we should attach each target to.\nTarget indexes can be dynamically defined, but need to match\nthe function argument reference. This means any additional arguments\ncan be added later and only need to be updated in the attachment resource below.\nhttps://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_target_group_attachment#argument-reference\nauthenticate-cognito actions\nauthenticate-oidc actions\nMax 10 extra params\nredirect actions\nfixed-response actions\nforward actions\nPath Pattern condition\nHost header condition\nHttp header condition\nHttp request method condition\nQuery string condition\nSource IP address condition\nDefaults to forward action if action_type not specified\nAuthentication actions only available with HTTPS listeners\n###############################################################################\nVPC\nDHCP Options Set\nInternet Gateway\nPubliс Subnets\nPrivate Subnets\nOutpost Subnets\nDatabase Subnets\nRefer to https://github.com/terraform-aws-modules/terraform-aws-vpc/pull/926 before changing logic\nRedshift Subnets\nElasticache Subnets\nIntra Subnets\nNAT Gateway\nEgress Only Gateway\nCustomer Gateway\nVPN Gateway\nDefault VPC\nVPC Flow Log\nStatic values (arguments)\nUse `local.vpc_id` to give a hint to Terraform that subnets should be deleted before secondary CIDR blocks can be free!\nDo not turn this into `local.vpc_id`\nPrivate Network ACLs\nDatabase Network ACLs\nRedshift Network ACLs\nElasticache Network ACLs\nIntra Network ACLs\nOutpost Network ACLs\nsubnet_ids is using lifecycle ignore_changes, so it is not necessary to list\nany explicitly. See https://github.com/terraform-aws-modules/terraform-aws-vpc/issues/736\nOne of the following destinations must be provided\nOne of the following targets must be provided\nPublic Network ACLs\nCustomer Gateways\nDefault Network ACLs\nDefault Route\nFlow Log\nFlow Log CloudWatch\nOnly create flow log if user selected to create a VPC as well"
+ },
+ "azure/azure-aks": {
+  "sha256": "93acbcf6afa30609efe100c66ecde193395ce65d696ea1bf54bc4d4a23aab814",
+  "characters": 8870,
+  "context": "(no additional context available)"
+ },
+ "azure/azure-appgw-lb": {
+  "sha256": "6c637baa1f2d39baa9fe70e8e665d15b3db64055ed622527c6969330d51016c4",
+  "characters": 9452,
+  "context": "(no additional context available)"
+ },
+ "azure/azure-vm-vmss": {
+  "sha256": "7fe9fb62da29678bd9b5b2b66f6ae4e79bac51d3a07c227df83aba853432d72d",
+  "characters": 8806,
+  "context": "(no additional context available)"
+ },
+ "gcp/gcp-three-tier-webapp": {
+  "sha256": "98f5aad3e6fd57d1745e0eb68043db9a8f302cee6e61856ec828cfd8d3b36e2f",
+  "characters": 11411,
+  "context": "(no additional context available)"
+ },
+ "gcp/gcp-us1-compute": {
+  "sha256": "a88df305575ff159212bfda344c54a8d89c6162f2d3267c70c74f9c8c32bd308",
+  "characters": 7378,
+  "context": "(no additional context available)"
+ },
+ "gcp/gcp-us10-lb-http": {
+  "sha256": "2329d1862851bb18405e738068fde955ed62c0a03a8a6be82d90078f04e214c9",
+  "characters": 10260,
+  "context": "(no additional context available)"
+ },
+ "gcp/gcp-us2-igm": {
+  "sha256": "664cc634f9ece8ae45f819fb9598fd38102b1bd1a334817439cd87e3e75f78d7",
+  "characters": 7947,
+  "context": "(no additional context available)"
+ },
+ "gcp/gcp-us4-gke": {
+  "sha256": "ae7f8ec5c7eba6f4a84e71a775d1cf0691651fa033002f771b92a03881c4117d",
+  "characters": 7404,
+  "context": "(no additional context available)"
+ },
+ "gcp/gcp-us8-vpc": {
+  "sha256": "7032ba004f6895c7ce96238a6e56d6f960825b5e5949fb386612dd86c4224060",
+  "characters": 7563,
+  "context": "(no additional context available)"
+ },
+ "projects/gcp-empty": {
+  "sha256": "8be40cf7c6214e62979947db4a43b329345192254f191aaaba4f29fa92e253ab",
+  "characters": 6679,
+  "context": "(no additional context available)"
+ },
+ "projects/long-readme": {
+  "sha256": "6128d61e62999c0f9419792f103fcede2d14a7a3b28daa237f7852e9cc067ee9",
+  "characters": 14751,
+  "context": "### Project README (README.md)\n# Orders\n\nLine 0 of a README that is much too long – é.\nLine 1 of a README that is much too long – é.\nLine 2 of a README that is much too long – é.\nLine 3 of a README that is much too long – é.\nLine 4 of a README that is much too long – é.\nLine 5 of a README that is much too long – é.\nLine 6 of a README that is much too long – é.\nLine 7 of a README that is much too long – é.\nLine 8 of a README that is much too long – é.\nLine 9 of a README that is much too long – é.\nLine 10 of a README that is much too long – é.\nLine 11 of a README that is much too long – é.\nLine 12 of a README that is much too long – é.\nLine 13 of a README that is much too long – é.\nLine 14 of a README that is much too long – é.\nLine 15 of a README that is much too long – é.\nLine 16 of a README that is much too long – é.\nLine 17 of a README that is much too long – é.\nLine 18 of a README that is much too long – é.\nLine 19 of a README that is much too long – é.\nLine 20 of a README that is much too long – é.\nLine 21 of a README that is much too long – é.\nLine 22 of a README that is much too long – é.\nLine 23 of a README that is much too long – é.\nLine 24 of a README that is much too long – é.\nLine 25 of a README that is much too long – é.\nLine 26 of a README that is much too long – é.\nLine 27 of a README that is much too long – é.\nLine 28 of a README that is much too long – é.\nLine 29 of a README that is much too long – é.\nLine 30 of a README that is much too long – é.\nLine 31 of a README that is much too long – é.\nLine 32 of a README that is much too long – é.\nLine 33 of a README that is much too long – é.\nLine 34 of a README that is much too long – é.\nLine 35 of a README that is much too long – é.\nLine 36 of a README that is much too long – é.\nLine 37 of a README that is much too long – é.\nLine 38 of a README that is much too long – é.\nLine 39 of a README that is much too long – é.\nLine 40 of a README that is much too long – é.\nLine 41 of a README that is much too long – é.\nLine 42 of a README that is much too long – é.\nLine 43 of a README that is much too long – é.\nLine 44 of a README that is much too long – é.\nLine 45 of a README that is much too long – é.\nLine 46 of a README that is much too long – é.\nLine 47 of a README that is much too long – é.\nLine 48 of a README that is much too long – é.\nLine 49 of a README that is much too long – é.\nLine 50 of a README that is much too long – é.\nLine 51 of a README that is much too long – é.\nLine 52 of a README that is much too long – é.\nLine 53 of a README that is much too long – é.\nLine 54 of a README that is much too long – é.\nLine 55 of a README that is much too long – é.\nLine 56 of a README that is much too long – é.\nLine 57 of a README that is much too long – é.\nLine 58 of a README that is much too long – é.\nLine 59 of a README that is much too long – é.\nLine 60 of a README that is much too long – é.\nLine 61 of a README that is much too long – é.\nLine 62 of a README that is much too long – é.\nLine 63 of a README that is much too long – é.\nLine 64 of a README that is much too long – é.\nLine 65 of a README that is much too long – é.\nLine 66 of a README that is much too long – é.\nLine 67 of a README that is much too long – é.\nLine 68 of a README that is much too long – é.\nLine 69 of a README that is much too long – é.\nLine 70 of a README that is much too long – é.\nLine 71 of a README that is much too long – é.\nLine 72 of a README that is much too long – é.\nLine 73 of a README that is much too long – é.\nLine 74 of a README that is much too long – é.\nLine 75 of a README that is much too long – é.\nLine 76 of a README that is much too long – é.\nLine 77 of a README that is much too long – é.\nLine 78 of a README that is much too long – é.\nLine 79 of a README that is much too long – é.\nLine 80 of a README that is much too long – é.\nLine 81 of a README that is much too long – é.\nLine 82 of a README that is much too long – é.\nLine 83 of a README that is much too long – é.\nLine 84 of a README that is much too long – é.\nLine 85 of a README that is much too long – é.\nLine 86 of a README that is much too long – é.\nLine 87 of a README that is much too long – é.\nLine 88 of a README that is much too long – é.\nLine 89 of a README that is much too long – é.\nLine 90 of a README that is much too long – é.\nLine 91 of a README that is much too long – é.\nLine 92 of a README that is much too long – é.\nLine 93 of a README that is much too long – é.\nLine 94 of a README that is much too long – é.\nLine 95 of a README that is much too long – é.\nLine 96 of a README that is much too long – é.\nLine 97 of a README that is much too long – é.\nLine 98 of a README that is much too long – é.\nLine 99 of a README that is much too long – é.\nLine 100 of a README that is much too long – é.\nLine 101 of a README that is much too long – é.\nLine 102 of a README that is much too long – é.\nLine 103 of a README that is much too long – é.\nLine 104 of a README that is much too long – é.\nLine 105 of a README that is much too long – é.\nLine 106 of a README that is much too long – é.\nLine 107 of a README that is much too long – é.\nLine 108 of a README that is much too long – é.\nLine 109 of a README that is much too long – é.\nLine 110 of a README that is much too long – é.\nLine 111 of a README that is much too long – é.\nLine 112 of a README that is much too long – é.\nLine 113 of a README that is much too long – é.\nLine 114 of a README that is much too long – é.\nLine 115 of a README that is much too long – é.\nLine 116 of a README that is much too long – é.\nLine 117 of a README that is much too long – é.\nLine 118 of a README that is much too long – é.\nLine 119 of a README that is much too long – é.\nLine 120 of a README that is much too long – é.\nLine 121 of a README that is much too long – é.\nLine 122 of a README that is much too long – é.\nLine 123 of a README that is much too long – é.\nLine 124 of a README that is much too long – é.\nLine 125 of a README that is much too long – é.\nLine 126 of a README that is much too long – é.\nLine 127 of a README that is much too long – é.\nLine 128 of a README that is much too long – é.\nLine 129 of a README that is much too long – é.\nLine 130 of a README that is much too long – é.\nLine 131 of a README that is much too long – é.\nLine 132 of a README that is much too long – é.\nLine 133 of a README that is much too long – é.\nLine 134 of a README that is much too long – é.\nLine 135 of a README that is much too long – é.\nLine 136 of a README that is much too long – é.\nLine 137 of a README that is much too long – é.\nLine 138 of a README that is much too long – é.\nLine 139 of a README that is much too long – é.\nLine 140 of a README that is much too long – é.\nLine 141 of a README that is much too long – é.\nLine 142 of a README that is much too long – é.\nLine 143 of a README that is much too long – é.\nLine 144 of a README that is much too long – é.\nLine 145 of a README that is much too long – é.\nLine 146 of a README that is much too long – é.\nLine 147 of a README that is much too long – é.\nLine 148 of a README that is much too long – é.\nLine 149 of a README that is much too long – é.\nLine 150 of a README that is much too long – é.\nLine 151 of a README that is much too long – é.\nLine 152 of a README that is much too long – é.\nLine 153 of a README that is much too long – é.\nLine 154 of a README that is much too long – é.\nLine 155 of a README that is much too long – é.\nLine 156 of a README that is much too long – é.\nLine 157 of a README that is much too long – é.\nLine 158 of a README that is much too long – é.\nLine 159 of a README that is much too long – é.\nLine 160 of a README that is much too long – é.\nLine 161 of a README that is much too long – é.\nLine 162 of a README that is much too long – é.\nLine 163 of a README that is much too long – é.\nLine 164 of a README that is much too long – é.\nLine 165 of a README that is much too long – é.\nLine 166 of a README that is much too long – é.\nLine 167 of a README that is much too long – é.\nLine \n... [context truncated]"
+ },
+ "projects/many-comments": {
+  "sha256": "654f9ff156194dfaaebe8ae7292323db8826965733aecb2870db40b6155ef333",
+  "characters": 14751,
+  "context": "### Project README (README.txt)\nText readme, since README.md is blank.\n\n### Resource Comments\naws_sqs_queue.q[0]: queue number 0\naws_sqs_queue.q[1]: queue number 1\naws_sqs_queue.q[2]: queue number 2\naws_sqs_queue.q[3]: queue number 3\naws_sqs_queue.q[4]: queue number 4\naws_sqs_queue.q[5]: queue number 5\naws_sqs_queue.q[6]: queue number 6\naws_sqs_queue.q[7]: queue number 7\naws_sqs_queue.q[8]: queue number 8\naws_sqs_queue.q[9]: queue number 9\naws_sqs_queue.q[10]: queue number 10\naws_sqs_queue.q[11]: queue number 11\naws_sqs_queue.q[12]: queue number 12\naws_sqs_queue.q[13]: queue number 13\naws_sqs_queue.q[14]: queue number 14\naws_sqs_queue.q[15]: queue number 15\naws_sqs_queue.q[16]: queue number 16\naws_sqs_queue.q[17]: queue number 17\naws_sqs_queue.q[18]: queue number 18\naws_sqs_queue.q[19]: queue number 19\naws_sqs_queue.q[20]: queue number 20\naws_sqs_queue.q[21]: queue number 21\naws_sqs_queue.q[22]: queue number 22\naws_sqs_queue.q[23]: queue number 23\naws_sqs_queue.q[24]: queue number 24\naws_sqs_queue.q[25]: queue number 25\naws_sqs_queue.q[26]: queue number 26\naws_sqs_queue.q[27]: queue number 27\naws_sqs_queue.q[28]: queue number 28\naws_sqs_queue.q[29]: queue number 29\naws_sqs_queue.q[30]: queue number 30\naws_sqs_queue.q[31]: queue number 31\naws_sqs_queue.q[32]: queue number 32\naws_sqs_queue.q[33]: queue number 33\naws_sqs_queue.q[34]: queue number 34\naws_sqs_queue.q[35]: queue number 35\naws_sqs_queue.q[36]: queue number 36\naws_sqs_queue.q[37]: queue number 37\naws_sqs_queue.q[38]: queue number 38\naws_sqs_queue.q[39]: queue number 39\naws_sqs_queue.q[40]: queue number 40\naws_sqs_queue.q[41]: queue number 41\naws_sqs_queue.q[42]: queue number 42\naws_sqs_queue.q[43]: queue number 43\naws_sqs_queue.q[44]: queue number 44\naws_sqs_queue.q[45]: queue number 45\naws_sqs_queue.q[46]: queue number 46\naws_sqs_queue.q[47]: queue number 47\naws_sqs_queue.q[48]: queue number 48\naws_sqs_queue.q[49]: queue number 49\naws_sqs_queue.q[50]: queue number 50\naws_sqs_queue.q[51]: queue number 51\naws_sqs_queue.q[52]: queue number 52\naws_sqs_queue.q[53]: queue number 53\naws_sqs_queue.q[54]: queue number 54\naws_sqs_queue.q[55]: queue number 55\naws_sqs_queue.q[56]: queue number 56\naws_sqs_queue.q[57]: queue number 57\naws_sqs_queue.q[58]: queue number 58\naws_sqs_queue.q[59]: queue number 59\naws_sqs_queue.q[60]: queue number 60\naws_sqs_queue.q[61]: queue number 61\naws_sqs_queue.q[62]: queue number 62\naws_sqs_queue.q[63]: queue number 63\naws_sqs_queue.q[64]: queue number 64\naws_sqs_queue.q[65]: queue number 65\naws_sqs_queue.q[66]: queue number 66\naws_sqs_queue.q[67]: queue number 67\naws_sqs_queue.q[68]: queue number 68\naws_sqs_queue.q[69]: queue number 69\naws_sqs_queue.q[70]: queue number 70\naws_sqs_queue.q[71]: queue number 71\naws_sqs_queue.q[72]: queue number 72\naws_sqs_queue.q[73]: queue number 73\naws_sqs_queue.q[74]: queue number 74\naws_sqs_queue.q[75]: queue number 75\naws_sqs_queue.q[76]: queue number 76\naws_sqs_queue.q[77]: queue number 77\naws_sqs_queue.q[78]: queue number 78\naws_sqs_queue.q[79]: queue number 79\naws_sqs_queue.q[80]: queue number 80\naws_sqs_queue.q[81]: queue number 81\naws_sqs_queue.q[82]: queue number 82\naws_sqs_queue.q[83]: queue number 83\naws_sqs_queue.q[84]: queue number 84\naws_sqs_queue.q[85]: queue number 85\naws_sqs_queue.q[86]: queue number 86\naws_sqs_queue.q[87]: queue number 87\naws_sqs_queue.q[88]: queue number 88\naws_sqs_queue.q[89]: queue number 89\naws_sqs_queue.q[90]: queue number 90\naws_sqs_queue.q[91]: queue number 91\naws_sqs_queue.q[92]: queue number 92\naws_sqs_queue.q[93]: queue number 93\naws_sqs_queue.q[94]: queue number 94\naws_sqs_queue.q[95]: queue number 95\naws_sqs_queue.q[96]: queue number 96\naws_sqs_queue.q[97]: queue number 97\naws_sqs_queue.q[98]: queue number 98\naws_sqs_queue.q[99]: queue number 99\naws_sqs_queue.q[100]: queue number 100\naws_sqs_queue.q[101]: queue number 101\naws_sqs_queue.q[102]: queue number 102\naws_sqs_queue.q[103]: queue number 103\naws_sqs_queue.q[104]: queue number 104\naws_sqs_queue.q[105]: queue number 105\naws_sqs_queue.q[106]: queue number 106\naws_sqs_queue.q[107]: queue number 107\naws_sqs_queue.q[108]: queue number 108\naws_sqs_queue.q[109]: queue number 109\naws_sqs_queue.q[110]: queue number 110\naws_sqs_queue.q[111]: queue number 111\naws_sqs_queue.q[112]: queue number 112\naws_sqs_queue.q[113]: queue number 113\naws_sqs_queue.q[114]: queue number 114\naws_sqs_queue.q[115]: queue number 115\naws_sqs_queue.q[116]: queue number 116\naws_sqs_queue.q[117]: queue number 117\naws_sqs_queue.q[118]: queue number 118\naws_sqs_queue.q[119]: queue number 119\naws_sqs_queue.q[120]: queue number 120\naws_sqs_queue.q[121]: queue number 121\naws_sqs_queue.q[122]: queue number 122\naws_sqs_queue.q[123]: queue number 123\naws_sqs_queue.q[124]: queue number 124\naws_sqs_queue.q[125]: queue number 125\naws_sqs_queue.q[126]: queue number 126\naws_sqs_queue.q[127]: queue number 127\naws_sqs_queue.q[128]: queue number 128\naws_sqs_queue.q[129]: queue number 129\naws_sqs_queue.q[130]: queue number 130\naws_sqs_queue.q[131]: queue number 131\naws_sqs_queue.q[132]: queue number 132\naws_sqs_queue.q[133]: queue number 133\naws_sqs_queue.q[134]: queue number 134\naws_sqs_queue.q[135]: queue number 135\naws_sqs_queue.q[136]: queue number 136\naws_sqs_queue.q[137]: queue number 137\naws_sqs_queue.q[138]: queue number 138\naws_sqs_queue.q[139]: queue number 139\naws_sqs_queue.q[140]: queue number 140\naws_sqs_queue.q[141]: queue number 141\naws_sqs_queue.q[142]: queue number 142\naws_sqs_queue.q[143]: queue number 143\naws_sqs_queue.q[144]: queue number 144\naws_sqs_queue.q[145]: queue number 145\naws_sqs_queue.q[146]: queue number 146\naws_sqs_queue.q[147]: queue number 147\naws_sqs_queue.q[148]: queue number 148\naws_sqs_queue.q[149]: queue number 149\naws_sqs_queue.q[150]: queue number 150\naws_sqs_queue.q[151]: queue number 151\naws_sqs_queue.q[152]: queue number 152\naws_sqs_queue.q[153]: queue number 153\naws_sqs_queue.q[154]: queue number 154\naws_sqs_queue.q[155]: queue number 155\naws_sqs_queue.q[156]: queue number 156\naws_sqs_queue.q[157]: queue number 157\naws_sqs_queue.q[158]: queue number 158\naws_sqs_queue.q[159]: queue number 159\naws_sqs_queue.q[160]: queue number 160\naws_sqs_queue.q[161]: queue number 161\naws_sqs_queue.q[162]: queue number 162\naws_sqs_queue.q[163]: queue number 163\naws_sqs_queue.q[164]: queue number 164\naws_sqs_queue.q[165]: queue number 165\naws_sqs_queue.q[166]: queue number 166\naws_sqs_queue.q[167]: queue number 167\naws_sqs_queue.q[168]: queue number 168\naws_sqs_queue.q[169]: queue number 169\naws_sqs_queue.q[170]: queue number 170\naws_sqs_queue.q[171]: queue number 171\naws_sqs_queue.q[172]: queue number 172\naws_sqs_queue.q[173]: queue number 173\naws_sqs_queue.q[174]: queue number 174\naws_sqs_queue.q[175]: queue number 175\naws_sqs_queue.q[176]: queue number 176\naws_sqs_queue.q[177]: queue number 177\naws_sqs_queue.q[178]: queue number 178\naws_sqs_queue.q[179]: queue number 179\naws_sqs_queue.q[180]: queue number 180\naws_sqs_queue.q[181]: queue number 181\naws_sqs_queue.q[182]: queue number 182\naws_sqs_queue.q[183]: queue number 183\naws_sqs_queue.q[184]: queue number 184\naws_sqs_queue.q[185]: queue number 185\naws_sqs_queue.q[186]: queue number 186\naws_sqs_queue.q[187]: queue number 187\naws_sqs_queue.q[188]: queue number 188\naws_sqs_queue.q[189]: queue number 189\naws_sqs_queue.q[190]: queue number 190\naws_sqs_queue.q[191]: queue number 191\naws_sqs_queue.q[192]: queue number 192\naws_sqs_queue.q[193]: queue number 193\naws_sqs_queue.q[194]: queue number 194\naws_sqs_queue.q[195]: queue number 195\naws_sqs_queue.q[196]: queue number 196\naws_sqs_queue.q[197]: queue number 197\naws_sqs_queue.q[198]: queue number 198\naws_sqs_queue.q[199]: queue number 199\n\n### Project Comments\nnote 0\nnote 1\nnote 2\nnote 3\nnote 4\nnote 5\nnote 6\nnote 7\nnote 8\nnote 9\nnote 10\nnote 11\nnote 12\nnote 13\nnote 14\nnote 15\nnote 16\nnote 17\nnote 18\nnote 19\nnote 20\nnote 21\nnote 22\nnote 23\nnote 24\nnote 25\nnote 26\nnote 27\nnote 28\nnote 29\nnote 30\nnote 31\nnote 32\nnote 33\nnote 34\nnote 35\nnote 36\nnote 37\nnote 38\nno\n... [context truncated]"
+ },
+ "projects/no-edges": {
+  "sha256": "e048de8337a20ff5aff85813caacf42082be34f678283e52873341a97476aaeb",
+  "characters": 6700,
+  "context": "(no additional context available)"
+ },
+ "projects/small": {
+  "sha256": "1dfb4a335ae6397a8efac0da135c6809342f70c76f8d0bde51a9c5a5fb76fdcb",
+  "characters": 7141,
+  "context": "### Project README (README.md)\n﻿# Orders ✓\n\nServerless\npipeline � broken �� bytes � here ���.\n\n### Resource Comments\naws_lambda_function.api: Processes incoming SQS order messages\naws_dynamodb_table.orders: Stores orders — with TTL\n\n### Project Comments\nOrder stack — payments team\nOwned by payments\n\n### Resource Tags\naws_lambda_function.api: app=orders env=prod n=1 known=True none=None f=1.5 l=['a', {'b': 'c'}]"
+ }
+}

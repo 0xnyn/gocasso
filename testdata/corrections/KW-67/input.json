@@ -1,0 +1,107 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.q",
+  "module.a.module.b.aws_lambda_function.fn"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_sqs_queue.q": [
+   "module.a.module.b.aws_lambda_function.fn"
+  ],
+  "module.a.module.b.aws_lambda_function.fn": []
+ },
+ "original_metadata": {
+  "aws_sqs_queue.q": {
+   "name": "q",
+   "id": "https://sqs/q",
+   "module": "main"
+  },
+  "module.a.module.b.aws_lambda_function.fn": {
+   "function_name": "fn",
+   "module": "b"
+  }
+ },
+ "module_source_dict": {
+  "a": "/src/modules/a",
+  "b": "/src/modules/a/modules/b"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "a": {
+     "source": "./modules/a",
+     "queue_url": "${aws_sqs_queue.q.url}"
+    }
+   }
+  ],
+  "/src/modules/a/main.tf": [
+   {
+    "b": {
+     "source": "./modules/b",
+     "queue_url": "${var.queue_url}"
+    }
+   }
+  ]
+ },
+ "all_variable": {
+  "/src/main.tf": [
+   {
+    "env": {
+     "type": "string"
+    }
+   }
+  ],
+  "/src/modules/a/main.tf": [
+   {
+    "queue_url": {
+     "type": "string"
+    }
+   }
+  ],
+  "/src/modules/a/modules/b/main.tf": [
+   {
+    "queue_url": {
+     "type": "string"
+    }
+   }
+  ]
+ },
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "q": {
+      "name": "q"
+     }
+    }
+   }
+  ],
+  "/src/modules/a/modules/b/main.tf": [
+   {
+    "aws_lambda_function": {
+     "fn": {
+      "function_name": "fn",
+      "environment": [
+       {
+        "variables": {
+         "QUEUE": "${var.queue_url}"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

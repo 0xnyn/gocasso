@@ -1,0 +1,24 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "data.local_file.aws_notes" [label="data.local_file.aws_notes"];
+  "null_resource.aws_peer" [label="null_resource.aws_peer"];
+  "null_resource.aws_rule" [label="null_resource.aws_rule"];
+  "random_id.aws_web" [label="random_id.aws_web"];
+  "random_id.aws_web_admin" [label="random_id.aws_web_admin"];
+  "random_pet.aws_vpc" [label="random_pet.aws_vpc"];
+  "terraform_data.aws_last" [label="terraform_data.aws_last"];
+  "time_static.aws_created" [label="time_static.aws_created"];
+  "tls_cert_request.aws_cert" [label="tls_cert_request.aws_cert"];
+  "tls_private_key.aws_key" [label="tls_private_key.aws_key"];
+  "null_resource.aws_peer" -> "null_resource.aws_rule";
+  "null_resource.aws_peer" -> "random_id.aws_web_admin";
+  "null_resource.aws_rule" -> "random_id.aws_web";
+  "random_id.aws_web" -> "random_pet.aws_vpc";
+  "random_id.aws_web_admin" -> "random_pet.aws_vpc";
+  "terraform_data.aws_last" -> "time_static.aws_created";
+  "terraform_data.aws_last" -> "tls_cert_request.aws_cert";
+  "time_static.aws_created" -> "data.local_file.aws_notes";
+  "tls_cert_request.aws_cert" -> "random_id.aws_web";
+  "tls_cert_request.aws_cert" -> "tls_private_key.aws_key";
+}

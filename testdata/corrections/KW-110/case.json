@@ -1,0 +1,25 @@
+{
+ "title": "A queue feeds the job web_admin only. When the job web is copied, the queue gets links to its copies",
+ "links": [
+  [
+   "aws_batch_job_queue.web_admin",
+   "aws_sqs_queue.q"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_sqs_queue.q",
+   "aws_batch_job_queue.web~1"
+  ],
+  [
+   "aws_sqs_queue.q",
+   "aws_batch_job_queue.web~2"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_sqs_queue.q",
+   "aws_batch_job_queue.web~1"
+  ]
+ ]
+}

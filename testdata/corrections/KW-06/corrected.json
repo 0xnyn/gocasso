@@ -1,0 +1,11 @@
+{
+    "aws_group.shared_services": [
+        "module.a.aws_ecr_repository.app",
+        "module.b.aws_ecr_repository.other"
+    ],
+    "module.a.aws_ecr_repository.app": [],
+    "module.a.aws_ecs_task_definition.t": [
+        "module.a.aws_ecr_repository.app"
+    ],
+    "module.b.aws_ecr_repository.other": []
+}

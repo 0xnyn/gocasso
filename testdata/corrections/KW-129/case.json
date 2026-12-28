@@ -1,0 +1,15 @@
+{
+ "title": "Whether the database spans zones is only known after apply. That reads as yes, and it is drawn twice",
+ "links": [
+  [
+   "aws_vpc.main",
+   "aws_db_instance.db"
+  ]
+ ],
+ "nodes": [
+  "aws_db_instance.db"
+ ],
+ "no_nodes": [
+  "aws_db_instance.db~1"
+ ]
+}

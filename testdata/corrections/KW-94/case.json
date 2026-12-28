@@ -1,0 +1,9 @@
+{
+ "title": "A queue is deleted because null_resource is part of its name",
+ "nodes": [
+  "aws_sqs_queue.null_resource_events"
+ ],
+ "no_nodes": [
+  "null_resource.wait"
+ ]
+}

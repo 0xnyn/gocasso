@@ -1,0 +1,28 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] data.archive_file.existing (expand)" [label = "data.archive_file.existing", shape = "box"]
+		"[root] data.archive_file.new (expand)" [label = "data.archive_file.new", shape = "box"]
+		"[root] module.shared.data.archive_file.shared (expand)" [label = "module.shared.data.archive_file.shared", shape = "box"]
+		"[root] provider[\"registry.terraform.io/hashicorp/archive\"]" [label = "provider[\"registry.terraform.io/hashicorp/archive\"]", shape = "diamond"]
+		"[root] provider[\"registry.terraform.io/hashicorp/random\"]" [label = "provider[\"registry.terraform.io/hashicorp/random\"]", shape = "diamond"]
+		"[root] random_id.aws_function (expand)" [label = "random_id.aws_function", shape = "box"]
+		"[root] data.archive_file.existing (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/archive\"]"
+		"[root] data.archive_file.new (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/archive\"]"
+		"[root] module.shared (close)" -> "[root] module.shared.output.sum (expand)"
+		"[root] module.shared.data.archive_file.shared (expand)" -> "[root] module.shared (expand)"
+		"[root] module.shared.data.archive_file.shared (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/archive\"]"
+		"[root] module.shared.output.sum (expand)" -> "[root] module.shared.data.archive_file.shared (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/archive\"] (close)" -> "[root] data.archive_file.existing (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/archive\"] (close)" -> "[root] data.archive_file.new (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/archive\"] (close)" -> "[root] module.shared.data.archive_file.shared (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/random\"] (close)" -> "[root] random_id.aws_function (expand)"
+		"[root] random_id.aws_function (expand)" -> "[root] data.archive_file.existing (expand)"
+		"[root] random_id.aws_function (expand)" -> "[root] data.archive_file.new (expand)"
+		"[root] random_id.aws_function (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/random\"]"
+		"[root] root" -> "[root] module.shared (close)"
+		"[root] root" -> "[root] provider[\"registry.terraform.io/hashicorp/archive\"] (close)"
+		"[root] root" -> "[root] provider[\"registry.terraform.io/hashicorp/random\"] (close)"
+	}
+}

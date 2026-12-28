@@ -1,0 +1,14 @@
+{
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_sqs_queue.this": [
+        "module.m.aws_sqs_queue.dlq"
+    ],
+    "module.m.aws_sqs_queue.dlq": [
+        "module.m.aws_sqs_queue.this"
+    ],
+    "module.m.aws_sqs_queue.this": [
+        "module.m.aws_sqs_queue.dlq"
+    ]
+}

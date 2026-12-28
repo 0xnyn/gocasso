@@ -1,0 +1,21 @@
+{
+ "title": "A function may be called by a schedule. The permission names the schedule, and the arrow goes the other way, as rules are always the start of one",
+ "links": [
+  [
+   "aws_lambda_permission.p",
+   "aws_cloudwatch_event_rule.nightly"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_cloudwatch_event_rule.nightly",
+   "aws_lambda_permission.p"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_cloudwatch_event_rule.eventbridge",
+   "aws_lambda_permission.p"
+  ]
+ ]
+}

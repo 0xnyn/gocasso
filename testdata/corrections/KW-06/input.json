@@ -1,0 +1,85 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "module.a.aws_ecs_task_definition.t",
+  "module.a.aws_ecr_repository.app",
+  "module.b.aws_ecr_repository.other"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "module.a.aws_ecs_task_definition.t": [],
+  "module.a.aws_ecr_repository.app": [],
+  "module.b.aws_ecr_repository.other": []
+ },
+ "original_metadata": {
+  "module.a.aws_ecs_task_definition.t": {
+   "family": "t",
+   "module": "a"
+  },
+  "module.a.aws_ecr_repository.app": {
+   "name": "app",
+   "module": "a"
+  },
+  "module.b.aws_ecr_repository.other": {
+   "name": "other",
+   "module": "b"
+  }
+ },
+ "module_source_dict": {
+  "a": "/src/modules/a",
+  "b": "/src/modules/b"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "a": {
+     "source": "./modules/a"
+    }
+   },
+   {
+    "b": {
+     "source": "./modules/b"
+    }
+   }
+  ]
+ },
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/modules/a/main.tf": [
+   {
+    "aws_ecs_task_definition": {
+     "t": {
+      "family": "t",
+      "container_definitions": "${jsonencode([{\"image\": \"app:latest\"}])}"
+     }
+    }
+   },
+   {
+    "aws_ecr_repository": {
+     "app": {
+      "name": "app"
+     }
+    }
+   }
+  ],
+  "/src/modules/b/main.tf": [
+   {
+    "aws_ecr_repository": {
+     "other": {
+      "name": "other"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

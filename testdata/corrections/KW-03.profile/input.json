@@ -1,0 +1,73 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_iam_role.r",
+  "aws_iam_instance_profile.p",
+  "aws_instance.web"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_iam_role.r": [
+   "aws_iam_instance_profile.p"
+  ],
+  "aws_iam_instance_profile.p": [
+   "aws_instance.web"
+  ],
+  "aws_instance.web": []
+ },
+ "original_metadata": {
+  "aws_iam_role.r": {
+   "name": "r",
+   "module": "main"
+  },
+  "aws_iam_instance_profile.p": {
+   "name": "p",
+   "module": "main"
+  },
+  "aws_instance.web": {
+   "instance_type": "t3.micro",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_iam_role": {
+     "r": {
+      "name": "r",
+      "assume_role_policy": "{}"
+     }
+    }
+   },
+   {
+    "aws_iam_instance_profile": {
+     "p": {
+      "name": "p",
+      "role": "${aws_iam_role.r.name}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "web": {
+      "instance_type": "t3.micro",
+      "iam_instance_profile": "${aws_iam_instance_profile.p.name}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

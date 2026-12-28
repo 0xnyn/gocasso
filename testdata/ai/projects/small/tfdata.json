@@ -1,0 +1,49 @@
+{
+ "graphdict": {
+  "aws_lambda_function.api": [
+   "aws_dynamodb_table.orders"
+  ],
+  "aws_dynamodb_table.orders": [],
+  "aws_secretsmanager_secret.db_creds": []
+ },
+ "meta_data": {
+  "aws_lambda_function.api": {
+   "tags": {
+    "app": "orders",
+    "env": "prod",
+    "n": 1,
+    "known": true,
+    "none": null,
+    "f": 1.5,
+    "l": [
+     "a",
+     {
+      "b": "c"
+     }
+    ]
+   }
+  },
+  "aws_dynamodb_table.orders": {
+   "tags": {}
+  },
+  "aws_secretsmanager_secret.db_creds": {
+   "tags": "${var.tags}"
+  }
+ },
+ "provider_detection": {
+  "primary_provider": "aws",
+  "resource_counts": {
+   "aws": 3
+  }
+ },
+ "tf_comments": {
+  "aws_lambda_function.api": "Processes incoming SQS order messages",
+  "aws_dynamodb_table.orders": "Stores orders — with TTL"
+ },
+ "tf_unattached_comments": [
+  "Order stack — payments team",
+  "",
+  "Owned by payments",
+  "Order stack — payments team"
+ ]
+}

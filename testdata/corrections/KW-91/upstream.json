@@ -1,0 +1,35 @@
+{
+    "aws_alb.elb~1": [
+        "aws_instance.web"
+    ],
+    "aws_alb.elb~2": [
+        "aws_instance.web"
+    ],
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.a"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "aws_subnet.b"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_instance.web": [],
+    "aws_lb.elb": [
+        "aws_alb.elb~1",
+        "aws_alb.elb~2"
+    ],
+    "aws_subnet.a": [
+        "aws_alb.elb",
+        "aws_alb.elb~1",
+        "aws_instance.web"
+    ],
+    "aws_subnet.b": [
+        "aws_alb.elb~2",
+        "aws_instance.web"
+    ],
+    "aws_vpc.vpc-9": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2"
+    ]
+}

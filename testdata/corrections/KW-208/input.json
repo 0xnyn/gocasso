@@ -1,0 +1,55 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "google_container_registry.gcr",
+  "google_container_cluster.c"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "google_container_registry.gcr": [],
+  "google_container_cluster.c": []
+ },
+ "original_metadata": {
+  "google_container_registry.gcr": {
+   "location": "EU",
+   "module": "main"
+  },
+  "google_container_cluster.c": {
+   "name": "c",
+   "location": "us-central1",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "google_container_registry": {
+     "gcr": {
+      "location": "EU"
+     }
+    }
+   },
+   {
+    "google_container_cluster": {
+     "c": {
+      "name": "c",
+      "location": "us-central1"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

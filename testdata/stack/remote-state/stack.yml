@@ -1,0 +1,13 @@
+# The units of this stack; paths start from this file.
+units:
+  - id: network
+    plan: network/plan.json
+    source: network
+  - id: app
+    plan: app/plan.json
+    source: app
+remote_state:
+  # data.terraform_remote_state.network in app is the state of network.
+  - unit: app
+    data: network
+    from: network

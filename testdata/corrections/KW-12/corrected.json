@@ -1,0 +1,7 @@
+{
+    "aws_sqs_queue.this": [],
+    "module.m.aws_sqs_queue.dlq": [],
+    "module.m.aws_sqs_queue.this": [
+        "module.m.aws_sqs_queue.dlq"
+    ]
+}

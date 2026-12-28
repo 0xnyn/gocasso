@@ -1,0 +1,25 @@
+{
+ "title": "Two scaling groups with number 1 and one without are in one security group. Its copy number 1 holds only one of them, and the one without a number is in no box",
+ "links": [
+  [
+   "aws_security_group.web~1",
+   "aws_autoscaling_group.a[0]~1"
+  ],
+  [
+   "aws_security_group.web~1",
+   "aws_autoscaling_group.b[0]~1"
+  ],
+  [
+   "aws_security_group.web",
+   "aws_autoscaling_group.c"
+  ],
+  [
+   "aws_subnet.a",
+   "aws_security_group.web~1"
+  ],
+  [
+   "aws_subnet.a",
+   "aws_security_group.web"
+  ]
+ ]
+}

@@ -1,0 +1,32 @@
+{
+    "aws_instance.app": [
+        "aws_nat_gateway.a",
+        "aws_nat_gateway.b"
+    ],
+    "aws_instance.bastion": [
+        "aws_nat_gateway.a",
+        "aws_nat_gateway.b"
+    ],
+    "aws_instance.batch": [
+        "aws_nat_gateway.a",
+        "aws_nat_gateway.b"
+    ],
+    "aws_instance.legacy": [
+        "aws_nat_gateway.a",
+        "aws_nat_gateway.b"
+    ],
+    "aws_instance.worker": [
+        "aws_nat_gateway.a",
+        "aws_nat_gateway.b"
+    ],
+    "aws_internet_gateway.igw": [
+        "tv_aws_internet.internet"
+    ],
+    "aws_nat_gateway.a": [
+        "aws_internet_gateway.igw"
+    ],
+    "aws_nat_gateway.b": [
+        "aws_internet_gateway.igw"
+    ],
+    "tv_aws_internet.internet": []
+}

@@ -1,0 +1,99 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "module.lb.aws_lb.this",
+  "aws_lb_target_group.web",
+  "aws_ecs_service.api",
+  "aws_cloudwatch_metric_alarm.errors"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "module.lb.aws_lb.this": [],
+  "aws_lb_target_group.web": [
+   "aws_cloudwatch_metric_alarm.errors"
+  ],
+  "aws_ecs_service.api": [],
+  "aws_cloudwatch_metric_alarm.errors": []
+ },
+ "original_metadata": {
+  "module.lb.aws_lb.this": {
+   "name": "web",
+   "load_balancer_type": "application",
+   "module": "lb"
+  },
+  "aws_lb_target_group.web": {
+   "name": "web",
+   "port": 80,
+   "module": "main"
+  },
+  "aws_ecs_service.api": {
+   "name": "api",
+   "launch_type": "FARGATE",
+   "module": "main"
+  },
+  "aws_cloudwatch_metric_alarm.errors": {
+   "alarm_name": "errors",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/modules/lb/main.tf": [
+   {
+    "aws_lb": {
+     "this": {
+      "name": "web",
+      "load_balancer_type": "application"
+     }
+    }
+   }
+  ],
+  "/src/main.tf": [
+   {
+    "aws_lb_target_group": {
+     "web": {
+      "name": "web",
+      "port": 80
+     }
+    }
+   },
+   {
+    "aws_ecs_service": {
+     "api": {
+      "name": "api",
+      "launch_type": "FARGATE",
+      "load_balancer": [
+       {
+        "target_group_arn": "${aws_lb_target_group.web.arn}",
+        "container_name": "api",
+        "container_port": 80
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_cloudwatch_metric_alarm": {
+     "errors": {
+      "alarm_name": "errors",
+      "dimensions": {
+       "TargetGroup": "${aws_lb_target_group.web.arn_suffix}"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

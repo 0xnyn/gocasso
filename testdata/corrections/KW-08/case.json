@@ -1,0 +1,21 @@
+{
+ "title": "The box of shared services lists a group that does not exist",
+ "links": [
+  [
+   "aws_group.shared_services",
+   "aws_kms_key.k"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_group.shared_services",
+   "aws_iam_group.of_services"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_group.shared_services",
+   "aws_iam_group.of_services"
+  ]
+ ]
+}

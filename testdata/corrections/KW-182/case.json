@@ -1,0 +1,21 @@
+{
+ "title": "The plan deletes a queue in a module that the code no longer has, so Terraform's graph does not have it either. It gets the links of a queue of the same name at the top level",
+ "links": [
+  [
+   "aws_sqs_queue.jobs",
+   "aws_lambda_function.worker"
+  ]
+ ],
+ "no_links": [
+  [
+   "module.old.aws_sqs_queue.jobs",
+   "aws_lambda_function.worker"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "module.old.aws_sqs_queue.jobs",
+   "aws_lambda_function.worker"
+  ]
+ ]
+}

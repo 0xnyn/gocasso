@@ -1,0 +1,97 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.blue",
+  "aws_vpc.green",
+  "aws_subnet.blue",
+  "aws_subnet.green"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.blue": [
+   "aws_subnet.blue",
+   "aws_subnet.green"
+  ],
+  "aws_vpc.green": [
+   "aws_subnet.blue",
+   "aws_subnet.green"
+  ],
+  "aws_subnet.blue": [],
+  "aws_subnet.green": []
+ },
+ "original_metadata": {
+  "aws_vpc.blue": {
+   "cidr_block": "10.0.0.0/16",
+   "id": true,
+   "module": "main"
+  },
+  "aws_vpc.green": {
+   "cidr_block": "10.0.0.0/16",
+   "id": true,
+   "module": "main"
+  },
+  "aws_subnet.blue": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_subnet.green": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": true,
+   "vpc_id": true,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "blue": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_vpc": {
+     "green": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "blue": {
+      "vpc_id": "${aws_vpc.blue.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "green": {
+      "vpc_id": "${aws_vpc.green.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

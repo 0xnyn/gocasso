@@ -1,0 +1,25 @@
+{
+ "title": "A module hands its argument on under the same name, queue_url = var.queue_url, and the value is lost",
+ "links": [
+  [
+   "module.a.module.b.aws_lambda_function.fn",
+   "aws_sqs_queue.q"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_sqs_queue.q",
+   "module.a.module.b.aws_lambda_function.fn"
+  ]
+ ],
+ "without": [
+  "KW-197",
+  "KW-03"
+ ],
+ "upstream_links": [
+  [
+   "aws_sqs_queue.q",
+   "module.a.module.b.aws_lambda_function.fn"
+  ]
+ ]
+}

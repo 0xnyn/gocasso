@@ -1,0 +1,26 @@
+{
+ "title": "A regional NAT gateway has addresses in three zones, the first of which has no public subnet. Its copies are 2 and 3",
+ "links": [
+  [
+   "module.s[\"pub-2\"].aws_subnet.this",
+   "aws_nat_gateway.n~1"
+  ],
+  [
+   "module.s[\"pub-3\"].aws_subnet.this",
+   "aws_nat_gateway.n~2"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "module.s[\"pub-2\"].aws_subnet.this",
+   "aws_nat_gateway.n~2"
+  ],
+  [
+   "module.s[\"pub-3\"].aws_subnet.this",
+   "aws_nat_gateway.n~3"
+  ]
+ ],
+ "no_nodes": [
+  "aws_nat_gateway.n~3"
+ ]
+}

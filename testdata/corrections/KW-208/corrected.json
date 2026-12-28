@@ -1,0 +1,7 @@
+{
+    "google_container_cluster.c": [],
+    "google_container_registry.gcr": [],
+    "tv_gcp_region.us_central1": [
+        "google_container_cluster.c"
+    ]
+}

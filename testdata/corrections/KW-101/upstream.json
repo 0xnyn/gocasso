@@ -1,0 +1,23 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_group.first": [
+        "aws_lambda_function.a"
+    ],
+    "aws_group.second": [
+        "aws_lambda_function.b",
+        "aws_lambda_function.c"
+    ],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lambda_function.a": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_lambda_function.b": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_lambda_function.c": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ]
+}

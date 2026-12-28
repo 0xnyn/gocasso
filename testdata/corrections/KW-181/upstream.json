@@ -1,0 +1,6 @@
+{
+    "aws_kms_key.k": [
+        "aws_sqs_queue.q[\"say \\\"hi\\\"\"][say \"hi\"]"
+    ],
+    "aws_sqs_queue.q[\"say \\\"hi\\\"\"][say \"hi\"]": []
+}

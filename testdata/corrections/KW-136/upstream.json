@@ -1,0 +1,16 @@
+{
+    "azurerm_group.shared_services": [
+        "module.a.azurerm_storage_account.data",
+        "module.b.azurerm_storage_account.data"
+    ],
+    "module.a.azurerm_storage_account.data": [],
+    "module.a.azurerm_user_assigned_identity.app": [
+        "module.a.azurerm_storage_account.data",
+        "module.b.azurerm_storage_account.data"
+    ],
+    "module.b.azurerm_storage_account.data": [],
+    "module.b.azurerm_user_assigned_identity.app": [
+        "module.a.azurerm_storage_account.data",
+        "module.b.azurerm_storage_account.data"
+    ]
+}

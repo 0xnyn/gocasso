@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="gocasso" agent="gocasso" compressed="false">
+  <diagram id="gocasso" name="Architecture">
+    <mxGraphModel dx="3251" dy="1430" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3251" pageHeight="1430" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="resource:tv_aws_internet.internet" value="Internet" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#232F3D;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.internet;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=15;container=0;collapsible=0;" parent="1" vertex="1">
+          <mxGeometry x="1731.32" y="1204.87" width="78" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud" value="AWS Cloud" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="36.56" y="102.13" width="3177.36" height="1038.99" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_vpc.main_vpc" value="VPC Main (172.68.0.0/16)" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#2D3436;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="cloud" vertex="1">
+          <mxGeometry x="36.57" y="49.79" width="2854.2" height="710.59" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_az.availability_zone_euw1_az1" value="Availability Zone Euw1 Az1" style="html=1;fontSize=20;strokeColor=#147EBA;fillColor=none;fontColor=#147EBA;dashed=1;pointerEvents=0;spacing=0;verticalAlign=top;spacingTop=2;align=center;container=1;collapsible=0;recursiveResize=0;" parent="resource:module.private-vpc.aws_vpc.main_vpc" vertex="1">
+          <mxGeometry x="18.28" y="46.13" width="1152.42" height="473.6" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_subnet.private_subnets[0]~1" value="Subnet Private Subnets (172.68.3.0/24)" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="resource:aws_az.availability_zone_euw1_az1" vertex="1">
+          <mxGeometry x="36.56" y="56.3" width="380.48" height="228.64" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_route_table_association.private[0]~1" value="Route Table&lt;br&gt;Private" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.route_table;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=1;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.private_subnets[0]~1" vertex="1">
+          <mxGeometry x="24.66" y="40" width="78" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_security_group.allow-strict_ec2_instance" value="Security Group Allow Strict" style="html=1;fontSize=17;strokeColor=#DD3522;fillColor=none;fontColor=#DD3522;dashed=0;pointerEvents=0;spacing=0;verticalAlign=top;spacingTop=2;align=center;container=1;collapsible=0;recursiveResize=0;" parent="resource:module.private-vpc.aws_subnet.private_subnets[0]~1" vertex="1">
+          <mxGeometry x="145.6" y="39" width="216.6" height="171.36" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.ec2-instance.aws_instance.ec2_instance" value="EC2 Instance" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_security_group.allow-strict_ec2_instance" vertex="1">
+          <mxGeometry x="69.3" y="49.73" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_subnet.public_subnets[0]~1" value="Subnet Public Subnets (172.68.0.0/24)" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#7AA116;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="resource:aws_az.availability_zone_euw1_az1" vertex="1">
+          <mxGeometry x="616.69" y="56.3" width="499.18" height="380.74" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_nat_gateway.nat_gw~1" value="NAT Gateway Gw" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.nat_gateway;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.public_subnets[0]~1" vertex="1">
+          <mxGeometry x="374.41" y="259.11" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_route_table_association.public[0]~1" value="Route Table Public" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.route_table;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=1;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.public_subnets[0]~1" vertex="1">
+          <mxGeometry x="50.26" y="40" width="78" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_security_group.allow-strict_bastion_host" value="Security Group Allow Strict" style="html=1;fontSize=17;strokeColor=#DD3522;fillColor=none;fontColor=#DD3522;dashed=0;pointerEvents=0;spacing=0;verticalAlign=top;spacingTop=2;align=center;container=1;collapsible=0;recursiveResize=0;" parent="resource:module.private-vpc.aws_subnet.public_subnets[0]~1" vertex="1">
+          <mxGeometry x="196.81" y="39" width="216.6" height="171.36" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.bastion-host.aws_instance.bastion_host" value="EC2 Bastion Host" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_security_group.allow-strict_bastion_host" vertex="1">
+          <mxGeometry x="69.3" y="49.73" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_az.availability_zone_euw1_az2" value="Availability Zone Euw1 Az2" style="html=1;fontSize=20;strokeColor=#147EBA;fillColor=none;fontColor=#147EBA;dashed=1;pointerEvents=0;spacing=0;verticalAlign=top;spacingTop=2;align=center;container=1;collapsible=0;recursiveResize=0;" parent="resource:module.private-vpc.aws_vpc.main_vpc" vertex="1">
+          <mxGeometry x="1207.26" y="46.13" width="796.05" height="273.97" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_subnet.private_subnets[1]~2" value="Subnet Private Subnets (172.68.4.0/24)" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="resource:aws_az.availability_zone_euw1_az2" vertex="1">
+          <mxGeometry x="36.57" y="56.3" width="336.3" height="181.11" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_route_table_association.private[1]~2" value="Route Table&lt;br&gt;Private" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.route_table;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=1;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.private_subnets[1]~2" vertex="1">
+          <mxGeometry x="129.15" y="40" width="78" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_subnet.public_subnets[1]~2" value="Subnet Public Subnets (172.68.1.0/24)" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#7AA116;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="resource:aws_az.availability_zone_euw1_az2" vertex="1">
+          <mxGeometry x="409.44" y="56.3" width="350.05" height="160.63" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_nat_gateway.nat_gw~2" value="NAT Gateway Gw" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.nat_gateway;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.public_subnets[1]~2" vertex="1">
+          <mxGeometry x="46.76" y="39" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_route_table_association.public[1]~2" value="Route Table Public" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.route_table;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=1;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.public_subnets[1]~2" vertex="1">
+          <mxGeometry x="221.78" y="40" width="78" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_az.availability_zone_euw1_az3" value="Availability Zone Euw1 Az3" style="html=1;fontSize=20;strokeColor=#147EBA;fillColor=none;fontColor=#147EBA;dashed=1;pointerEvents=0;spacing=0;verticalAlign=top;spacingTop=2;align=center;container=1;collapsible=0;recursiveResize=0;" parent="resource:module.private-vpc.aws_vpc.main_vpc" vertex="1">
+          <mxGeometry x="2039.87" y="46.13" width="796.05" height="273.97" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_subnet.private_subnets[2]~3" value="Subnet Private Subnets (172.68.5.0/24)" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="resource:aws_az.availability_zone_euw1_az3" vertex="1">
+          <mxGeometry x="423.18" y="56.3" width="336.31" height="181.11" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_route_table_association.private[2]~3" value="Route Table&lt;br&gt;Private" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.route_table;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=1;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.private_subnets[2]~3" vertex="1">
+          <mxGeometry x="129.16" y="40" width="78" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_subnet.public_subnets[2]~3" value="Subnet Public Subnets (172.68.2.0/24)" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#7AA116;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="resource:aws_az.availability_zone_euw1_az3" vertex="1">
+          <mxGeometry x="36.56" y="56.3" width="350.05" height="160.63" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_nat_gateway.nat_gw~3" value="NAT Gateway Gw" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.nat_gateway;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.public_subnets[2]~3" vertex="1">
+          <mxGeometry x="225.29" y="39" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_route_table_association.public[2]~3" value="Route Table Public" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.route_table;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=1;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_subnet.public_subnets[2]~3" vertex="1">
+          <mxGeometry x="50.27" y="40" width="78" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_internet_gateway.vpc_gw" value="Internet Gateway&lt;br&gt;VPC Gw" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#8C4FFF;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.internet_gateway;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:module.private-vpc.aws_vpc.main_vpc" vertex="1">
+          <mxGeometry x="1658.19" y="568.48" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_group.iam_roles" value="IAM Roles Group" style="html=1;fontSize=17;strokeColor=#5A6C86;fillColor=none;fontColor=#5A6C86;dashed=1;pointerEvents=0;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="cloud" vertex="1">
+          <mxGeometry x="254.7" y="809.13" width="181.22" height="193.29" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.ec2-instance.aws_iam_role.ec2_iam_role" value="Role EC2 IAM" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#DD344C;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.role;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=17;container=0;collapsible=0;" parent="resource:aws_group.iam_roles" vertex="1">
+          <mxGeometry x="51.61" y="70.38" width="78" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_group.shared_services" value="Shared Services Group" style="html=1;fontSize=17;strokeColor=#5A6C86;fillColor=none;fontColor=#5A6C86;dashed=1;pointerEvents=0;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="cloud" vertex="1">
+          <mxGeometry x="2927.33" y="49.79" width="213.46" height="193.29" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:module.private-vpc.aws_eip.nat_eip" value="Elastic IP NAT EIP" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#ED7100;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.elastic_ip_address;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=29;container=0;collapsible=0;" parent="resource:aws_group.shared_services" vertex="1">
+          <mxGeometry x="82.73" y="82.38" width="48" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge:resource:module.private-vpc.aws_internet_gateway.vpc_gw-&gt;resource:tv_aws_internet.internet" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1;exitPerimeter=0;exitDx=0;exitDy=45.83;entryX=0.5;entryY=0;entryPerimeter=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="resource:module.private-vpc.aws_internet_gateway.vpc_gw" target="resource:tv_aws_internet.internet">
+          <mxGeometry x="0" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:module.ec2-instance.aws_instance.ec2_instance-&gt;resource:module.ec2-instance.aws_iam_role.ec2_iam_role" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;exitX=0.9999;exitY=0.6406;exitPerimeter=0;exitDx=0;exitDy=0;entryX=0.6405;entryY=0;entryPerimeter=0;entryDx=0;entryDy=0;" parent="cloud" edge="1" source="resource:module.ec2-instance.aws_instance.ec2_instance" target="resource:module.ec2-instance.aws_iam_role.ec2_iam_role">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="403.84" y="290.92"/>
+              <mxPoint x="403.84" y="845.45"/>
+              <mxPoint x="356.27" y="845.45"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:module.private-vpc.aws_nat_gateway.nat_gw~1-&gt;resource:module.private-vpc.aws_internet_gateway.vpc_gw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;exitX=0.6406;exitY=1;exitPerimeter=0;exitDx=0;exitDy=25.35;entryX=0;entryY=0.2188;entryPerimeter=0;entryDx=0;entryDy=0;" parent="resource:module.private-vpc.aws_vpc.main_vpc" edge="1" source="resource:module.private-vpc.aws_nat_gateway.nat_gw~1" target="resource:module.private-vpc.aws_internet_gateway.vpc_gw">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1059.35" y="585.55"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:module.private-vpc.aws_nat_gateway.nat_gw~2-&gt;resource:module.private-vpc.aws_internet_gateway.vpc_gw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;exitX=0.4662;exitY=1;exitPerimeter=0;exitDx=0;exitDy=25.35;entryX=0.5337;entryY=0;entryPerimeter=0;entryDx=0;entryDy=0;" parent="resource:module.private-vpc.aws_vpc.main_vpc" edge="1" source="resource:module.private-vpc.aws_nat_gateway.nat_gw~2" target="resource:module.private-vpc.aws_internet_gateway.vpc_gw">
+          <mxGeometry x="0" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:module.private-vpc.aws_nat_gateway.nat_gw~3-&gt;resource:module.private-vpc.aws_internet_gateway.vpc_gw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;exitX=0.3595;exitY=1;exitPerimeter=0;exitDx=0;exitDy=25.35;entryX=1;entryY=0.2188;entryPerimeter=0;entryDx=0;entryDy=0;" parent="resource:module.private-vpc.aws_vpc.main_vpc" edge="1" source="resource:module.private-vpc.aws_nat_gateway.nat_gw~3" target="resource:module.private-vpc.aws_internet_gateway.vpc_gw">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2329.76" y="585.55"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="Cloud Architecture Diagram" style="text;html=1;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontSize=29;fontColor=#2D3436;" parent="1" vertex="1">
+          <mxGeometry x="1446.41" y="36.56" width="357.66" height="35.1" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="" style="html=1;connectable=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="1" vertex="1">
+          <mxGeometry x="1463.49" y="1329.78" width="323.51" height="63.37" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text" value="gocasso test" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="8.53" y="24.37" width="68.42" height="14.63" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="footer" vertex="1">
+          <mxGeometry x="85.48" y="0" width="80.27" height="31.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#2" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="footer" vertex="1">
+          <mxGeometry x="165.75" y="0" width="157.76" height="31.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#2" value="Timestamp:" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="94.01" y="8.53" width="63.21" height="14.62" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#3" value="2023-11-14 22:13:20 UTC" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="174.28" y="8.53" width="140.7" height="14.62" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#3" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="footer" vertex="1">
+          <mxGeometry x="85.48" y="31.69" width="80.27" height="31.68" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#4" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="footer" vertex="1">
+          <mxGeometry x="165.75" y="31.69" width="157.76" height="31.68" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#4" value="Source:" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="94.01" y="40.22" width="42.01" height="14.62" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#5" value="test" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="174.28" y="40.22" width="19.65" height="14.62" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

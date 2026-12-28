@@ -1,0 +1,44 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "null_resource.aws_app" [label="null_resource.aws_app"];
+  "random_pet.aws_zone" [label="random_pet.aws_zone"];
+  subgraph "cluster_module.again" {
+    label = "module.again"
+    fontname = "sans-serif"
+    "module.again.null_resource.aws_local" [label="null_resource.aws_local"];
+  }
+  subgraph "cluster_module.local" {
+    label = "module.local"
+    fontname = "sans-serif"
+    "module.local.null_resource.aws_local" [label="null_resource.aws_local"];
+  }
+  subgraph "cluster_module.net" {
+    label = "module.net"
+    fontname = "sans-serif"
+    "module.net.random_id.aws_vpc" [label="random_id.aws_vpc"];
+  }
+  subgraph "cluster_module.net.module.leaf" {
+    label = "module.net.module.leaf"
+    fontname = "sans-serif"
+    "module.net.module.leaf.null_resource.aws_leaf" [label="null_resource.aws_leaf"];
+  }
+  subgraph "cluster_module.net.module.sub-net" {
+    label = "module.net.module.sub-net"
+    fontname = "sans-serif"
+    "module.net.module.sub-net.null_resource.aws_sub-net" [label="null_resource.aws_sub-net"];
+  }
+  subgraph "cluster_module.tools" {
+    label = "module.tools"
+    fontname = "sans-serif"
+    "module.tools.null_resource.aws_leaf" [label="null_resource.aws_leaf"];
+  }
+  "null_resource.aws_app" -> "module.local.null_resource.aws_local";
+  "null_resource.aws_app" -> "module.net.module.sub-net.null_resource.aws_sub-net";
+  "module.again.null_resource.aws_local" -> "module.tools.null_resource.aws_leaf";
+  "module.local.null_resource.aws_local" -> "module.net.module.leaf.null_resource.aws_leaf";
+  "module.net.random_id.aws_vpc" -> "random_pet.aws_zone";
+  "module.net.module.leaf.null_resource.aws_leaf" -> "module.net.random_id.aws_vpc";
+  "module.net.module.sub-net.null_resource.aws_sub-net" -> "module.net.module.leaf.null_resource.aws_leaf";
+  "module.tools.null_resource.aws_leaf" -> "module.net.random_id.aws_vpc";
+}

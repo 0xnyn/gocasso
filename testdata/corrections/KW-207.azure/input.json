@@ -1,0 +1,94 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "azurerm_resource_group.rg",
+  "azurerm_container_registry.acr",
+  "azurerm_log_analytics_workspace.log",
+  "azurerm_storage_account.st"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "azurerm_resource_group.rg": [
+   "azurerm_container_registry.acr",
+   "azurerm_log_analytics_workspace.log",
+   "azurerm_storage_account.st"
+  ],
+  "azurerm_container_registry.acr": [],
+  "azurerm_log_analytics_workspace.log": [],
+  "azurerm_storage_account.st": []
+ },
+ "original_metadata": {
+  "azurerm_resource_group.rg": {
+   "name": "rg",
+   "location": "westeurope",
+   "module": "main"
+  },
+  "azurerm_container_registry.acr": {
+   "name": "acr",
+   "resource_group_name": "rg",
+   "location": "westeurope",
+   "module": "main"
+  },
+  "azurerm_log_analytics_workspace.log": {
+   "name": "log",
+   "resource_group_name": "rg",
+   "location": "westeurope",
+   "module": "main"
+  },
+  "azurerm_storage_account.st": {
+   "name": "st",
+   "resource_group_name": "rg",
+   "location": "westeurope",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "azurerm_resource_group": {
+     "rg": {
+      "name": "rg",
+      "location": "westeurope"
+     }
+    }
+   },
+   {
+    "azurerm_container_registry": {
+     "acr": {
+      "name": "acr",
+      "resource_group_name": "${azurerm_resource_group.rg.name}"
+     }
+    }
+   },
+   {
+    "azurerm_log_analytics_workspace": {
+     "log": {
+      "name": "log",
+      "resource_group_name": "${azurerm_resource_group.rg.name}"
+     }
+    }
+   },
+   {
+    "azurerm_storage_account": {
+     "st": {
+      "name": "st",
+      "resource_group_name": "${azurerm_resource_group.rg.name}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

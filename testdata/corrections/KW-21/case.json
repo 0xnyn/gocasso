@@ -1,0 +1,10 @@
+{
+ "title": "A table with an attribute min_capacity is drawn three times",
+ "nodes": [
+  "aws_dynamodb_table.t"
+ ],
+ "no_nodes": [
+  "aws_dynamodb_table.t~1",
+  "aws_dynamodb_table.t~3"
+ ]
+}

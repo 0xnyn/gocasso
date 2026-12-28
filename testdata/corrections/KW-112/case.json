@@ -1,0 +1,10 @@
+{
+ "title": "A key of a for_each has a tilde in it. It is taken for the number of a copy, and the run ends",
+ "nodes": [
+  "aws_sqs_queue.q[\"~home\"]"
+ ],
+ "without": [
+  "KW-111",
+  "KW-05"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "title": "A cache subnet group names two subnets. It is listed in both, and drawn in the one that comes first",
+ "links": [
+  [
+   "aws_vpc.main",
+   "aws_elasticache_subnet_group.g"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_subnet.a",
+   "aws_elasticache_subnet_group.g"
+  ],
+  [
+   "aws_subnet.b",
+   "aws_elasticache_subnet_group.g"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_subnet.a",
+   "aws_elasticache_subnet_group.g"
+  ],
+  [
+   "aws_subnet.b",
+   "aws_elasticache_subnet_group.g"
+  ]
+ ]
+}

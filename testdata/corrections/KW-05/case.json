@@ -1,0 +1,11 @@
+{
+ "title": "An application and a network load balancer are drawn as one, and their listeners with them",
+ "nodes": [
+  "aws_alb.web",
+  "tv_aws_nlb.tcp"
+ ],
+ "no_nodes": [
+  "aws_lb.elb",
+  "aws_lb_listener.web"
+ ]
+}

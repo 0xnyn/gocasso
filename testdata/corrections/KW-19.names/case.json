@@ -1,0 +1,13 @@
+{
+ "title": "The copies of a security group are named after its members, whose names are cut at the dot in the key. Two of them share one copy, which holds only the last",
+ "links": [
+  [
+   "aws_security_group.web_w[\"eu.web\"]",
+   "aws_instance.w[\"eu.web\"]"
+  ],
+  [
+   "aws_security_group.web_w[\"us.web\"]",
+   "aws_instance.w[\"us.web\"]"
+  ]
+ ]
+}

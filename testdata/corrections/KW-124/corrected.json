@@ -1,0 +1,12 @@
+{
+    "aws_alb.elb": [
+        "tv_aws_fargate.ecs"
+    ],
+    "aws_cloudwatch_metric_alarm.errors": [
+        "aws_lb.elb"
+    ],
+    "aws_lb.elb": [
+        "aws_alb.elb"
+    ],
+    "tv_aws_fargate.ecs": []
+}

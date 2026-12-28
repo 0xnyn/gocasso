@@ -1,0 +1,8 @@
+{
+    "aws_ecr_repository.api": [],
+    "aws_ecr_repository.web": [],
+    "aws_group.shared_services": [
+        "aws_ecr_repository.api",
+        "aws_ecr_repository.web"
+    ]
+}

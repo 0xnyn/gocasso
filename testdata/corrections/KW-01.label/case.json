@@ -1,0 +1,24 @@
+{
+ "title": "A label on an arrow that is there. The reference draws two arrows with and without it",
+ "links": [
+  [
+   "aws_lambda_function.worker",
+   "aws_dynamodb_table.orders"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_dynamodb_table.orders",
+   "aws_lambda_function.worker"
+  ]
+ ],
+ "without": [
+  "KW-03"
+ ],
+ "upstream_links": [
+  [
+   "aws_dynamodb_table.orders",
+   "aws_lambda_function.worker"
+  ]
+ ]
+}

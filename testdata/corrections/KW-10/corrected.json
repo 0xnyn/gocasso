@@ -1,0 +1,7 @@
+{
+    "aws_lambda_function.fn": [
+        "aws_sqs_queue.web"
+    ],
+    "aws_sqs_queue.web": [],
+    "aws_sqs_queue.web_admin": []
+}

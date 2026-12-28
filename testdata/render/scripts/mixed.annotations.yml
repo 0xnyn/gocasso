@@ -1,0 +1,12 @@
+format: "0.2"
+title: "注文システム / 주문 시스템 / Заказы"
+update:
+  aws_cloudfront_distribution.shop:
+    label: "オンラインストア"
+  aws_lambda_function.orders:
+    label: "注文処理関数"
+  aws_dynamodb_table.orders:
+    label: "ตารางคำสั่งซื้อ"
+connect:
+  aws_cloudfront_distribution.shop:
+    - aws_lambda_function.orders: "注文を送信"

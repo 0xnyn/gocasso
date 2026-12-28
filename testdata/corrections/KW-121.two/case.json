@@ -1,0 +1,13 @@
+{
+ "title": "Two EKS clusters run in auto mode. Only the first is drawn as one",
+ "links": [
+  [
+   "aws_eks_service.green",
+   "tv_aws_eks_cluster_auto.green_1"
+  ]
+ ],
+ "no_nodes": [
+  "aws_eks_cluster.green",
+  "tv_aws_eks_cluster_auto.green"
+ ]
+}

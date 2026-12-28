@@ -1,0 +1,248 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {
+  "configuration": {
+   "root_module": {
+    "resources": [
+     {
+      "address": "aws_lambda_function.first",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "first",
+      "expressions": {
+       "environment": [
+        {
+         "variables": {
+          "references": [
+           "module.q.urls[1]",
+           "module.q.urls",
+           "module.q"
+          ]
+         }
+        }
+       ],
+       "function_name": {
+        "constant_value": "x"
+       }
+      }
+     },
+     {
+      "address": "aws_lambda_function.second",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "second",
+      "expressions": {
+       "environment": [
+        {
+         "variables": {
+          "references": [
+           "local.tables[\"b\"]",
+           "local.tables"
+          ]
+         }
+        }
+       ],
+       "function_name": {
+        "constant_value": "x"
+       }
+      }
+     },
+     {
+      "address": "aws_dynamodb_table.a",
+      "mode": "managed",
+      "type": "aws_dynamodb_table",
+      "name": "a",
+      "expressions": {
+       "name": {
+        "constant_value": "a"
+       }
+      }
+     },
+     {
+      "address": "aws_dynamodb_table.b",
+      "mode": "managed",
+      "type": "aws_dynamodb_table",
+      "name": "b",
+      "expressions": {
+       "name": {
+        "constant_value": "b"
+       }
+      }
+     }
+    ],
+    "module_calls": {
+     "q": {
+      "source": "./modules/q",
+      "module": {
+       "outputs": {
+        "urls": {
+         "expression": {
+          "references": [
+           "aws_sqs_queue.this"
+          ]
+         }
+        }
+       },
+       "resources": [
+        {
+         "address": "aws_sqs_queue.this",
+         "mode": "managed",
+         "type": "aws_sqs_queue",
+         "name": "this",
+         "count_expression": {
+          "constant_value": 2
+         },
+         "expressions": {
+          "name": {
+           "references": [
+            "count.index"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {
+  "/src/modules/q/main.tf": [
+   {
+    "urls": {
+     "value": "${aws_sqs_queue.this[*].url}"
+    }
+   }
+  ]
+ },
+ "node_list": [
+  "aws_dynamodb_table.a",
+  "aws_dynamodb_table.b",
+  "aws_lambda_function.first",
+  "aws_lambda_function.second",
+  "module.q.aws_sqs_queue.this[0]~1",
+  "module.q.aws_sqs_queue.this[1]~2"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_lambda_function.first": [],
+  "aws_lambda_function.second": [],
+  "aws_dynamodb_table.a": [],
+  "aws_dynamodb_table.b": [],
+  "module.q.aws_sqs_queue.this[0]~1": [],
+  "module.q.aws_sqs_queue.this[1]~2": []
+ },
+ "original_metadata": {
+  "module.q.aws_sqs_queue.this[0]~1": {
+   "count": 2,
+   "module": "q"
+  },
+  "module.q.aws_sqs_queue.this[1]~2": {
+   "count": 2,
+   "module": "q"
+  },
+  "aws_lambda_function.first": {
+   "function_name": "first",
+   "module": "main"
+  },
+  "aws_lambda_function.second": {
+   "function_name": "second",
+   "module": "main"
+  },
+  "aws_dynamodb_table.a": {
+   "name": "a",
+   "module": "main"
+  },
+  "aws_dynamodb_table.b": {
+   "name": "b",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {
+  "q": "/src/modules/q"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "q": {
+     "source": "./modules/q"
+    }
+   }
+  ]
+ },
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_lambda_function": {
+     "first": {
+      "function_name": "first",
+      "environment": [
+       {
+        "variables": {
+         "QUEUE": "${module.q.urls[1]}"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "second": {
+      "function_name": "second",
+      "environment": [
+       {
+        "variables": {
+         "TABLE": "${local.tables[\"b\"]}"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_dynamodb_table": {
+     "a": {
+      "name": "a"
+     }
+    }
+   },
+   {
+    "aws_dynamodb_table": {
+     "b": {
+      "name": "b"
+     }
+    }
+   }
+  ],
+  "/src/modules/q/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "this": {
+      "count": 2,
+      "name": "q-${count.index}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {
+  "/src/main.tf": [
+   {
+    "tables": {
+     "a": "${aws_dynamodb_table.a.name}",
+     "b": "${aws_dynamodb_table.b.name}"
+    }
+   }
+  ]
+ },
+ "varfile_list": []
+}

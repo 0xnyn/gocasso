@@ -1,0 +1,26 @@
+{
+ "title": "Machines of two subnets are in zone 1, and one box for the zone is in both subnets",
+ "links": [
+  [
+   "azurerm_subnet.web",
+   "tv_azurerm_zone.zone_1"
+  ],
+  [
+   "azurerm_subnet.data",
+   "tv_azurerm_zone.zone_1~2"
+  ]
+ ],
+ "no_nodes": [
+  "tv_azurerm_zone.zone1"
+ ],
+ "upstream_links": [
+  [
+   "azurerm_subnet.web",
+   "tv_azurerm_zone.zone1"
+  ],
+  [
+   "azurerm_subnet.data",
+   "tv_azurerm_zone.zone1"
+  ]
+ ]
+}

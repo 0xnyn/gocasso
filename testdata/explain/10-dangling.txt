@@ -1,0 +1,12 @@
+aws/s3-notification-lambda
+aws_iam_group.of_services
+
+aws_iam_group.of_services
+  Status: only named by links, not a node of its own
+  Stands for: no planned resource
+  History:
+    10 handle_special_resources (handler aws_, operation group_shared_services)
+       aws_iam_group.of_services is first named by a link from aws_group.shared_services
+  Inside:
+    aws_group.shared_services
+       since 10 handle_special_resources: rule: Group shared services and auto-group duplicated resource types (runs last)

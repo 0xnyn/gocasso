@@ -1,0 +1,13 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] provider[\"terraform.io/builtin/terraform\"]" [label = "provider[\"terraform.io/builtin/terraform\"]", shape = "diamond"]
+		"[root] terraform_data.one (expand)" [label = "terraform_data.one", shape = "box"]
+		"[root] terraform_data.two (expand)" [label = "terraform_data.two", shape = "box"]
+		"[root] provider[\"terraform.io/builtin/terraform\"] (close)" -> "[root] terraform_data.two (expand)"
+		"[root] root" -> "[root] provider[\"terraform.io/builtin/terraform\"] (close)"
+		"[root] terraform_data.one (expand)" -> "[root] provider[\"terraform.io/builtin/terraform\"]"
+		"[root] terraform_data.two (expand)" -> "[root] terraform_data.one (expand)"
+	}
+}

@@ -1,0 +1,9 @@
+{
+    "aws_customer_gateway.this": [
+        "aws_dx_connection.directconnect"
+    ],
+    "aws_dx_connection.directconnect": [],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ]
+}

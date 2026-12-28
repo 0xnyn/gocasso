@@ -1,0 +1,12 @@
+{
+    "azurerm_subnet.s": [],
+    "azurerm_virtual_network.hub": [
+        "azurerm_subnet.s",
+        "azurerm_virtual_network_peering.hub"
+    ],
+    "azurerm_virtual_network_gateway.hub": [
+        "tv_azure_onprem.corporate_datacenter"
+    ],
+    "azurerm_virtual_network_peering.hub": [],
+    "tv_azure_onprem.corporate_datacenter": []
+}

@@ -1,0 +1,1349 @@
+{
+ "rules": {
+  "name": "gcp",
+  "constants": {
+   "GCP_ACRONYMS_LIST": [
+    "gcp",
+    "gce",
+    "gcs",
+    "vpn",
+    "gke",
+    "gcr",
+    "vpc",
+    "ip",
+    "lb",
+    "sql",
+    "kms",
+    "iam",
+    "api",
+    "vm",
+    "db",
+    "sql",
+    "cpu",
+    "gpu",
+    "ssl",
+    "us",
+    "eu",
+    "igm",
+    "url",
+    "http"
+   ],
+   "GCP_ALWAYS_DRAW_LINE": [
+    "google_compute_forwarding_rule",
+    "google_compute_backend_service",
+    "google_container_node_pool",
+    "google_compute_instance_group"
+   ],
+   "GCP_AUTO_ANNOTATIONS": [
+    {
+     "google_dns_managed_zone": {
+      "link": [
+       "tv_gcp_users_icon.users"
+      ],
+      "arrow": "reverse"
+     }
+    },
+    {
+     "google_compute_vpn_gateway": {
+      "link": [
+       "tv_gcp_onprem.corporate_datacenter"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "google_compute_address": {
+      "link": [
+       "tv_gcp_internet.internet"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "google_container_cluster": {
+      "link": [
+       "google_container_registry.gcr"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "google_cloud_run_service": {
+      "link": [
+       "google_storage_bucket.artifacts"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "google_compute_instance": {
+      "link": [
+       "google_logging_project_sink.logging"
+      ],
+      "arrow": "forward"
+     }
+    },
+    {
+     "google_compute_global_forwarding_rule": {
+      "link": [
+       "tv_gcp_users_icon.users"
+      ],
+      "arrow": "reverse"
+     }
+    }
+   ],
+   "GCP_BIDIRECTIONAL_NODES": [
+    "tv_gcp_internet"
+   ],
+   "GCP_CONSOLIDATED_NODES": [
+    {
+     "google_compute_firewall": {
+      "resource_name": "google_compute_firewall.firewall",
+      "import_location": "resource_classes.gcp.network",
+      "edge_service": false
+     }
+    },
+    {
+     "google_compute_address": {
+      "resource_name": "google_compute_address.external_ip",
+      "import_location": "resource_classes.gcp.network",
+      "edge_service": false
+     }
+    },
+    {
+     "google_compute_forwarding_rule": {
+      "resource_name": "google_compute_forwarding_rule.lb",
+      "import_location": "resource_classes.gcp.network"
+     }
+    },
+    {
+     "google_kms_key_ring": {
+      "resource_name": "google_kms_key_ring.kms",
+      "import_location": "resource_classes.gcp.security"
+     }
+    },
+    {
+     "google_logging": {
+      "resource_name": "google_logging_project_sink.logging",
+      "import_location": "resource_classes.gcp.management"
+     }
+    }
+   ],
+   "GCP_DISCONNECT_LIST": [
+    "google_project_iam_member"
+   ],
+   "GCP_DRAW_ORDER": [
+    [
+     "tv_gcp_users",
+     "tv_gcp_users_icon",
+     "tv_gcp_onprem",
+     "tv_gcp_external_saas",
+     "tv_gcp_external_data",
+     "tv_gcp_external_3p",
+     "tv_gcp_external_1p",
+     "tv_gcp_internet",
+     "tv_gcp_server",
+     "tv_gcp_database",
+     "tv_gcp_client",
+     "tv_gcp_iot_device"
+    ],
+    [
+     "google_dns_managed_zone",
+     "google_compute_global_forwarding_rule",
+     "google_cdn_backend_bucket",
+     "google_compute_vpn_gateway"
+    ],
+    [
+     "tv_gcp_account",
+     "google_project",
+     "tv_gcp_users",
+     "tv_gcp_system",
+     "tv_gcp_infra_system2",
+     "tv_gcp_onprem",
+     "tv_gcp_external_saas",
+     "tv_gcp_external_data",
+     "tv_gcp_external_3p",
+     "tv_gcp_external_1p",
+     "tv_gcp_external_saas",
+     "tv_gcp_external_data",
+     "tv_gcp_external_3p",
+     "tv_gcp_external_1p",
+     "tv_gcp_load_balancer",
+     "google_compute_network",
+     "tv_gcp_logical_group",
+     "tv_gcp_region",
+     "google_container_cluster",
+     "google_compute_subnetwork",
+     "tv_gcp_zone",
+     "google_compute_firewall",
+     "google_compute_instance_group",
+     "tv_gcp_replica_pool",
+     "google_container_node_pool",
+     "tv_gcp_k8s_pod",
+     "tv_gcp_optional"
+    ],
+    [
+     {
+      "google_compute_firewall": {
+       "resource_name": "google_compute_firewall.firewall",
+       "import_location": "resource_classes.gcp.network",
+       "edge_service": false
+      }
+     },
+     {
+      "google_compute_address": {
+       "resource_name": "google_compute_address.external_ip",
+       "import_location": "resource_classes.gcp.network",
+       "edge_service": false
+      }
+     },
+     {
+      "google_compute_forwarding_rule": {
+       "resource_name": "google_compute_forwarding_rule.lb",
+       "import_location": "resource_classes.gcp.network"
+      }
+     },
+     {
+      "google_kms_key_ring": {
+       "resource_name": "google_kms_key_ring.kms",
+       "import_location": "resource_classes.gcp.security"
+      }
+     },
+     {
+      "google_logging": {
+       "resource_name": "google_logging_project_sink.logging",
+       "import_location": "resource_classes.gcp.management"
+      }
+     }
+    ],
+    [
+     ""
+    ]
+   ],
+   "GCP_EDGE_NODES": [
+    "google_dns_managed_zone",
+    "google_compute_global_forwarding_rule",
+    "google_cdn_backend_bucket",
+    "google_compute_vpn_gateway"
+   ],
+   "GCP_FORCED_DEST": [
+    "google_sql_database_instance",
+    "google_compute_instance.",
+    "google_storage_bucket"
+   ],
+   "GCP_FORCED_ORIGIN": [
+    "google_dns_managed_zone",
+    "google_compute_global_forwarding_rule"
+   ],
+   "GCP_GROUP_LINKS": [
+    {
+     "resource_type": "google_compute_network_peering",
+     "local_attribute": "network",
+     "remote_attribute": "peer_network",
+     "label": "peering"
+    }
+   ],
+   "GCP_GROUP_NODES": [
+    "tv_gcp_account",
+    "google_project",
+    "tv_gcp_users",
+    "tv_gcp_system",
+    "tv_gcp_infra_system2",
+    "tv_gcp_onprem",
+    "tv_gcp_external_saas",
+    "tv_gcp_external_data",
+    "tv_gcp_external_3p",
+    "tv_gcp_external_1p",
+    "tv_gcp_external_saas",
+    "tv_gcp_external_data",
+    "tv_gcp_external_3p",
+    "tv_gcp_external_1p",
+    "tv_gcp_load_balancer",
+    "google_compute_network",
+    "tv_gcp_logical_group",
+    "tv_gcp_region",
+    "google_container_cluster",
+    "google_compute_subnetwork",
+    "tv_gcp_zone",
+    "google_compute_firewall",
+    "google_compute_instance_group",
+    "tv_gcp_replica_pool",
+    "google_container_node_pool",
+    "tv_gcp_k8s_pod",
+    "tv_gcp_optional"
+   ],
+   "GCP_HIDE_NODES": [
+    "google_cloud_run_service_iam_member"
+   ],
+   "GCP_IMPLIED_CONNECTIONS": {
+    "kms_key_name": "google_kms_crypto_key",
+    "service_account": "google_service_account"
+   },
+   "GCP_LOAD_BALANCER_COMPONENTS": [
+    "google_compute_global_forwarding_rule",
+    "google_compute_target_http_proxy",
+    "google_compute_target_https_proxy",
+    "google_compute_url_map",
+    "google_compute_backend_service",
+    "google_compute_health_check",
+    "google_compute_global_address",
+    "google_compute_region_backend_service",
+    "google_compute_target_pool",
+    "google_compute_http_health_check"
+   ],
+   "GCP_LOGICAL_GROUP_NODES": [
+    "tv_gcp_logical_group"
+   ],
+   "GCP_MULTI_INSTANCE_PATTERNS": [
+    {
+     "resource_types": [
+      "google_compute_instance_group_manager",
+      "google_compute_region_instance_group_manager"
+     ],
+     "trigger_attributes": [
+      "zones",
+      "target_pools"
+     ],
+     "also_expand_attributes": [],
+     "resource_pattern": "\"([^\"]+)\"",
+     "description": "GCP Instance Group Manager with multiple zones"
+    },
+    {
+     "resource_types": [
+      "google_compute_forwarding_rule"
+     ],
+     "trigger_attributes": [
+      "target"
+     ],
+     "also_expand_attributes": [],
+     "resource_pattern": "\\$\\{(google_\\w+\\.\\w+)",
+     "description": "GCP Forwarding Rule with target pool"
+    }
+   ],
+   "GCP_NAME_REPLACEMENTS": {
+    "compute_instance": "VM Instance",
+    "compute_network": "VPC",
+    "compute_subnetwork": "Subnet",
+    "compute_firewall": "Firewall",
+    "compute_address": "External IP",
+    "container_cluster": "GKE Cluster",
+    "storage_bucket": "Cloud Storage",
+    "sql_database_instance": "Cloud SQL",
+    "sql_postgres": "Cloud SQL Postgres",
+    "sql_mysql": "Cloud SQL MySQL",
+    "kms_key_ring": "KMS",
+    "pubsub_topic": "Pub/Sub",
+    "bigquery_dataset": "BigQuery",
+    "cloud_run_service": "Cloud Run",
+    "cloudfunctions_function": "Cloud Function",
+    "service_account": "Service Account",
+    "compute_instance_group_manager": "Instance Group Manager",
+    "compute": "",
+    "this": ""
+   },
+   "GCP_NEVER_DRAW_LINE": [
+    "google_project_iam_member"
+   ],
+   "GCP_NODE_VARIANTS": {
+    "google_compute_instance": {
+     "n1": "google_compute_instance_n1",
+     "n2": "google_compute_instance_n2"
+    },
+    "google_sql_database_instance": {
+     "mysql": "google_sql_mysql",
+     "postgres": "google_sql_postgres"
+    },
+    "google_compute_disk": {
+     "attribute": "type",
+     "values": {
+      "hyperdisk-balanced": "google_compute_disk_hyperdisk",
+      "hyperdisk-balanced-high-availability": "google_compute_disk_hyperdisk",
+      "hyperdisk-extreme": "google_compute_disk_hyperdisk",
+      "hyperdisk-ml": "google_compute_disk_hyperdisk",
+      "hyperdisk-throughput": "google_compute_disk_hyperdisk"
+     }
+    }
+   },
+   "GCP_OUTER_NODES": [
+    "tv_gcp_users",
+    "tv_gcp_users_icon",
+    "tv_gcp_onprem",
+    "tv_gcp_external_saas",
+    "tv_gcp_external_data",
+    "tv_gcp_external_3p",
+    "tv_gcp_external_1p",
+    "tv_gcp_internet",
+    "tv_gcp_server",
+    "tv_gcp_database",
+    "tv_gcp_client",
+    "tv_gcp_iot_device"
+   ],
+   "GCP_REVERSE_ARROW_LIST": [
+    "google_dns_managed_zone",
+    "google_compute_network.",
+    "google_compute_subnetwork.",
+    "google_compute_firewall."
+   ],
+   "GCP_SHARED_SERVICES": [
+    "google_kms_key_ring",
+    "google_logging_project_sink",
+    "google_monitoring_dashboard",
+    "google_container_registry",
+    "google_secret_manager_secret"
+   ],
+   "GCP_SIMPLIFIED_COMPUTE_TYPES": [],
+   "GCP_SIMPLIFIED_GATEWAY_TYPES": [],
+   "GCP_SIMPLIFIED_REMOVE_NODES": [
+    "tv_gcp_account",
+    "google_project",
+    "google_compute_network",
+    "tv_gcp_region",
+    "google_compute_subnetwork",
+    "tv_gcp_zone",
+    "google_compute_firewall",
+    "google_compute_route",
+    "google_compute_router",
+    "google_compute_router_nat",
+    "google_compute_address",
+    "google_compute_global_address",
+    "google_project_iam_member",
+    "google_project_iam_binding",
+    "google_service_account",
+    "google_service_account_iam_member"
+   ],
+   "ICON_LIBRARY": "gcp",
+   "OLLAMA_HOST": "http://localhost:11434",
+   "OLLAMA_MODEL": "llama3",
+   "PROVIDER_NAME": "GCP",
+   "PROVIDER_PREFIX": [
+    "google_"
+   ]
+  },
+  "handlers": {
+   "google_compute_route": {
+    "description": "Pure Config-Driven: Give each subnet its own copy of a route shared with its siblings - a node can only be drawn in one cluster, so sharing leaves the other subnets empty and they drift out of their parent",
+    "transformations": [
+     {
+      "operation": "expand_shared_children",
+      "params": {
+       "parent_pattern": "google_compute_subnetwork.",
+       "child_pattern": "google_compute_route."
+      }
+     }
+    ]
+   },
+   "google_compute_subnetwork": {
+    "description": "Pure Config-Driven: Create region nodes and link to subnets (VPC→Subnet becomes VPC→Region→Subnet)",
+    "transformations": [
+     {
+      "operation": "insert_intermediate_node",
+      "params": {
+       "one_per_parent": true,
+       "parent_pattern": "google_compute_network",
+       "child_pattern": "google_compute_subnetwork",
+       "intermediate_node_generator": "generate_region_node_name",
+       "plan_metadata_keys": [
+        "region",
+        "location"
+       ],
+       "create_if_missing": true
+      }
+     }
+    ]
+   },
+   "google_compute_instance": {
+    "description": "Pure Config-Driven: Create zone nodes and link to instances (Subnet→Instance becomes Subnet→Zone→Instance)",
+    "transformations": [
+     {
+      "operation": "insert_intermediate_node",
+      "params": {
+       "one_per_parent": true,
+       "parent_pattern": "google_compute_subnetwork",
+       "child_pattern": "google_compute_instance.",
+       "intermediate_node_generator": "generate_zone_node_name",
+       "plan_metadata_keys": [
+        "zone"
+       ],
+       "create_if_missing": true
+      }
+     }
+    ]
+   },
+   "google_container_cluster": {
+    "description": "Pure Config-Driven: Create region nodes and link to GKE clusters (GKE is regional)",
+    "transformations": [
+     {
+      "operation": "insert_intermediate_node",
+      "params": {
+       "one_per_parent": true,
+       "parent_pattern": "google_compute_network",
+       "child_pattern": "google_container_cluster",
+       "intermediate_node_generator": "generate_region_node_name",
+       "plan_metadata_keys": [
+        "region",
+        "location"
+       ],
+       "create_if_missing": true
+      }
+     }
+    ]
+   },
+   "google_compute_instance_group_manager": {
+    "description": "Pure Function: Link IGMs to zones under their associated subnets (traces template→subnet relationships)",
+    "handler_execution_order": "before",
+    "additional_handler_function": "gcp_link_igms_to_subnet_zones",
+    "transformations": []
+   },
+   "google_compute_region_instance_group_manager": {
+    "description": "Pure Config-Driven: Create region nodes and link to regional instance group managers",
+    "transformations": [
+     {
+      "operation": "insert_intermediate_node",
+      "params": {
+       "one_per_parent": true,
+       "parent_pattern": "google_compute_network",
+       "child_pattern": "google_compute_region_instance_group_manager",
+       "intermediate_node_generator": "generate_region_node_name",
+       "plan_metadata_keys": [
+        "region",
+        "location"
+       ],
+       "create_if_missing": true
+      }
+     }
+    ]
+   },
+   "google_compute_instance_template": {
+    "description": "Pure Config-Driven: Move instance templates from subnets up to their region (templates are regional, not zonal)",
+    "transformations": [
+     {
+      "operation": "move_to_vpc_parent",
+      "params": {
+       "resource_pattern": "google_compute_instance_template.",
+       "container_pattern": "google_compute_subnetwork.",
+       "parent_pattern": "tv_gcp_region.",
+       "through_pattern": "tv_gcp_zone."
+      }
+     }
+    ]
+   },
+   "google_compute_global_forwarding_rule": {
+    "description": "Pure Config-Driven: Box a load balancer's parts (forwarding rule, proxies, URL map, backend service, health check, address) together",
+    "transformations": [
+     {
+      "operation": "move_into_group",
+      "params": {
+       "resource_pattern": [
+        "google_compute_global_forwarding_rule",
+        "google_compute_target_http_proxy",
+        "google_compute_target_https_proxy",
+        "google_compute_url_map",
+        "google_compute_backend_service",
+        "google_compute_health_check",
+        "google_compute_global_address",
+        "google_compute_region_backend_service",
+        "google_compute_target_pool",
+        "google_compute_http_health_check"
+       ],
+       "group_name": "tv_gcp_load_balancer.http_load_balancer",
+       "detach_incoming": true
+      }
+     }
+    ]
+   }
+  },
+  "handler_functions": [
+   "handle_special_cases",
+   "match_resources",
+   "generate_region_node_name",
+   "generate_zone_node_name",
+   "gcp_link_igms_to_subnet_zones"
+  ],
+  "derived": {
+   "SPECIAL_RESOURCES": {
+    "google_compute_route": "config_handler_google_compute_route",
+    "google_compute_subnetwork": "config_handler_google_compute_subnetwork",
+    "google_compute_instance": "config_handler_google_compute_instance",
+    "google_container_cluster": "config_handler_google_container_cluster",
+    "google_compute_instance_group_manager": "gcp_link_igms_to_subnet_zones",
+    "google_compute_region_instance_group_manager": "config_handler_google_compute_region_instance_group_manager",
+    "google_compute_instance_template": "config_handler_google_compute_instance_template",
+    "google_compute_global_forwarding_rule": "config_handler_google_compute_global_forwarding_rule"
+   }
+  }
+ },
+ "icons": {
+  "icons": {
+   "google_access_context_manager_access_policy": "category/security-identity",
+   "google_access_context_manager_service_perimeter": "category/security-identity",
+   "google_active_directory_domain": "category/security-identity",
+   "google_alloydb_cluster": "unique/alloydb",
+   "google_alloydb_instance": "unique/alloydb",
+   "google_api_gateway_api": "category/management-tools",
+   "google_api_gateway_api_config": "category/management-tools",
+   "google_api_gateway_gateway": "category/management-tools",
+   "google_apigee_envgroup": "unique/apigee",
+   "google_apigee_environment": "unique/apigee",
+   "google_apigee_instance": "unique/apigee",
+   "google_apigee_organization": "unique/apigee",
+   "google_apihub_api_hub_instance": "unique/apigee",
+   "google_app_engine_application": "category/serverless-computing",
+   "google_app_engine_flexible_app_version": "category/serverless-computing",
+   "google_app_engine_standard_app_version": "category/serverless-computing",
+   "google_apphub_application": "category/management-tools",
+   "google_artifact_registry_repository": "category/devops",
+   "google_artifact_registry_repository_iam_member": "category/devops",
+   "google_backup_dr_backup_vault": "category/storage",
+   "google_backup_dr_management_server": "category/storage",
+   "google_batch_job": "category/migration",
+   "google_beyondcorp_security_gateway": "category/security-identity",
+   "google_biglake_catalog": "unique/bigquery",
+   "google_bigquery_analytics_hub_data_exchange": "unique/bigquery",
+   "google_bigquery_connection": "unique/bigquery",
+   "google_bigquery_data_transfer_config": "category/migration",
+   "google_bigquery_dataset": "unique/bigquery",
+   "google_bigquery_job": "unique/bigquery",
+   "google_bigquery_reservation": "unique/bigquery",
+   "google_bigquery_table": "unique/bigquery",
+   "google_bigtable_instance": "category/databases",
+   "google_bigtable_table": "category/databases",
+   "google_billing_account": "category/management-tools",
+   "google_binary_authorization_attestor": "category/devops",
+   "google_binary_authorization_policy": "category/devops",
+   "google_blockchain_node_engine_blockchain_nodes": "category/web3",
+   "google_certificate_manager_certificate": "category/security-identity",
+   "google_cloud_asset_folder_feed": "category/security-identity",
+   "google_cloud_run_service": "unique/cloud-run",
+   "google_cloud_run_v2_job": "unique/cloud-run",
+   "google_cloud_run_v2_service": "unique/cloud-run",
+   "google_cloud_run_v2_worker_pool": "unique/cloud-run",
+   "google_cloud_scheduler_job": "category/serverless-computing",
+   "google_cloud_tasks_queue": "category/serverless-computing",
+   "google_cloudbuild_trigger": "category/management-tools",
+   "google_cloudbuild_worker_pool": "category/management-tools",
+   "google_cloudbuildv2_connection": "category/devops",
+   "google_cloudbuildv2_repository": "category/devops",
+   "google_clouddeploy_delivery_pipeline": "category/devops",
+   "google_clouddeploy_target": "category/devops",
+   "google_clouddomains_registration": "category/networking",
+   "google_cloudfunctions2_function": "category/serverless-computing",
+   "google_cloudfunctions_function": "category/serverless-computing",
+   "google_colab_runtime": "unique/vertex-ai",
+   "google_composer_environment": "category/data-analytics",
+   "google_compute_address": "category/networking",
+   "google_compute_backend_bucket": "category/networking",
+   "google_compute_backend_service": "category/networking",
+   "google_compute_disk": "category/storage",
+   "google_compute_disk_hyperdisk": "unique/hyperdisk",
+   "google_compute_external_vpn_gateway": "category/networking",
+   "google_compute_forwarding_rule": "category/networking",
+   "google_compute_global_address": "category/networking",
+   "google_compute_global_forwarding_rule": "category/networking",
+   "google_compute_ha_vpn_gateway": "category/networking",
+   "google_compute_health_check": "category/networking",
+   "google_compute_http_health_check": "category/networking",
+   "google_compute_https_health_check": "category/networking",
+   "google_compute_image": "category/compute",
+   "google_compute_instance": "unique/compute-engine",
+   "google_compute_instance_group_manager": "category/compute",
+   "google_compute_instance_template": "category/compute",
+   "google_compute_interconnect_attachment": "category/networking",
+   "google_compute_machine_image": "category/compute",
+   "google_compute_node_group": "category/compute",
+   "google_compute_node_template": "category/compute",
+   "google_compute_region_backend_service": "category/networking",
+   "google_compute_region_disk": "category/storage",
+   "google_compute_region_health_check": "category/networking",
+   "google_compute_region_instance_group_manager": "category/compute",
+   "google_compute_reservation": "category/compute",
+   "google_compute_resource_policy": "category/compute",
+   "google_compute_router": "category/networking",
+   "google_compute_router_nat": "category/networking",
+   "google_compute_security_policy": "category/networking",
+   "google_compute_service_attachment": "category/networking",
+   "google_compute_snapshot": "category/compute",
+   "google_compute_target_http_proxy": "category/networking",
+   "google_compute_target_https_proxy": "category/networking",
+   "google_compute_target_pool": "category/networking",
+   "google_compute_url_map": "category/networking",
+   "google_compute_vpn_gateway": "category/networking",
+   "google_compute_vpn_tunnel": "category/networking",
+   "google_config_deployment": "category/management-tools",
+   "google_container_registry": "category/containers",
+   "google_data_catalog_entry": "category/data-analytics",
+   "google_data_catalog_entry_group": "category/data-analytics",
+   "google_data_catalog_tag_template": "category/data-analytics",
+   "google_data_fusion_instance": "category/data-analytics",
+   "google_data_loss_prevention_inspect_template": "category/security-identity",
+   "google_data_loss_prevention_job_trigger": "category/security-identity",
+   "google_database_migration_service_connection_profile": "category/migration",
+   "google_database_migration_service_migration_job": "category/migration",
+   "google_dataflow_flex_template_job": "category/data-analytics",
+   "google_dataflow_job": "category/data-analytics",
+   "google_dataform_repository": "unique/bigquery",
+   "google_dataplex_asset": "category/data-analytics",
+   "google_dataplex_lake": "category/data-analytics",
+   "google_dataplex_zone": "category/data-analytics",
+   "google_dataproc_batch": "category/data-analytics",
+   "google_dataproc_cluster": "category/data-analytics",
+   "google_dataproc_job": "category/data-analytics",
+   "google_dataproc_metastore_service": "category/data-analytics",
+   "google_datastream_connection_profile": "category/databases",
+   "google_datastream_stream": "category/databases",
+   "google_deployment_manager_deployment": "category/management-tools",
+   "google_developer_connect_connection": "category/devops",
+   "google_dialogflow_agent": "category/agents",
+   "google_dialogflow_cx_agent": "category/ai-machine-learning",
+   "google_dialogflow_cx_flow": "category/ai-machine-learning",
+   "google_dialogflow_cx_intent": "category/agents",
+   "google_dialogflow_cx_page": "category/agents",
+   "google_dialogflow_entity_type": "category/agents",
+   "google_dialogflow_intent": "category/agents",
+   "google_discovery_engine_data_store": "category/agents",
+   "google_discovery_engine_search_engine": "category/agents",
+   "google_dns_managed_zone": "category/networking",
+   "google_dns_policy": "category/networking",
+   "google_dns_record_set": "category/networking",
+   "google_document_ai_processor": "category/ai-machine-learning",
+   "google_edgecontainer_cluster": "category/hybrid-multicloud",
+   "google_endpoints_service": "category/integration-services",
+   "google_eventarc_trigger": "category/serverless-computing",
+   "google_filestore_instance": "category/storage",
+   "google_firebase_android_app": "category/web-mobile",
+   "google_firebase_apple_app": "category/web-mobile",
+   "google_firebase_hosting_channel": "category/web-mobile",
+   "google_firebase_hosting_site": "category/web-mobile",
+   "google_firebase_project": "category/web-mobile",
+   "google_firebase_web_app": "category/web-mobile",
+   "google_firestore_database": "category/databases",
+   "google_firestore_document": "category/databases",
+   "google_folder": "category/management-tools",
+   "google_folder_iam_member": "category/security-identity",
+   "google_gke_backup_backup_plan": "category/storage",
+   "google_gke_hub_feature": "unique/anthos",
+   "google_gke_hub_feature_membership": "unique/anthos",
+   "google_gke_hub_fleet": "category/hybrid-multicloud",
+   "google_gke_hub_membership": "unique/anthos",
+   "google_gke_hub_namespace": "category/hybrid-multicloud",
+   "google_gke_hub_scope": "category/hybrid-multicloud",
+   "google_gkeonprem_bare_metal_cluster": "category/containers",
+   "google_gkeonprem_vmware_cluster": "category/containers",
+   "google_healthcare_dataset": "category/data-analytics",
+   "google_healthcare_fhir_store": "category/data-analytics",
+   "google_healthcare_hl7_v2_store": "category/data-analytics",
+   "google_hypercomputecluster_cluster": "unique/ai-hypercomputer",
+   "google_iap_client": "category/security-identity",
+   "google_iap_web_iam_binding": "category/security-identity",
+   "google_iap_web_iam_member": "category/security-identity",
+   "google_identity_platform_config": "category/web-mobile",
+   "google_identity_platform_tenant": "category/web-mobile",
+   "google_integration_connectors_connection": "category/integration-services",
+   "google_integration_connectors_endpoint_attachment": "category/integration-services",
+   "google_integrations_client": "category/integration-services",
+   "google_kms_crypto_key": "category/security-identity",
+   "google_kms_crypto_key_iam_member": "category/security-identity",
+   "google_kms_key_ring": "category/security-identity",
+   "google_logging_folder_sink": "category/observability",
+   "google_logging_log_view": "category/observability",
+   "google_logging_metric": "category/observability",
+   "google_logging_organization_sink": "category/observability",
+   "google_logging_project_bucket_config": "category/observability",
+   "google_logging_project_sink": "category/observability",
+   "google_looker_instance": "unique/looker",
+   "google_lustre_instance": "category/storage",
+   "google_managed_kafka_cluster": "category/data-analytics",
+   "google_memcache_instance": "category/databases",
+   "google_memorystore_instance": "category/databases",
+   "google_ml_engine_model": "category/ai-machine-learning",
+   "google_model_armor_template": "category/security-identity",
+   "google_monitoring_alert_policy": "category/observability",
+   "google_monitoring_dashboard": "category/observability",
+   "google_monitoring_group": "category/observability",
+   "google_monitoring_metric_descriptor": "category/observability",
+   "google_monitoring_notification_channel": "category/observability",
+   "google_monitoring_uptime_check_config": "category/observability",
+   "google_netapp_storage_pool": "category/storage",
+   "google_netapp_volume": "category/storage",
+   "google_network_connectivity_hub": "category/networking",
+   "google_network_connectivity_spoke": "category/networking",
+   "google_network_security_firewall_endpoint": "category/networking",
+   "google_notebooks_instance": "unique/vertex-ai",
+   "google_notebooks_runtime": "unique/vertex-ai",
+   "google_oracle_database_autonomous_database": "category/databases",
+   "google_oracle_database_cloud_vm_cluster": "category/databases",
+   "google_org_policy_policy": "category/management-tools",
+   "google_organization": "category/management-tools",
+   "google_organization_iam_member": "category/security-identity",
+   "google_parallelstore_instance": "category/storage",
+   "google_parameter_manager_parameter": "category/security-identity",
+   "google_privateca_certificate": "category/security-identity",
+   "google_privateca_certificate_authority": "category/security-identity",
+   "google_project_iam_binding": "category/security-identity",
+   "google_project_iam_member": "category/security-identity",
+   "google_project_iam_policy": "category/security-identity",
+   "google_project_service": "category/management-tools",
+   "google_pubsub_lite_topic": "category/data-analytics",
+   "google_pubsub_schema": "category/data-analytics",
+   "google_pubsub_subscription": "category/data-analytics",
+   "google_pubsub_topic": "category/data-analytics",
+   "google_recaptcha_enterprise_key": "category/web-mobile",
+   "google_redis_cluster": "category/databases",
+   "google_redis_instance": "category/databases",
+   "google_scc_notification_config": "unique/security-command-center",
+   "google_scc_source": "unique/security-command-center",
+   "google_secret_manager_secret": "category/security-identity",
+   "google_secret_manager_secret_version": "category/security-identity",
+   "google_secure_source_manager_instance": "category/devops",
+   "google_service_account": "category/security-identity",
+   "google_service_account_key": "category/security-identity",
+   "google_service_directory_namespace": "category/networking",
+   "google_service_directory_service": "category/networking",
+   "google_sourcerepo_repository": "category/devops",
+   "google_spanner_database": "unique/cloud-spanner",
+   "google_spanner_instance": "unique/cloud-spanner",
+   "google_sql_database": "unique/cloud-sql",
+   "google_sql_database_instance": "unique/cloud-sql",
+   "google_sql_mysql": "unique/cloud-sql",
+   "google_sql_postgres": "unique/cloud-sql",
+   "google_sql_user": "unique/cloud-sql",
+   "google_storage_bucket": "unique/cloud-storage",
+   "google_storage_bucket_iam_binding": "unique/cloud-storage",
+   "google_storage_bucket_iam_member": "unique/cloud-storage",
+   "google_storage_bucket_object": "unique/cloud-storage",
+   "google_storage_transfer_job": "category/storage",
+   "google_tpu_v2_vm": "unique/ai-hypercomputer",
+   "google_transcoder_job": "category/media-services",
+   "google_vertex_ai_dataset": "unique/vertex-ai",
+   "google_vertex_ai_endpoint": "unique/vertex-ai",
+   "google_vertex_ai_feature_online_store": "unique/vertex-ai",
+   "google_vertex_ai_featurestore": "unique/vertex-ai",
+   "google_vertex_ai_index": "unique/vertex-ai",
+   "google_vertex_ai_index_endpoint": "unique/vertex-ai",
+   "google_vertex_ai_metadata_store": "unique/vertex-ai",
+   "google_vertex_ai_model": "unique/vertex-ai",
+   "google_vertex_ai_reasoning_engine": "unique/vertex-ai",
+   "google_vertex_ai_tensorboard": "unique/vertex-ai",
+   "google_video_transcoder_job": "category/media-services",
+   "google_video_transcoder_job_template": "category/media-services",
+   "google_vmwareengine_cluster": "category/migration",
+   "google_vmwareengine_network": "category/migration",
+   "google_vmwareengine_private_cloud": "category/migration",
+   "google_vpc_access_connector": "category/networking",
+   "google_workbench_instance": "unique/vertex-ai",
+   "google_workflows_workflow": "category/serverless-computing",
+   "google_workstations_workstation": "category/developer-tools",
+   "google_workstations_workstation_cluster": "category/developer-tools",
+   "google_workstations_workstation_config": "category/developer-tools",
+   "tv_gcp_client": "onprem/client/client",
+   "tv_gcp_database": "generic/database/sql",
+   "tv_gcp_iot_device": "aws/iot/iot-sensor",
+   "tv_gcp_k8s_workload": "category/containers",
+   "tv_gcp_server": "generic/compute/rack",
+   "tv_gcp_users_icon": "terravision/users"
+  },
+  "container_classes": {
+   "GCPGroup": {
+    "default_label": "Google Cloud",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "<<TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\"><TR><TD><IMG SRC=\"resource_images/gcp/gcp_white.png\" SCALE=\"TRUE\" WIDTH=\"180\" HEIGHT=\"32\"/></TD></TR></TABLE>>",
+    "attrs": {
+     "style": "rounded,filled",
+     "fillcolor": "#1A73E8",
+     "pencolor": "#000000",
+     "penwidth": "2",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "100",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#FFFFFF",
+     "_cloudgroup": "1"
+    }
+   },
+   "ProjectZone": {
+    "default_label": "Project",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "{label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "c",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "AccountZone": {
+    "default_label": "Account",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "UserZone": {
+    "default_label": "User",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "SystemZone": {
+    "default_label": "System",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E8F4EB",
+     "pencolor": "#0D652D",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "InfraSystemZone": {
+    "default_label": "Infrastructure",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "OnPremisesZone": {
+    "default_label": "On-Premises",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E8F4EB",
+     "pencolor": "#0D652D",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "ExternalSaaSZone": {
+    "default_label": "External SaaS",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E8F4EB",
+     "pencolor": "#0D652D",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "ExternalDataZone": {
+    "default_label": "External Data",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E8F4EB",
+     "pencolor": "#0D652D",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "External3rdPartyZone": {
+    "default_label": "External 3rd Party",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "External1stPartyZone": {
+    "default_label": "External 1st Party",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "LogicalGroupZone": {
+    "default_label": "Services",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "RegionZone": {
+    "default_label": "Region",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "rounded,filled",
+     "fillcolor": "#FFFFFF",
+     "pencolor": "#202124",
+     "penwidth": "2",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "KubernetesClusterZone": {
+    "default_label": "Kubernetes Cluster",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "VPCNetworkZone": {
+    "default_label": "VPC Network",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "solid",
+     "fillcolor": "none",
+     "pencolor": "#000000",
+     "penwidth": "4",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#FFFFFF"
+    },
+    "placed_in": {
+     "on_cloud_frame": {
+      "fontcolor": "#FFFFFF"
+     },
+     "in_other_box": {
+      "fontcolor": "#202124"
+     }
+    }
+   },
+   "AvailabilityZone": {
+    "default_label": "Zone",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E8F4EB",
+     "pencolor": "#0D652D",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "SubNetworkZone": {
+    "default_label": "Subnet",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "FirewallZone": {
+    "default_label": "Firewall",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E8F4EB",
+     "pencolor": "#0D652D",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "InstanceGroupZone": {
+    "default_label": "Instance Group",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E4EEFD",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "ReplicaPoolZone": {
+    "default_label": "Replica Pool",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E8F4EB",
+     "pencolor": "#0D652D",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "PodZone": {
+    "default_label": "Pod",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#E8F4EB",
+     "pencolor": "#0D652D",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   },
+   "OptionalComponentZone": {
+    "default_label": "Optional",
+    "accepts_badge": false,
+    "direction": "LR",
+    "label": "\n  {label}",
+    "attrs": {
+     "style": "dashed,rounded,filled",
+     "fillcolor": "#FFFFFF",
+     "pencolor": "#174EA6",
+     "penwidth": "3",
+     "labeljust": "l",
+     "labelloc": "t",
+     "margin": "70",
+     "rank": "same",
+     "fontsize": "32",
+     "fontname": "Sans-Serif",
+     "fontcolor": "#202124"
+    }
+   }
+  },
+  "container_types": {
+   "google_project": "ProjectZone",
+   "tv_gcp_account": "AccountZone",
+   "google_compute_network": "VPCNetworkZone",
+   "google_compute_subnetwork": "SubNetworkZone",
+   "google_compute_firewall": "FirewallZone",
+   "tv_gcp_region": "RegionZone",
+   "tv_gcp_zone": "AvailabilityZone",
+   "google_compute_instance_group": "InstanceGroupZone",
+   "google_container_cluster": "KubernetesClusterZone",
+   "google_container_node_pool": "InstanceGroupZone",
+   "tv_gcp_k8s_pod": "PodZone",
+   "tv_gcp_users": "UserZone",
+   "tv_gcp_system": "SystemZone",
+   "tv_gcp_infra_system2": "InfraSystemZone",
+   "tv_gcp_external_saas": "ExternalSaaSZone",
+   "tv_gcp_external_data": "ExternalDataZone",
+   "tv_gcp_onprem": "OnPremisesZone",
+   "tv_gcp_external_3p": "External3rdPartyZone",
+   "tv_gcp_external_1p": "External1stPartyZone",
+   "tv_gcp_logical_group": "LogicalGroupZone",
+   "tv_gcp_replica_pool": "ReplicaPoolZone",
+   "tv_gcp_optional": "OptionalComponentZone",
+   "tv_gcp_load_balancer": "SystemZone",
+   "gcp_group": "GCPGroup",
+   "gcp_vpc": "VPCNetworkZone",
+   "gcp_subnet": "SubNetworkZone",
+   "gcp_region": "RegionZone",
+   "gcp_zone": "AvailabilityZone",
+   "gcp_az": "AvailabilityZone"
+  },
+  "derived": {
+   "shared_icon_files": {
+    "tv_gcp_client": "resource_images/onprem/client/client.png",
+    "tv_gcp_database": "resource_images/generic/database/sql.png",
+    "tv_gcp_iot_device": "resource_images/aws/iot/iot-sensor.png",
+    "tv_gcp_server": "resource_images/generic/compute/rack.png"
+   }
+  },
+  "drawio_icon_shapes": {
+   "category/agents.png": "agents",
+   "category/ai-machine-learning.png": "aimachinelearning",
+   "category/compute.png": "compute",
+   "category/containers.png": "containers",
+   "category/data-analytics.png": "dataanalytics",
+   "category/databases.png": "databases",
+   "category/developer-tools.png": "developer_tools",
+   "category/devops.png": "devops",
+   "category/hybrid-multicloud.png": "hybridmulticloud",
+   "category/integration-services.png": "integrationservices",
+   "category/management-tools.png": "managementtools",
+   "category/media-services.png": "mediaservices",
+   "category/migration.png": "migration",
+   "category/networking.png": "networking",
+   "category/observability.png": "observability",
+   "category/security-identity.png": "securityidentity",
+   "category/serverless-computing.png": "serverlesscomputing",
+   "category/storage.png": "storage",
+   "category/web-mobile.png": "webmobile",
+   "category/web3.png": "web3",
+   "unique/ai-hypercomputer.png": "aihypercomputer",
+   "unique/alloydb.png": "alloydb",
+   "unique/anthos.png": "anthos",
+   "unique/apigee.png": "apigee",
+   "unique/bigquery.png": "bigquery",
+   "unique/cloud-run.png": "cloudrun",
+   "unique/cloud-spanner.png": "cloudspanner",
+   "unique/cloud-sql.png": "cloudsql",
+   "unique/cloud-storage.png": "cloud_storage",
+   "unique/compute-engine.png": "computeengine",
+   "unique/hyperdisk.png": "hyperdisk",
+   "unique/looker.png": "looker",
+   "unique/security-command-center.png": "securitycommandcenter",
+   "unique/vertex-ai.png": "vertexai"
+  }
+ }
+}

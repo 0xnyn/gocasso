@@ -1,0 +1,82 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_lambda_function.a",
+  "aws_lambda_function.b",
+  "aws_lambda_function.c"
+ ],
+ "hidden": {},
+ "annotations": {
+  "format": "0.2",
+  "add": {
+   "aws_group.first": {},
+   "aws_group.second": {}
+  },
+  "connect": {
+   "aws_group.first": [
+    "aws_lambda_function.a",
+    "aws_lambda_function.b"
+   ],
+   "aws_group.second": [
+    "aws_lambda_function.b",
+    "aws_lambda_function.c"
+   ]
+  }
+ },
+ "original_graphdict": {
+  "aws_lambda_function.a": [],
+  "aws_lambda_function.b": [],
+  "aws_lambda_function.c": []
+ },
+ "original_metadata": {
+  "aws_lambda_function.a": {
+   "function_name": "a",
+   "module": "main"
+  },
+  "aws_lambda_function.b": {
+   "function_name": "b",
+   "module": "main"
+  },
+  "aws_lambda_function.c": {
+   "function_name": "c",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_lambda_function": {
+     "a": {
+      "function_name": "a"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "b": {
+      "function_name": "b"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "c": {
+      "function_name": "c"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

@@ -1,0 +1,38 @@
+{
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.s[0]~1"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "aws_subnet.s[1]~2"
+    ],
+    "aws_ecr_repository.ecr": [],
+    "aws_ecs_cluster.ecs": [],
+    "aws_ecs_service.ecs": [
+        "aws_ecr_repository.ecr",
+        "aws_ecs_cluster.ecs",
+        "aws_efs_mount_target.m",
+        "aws_efs_mount_target.m"
+    ],
+    "aws_efs_file_system.efs": [],
+    "aws_efs_mount_target.m[0]~1": [
+        "aws_efs_file_system.efs"
+    ],
+    "aws_efs_mount_target.m[1]~2": [
+        "aws_efs_file_system.efs"
+    ],
+    "aws_group.shared_services": [
+        "aws_ecr_repository.ecr",
+        "aws_efs_file_system.efs",
+        "aws_iam_group.of_services"
+    ],
+    "aws_subnet.s[0]~1": [
+        "aws_efs_mount_target.m[0]~1"
+    ],
+    "aws_subnet.s[1]~2": [
+        "aws_efs_mount_target.m[1]~2"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2"
+    ]
+}

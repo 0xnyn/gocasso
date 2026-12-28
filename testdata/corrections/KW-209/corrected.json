@@ -1,0 +1,40 @@
+{
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.a"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "aws_subnet.b"
+    ],
+    "aws_elasticache_cluster.c~1": [
+        "aws_elasticache_subnet_group.s"
+    ],
+    "aws_elasticache_cluster.c~2": [
+        "aws_elasticache_subnet_group.s"
+    ],
+    "aws_elasticache_subnet_group.s": [],
+    "aws_security_group.g_c~1": [
+        "aws_elasticache_cluster.c~1"
+    ],
+    "aws_security_group.g_c~2": [
+        "aws_elasticache_cluster.c~2"
+    ],
+    "aws_subnet.a": [
+        "aws_security_group.g_c~1",
+        "tv_aws_fargate.app~1"
+    ],
+    "aws_subnet.b": [
+        "aws_security_group.g_c~2",
+        "tv_aws_fargate.app~2"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2",
+        "aws_elasticache_subnet_group.s"
+    ],
+    "tv_aws_fargate.app~1": [
+        "aws_elasticache_cluster.c~1"
+    ],
+    "tv_aws_fargate.app~2": [
+        "aws_elasticache_cluster.c~2"
+    ]
+}

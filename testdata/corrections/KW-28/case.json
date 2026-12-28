@@ -1,0 +1,10 @@
+{
+ "title": "Databases in modules are not drawn as what they are",
+ "nodes": [
+  "module.a.tv_aws_rds_postgres.this",
+  "module.b.tv_aws_rds_mysql.this"
+ ],
+ "no_nodes": [
+  "module.a.aws_db_instance.this"
+ ]
+}

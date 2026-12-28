@@ -1,0 +1,20 @@
+{
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.a"
+    ],
+    "aws_instance.w[\"eu.web\"]": [],
+    "aws_instance.w[\"us.web\"]": [],
+    "aws_security_group.web_w[\"eu.web\"]": [
+        "aws_instance.w[\"eu.web\"]"
+    ],
+    "aws_security_group.web_w[\"us.web\"]": [
+        "aws_instance.w[\"us.web\"]"
+    ],
+    "aws_subnet.a": [
+        "aws_security_group.web_w[\"eu.web\"]",
+        "aws_security_group.web_w[\"us.web\"]"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1"
+    ]
+}

@@ -1,0 +1,46 @@
+{
+    "aws_account.eks_control_plane_c": [
+        "aws_eks_cluster.c"
+    ],
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.private_a"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "aws_subnet.private_b"
+    ],
+    "aws_eks_cluster.c": [],
+    "aws_eks_node_group.app~1": [
+        "aws_eks_cluster.c"
+    ],
+    "aws_eks_node_group.app~2": [
+        "aws_eks_cluster.c"
+    ],
+    "aws_eks_node_group.jobs~1": [
+        "aws_eks_cluster.c"
+    ],
+    "aws_eks_node_group.jobs~2": [
+        "aws_eks_cluster.c"
+    ],
+    "aws_subnet.private_a": [
+        "aws_eks_node_group.app~1",
+        "aws_eks_node_group.jobs~1",
+        "tv_karpenter.karpenter~1"
+    ],
+    "aws_subnet.private_b": [
+        "aws_eks_node_group.app~2",
+        "aws_eks_node_group.jobs~2",
+        "tv_karpenter.karpenter~2"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2"
+    ],
+    "tv_karpenter.karpenter~1": [
+        "aws_eks_node_group.app~1",
+        "aws_eks_node_group.jobs~1"
+    ],
+    "tv_karpenter.karpenter~2": [
+        "aws_eks_node_group.app~2",
+        "aws_eks_node_group.jobs~2"
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "aws_cloudwatch_metric_alarm.cpu": [
+        "aws_rds_cluster.db"
+    ],
+    "aws_instance.web": [],
+    "aws_rds_cluster.db": [
+        "aws_instance.web"
+    ]
+}

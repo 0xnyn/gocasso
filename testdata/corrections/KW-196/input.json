@@ -1,0 +1,56 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_eks_cluster.main",
+  "aws_iam_role.eks"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_eks_cluster.main": [],
+  "aws_iam_role.eks": [
+   "aws_eks_cluster.main"
+  ]
+ },
+ "original_metadata": {
+  "aws_eks_cluster.main": {
+   "name": "main",
+   "module": "main"
+  },
+  "aws_iam_role.eks": {
+   "name": "eks",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_eks_cluster": {
+     "main": {
+      "name": "main",
+      "role_arn": "${aws_iam_role.eks.arn}"
+     }
+    }
+   },
+   {
+    "aws_iam_role": {
+     "eks": {
+      "name": "eks"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

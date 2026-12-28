@@ -1,0 +1,242 @@
+{
+ "plandata": {
+  "format_version": "1.2",
+  "resource_changes": [
+   {
+    "address": "aws_db_instance.main",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "after": {
+      "engine": "postgres",
+      "password": "planned-password",
+      "multi_az": true,
+      "arn": true,
+      "tags": {
+       "team": "<b>data</b> & \u2028 more"
+      },
+      "module": "main"
+     },
+     "after_sensitive": {
+      "password": true,
+      "tags": {}
+     },
+     "after_unknown": {
+      "arn": true
+     }
+    }
+   },
+   {
+    "address": "aws_subnet.p[0]",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "after": {
+      "cidr_block": "10.0.0.0/24",
+      "id": true,
+      "module": "main"
+     },
+     "after_sensitive": {},
+     "after_unknown": {
+      "id": true
+     }
+    }
+   },
+   {
+    "address": "aws_subnet.p[1]",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "after": {
+      "cidr_block": "10.0.1.0/24",
+      "id": true,
+      "module": "main"
+     },
+     "after_sensitive": {},
+     "after_unknown": {
+      "id": true
+     }
+    }
+   },
+   {
+    "address": "aws_instance.app",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "after": {
+      "instance_type": "t3.micro",
+      "user_data": "IyEvYmluL3NoCmVjaG8gaGVsbG8gd29ybGQK",
+      "module": "main"
+     },
+     "after_sensitive": {},
+     "after_unknown": {}
+    }
+   },
+   {
+    "address": "aws_cloudwatch_log_group.a",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "after": {
+      "name": "/a",
+      "module": "main"
+     },
+     "after_sensitive": {},
+     "after_unknown": {}
+    }
+   },
+   {
+    "address": "aws_cloudwatch_log_group.b",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "after": {
+      "name": "/b",
+      "module": "main"
+     },
+     "after_sensitive": {},
+     "after_unknown": {}
+    }
+   },
+   {
+    "address": "aws_iam_policy.hidden",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "after": {
+      "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[]}",
+      "module": "main"
+     },
+     "after_sensitive": {},
+     "after_unknown": {}
+    }
+   },
+   {
+    "address": "aws_vpc.main",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "after": {
+      "cidr_block": "10.0.0.0/16",
+      "module": "main"
+     },
+     "after_sensitive": {},
+     "after_unknown": {}
+    }
+   }
+  ]
+ },
+ "graphdict": {
+  "tv_aws_users.users": [
+   "aws_instance.app"
+  ],
+  "aws_vpc.main": [
+   "aws_subnet.p[0]~1",
+   "aws_subnet.p[1]~2"
+  ],
+  "aws_subnet.p[0]~1": [
+   "aws_rds_postgres.main~1",
+   "aws_instance.app"
+  ],
+  "aws_subnet.p[1]~2": [
+   "aws_rds_postgres.main~2"
+  ],
+  "aws_instance.app": [
+   "aws_rds_postgres.main~1",
+   "aws_cloudwatch_log_group.cloudwatch"
+  ],
+  "aws_rds_postgres.main~1": [],
+  "aws_rds_postgres.main~2": [],
+  "aws_cloudwatch_log_group.cloudwatch": []
+ },
+ "meta_data": {
+  "aws_vpc.main": {
+   "cidr_block": "${var.cidr}"
+  },
+  "aws_instance.app": {
+   "instance_type": "\"t3.micro\"",
+   "user_data": "${base64encode(\"echo hello world\")}"
+  },
+  "aws_rds_postgres.main~1": {
+   "engine": "postgres",
+   "password": "${var.db_password}",
+   "timeouts": "[{'create': '40m'}]"
+  },
+  "aws_rds_postgres.main~2": {
+   "engine": "postgres"
+  },
+  "aws_cloudwatch_log_group.cloudwatch": {
+   "name": "/b"
+  },
+  "aws_subnet.p[0]~1": {
+   "count": "2"
+  },
+  "aws_subnet.p[1]~2": {
+   "count": "2"
+  }
+ },
+ "annotations": {
+  "title": "Small </script><script>alert(1)</script>"
+ },
+ "original_metadata": {
+  "aws_db_instance.main": {
+   "engine": "postgres",
+   "password": "planned-password",
+   "multi_az": true,
+   "arn": true,
+   "tags": {
+    "team": "<b>data</b> & \u2028 more"
+   },
+   "module": "main"
+  },
+  "aws_subnet.p[0]~1": {
+   "cidr_block": "10.0.0.0/24",
+   "id": true,
+   "module": "main"
+  },
+  "aws_subnet.p[1]~2": {
+   "cidr_block": "10.0.1.0/24",
+   "id": true,
+   "module": "main"
+  },
+  "aws_instance.app": {
+   "instance_type": "t3.micro",
+   "user_data": "IyEvYmluL3NoCmVjaG8gaGVsbG8gd29ybGQK",
+   "module": "main"
+  },
+  "aws_cloudwatch_log_group.a": {
+   "name": "/a",
+   "module": "main"
+  },
+  "aws_cloudwatch_log_group.b": {
+   "name": "/b",
+   "module": "main"
+  },
+  "aws_iam_policy.hidden": {
+   "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[]}",
+   "module": "main"
+  },
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "module": "main"
+  }
+ },
+ "provider_detection": {
+  "primary_provider": "aws"
+ },
+ "resource_name_map": {
+  "aws_cloudwatch_log_group.cloudwatch": "aws_cloudwatch_log_group.b"
+ },
+ "consolidated_into": {
+  "aws_cloudwatch_log_group.a": "aws_cloudwatch_log_group.cloudwatch",
+  "aws_cloudwatch_log_group.b": "aws_cloudwatch_log_group.cloudwatch"
+ }
+}

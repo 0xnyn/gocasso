@@ -1,0 +1,8 @@
+{
+    "aws_dynamodb_table.t": [],
+    "aws_dynamodb_table.u": [
+        "aws_dynamodb_table.t"
+    ],
+    "aws_sns_topic.a": [],
+    "aws_sns_topic.b": []
+}

@@ -1,0 +1,18 @@
+{
+ "title": "The zone of the machines is only known after apply, and names a box after the expression",
+ "links": [
+  [
+   "azurerm_subnet.web",
+   "azurerm_linux_virtual_machine.web[0]~1"
+  ]
+ ],
+ "no_nodes": [
+  "tv_azurerm_zone.zone${random_integer.z.result}"
+ ],
+ "upstream_links": [
+  [
+   "tv_azurerm_zone.zone${random_integer.z.result}",
+   "azurerm_linux_virtual_machine.web[0]~1"
+  ]
+ ]
+}

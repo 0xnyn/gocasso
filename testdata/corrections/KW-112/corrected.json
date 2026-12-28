@@ -1,0 +1,9 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [
+        "aws_sqs_queue.q[\"~home\"]"
+    ],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_sqs_queue.q[\"~home\"]": []
+}

@@ -1,0 +1,22 @@
+{
+ "title": "A load balancer in two subnets gives its count to its security group web, and also to web_db, whose name contains that",
+ "links": [
+  [
+   "aws_security_group.web_front~1",
+   "aws_alb.front~1"
+  ],
+  [
+   "aws_security_group.web_db_db",
+   "tv_aws_rds_postgres.db"
+  ]
+ ],
+ "no_nodes": [
+  "aws_security_group.web_db~1"
+ ],
+ "upstream_links": [
+  [
+   "aws_security_group.web_db~1",
+   "aws_lb.elb"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "title": "In a fresh plan the ids of subnets are not known, and an unknown one matches everything: a node group in two private subnets is drawn in the public one too",
+ "links": [
+  [
+   "aws_subnet.b_private",
+   "aws_eks_node_group.ng~1"
+  ],
+  [
+   "aws_subnet.c_private",
+   "aws_eks_node_group.ng~2"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_subnet.a_public",
+   "aws_eks_node_group.ng~1"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_subnet.a_public",
+   "aws_eks_node_group.ng~1"
+  ]
+ ]
+}

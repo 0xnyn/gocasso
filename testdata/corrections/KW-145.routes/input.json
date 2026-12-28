@@ -1,0 +1,103 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "azurerm_virtual_network.v",
+  "azurerm_subnet.s",
+  "azurerm_subnet.t",
+  "azurerm_route_table.r",
+  "azurerm_subnet_route_table_association.a"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "azurerm_virtual_network.v": [
+   "azurerm_subnet.s",
+   "azurerm_subnet.t"
+  ],
+  "azurerm_subnet.s": [
+   "azurerm_subnet_route_table_association.a"
+  ],
+  "azurerm_subnet.t": [
+   "azurerm_subnet_route_table_association.a"
+  ],
+  "azurerm_route_table.r": [
+   "azurerm_subnet_route_table_association.a"
+  ],
+  "azurerm_subnet_route_table_association.a": []
+ },
+ "original_metadata": {
+  "azurerm_virtual_network.v": {
+   "name": "v",
+   "module": "main"
+  },
+  "azurerm_subnet.s": {
+   "name": "s",
+   "module": "main"
+  },
+  "azurerm_subnet.t": {
+   "name": "t",
+   "module": "main"
+  },
+  "azurerm_route_table.r": {
+   "name": "r",
+   "module": "main"
+  },
+  "azurerm_subnet_route_table_association.a": {
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "azurerm_virtual_network": {
+     "v": {
+      "name": "v"
+     }
+    }
+   },
+   {
+    "azurerm_subnet": {
+     "s": {
+      "name": "s",
+      "virtual_network_name": "${azurerm_virtual_network.v.name}"
+     }
+    }
+   },
+   {
+    "azurerm_subnet": {
+     "t": {
+      "name": "t",
+      "virtual_network_name": "${azurerm_virtual_network.v.name}"
+     }
+    }
+   },
+   {
+    "azurerm_route_table": {
+     "r": {
+      "name": "r"
+     }
+    }
+   },
+   {
+    "azurerm_subnet_route_table_association": {
+     "a": {
+      "subnet_id": "${each.key == \"s\" ? azurerm_subnet.s.id : azurerm_subnet.t.id}",
+      "route_table_id": "${azurerm_route_table.r.id}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

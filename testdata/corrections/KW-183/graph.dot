@@ -1,0 +1,19 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "aws_vpc.main" [label="aws_vpc.main"];
+  "aws_sqs_queue.jobs_dead" [label="aws_sqs_queue.jobs_dead"];
+  "aws_sqs_queue.jobs" [label="aws_sqs_queue.jobs"];
+  "aws_kms_key.data" [label="aws_kms_key.data"];
+  "aws_lambda_function.web" [label="aws_lambda_function.web"];
+  "aws_lambda_function.web_admin" [label="aws_lambda_function.web_admin"];
+  subgraph "cluster_module.dns" {
+    label = "module.dns"
+    fontname = "sans-serif"
+    "module.dns.aws_route53_record.www" [label="aws_route53_record.www"];
+    "module.dns.aws_route53_zone.zone" [label="aws_route53_zone.zone"];
+  }
+  "aws_lambda_function.web" -> "aws_kms_key.data";
+  "aws_sqs_queue.jobs" -> "aws_kms_key.data";
+  "module.dns.aws_route53_record.www" -> "module.dns.aws_route53_zone.zone";
+}

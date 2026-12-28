@@ -1,0 +1,30 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "google_cloudfunctions2_function.orders" [label="google_cloudfunctions2_function.orders"];
+  "google_dialogflow_cx_agent.desk" [label="google_dialogflow_cx_agent.desk"];
+  "google_dialogflow_cx_flow.main" [label="google_dialogflow_cx_flow.main"];
+  "google_dialogflow_cx_playbook.answers" [label="google_dialogflow_cx_playbook.answers"];
+  "google_dialogflow_cx_tool.kb" [label="google_dialogflow_cx_tool.kb"];
+  "google_dialogflow_cx_webhook.orders" [label="google_dialogflow_cx_webhook.orders"];
+  "google_discovery_engine_data_store.docs" [label="google_discovery_engine_data_store.docs"];
+  "google_discovery_engine_search_engine.search" [label="google_discovery_engine_search_engine.search"];
+  "google_secret_manager_secret.api_key" [label="google_secret_manager_secret.api_key"];
+  "google_service_account.agent" [label="google_service_account.agent"];
+  "google_storage_bucket.staging" [label="google_storage_bucket.staging"];
+  "google_vertex_ai_endpoint.model" [label="google_vertex_ai_endpoint.model"];
+  "google_vertex_ai_reasoning_engine.support" [label="google_vertex_ai_reasoning_engine.support"];
+  "google_discovery_engine_search_engine.search" -> "google_discovery_engine_data_store.docs";
+  "google_vertex_ai_reasoning_engine.support" -> "google_discovery_engine_search_engine.search";
+  "google_vertex_ai_reasoning_engine.support" -> "google_secret_manager_secret.api_key";
+  "google_vertex_ai_reasoning_engine.support" -> "google_service_account.agent";
+  "google_vertex_ai_reasoning_engine.support" -> "google_storage_bucket.staging";
+  "google_vertex_ai_reasoning_engine.support" -> "google_vertex_ai_endpoint.model";
+  "google_dialogflow_cx_tool.kb" -> "google_dialogflow_cx_agent.desk";
+  "google_dialogflow_cx_tool.kb" -> "google_discovery_engine_data_store.docs";
+  "google_dialogflow_cx_webhook.orders" -> "google_cloudfunctions2_function.orders";
+  "google_dialogflow_cx_webhook.orders" -> "google_dialogflow_cx_agent.desk";
+  "google_dialogflow_cx_playbook.answers" -> "google_dialogflow_cx_agent.desk";
+  "google_dialogflow_cx_playbook.answers" -> "google_dialogflow_cx_tool.kb";
+  "google_dialogflow_cx_flow.main" -> "google_dialogflow_cx_agent.desk";
+}

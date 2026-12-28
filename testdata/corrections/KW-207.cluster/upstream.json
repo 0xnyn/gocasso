@@ -1,0 +1,20 @@
+{
+    "google_compute_network.net": [
+        "tv_gcp_region.us_central1"
+    ],
+    "google_compute_subnetwork.s": [
+        "google_container_cluster.c"
+    ],
+    "google_container_cluster.c": [
+        "google_container_node_pool.p",
+        "google_container_registry.gcr"
+    ],
+    "google_container_node_pool.p": [
+        "google_container_cluster.c"
+    ],
+    "google_container_registry.gcr": [],
+    "tv_gcp_region.us_central1": [
+        "google_compute_subnetwork.s",
+        "google_container_cluster.c"
+    ]
+}

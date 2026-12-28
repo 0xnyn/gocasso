@@ -1,0 +1,15 @@
+azure/azure-vm-vmss
+tv_azurerm_zone.zone_1
+
+tv_azurerm_zone.zone_1
+  Status: in the graph
+  Stands for: no planned resource
+  History:
+    16 match_resources
+       tv_azurerm_zone.zone_1 is added: the provider's last step, which puts copies in the subnet or zone of their own
+  Inside:
+    azurerm_subnet.main
+       since 16 match_resources: the provider's last step, which puts copies in the subnet or zone of their own
+  Holds:
+    azurerm_linux_virtual_machine_scale_set.main~1
+       since 16 match_resources: the provider's last step, which puts copies in the subnet or zone of their own

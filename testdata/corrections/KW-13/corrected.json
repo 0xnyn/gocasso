@@ -1,0 +1,6 @@
+{
+    "module.a.module.b.aws_lambda_function.fn": [
+        "module.a.module.b.aws_sqs_queue.q"
+    ],
+    "module.a.module.b.aws_sqs_queue.q": []
+}

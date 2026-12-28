@@ -1,0 +1,12 @@
+{
+    "aws_cloudwatch_metric_alarm.cpu": [
+        "aws_rds_cluster.db"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_instance.web": [
+        "aws_rds_cluster.db"
+    ],
+    "aws_rds_cluster.db": []
+}

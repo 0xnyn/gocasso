@@ -1,0 +1,12 @@
+{
+ "title": "An autoscaling group in two subnets makes the ECS cluster disappear",
+ "nodes": [
+  "aws_ecs_cluster.ecs",
+  "aws_autoscaling_group.g~1"
+ ],
+ "without": [
+  "KW-49",
+  "KW-05",
+  "KW-07"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "title": "A load balancer found by a data source is in two subnets, and drawn in the first only",
+ "links": [
+  [
+   "aws_subnet.a",
+   "aws_alb.edge~1"
+  ],
+  [
+   "aws_subnet.b",
+   "aws_alb.edge~2"
+  ]
+ ],
+ "without": [
+  "KW-49"
+ ]
+}

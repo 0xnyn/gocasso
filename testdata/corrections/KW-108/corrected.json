@@ -1,0 +1,12 @@
+{
+    "aws_batch_job_queue.j~1": [
+        "aws_sqs_queue.q[0]~1"
+    ],
+    "aws_batch_job_queue.j~2": [
+        "aws_sqs_queue.q[0]~1"
+    ],
+    "aws_sqs_queue.old": [],
+    "aws_sqs_queue.q[0]~1": [
+        "aws_sqs_queue.old"
+    ]
+}

@@ -1,0 +1,19 @@
+{
+ "title": "Of eleven subnets the eleventh sorts before the second as text, so it gets the second copy of the node group",
+ "links": [
+  [
+   "aws_subnet.s[1]~2",
+   "aws_eks_node_group.ng~2"
+  ],
+  [
+   "aws_subnet.s[10]~11",
+   "aws_eks_node_group.ng~11"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_subnet.s[10]~11",
+   "aws_eks_node_group.ng~2"
+  ]
+ ]
+}

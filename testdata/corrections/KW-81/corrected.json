@@ -1,0 +1,8 @@
+{
+    "aws_lambda_function.fn": [
+        "aws_sqs_queue.a[0]~1",
+        "aws_sqs_queue.b[0]~1"
+    ],
+    "aws_sqs_queue.a[0]~1": [],
+    "aws_sqs_queue.b[0]~1": []
+}

@@ -1,0 +1,65 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_appautoscaling_target.api",
+  "aws_iam_role.api"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_appautoscaling_target.api": [],
+  "aws_iam_role.api": []
+ },
+ "original_metadata": {
+  "aws_appautoscaling_target.api": {
+   "service_namespace": "custom-resource",
+   "min_capacity": 0,
+   "max_capacity": 8,
+   "module": "main"
+  },
+  "aws_iam_role.api": {
+   "name": "api",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {
+  "/src/main.tf": [
+   {
+    "size": {
+     "default": 0
+    }
+   }
+  ]
+ },
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_appautoscaling_target": {
+     "api": {
+      "service_namespace": "custom-resource",
+      "min_capacity": "${var.size}",
+      "max_capacity": 8
+     }
+    }
+   },
+   {
+    "aws_iam_role": {
+     "api": {
+      "name": "api"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

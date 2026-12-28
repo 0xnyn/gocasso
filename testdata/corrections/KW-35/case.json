@@ -1,0 +1,9 @@
+{
+ "title": "remove: [\"*.logs\"] is documented as names that end in .logs, and deletes every node",
+ "nodes": [
+  "aws_sqs_queue.orders"
+ ],
+ "no_nodes": [
+  "aws_sqs_queue.logs"
+ ]
+}

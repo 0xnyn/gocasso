@@ -1,0 +1,8791 @@
+{
+ "rules": {
+  "renamed_types": {
+   "aws_ec2ecs": "tv_aws_ec2ecs",
+   "aws_eks_cluster_auto": "tv_aws_eks_cluster_auto",
+   "aws_fargate": "tv_aws_fargate",
+   "aws_gwlb": "tv_aws_gwlb",
+   "aws_nlb": "tv_aws_nlb",
+   "aws_rds_aurora": "tv_aws_rds_aurora",
+   "aws_rds_aurora_mysql": "tv_aws_rds_aurora_mysql",
+   "aws_rds_aurora_postgres": "tv_aws_rds_aurora_postgres",
+   "aws_rds_mariadb": "tv_aws_rds_mariadb",
+   "aws_rds_mysql": "tv_aws_rds_mysql",
+   "aws_rds_oracle": "tv_aws_rds_oracle",
+   "aws_rds_postgres": "tv_aws_rds_postgres",
+   "aws_rds_sqlserver": "tv_aws_rds_sqlserver",
+   "azurerm_sql_database_basic": "tv_azurerm_sql_database_basic",
+   "azurerm_sql_database_standard": "tv_azurerm_sql_database_standard",
+   "azurerm_virtual_machine_appliance": "tv_azurerm_virtual_machine_appliance",
+   "google_compute_disk_hyperdisk": "tv_google_compute_disk_hyperdisk",
+   "google_compute_instance_n1": "tv_google_compute_instance_n1",
+   "google_compute_instance_n2": "tv_google_compute_instance_n2",
+   "google_sql_mysql": "tv_google_sql_mysql",
+   "google_sql_postgres": "tv_google_sql_postgres"
+  },
+  "transformers": {
+   "expand_to_numbered_instances": {
+    "resource_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "subnet_key": {
+     "type": "str",
+     "required": false,
+     "default": "subnet_ids"
+    },
+    "skip_if_numbered": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    },
+    "inherit_connections": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    },
+    "parent_pattern": {
+     "type": "str",
+     "required": false,
+     "default": "aws_subnet"
+    }
+   },
+   "expand_shared_children": {
+    "parent_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "child_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "skip_if_numbered": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    }
+   },
+   "create_group_node": {
+    "group_name": {
+     "type": "str",
+     "required": true
+    },
+    "children": {
+     "type": "List[str]",
+     "required": true
+    },
+    "metadata": {
+     "type": "Dict[str, Any] | None",
+     "required": false,
+     "default": null
+    }
+   },
+   "move_to_parent": {
+    "resource_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "from_parent_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "to_parent_pattern": {
+     "type": "str",
+     "required": true
+    }
+   },
+   "move_into_group": {
+    "resource_pattern": {
+     "type": "Any",
+     "required": true
+    },
+    "group_name": {
+     "type": "str",
+     "required": true
+    },
+    "detach_incoming": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    },
+    "skip_hidden": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    }
+   },
+   "delete_nodes": {
+    "resource_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "remove_from_parents": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    }
+   },
+   "move_to_vpc_parent": {
+    "resource_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "container_pattern": {
+     "type": "str",
+     "required": false,
+     "default": "aws_subnet"
+    },
+    "parent_pattern": {
+     "type": "str",
+     "required": false,
+     "default": "aws_vpc"
+    },
+    "through_pattern": {
+     "type": "str",
+     "required": false,
+     "default": "aws_az"
+    }
+   },
+   "redirect_to_security_group": {
+    "resource_pattern": {
+     "type": "str",
+     "required": true
+    }
+   },
+   "group_shared_services": {
+    "service_patterns": {
+     "type": "List[str]",
+     "required": true
+    },
+    "group_name": {
+     "type": "str",
+     "required": false,
+     "default": "aws_group.shared_services"
+    },
+    "always_include": {
+     "type": "str",
+     "required": false,
+     "default": "aws_iam_group.of_services"
+    },
+    "skip_contained": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    },
+    "minimum": {
+     "type": "int",
+     "required": false,
+     "default": 1
+    }
+   },
+   "auto_group_by_type": {
+    "resource_types": {
+     "type": "List[str]",
+     "required": true
+    },
+    "threshold": {
+     "type": "int",
+     "required": false,
+     "default": 3
+    },
+    "any_type_minimum": {
+     "type": "int",
+     "required": false,
+     "default": 0
+    },
+    "group_prefix": {
+     "type": "str",
+     "required": false,
+     "default": "aws_group"
+    }
+   },
+   "link_via_shared_child": {
+    "source_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "target_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "remove_intermediate": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    }
+   },
+   "link_via_common_connection": {
+    "source_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "target_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "remove_shared_connection": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    }
+   },
+   "link_by_metadata_pattern": {
+    "source_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "target_resource": {
+     "type": "str",
+     "required": true
+    },
+    "metadata_key": {
+     "type": "str",
+     "required": true
+    },
+    "metadata_value_pattern": {
+     "type": "str",
+     "required": true
+    }
+   },
+   "create_transitive_links": {
+    "source_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "intermediate_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "target_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "remove_intermediate": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    }
+   },
+   "link_peers_via_intermediary": {
+    "intermediary_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "source_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "target_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "remove_intermediary": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    }
+   },
+   "insert_intermediate_node": {
+    "parent_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "child_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "intermediate_node_generator": {
+     "type": "Callable[[str, Dict[str, Any]], str]",
+     "required": true
+    },
+    "create_if_missing": {
+     "type": "bool",
+     "required": false,
+     "default": true
+    },
+    "one_per_parent": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    },
+    "plan_metadata_keys": {
+     "type": "List[str] | None",
+     "required": false,
+     "default": null
+    }
+   },
+   "bidirectional_link": {
+    "source_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "target_pattern": {
+     "type": "str",
+     "required": true
+    },
+    "cleanup_reverse": {
+     "type": "bool",
+     "required": false,
+     "default": false
+    }
+   }
+  },
+  "tables": {
+   "agentcore_project.BUILTIN_IDS": {
+    "aws.browser.v1": [
+     "aws_bedrockagentcore_browser",
+     "Browser"
+    ],
+    "aws.codeinterpreter.v1": [
+     "aws_bedrockagentcore_code_interpreter",
+     "Code Interpreter"
+    ]
+   },
+   "agentcore_project.CONNECTORS": {
+    "web-search": "Web Search",
+    "bedrock-knowledge-bases": "Knowledge Bases"
+   },
+   "agentcore_project.IDENTITY_PROVIDER_TYPES": {
+    "keys": "aws_bedrockagentcore_api_key_credential_provider",
+    "oauth2": "aws_bedrockagentcore_oauth2_credential_provider"
+   },
+   "agentcore_project.PROVIDERS": {
+    "anthropic": "Anthropic API",
+    "openai": "OpenAI API",
+    "gemini": "Google Gemini API",
+    "openresponses": "OpenAI-compatible API"
+   },
+   "agentcore_project.TYPES": {
+    "RUNTIME": "aws_bedrockagentcore_agent_runtime",
+    "MEMORY": "aws_bedrockagentcore_memory",
+    "GATEWAY": "aws_bedrockagentcore_gateway",
+    "TARGET": "aws_bedrockagentcore_gateway_target",
+    "POLICY_ENGINE": "aws_bedrockagentcore_policy_engine",
+    "EVALUATOR": "aws_bedrockagentcore_evaluator",
+    "ONLINE_EVAL": "aws_bedrockagentcore_online_evaluation_config",
+    "BROWSER": "aws_bedrockagentcore_browser",
+    "CODE_INTERPRETER": "aws_bedrockagentcore_code_interpreter",
+    "HARNESS": "aws_bedrockagentcore_harness",
+    "KNOWLEDGE_BASE": "aws_bedrockagent_knowledge_base",
+    "LAMBDA": "aws_lambda_function",
+    "KMS_KEY": "aws_kms_key",
+    "BEDROCK_MODEL": "tv_aws_bedrock_model",
+    "CONFIG_BUNDLE": "tv_aws_agentcore_config_bundle",
+    "OUTSIDE": "tv_aws_server"
+   },
+   "agentcore_project._AWS_HOSTS": [
+    ".amazonaws.com",
+    ".on.aws",
+    ".aws.dev",
+    ".api.aws"
+   ],
+   "agentcore_project._NAME_KEYS": [
+    "name",
+    "function_name",
+    "bucket",
+    "table_name",
+    "topic_name",
+    "queue_name",
+    "vector_bucket_name",
+    "repository_name",
+    "secret_name"
+   ],
+   "agentcore_project._PROTOCOL_LABELS": {
+    "MCP": "MCP server",
+    "A2A": "A2A",
+    "AGUI": "AG-UI"
+   },
+   "drawing.BOX_LINK_MINIMUM": 3,
+   "drawing.BOX_LINK_SKIP": [
+    "shared_services"
+   ],
+   "graphmaker._create_data_source_edges._SKIP_DS_TYPES": {
+    "$set": [
+     "aws_vpc",
+     "azurerm_resource_group",
+     "azurerm_subscription",
+     "azurerm_virtual_network",
+     "google_compute_network",
+     "google_project"
+    ]
+   },
+   "graphmaker._get_instance_count.attributes": [
+    "count",
+    "min_capacity",
+    "max_capacity",
+    "desired_count"
+   ],
+   "graphmaker._identify_instance.attributes": [
+    "id",
+    "arn",
+    "self_link"
+   ],
+   "graphmaker.inject_data_source_nodes.EXCLUDED_DATA_SOURCE_TYPES": {
+    "$set": [
+     "aws_ami",
+     "aws_arn",
+     "aws_availability_zones",
+     "aws_billing_service_account",
+     "aws_caller_identity",
+     "aws_canonical_user_id",
+     "aws_elb_service_account",
+     "aws_iam_policy",
+     "aws_iam_policy_document",
+     "aws_ip_ranges",
+     "aws_kms_alias",
+     "aws_kms_key",
+     "aws_partition",
+     "aws_prefix_list",
+     "aws_region",
+     "aws_secretsmanager_secret",
+     "aws_secretsmanager_secret_version",
+     "aws_ssm_parameter",
+     "azurerm_client_config",
+     "azurerm_platform_image",
+     "azurerm_role_definition",
+     "azurerm_shared_image_version",
+     "google_client_config",
+     "google_client_openid_userinfo",
+     "google_compute_image",
+     "google_compute_zones",
+     "google_container_engine_versions",
+     "google_iam_policy",
+     "google_project"
+    ]
+   },
+   "helpers.DEFAULT_MAX_NODES": 10000,
+   "helpers.SIMPLIFY_TIP_OVER": 60,
+   "helpers._BRAND_CASING": {
+    "mysql": "MySQL",
+    "mariadb": "MariaDB",
+    "postgresql": "PostgreSQL",
+    "dynamodb": "DynamoDB",
+    "opensearch": "OpenSearch",
+    "bigquery": "BigQuery",
+    "elasticache": "ElastiCache",
+    "cloudfront": "CloudFront",
+    "cloudwatch": "CloudWatch",
+    "cloudtrail": "CloudTrail",
+    "cloudformation": "CloudFormation",
+    "eventbridge": "EventBridge",
+    "cosmosdb": "CosmosDB",
+    "documentdb": "DocumentDB",
+    "memorydb": "MemoryDB",
+    "agentcore": "AgentCore"
+   },
+   "helpers._CIDR_ATTRIBUTES": {
+    "aws_vpc": "cidr_block",
+    "aws_subnet": "cidr_block",
+    "azurerm_virtual_network": "address_space",
+    "azurerm_subnet": "address_prefixes",
+    "google_compute_subnetwork": "ip_cidr_range"
+   },
+   "helpers._PSEUDO_NODE_TITLES": {
+    "tv_gcp_k8s_workload": "GKE Workload",
+    "tv_azure_entra": "Microsoft Entra ID"
+   },
+   "helpers._REGION_TYPES": {
+    "$set": [
+     "tv_aws_region",
+     "tv_azurerm_region",
+     "tv_gcp_region"
+    ]
+   },
+   "helpers.check_for_domain.exts": [
+    ".com",
+    ".net",
+    ".org",
+    ".io",
+    ".biz"
+   ],
+   "helpers.cleanup.characters": [
+    "\\",
+    "`",
+    "*",
+    "{",
+    "}",
+    "(",
+    ")",
+    ">",
+    "!",
+    "$",
+    "'",
+    "\"",
+    "  ",
+    ",",
+    "["
+   ],
+   "helpers.output_sections": [
+    "locals",
+    "module",
+    "resource",
+    "data",
+    "output"
+   ],
+   "helpers.pretty_name.generic_types": {
+    "$set": [
+     "bucket",
+     "cluster",
+     "db_instance",
+     "db_subnet_group",
+     "ecr_repository",
+     "function",
+     "instance",
+     "lambda_function",
+     "queue",
+     "repository",
+     "route_table",
+     "route_table_association",
+     "s3_bucket",
+     "service",
+     "stream",
+     "subnet",
+     "table",
+     "task_definition",
+     "topic",
+     "vpc"
+    ]
+   },
+   "helpers.pretty_name.placeholders": {
+    "$set": [
+     "resource",
+     "this"
+    ]
+   },
+   "helpers.pretty_name.skip_keywords": {
+    "$set": [
+     "blank",
+     "empty",
+     "null_",
+     "random",
+     "time_sleep"
+    ]
+   },
+   "helpers.pretty_name.tier_words": {
+    "pvt": "Private",
+    "pub": "Public",
+    "vpce": "VPC Endpoint"
+   },
+   "helpers.remove_terraform_functions.process_expression.functions": [
+    "try",
+    "coalesce",
+    "lookup",
+    "element",
+    "length",
+    "join",
+    "split",
+    "format",
+    "formatlist"
+   ],
+   "helpers.validate_no_shared_connections.INTENTIONAL_SHARED_RESOURCES": [
+    "_subnet_group",
+    "_route_table_association",
+    "_nat_gateway",
+    "_internet_gateway",
+    "_route_table"
+   ],
+   "helpers.validate_no_shared_connections.NON_DRAWABLE_RESOURCES": [
+    "aws_appautoscaling_policy",
+    "aws_appautoscaling_target",
+    "aws_iam_role_policy_attachment",
+    "aws_iam_policy",
+    "aws_cloudwatch_metric_alarm",
+    "aws_route_table_association"
+   ],
+   "interpreter.DATA_REPLACEMENTS": {
+    "data.aws_availability_zones_names": [
+     "us-east-1a",
+     "us-east-1b",
+     "us-east-1c"
+    ],
+    "data.aws_subnet_ids": [
+     "subnet-a",
+     "subnet-b",
+     "subnet-c"
+    ],
+    "data.aws_vpc_ids": [
+     "vpc-a",
+     "vpc-b",
+     "vpc-c"
+    ],
+    "data.aws_security_group_ids": [
+     "sg-a",
+     "sg-b",
+     "sg-c"
+    ]
+   },
+   "mcp_service._TYPE_PREFIXES": {
+    "aws": [
+     "aws_",
+     "tv_aws_"
+    ],
+    "azure": [
+     "azurerm_",
+     "tv_azurerm_",
+     "tv_azure_"
+    ],
+    "gcp": [
+     "google_",
+     "tv_gcp_"
+    ]
+   },
+   "plan_resolver._HCL_FUNCTION_NAMES": {
+    "$set": [
+     "abs",
+     "ceil",
+     "cidrhost",
+     "cidrnetmask",
+     "cidrsubnet",
+     "cidrsubnets",
+     "coalesce",
+     "compact",
+     "concat",
+     "contains",
+     "distinct",
+     "element",
+     "flatten",
+     "floor",
+     "for",
+     "format",
+     "formatlist",
+     "if",
+     "join",
+     "jsondecode",
+     "jsonencode",
+     "keys",
+     "length",
+     "lookup",
+     "lower",
+     "max",
+     "merge",
+     "min",
+     "range",
+     "reverse",
+     "slice",
+     "sort",
+     "split",
+     "tobool",
+     "tolist",
+     "tomap",
+     "tonumber",
+     "toset",
+     "tostring",
+     "trim",
+     "trimspace",
+     "try",
+     "upper",
+     "values",
+     "yamldecode",
+     "yamlencode"
+    ]
+   },
+   "plan_resolver._resolve_reference.attributes": [
+    "id",
+    "arn",
+    "name",
+    "cidr_block"
+   ],
+   "provider_detector.PROVIDER_PREFIXES": {
+    "aws_": "aws",
+    "azurerm_": "azure",
+    "azuread_": "azure",
+    "azurestack_": "azure",
+    "azapi_": "azure",
+    "google_": "gcp"
+   },
+   "provider_detector.SUPPORTED_PROVIDERS": [
+    "aws",
+    "azure",
+    "gcp"
+   ],
+   "provider_detector.TV_PROVIDER_PREFIXES": {
+    "tv_aws_": "aws",
+    "tv_azurerm_": "azure",
+    "tv_azure_": "azure",
+    "tv_gcp_": "gcp"
+   },
+   "resource_handlers_aws._AURORA_PREFIXES": [
+    "aws_rds_aurora",
+    "aws_rds_cluster"
+   ],
+   "resource_handlers_aws._DATABASE_PREFIXES": [
+    "aws_rds_",
+    "aws_db_instance."
+   ],
+   "resource_handlers_aws._collect_subnet_ids_from_meta.attributes": [
+    "subnets",
+    "subnet_ids"
+   ],
+   "resource_handlers_aws.handle_eks_cluster_grouping.container_types": [
+    "aws_vpc",
+    "aws_subnet",
+    "aws_az"
+   ],
+   "resource_handlers_aws.link_lb_to_ecs_services.sources": [
+    "aws_lb.",
+    "aws_alb.",
+    "aws_nlb."
+   ],
+   "resource_handlers_aws.link_lb_to_ecs_services.variant_sources": [
+    "aws_alb.",
+    "aws_nlb."
+   ],
+   "resource_handlers_aws.place_resources_in_subnets._meta.attributes": [
+    "id",
+    "subnet_id",
+    "subnets",
+    "subnet_ids",
+    "network_configuration",
+    "db_subnet_group_name",
+    "name",
+    "vpc_id"
+   ],
+   "resource_handlers_aws.place_resources_in_subnets.lb_types": [
+    "aws_lb",
+    "aws_alb",
+    "aws_nlb",
+    "aws_gwlb"
+   ],
+   "resource_handlers_aws.place_resources_in_subnets.skipped_prefixes": [
+    "aws_az.",
+    "tv_blank.",
+    "aws_group."
+   ],
+   "resource_handlers_azure.create_zone_containers.ZONAL_RESOURCE_TYPES": [
+    "azurerm_linux_virtual_machine_scale_set",
+    "azurerm_windows_virtual_machine_scale_set",
+    "azurerm_virtual_machine_scale_set",
+    "azurerm_kubernetes_cluster_node_pool"
+   ],
+   "resource_handlers_azure.place_vms_in_subnets.vm_types": [
+    "azurerm_virtual_machine",
+    "azurerm_linux_virtual_machine",
+    "azurerm_windows_virtual_machine",
+    "azurerm_virtual_machine_appliance"
+   ],
+   "resource_transformers.insert_intermediate_node.count_attributes": [
+    "count",
+    "desired_count",
+    "max_capacity",
+    "for_each"
+   ],
+   "tfwrapper._RESOURCE_PREFIX": {
+    "aws": "aws_",
+    "azure": "azurerm_",
+    "gcp": "google_"
+   }
+  }
+ },
+ "icons": {
+  "canvas_graph": {
+   "splines": "true",
+   "overlap": "false",
+   "nodesep": "3",
+   "fontname": "Sans-Serif",
+   "fontsize": "48",
+   "fontcolor": "#2D3436",
+   "labelloc": "t",
+   "concentrate": "false",
+   "ranksep": "6",
+   "mclimit": "2.0",
+   "nslimit": "2.0",
+   "forcelabels": "true",
+   "center": "true",
+   "pad": "1.5",
+   "compound": "true"
+  },
+  "canvas_node": {
+   "shape": "box",
+   "style": "rounded",
+   "fixedsize": "true",
+   "width": "2.8",
+   "height": "2.8",
+   "labelloc": "b",
+   "imagepos": "c",
+   "imagescale": "true",
+   "fontname": "Sans-Serif",
+   "fontsize": "28",
+   "fontcolor": "#2D3436",
+   "center": "true"
+  },
+  "canvas_edge": {
+   "color": "#7B8894",
+   "penwidth": "2.0",
+   "arrowsize": "1.5"
+  },
+  "cluster_graph": {
+   "shape": "box",
+   "style": "rounded",
+   "labeljust": "l",
+   "pencolor": "black",
+   "fontname": "Sans-Serif",
+   "fontsize": "28"
+  },
+  "edge": {
+   "fontcolor": "#2D3436",
+   "fontname": "Sans-Serif",
+   "fontsize": "20"
+  },
+  "drawio": {
+   "drawio_aws4_shapes.AWS4_DIRECT_SHAPE_FILLS": {
+    "a1_instance": "#ED7100",
+    "access_analyzer": "#DD344C",
+    "action": "#7AA116",
+    "actuator": "#7AA116",
+    "ad_connector": "#DD344C",
+    "addon": "#DD344C",
+    "agent": "#DD344C",
+    "agent2": "#01A88D",
+    "alarm": "#E7157B",
+    "alert": "#5A6C86",
+    "alexa_enabled_device": "#7AA116",
+    "alexa_skill": "#7AA116",
+    "all_products": "#5A6C86",
+    "ami": "#ED7100",
+    "amplify_aws_amplify_studio": "#DD344C",
+    "application": "#ED7100",
+    "application_discovery_service_aws_agentless_collector": "#01A88D",
+    "application_discovery_service_aws_discovery_agent": "#01A88D",
+    "application_discovery_service_migration_evaluator_collector": "#01A88D",
+    "application_load_balancer": "#8C4FFF",
+    "archive": "#7AA116",
+    "athena_data_source_connectors": "#8C4FFF",
+    "attribute": "#C925D1",
+    "attributes": "#C925D1",
+    "aurora_instance": "#C925D1",
+    "aurora_instance_alt": "#C925D1",
+    "authenticated_user": "#5A6C86",
+    "auto_scaling2": "#ED7100",
+    "automation": "#E7157B",
+    "aws_backup_for_aws_cloudformation": "#7AA116",
+    "aws_backup_legal_hold": "#7AA116",
+    "aws_backup_support_for_amazon_fsx_for_netapp_ontap": "#7AA116",
+    "aws_backup_vault_lock": "#7AA116",
+    "aws_glue_data_quality": "#8C4FFF",
+    "aws_glue_for_ray": "#8C4FFF",
+    "backup_audit_manager": "#7AA116",
+    "backup_aws_backup_support_for_amazon_s3": "#7AA116",
+    "backup_aws_backup_support_for_vmware_workloads": "#7AA116",
+    "backup_compliance_reporting": "#7AA116",
+    "backup_compute": "#7AA116",
+    "backup_database": "#7AA116",
+    "backup_gateway": "#7AA116",
+    "backup_plan": "#7AA116",
+    "backup_recovery_point_objective": "#7AA116",
+    "backup_recovery_time_objective": "#7AA116",
+    "backup_restore": "#7AA116",
+    "backup_storage": "#7AA116",
+    "backup_vault": "#7AA116",
+    "backup_virtual_machine": "#7AA116",
+    "backup_virtual_machine_monitor": "#7AA116",
+    "bank": "#7AA116",
+    "blockchain_resource": "#ED7100",
+    "braket_chandelier": "#ED7100",
+    "braket_chip": "#ED7100",
+    "braket_embedded_simulator": "#ED7100",
+    "braket_managed_simulator": "#ED7100",
+    "braket_noise_simulator": "#ED7100",
+    "braket_qpu": "#ED7100",
+    "braket_simulator": "#ED7100",
+    "braket_simulator_1": "#ED7100",
+    "braket_simulator_2": "#ED7100",
+    "braket_simulator_3": "#ED7100",
+    "braket_simulator_4": "#ED7100",
+    "braket_state_vector": "#ED7100",
+    "braket_tensor_network": "#ED7100",
+    "bucket": "#7AA116",
+    "bucket_with_objects": "#7AA116",
+    "bycicle": "#7AA116",
+    "c4_instance": "#ED7100",
+    "c5_instance": "#ED7100",
+    "c5a": "#ED7100",
+    "c5ad": "#ED7100",
+    "c5d": "#ED7100",
+    "c5n_instance": "#ED7100",
+    "c6g_instance": "#ED7100",
+    "c6gd": "#ED7100",
+    "cache_node": "#C925D1",
+    "cached_volume": "#7AA116",
+    "camera": "#7AA116",
+    "camera2": "#5A6C86",
+    "car": "#7AA116",
+    "cart": "#7AA116",
+    "certificate_manager": "#7AA116",
+    "certificate_manager_2": "#DD344C",
+    "change_set": "#E7157B",
+    "chat": "#5A6C86",
+    "checklist": "#E7157B",
+    "checklist_cost": "#E7157B",
+    "checklist_fault_tolerant": "#E7157B",
+    "checklist_performance": "#E7157B",
+    "checklist_security": "#E7157B",
+    "classic_load_balancer": "#8C4FFF",
+    "client": "#5A6C86",
+    "cloud9": "#C925D1",
+    "cloud_digital_interface": "#ED7100",
+    "cloud_extension_ros": "#DD344C",
+    "cloud_wan_segment_network": "#8C4FFF",
+    "cloud_wan_transit_gateway_route_table_attachment": "#8C4FFF",
+    "cloud_wan_virtual_pop": "#8C4FFF",
+    "cloudfront_functions": "#8C4FFF",
+    "cloudtrail_cloudtrail_lake": "#E7157B",
+    "cloudwatch_cross_account_observability": "#E7157B",
+    "cloudwatch_data_protection": "#E7157B",
+    "cloudwatch_evidently": "#E7157B",
+    "cloudwatch_logs": "#E7157B",
+    "cloudwatch_metrics_insights": "#E7157B",
+    "cloudwatch_rum": "#E7157B",
+    "cloudwatch_synthetics": "#E7157B",
+    "cluster": "#8C4FFF",
+    "coffee_pot": "#7AA116",
+    "cold_storage": "#5A6C86",
+    "connector": "#7AA116",
+    "container_1": "#ED7100",
+    "container_2": "#ED7100",
+    "container_3": "#ED7100",
+    "container_registry_image": "#ED7100",
+    "corporate_data_center": "#5A6C86",
+    "credentials": "#5A6C86",
+    "customer_gateway": "#8C4FFF",
+    "d2_instance": "#ED7100",
+    "d3_instance": "#ED7100",
+    "d3en_instance": "#ED7100",
+    "data_encryption_key": "#DD344C",
+    "data_exchange_for_apis": "#8C4FFF",
+    "data_lake_resource_icon": "#8C4FFF",
+    "data_set": "#7AA116",
+    "data_stream": "#5A6C86",
+    "data_table": "#5A6C86",
+    "database_migration_workflow_job": "#C925D1",
+    "datasync_discovery": "#01A88D",
+    "datazone_business_data_catalog": "#8C4FFF",
+    "datazone_data_portal": "#8C4FFF",
+    "datazone_data_projects": "#8C4FFF",
+    "db_on_instance2": "#ED7100",
+    "dense_compute_node": "#C925D1",
+    "dense_storage_node": "#C925D1",
+    "deployment": "#ED7100",
+    "deployments": "#E7157B",
+    "desired_state": "#7AA116",
+    "development_environment": "#DD344C",
+    "devops_guru_insights": "#01A88D",
+    "disk": "#5A6C86",
+    "document": "#5A6C86",
+    "documentdb_elastic_clusters": "#C925D1",
+    "documents": "#E7157B",
+    "documents2": "#5A6C86",
+    "documents3": "#5A6C86",
+    "door_lock": "#7AA116",
+    "download_distribution": "#8C4FFF",
+    "dynamodb_dax": "#C925D1",
+    "dynamodb_standard_access_table_class": "#C925D1",
+    "dynamodb_standard_infrequent_access_table_class": "#C925D1",
+    "dynamodb_stream": "#C925D1",
+    "ec2_aws_microservice_extractor_for_net": "#ED7100",
+    "ec2_c6a_instance": "#ED7100",
+    "ec2_c6gn_instance": "#ED7100",
+    "ec2_c6i_instance": "#ED7100",
+    "ec2_c6in_instance": "#ED7100",
+    "ec2_c7g_instance": "#ED7100",
+    "ec2_c7gn_instance": "#ED7100",
+    "ec2_dl1_instance": "#ED7100",
+    "ec2_g5_instance": "#ED7100",
+    "ec2_g5g_instance": "#ED7100",
+    "ec2_hpc6a_instance": "#ED7100",
+    "ec2_hpc6id_instance": "#ED7100",
+    "ec2_i4i_instance": "#ED7100",
+    "ec2_im4gn_instance": "#ED7100",
+    "ec2_inf2_instance": "#ED7100",
+    "ec2_is4gen_instance": "#ED7100",
+    "ec2_m1_mac_instance": "#ED7100",
+    "ec2_m6a_instance": "#ED7100",
+    "ec2_m6i_instance": "#ED7100",
+    "ec2_m6idn_instance": "#ED7100",
+    "ec2_m6in_instance": "#ED7100",
+    "ec2_p4de_instance": "#ED7100",
+    "ec2_r6a_instance": "#ED7100",
+    "ec2_r6i_instance": "#ED7100",
+    "ec2_r6idn_instance": "#ED7100",
+    "ec2_r6in_instance": "#ED7100",
+    "ec2_r7iz_instance": "#ED7100",
+    "ec2_trn1_instance": "#ED7100",
+    "ec2_vt1_instance": "#ED7100",
+    "ec2_x2gd_instance": "#ED7100",
+    "ec2_x2idn_instance": "#ED7100",
+    "ec2_x2iedn_instance": "#ED7100",
+    "ec2_x2iezn_instance": "#ED7100",
+    "echo": "#7AA116",
+    "ecs_anywhere": "#ED7100",
+    "ecs_copilot_cli": "#ED7100",
+    "ecs_service": "#ED7100",
+    "ecs_service_connect": "#ED7100",
+    "ecs_task": "#ED7100",
+    "edge_location": "#8C4FFF",
+    "eks_on_outposts": "#ED7100",
+    "elastic_block_store_amazon_data_lifecycle_manager": "#7AA116",
+    "elastic_block_store_volume_gp3": "#7AA116",
+    "elastic_file_system_elastic_throughput": "#7AA116",
+    "elastic_file_system_infrequent_access": "#7AA116",
+    "elastic_file_system_intelligent_tiering": "#7AA116",
+    "elastic_file_system_one_zone": "#7AA116",
+    "elastic_file_system_one_zone_infrequent_access": "#7AA116",
+    "elastic_file_system_standard": "#7AA116",
+    "elastic_ip_address": "#ED7100",
+    "elastic_network_adapter": "#8C4FFF",
+    "elastic_network_interface": "#8C4FFF",
+    "elasticache_for_memcached": "#C925D1",
+    "elasticache_for_redis": "#C925D1",
+    "elasticache_for_valkey": "#C925D1",
+    "email": "#DD344C",
+    "email_2": "#5A6C86",
+    "email_notification": "#E7157B",
+    "emr_engine": "#8C4FFF",
+    "emr_engine_mapr_m3": "#8C4FFF",
+    "emr_engine_mapr_m5": "#8C4FFF",
+    "emr_engine_mapr_m7": "#8C4FFF",
+    "encrypted_data": "#DD344C",
+    "endpoint": "#8C4FFF",
+    "endpoints": "#8C4FFF",
+    "event": "#E7157B",
+    "event_event_based": "#E7157B",
+    "event_resource": "#E7157B",
+    "event_time_based": "#E7157B",
+    "eventbridge_custom_event_bus_resource": "#E7157B",
+    "eventbridge_default_event_bus_resource": "#E7157B",
+    "eventbridge_pipes": "#E7157B",
+    "eventbridge_saas_partner_event_bus_resource": "#E7157B",
+    "eventbridge_scheduler": "#E7157B",
+    "eventbridge_schema": "#E7157B",
+    "eventbridge_schema_registry": "#E7157B",
+    "external_sdk": "#5A6C86",
+    "external_toolkit": "#5A6C86",
+    "f1_instance": "#ED7100",
+    "factory": "#7AA116",
+    "file_cache_hybrid_nfs_linked_datasets": "#7AA116",
+    "file_cache_on_premises_nfs_linked_datasets": "#7AA116",
+    "file_cache_s3_linked_datasets": "#7AA116",
+    "file_gateway": "#7AA116",
+    "file_system": "#7AA116",
+    "filtering_rule": "#DD344C",
+    "finding": "#DD344C",
+    "firetv": "#7AA116",
+    "firetv_stick": "#7AA116",
+    "fleet_management": "#DD344C",
+    "flow_logs": "#8C4FFF",
+    "folder": "#5A6C86",
+    "folders": "#5A6C86",
+    "forums": "#5A6C86",
+    "fsx_file_gateway": "#7AA116",
+    "g3_instance": "#ED7100",
+    "g4ad_instance": "#ED7100",
+    "g4dn": "#ED7100",
+    "gateway": "#8C4FFF",
+    "gateway_load_balancer": "#8C4FFF",
+    "gear": "#5A6C86",
+    "general_access_points": "#7AA116",
+    "generic": "#7AA116",
+    "generic_application": "#5A6C86",
+    "generic_database": "#5A6C86",
+    "generic_firewall": "#5A6C86",
+    "git_repository": "#5A6C86",
+    "glacier": "#7AA116",
+    "glacier_deep_archive": "#7AA116",
+    "global_secondary_index": "#C925D1",
+    "globe": "#5A6C86",
+    "glue_crawlers": "#8C4FFF",
+    "glue_data_catalog": "#8C4FFF",
+    "glue_databrew": "#8C4FFF",
+    "h1_instance": "#ED7100",
+    "habana_gaudi": "#ED7100",
+    "hardware_board": "#7AA116",
+    "hdfs_cluster": "#8C4FFF",
+    "high_memory_instance": "#ED7100",
+    "hosted_zone": "#8C4FFF",
+    "house": "#7AA116",
+    "http2_protocol": "#7AA116",
+    "http_notification": "#E7157B",
+    "http_protocol": "#7AA116",
+    "i2": "#ED7100",
+    "i3_instance": "#ED7100",
+    "i3en": "#ED7100",
+    "identity_access_management_iam_roles_anywhere": "#DD344C",
+    "import_export": "#7AA116",
+    "inf1": "#ED7100",
+    "inferentia": "#ED7100",
+    "instance2": "#ED7100",
+    "instance_with_cloudwatch2": "#ED7100",
+    "instances": "#ED7100",
+    "instances_2": "#E7157B",
+    "intelligent_tiering": "#7AA116",
+    "internet": "#232F3D",
+    "internet_alt1": "#5A6C86",
+    "internet_alt2": "#232F3D",
+    "internet_alt22": "#5A6C86",
+    "internet_gateway": "#8C4FFF",
+    "inventory": "#E7157B",
+    "iot_analytics_channel": "#7AA116",
+    "iot_analytics_data_store": "#7AA116",
+    "iot_analytics_pipeline": "#7AA116",
+    "iot_core_device_advisor": "#7AA116",
+    "iot_core_device_location": "#7AA116",
+    "iot_device_gateway": "#7AA116",
+    "iot_device_jobs_resource": "#7AA116",
+    "iot_device_management_fleet": "#7AA116",
+    "iot_device_tester": "#7AA116",
+    "iot_greengrass_artifact": "#7AA116",
+    "iot_greengrass_component": "#7AA116",
+    "iot_greengrass_component_machine_learning": "#7AA116",
+    "iot_greengrass_component_nucleus": "#7AA116",
+    "iot_greengrass_component_private": "#7AA116",
+    "iot_greengrass_component_public": "#7AA116",
+    "iot_greengrass_interprocess_communication": "#7AA116",
+    "iot_greengrass_protocol": "#7AA116",
+    "iot_greengrass_recipe": "#7AA116",
+    "iot_greengrass_stream_manager": "#7AA116",
+    "iot_lorawan_protocol": "#7AA116",
+    "iot_over_the_air_update": "#7AA116",
+    "iot_sailboat": "#7AA116",
+    "iot_sitewise_asset": "#7AA116",
+    "iot_sitewise_asset_hierarchy": "#7AA116",
+    "iot_sitewise_asset_model": "#7AA116",
+    "iot_sitewise_asset_properties": "#7AA116",
+    "iot_sitewise_data_streams": "#7AA116",
+    "iot_thing_freertos_device": "#7AA116",
+    "iot_thing_humidity_sensor": "#7AA116",
+    "iot_thing_industrial_pc": "#7AA116",
+    "iot_thing_plc": "#7AA116",
+    "iot_thing_relay": "#7AA116",
+    "iot_thing_stacklight": "#7AA116",
+    "iot_thing_temperature_humidity_sensor": "#7AA116",
+    "iot_thing_temperature_sensor": "#7AA116",
+    "iot_thing_temperature_vibration_sensor": "#7AA116",
+    "iot_thing_vibration_sensor": "#7AA116",
+    "item": "#C925D1",
+    "items": "#C925D1",
+    "json_script": "#5A6C86",
+    "key_management_service_external_key_store": "#DD344C",
+    "lambda_function": "#7AA116",
+    "layers": "#E7157B",
+    "license_manager_application_discovery": "#E7157B",
+    "license_manager_license_blending": "#E7157B",
+    "lightbulb": "#7AA116",
+    "location_service_geofence": "#DD344C",
+    "location_service_map": "#DD344C",
+    "location_service_place": "#DD344C",
+    "location_service_routes": "#DD344C",
+    "location_service_track": "#DD344C",
+    "logs": "#E7157B",
+    "long_term_security_credential": "#DD344C",
+    "m4_instance": "#ED7100",
+    "m5_instance": "#ED7100",
+    "m5a_instance": "#ED7100",
+    "m5d_instance": "#ED7100",
+    "m5dn_instance": "#ED7100",
+    "m5n_instance": "#ED7100",
+    "m5zn_instance": "#ED7100",
+    "m6g_instance": "#ED7100",
+    "m6gd_instance": "#ED7100",
+    "mac_instance": "#ED7100",
+    "magnifying_glass_2": "#5A6C86",
+    "mainframe_modernization_analyzer": "#01A88D",
+    "mainframe_modernization_compiler": "#01A88D",
+    "mainframe_modernization_converter": "#01A88D",
+    "mainframe_modernization_developer": "#01A88D",
+    "mainframe_modernization_runtime": "#01A88D",
+    "maintenance_windows": "#E7157B",
+    "managed_ms_ad": "#DD344C",
+    "management_console2": "#5A6C86",
+    "marketplace": "#5A6C86",
+    "mediaconnect_gateway": "#ED7100",
+    "medical_emergency": "#7AA116",
+    "mesh": "#8C4FFF",
+    "message": "#E7157B",
+    "metrics": "#5A6C86",
+    "mfa_token": "#DD344C",
+    "migration_hub_refactor_spaces_applications": "#01A88D",
+    "migration_hub_refactor_spaces_environments": "#01A88D",
+    "migration_hub_refactor_spaces_services": "#01A88D",
+    "mobile_client": "#5A6C86",
+    "monitoring": "#E7157B",
+    "mq_broker": "#E7157B",
+    "mqtt_protocol": "#7AA116",
+    "msk_amazon_msk_connect": "#8C4FFF",
+    "multimedia": "#5A6C86",
+    "multiple_volumes_resource": "#7AA116",
+    "namespace": "#8C4FFF",
+    "nat_gateway": "#8C4FFF",
+    "network_access_control_list": "#8C4FFF",
+    "network_firewall_endpoints": "#DD344C",
+    "network_load_balancer": "#8C4FFF",
+    "non_cached_volume": "#7AA116",
+    "notebook": "#7AA116",
+    "object": "#7AA116",
+    "office_building": "#5A6C86",
+    "one_zone_ia": "#7AA116",
+    "opensearch_dashboards": "#8C4FFF",
+    "opensearch_ingestion": "#8C4FFF",
+    "opensearch_observability": "#8C4FFF",
+    "opensearch_service_cluster_administrator_node": "#8C4FFF",
+    "opensearch_service_data_node": "#8C4FFF",
+    "opensearch_service_index": "#8C4FFF",
+    "opensearch_service_traces": "#8C4FFF",
+    "opensearch_service_ultrawarm_node": "#8C4FFF",
+    "opsworks_apps": "#E7157B",
+    "opsworks_permissions": "#E7157B",
+    "optimized_instance": "#ED7100",
+    "organizations_account": "#DD344C",
+    "organizations_account2": "#E7157B",
+    "organizations_management_account": "#E7157B",
+    "organizations_management_account2": "#E7157B",
+    "organizations_organizational_unit": "#DD344C",
+    "organizations_organizational_unit2": "#E7157B",
+    "p2_instance": "#ED7100",
+    "p3_instance": "#ED7100",
+    "p3dn_instance": "#ED7100",
+    "p4_instance": "#ED7100",
+    "p4d_instance": "#ED7100",
+    "parameter_store": "#E7157B",
+    "patch_manager": "#E7157B",
+    "peering": "#8C4FFF",
+    "permissions": "#DD344C",
+    "pinpoint_journey": "#DD344C",
+    "police_emergency": "#7AA116",
+    "policy": "#7AA116",
+    "programming_language": "#5A6C86",
+    "question": "#5A6C86",
+    "queue": "#E7157B",
+    "quicksight_paginated_reports": "#8C4FFF",
+    "r4_instance": "#ED7100",
+    "r5_instance": "#ED7100",
+    "r5a_instance": "#ED7100",
+    "r5ad_instance": "#ED7100",
+    "r5b_instance": "#ED7100",
+    "r5d_instance": "#ED7100",
+    "r5gd_instance": "#ED7100",
+    "r5n_instance": "#ED7100",
+    "r6g_instance": "#ED7100",
+    "rdn_instance": "#ED7100",
+    "rds_blue_green_deployments": "#C925D1",
+    "rds_instance": "#C925D1",
+    "rds_instance_alt": "#C925D1",
+    "rds_mariadb_instance": "#C925D1",
+    "rds_mariadb_instance_alt": "#C925D1",
+    "rds_multi_az": "#C925D1",
+    "rds_multi_az_db_cluster": "#C925D1",
+    "rds_mysql_instance": "#C925D1",
+    "rds_mysql_instance_alt": "#C925D1",
+    "rds_optimized_writes": "#C925D1",
+    "rds_oracle_instance": "#C925D1",
+    "rds_oracle_instance_alt": "#C925D1",
+    "rds_piops": "#C925D1",
+    "rds_postgresql_instance": "#C925D1",
+    "rds_postgresql_instance_alt": "#C925D1",
+    "rds_proxy": "#C925D1",
+    "rds_proxy_alt": "#C925D1",
+    "rds_sql_server_instance": "#C925D1",
+    "rds_sql_server_instance_alt": "#C925D1",
+    "rds_trusted_language_extensions_for_postgresql": "#C925D1",
+    "recover": "#5A6C86",
+    "redshift_auto_copy": "#8C4FFF",
+    "redshift_data_sharing_governance": "#8C4FFF",
+    "redshift_ml": "#8C4FFF",
+    "redshift_query_editor_v20_light": "#8C4FFF",
+    "redshift_ra3": "#8C4FFF",
+    "redshift_streaming_ingestion": "#8C4FFF",
+    "registry": "#ED7100",
+    "rekognition_image": "#01A88D",
+    "rekognition_video": "#01A88D",
+    "replication": "#7AA116",
+    "replication_time_control": "#7AA116",
+    "reported_state": "#7AA116",
+    "rescue": "#ED7100",
+    "resource": "#8C4FFF",
+    "resources": "#E7157B",
+    "role": "#DD344C",
+    "route_53_application_recovery_controller": "#8C4FFF",
+    "route_53_readiness_checks": "#8C4FFF",
+    "route_53_resolver": "#8C4FFF",
+    "route_53_resolver_dns_firewall": "#8C4FFF",
+    "route_53_resolver_query_logging": "#8C4FFF",
+    "route_53_routing_controls": "#8C4FFF",
+    "route_table": "#8C4FFF",
+    "router": "#8C4FFF",
+    "rule": "#7AA116",
+    "rule_2": "#E7157B",
+    "rule_3": "#E7157B",
+    "run_command": "#E7157B",
+    "s3_batch_operations": "#7AA116",
+    "s3_express_one_zone": "#7AA116",
+    "s3_file_gateway": "#7AA116",
+    "s3_multi_region_access_points": "#7AA116",
+    "s3_object_lambda": "#7AA116",
+    "s3_object_lambda_access_points": "#7AA116",
+    "s3_object_lock": "#7AA116",
+    "s3_on_outposts": "#7AA116",
+    "s3_select": "#7AA116",
+    "s3_storage_lens": "#7AA116",
+    "s3_tables": "#7AA116",
+    "s3_vectors": "#7AA116",
+    "sagemaker_canvas": "#01A88D",
+    "sagemaker_geospatial_ml": "#01A88D",
+    "sagemaker_model": "#01A88D",
+    "sagemaker_notebook": "#01A88D",
+    "sagemaker_shadow_testing": "#01A88D",
+    "sagemaker_train": "#01A88D",
+    "saml_token": "#5A6C86",
+    "search_documents": "#8C4FFF",
+    "sensor": "#7AA116",
+    "servers": "#5A6C86",
+    "service": "#8C4FFF",
+    "servo": "#7AA116",
+    "shadow": "#7AA116",
+    "shield2": "#5A6C86",
+    "shield_shield_advanced": "#DD344C",
+    "simple_ad": "#DD344C",
+    "simple_storage_service_directory_bucket": "#7AA116",
+    "simple_storage_service_s3_glacier_instant_retrieval": "#7AA116",
+    "simulation": "#DD344C",
+    "simulator": "#7AA116",
+    "snapshot": "#7AA116",
+    "source_code": "#5A6C86",
+    "spot_instance": "#ED7100",
+    "ssl_padlock": "#5A6C86",
+    "stack": "#E7157B",
+    "stack2": "#E7157B",
+    "standard_ia": "#7AA116",
+    "state_manager": "#E7157B",
+    "streaming_distribution": "#8C4FFF",
+    "sts": "#DD344C",
+    "sts_alternate": "#DD344C",
+    "systems_manager_application_manager": "#E7157B",
+    "systems_manager_change_calendar": "#E7157B",
+    "systems_manager_change_manager": "#E7157B",
+    "systems_manager_compliance": "#E7157B",
+    "systems_manager_distributor": "#E7157B",
+    "systems_manager_incident_manager": "#E7157B",
+    "systems_manager_opscenter": "#E7157B",
+    "systems_manager_session_manager": "#E7157B",
+    "t2_instance": "#ED7100",
+    "t3_instance": "#ED7100",
+    "t3a_instance": "#ED7100",
+    "t4g_instance": "#ED7100",
+    "table": "#C925D1",
+    "tape_gateway": "#7AA116",
+    "tape_storage": "#5A6C86",
+    "template": "#E7157B",
+    "temporary_security_credential": "#DD344C",
+    "textract_analyze_lending": "#01A88D",
+    "thermostat": "#7AA116",
+    "topic": "#E7157B",
+    "topic_2": "#7AA116",
+    "traditional_server": "#5A6C86",
+    "trainium_instance": "#ED7100",
+    "transfer_family_aws_as2": "#01A88D",
+    "transfer_for_ftp_resource": "#01A88D",
+    "transfer_for_ftps_resource": "#01A88D",
+    "transfer_for_sftp_resource": "#01A88D",
+    "transit_gateway_attachment": "#8C4FFF",
+    "travel": "#7AA116",
+    "user": "#5A6C86",
+    "users": "#232F3D",
+    "utility": "#7AA116",
+    "vault": "#7AA116",
+    "virtual_gateway": "#8C4FFF",
+    "virtual_node": "#8C4FFF",
+    "virtual_router": "#8C4FFF",
+    "virtual_service": "#8C4FFF",
+    "virtual_tape_library": "#7AA116",
+    "volume": "#7AA116",
+    "volume_gateway": "#7AA116",
+    "vpc_access_points": "#7AA116",
+    "vpc_carrier_gateway": "#8C4FFF",
+    "vpc_network_access_analyzer": "#8C4FFF",
+    "vpc_reachability_analyzer": "#8C4FFF",
+    "vpc_traffic_mirroring": "#8C4FFF",
+    "vpc_virtual_private_cloud_vpc": "#8C4FFF",
+    "vpn_connection": "#8C4FFF",
+    "vpn_gateway": "#8C4FFF",
+    "waf_bad_bot": "#DD344C",
+    "waf_bot": "#DD344C",
+    "waf_bot_control": "#DD344C",
+    "waf_labels": "#DD344C",
+    "waf_managed_rule": "#DD344C",
+    "waf_rule": "#DD344C",
+    "windfarm": "#7AA116",
+    "workspaces_family_amazon_workspaces": "#01A88D",
+    "workspaces_family_amazon_workspaces_core": "#01A88D",
+    "workspaces_workspaces_web": "#01A88D",
+    "x1_instance2": "#ED7100",
+    "x1e_instance": "#ED7100",
+    "z1d_instance": "#ED7100"
+   },
+   "drawio_aws4_shapes.AWS4_DIRECT_SHAPE_NAMES": {
+    "$set": [
+     "a1_instance",
+     "access_analyzer",
+     "action",
+     "actuator",
+     "ad_connector",
+     "addon",
+     "agent",
+     "agent2",
+     "alarm",
+     "alert",
+     "alexa_enabled_device",
+     "alexa_skill",
+     "all_products",
+     "ami",
+     "amplify_aws_amplify_studio",
+     "application",
+     "application_discovery_service_aws_agentless_collector",
+     "application_discovery_service_aws_discovery_agent",
+     "application_discovery_service_migration_evaluator_collector",
+     "application_load_balancer",
+     "archive",
+     "athena_data_source_connectors",
+     "attribute",
+     "attributes",
+     "aurora_instance",
+     "aurora_instance_alt",
+     "authenticated_user",
+     "auto_scaling2",
+     "automation",
+     "aws_backup_for_aws_cloudformation",
+     "aws_backup_legal_hold",
+     "aws_backup_support_for_amazon_fsx_for_netapp_ontap",
+     "aws_backup_vault_lock",
+     "aws_glue_data_quality",
+     "aws_glue_for_ray",
+     "backup_audit_manager",
+     "backup_aws_backup_support_for_amazon_s3",
+     "backup_aws_backup_support_for_vmware_workloads",
+     "backup_compliance_reporting",
+     "backup_compute",
+     "backup_database",
+     "backup_gateway",
+     "backup_plan",
+     "backup_recovery_point_objective",
+     "backup_recovery_time_objective",
+     "backup_restore",
+     "backup_storage",
+     "backup_vault",
+     "backup_virtual_machine",
+     "backup_virtual_machine_monitor",
+     "bank",
+     "blockchain_resource",
+     "braket_chandelier",
+     "braket_chip",
+     "braket_embedded_simulator",
+     "braket_managed_simulator",
+     "braket_noise_simulator",
+     "braket_qpu",
+     "braket_simulator",
+     "braket_simulator_1",
+     "braket_simulator_2",
+     "braket_simulator_3",
+     "braket_simulator_4",
+     "braket_state_vector",
+     "braket_tensor_network",
+     "bucket",
+     "bucket_with_objects",
+     "bycicle",
+     "c4_instance",
+     "c5_instance",
+     "c5a",
+     "c5ad",
+     "c5d",
+     "c5n_instance",
+     "c6g_instance",
+     "c6gd",
+     "cache_node",
+     "cached_volume",
+     "camera",
+     "camera2",
+     "car",
+     "cart",
+     "certificate_manager",
+     "certificate_manager_2",
+     "change_set",
+     "chat",
+     "checklist",
+     "checklist_cost",
+     "checklist_fault_tolerant",
+     "checklist_performance",
+     "checklist_security",
+     "classic_load_balancer",
+     "client",
+     "cloud9",
+     "cloud_digital_interface",
+     "cloud_extension_ros",
+     "cloud_wan_segment_network",
+     "cloud_wan_transit_gateway_route_table_attachment",
+     "cloud_wan_virtual_pop",
+     "cloudfront_functions",
+     "cloudtrail_cloudtrail_lake",
+     "cloudwatch_cross_account_observability",
+     "cloudwatch_data_protection",
+     "cloudwatch_evidently",
+     "cloudwatch_logs",
+     "cloudwatch_metrics_insights",
+     "cloudwatch_rum",
+     "cloudwatch_synthetics",
+     "cluster",
+     "coffee_pot",
+     "cold_storage",
+     "connector",
+     "container_1",
+     "container_2",
+     "container_3",
+     "container_registry_image",
+     "corporate_data_center",
+     "credentials",
+     "customer_gateway",
+     "d2_instance",
+     "d3_instance",
+     "d3en_instance",
+     "data_encryption_key",
+     "data_exchange_for_apis",
+     "data_lake_resource_icon",
+     "data_set",
+     "data_stream",
+     "data_table",
+     "database_migration_workflow_job",
+     "datasync_discovery",
+     "datazone_business_data_catalog",
+     "datazone_data_portal",
+     "datazone_data_projects",
+     "db_on_instance2",
+     "dense_compute_node",
+     "dense_storage_node",
+     "deployment",
+     "deployments",
+     "desired_state",
+     "development_environment",
+     "devops_guru_insights",
+     "disk",
+     "document",
+     "documentdb_elastic_clusters",
+     "documents",
+     "documents2",
+     "documents3",
+     "door_lock",
+     "download_distribution",
+     "dynamodb_dax",
+     "dynamodb_standard_access_table_class",
+     "dynamodb_standard_infrequent_access_table_class",
+     "dynamodb_stream",
+     "ec2_aws_microservice_extractor_for_net",
+     "ec2_c6a_instance",
+     "ec2_c6gn_instance",
+     "ec2_c6i_instance",
+     "ec2_c6in_instance",
+     "ec2_c7g_instance",
+     "ec2_c7gn_instance",
+     "ec2_dl1_instance",
+     "ec2_g5_instance",
+     "ec2_g5g_instance",
+     "ec2_hpc6a_instance",
+     "ec2_hpc6id_instance",
+     "ec2_i4i_instance",
+     "ec2_im4gn_instance",
+     "ec2_inf2_instance",
+     "ec2_is4gen_instance",
+     "ec2_m1_mac_instance",
+     "ec2_m6a_instance",
+     "ec2_m6i_instance",
+     "ec2_m6idn_instance",
+     "ec2_m6in_instance",
+     "ec2_p4de_instance",
+     "ec2_r6a_instance",
+     "ec2_r6i_instance",
+     "ec2_r6idn_instance",
+     "ec2_r6in_instance",
+     "ec2_r7iz_instance",
+     "ec2_trn1_instance",
+     "ec2_vt1_instance",
+     "ec2_x2gd_instance",
+     "ec2_x2idn_instance",
+     "ec2_x2iedn_instance",
+     "ec2_x2iezn_instance",
+     "echo",
+     "ecs_anywhere",
+     "ecs_copilot_cli",
+     "ecs_service",
+     "ecs_service_connect",
+     "ecs_task",
+     "edge_location",
+     "eks_on_outposts",
+     "elastic_block_store_amazon_data_lifecycle_manager",
+     "elastic_block_store_volume_gp3",
+     "elastic_file_system_elastic_throughput",
+     "elastic_file_system_infrequent_access",
+     "elastic_file_system_intelligent_tiering",
+     "elastic_file_system_one_zone",
+     "elastic_file_system_one_zone_infrequent_access",
+     "elastic_file_system_standard",
+     "elastic_ip_address",
+     "elastic_network_adapter",
+     "elastic_network_interface",
+     "elasticache_for_memcached",
+     "elasticache_for_redis",
+     "elasticache_for_valkey",
+     "email",
+     "email_2",
+     "email_notification",
+     "emr_engine",
+     "emr_engine_mapr_m3",
+     "emr_engine_mapr_m5",
+     "emr_engine_mapr_m7",
+     "encrypted_data",
+     "endpoint",
+     "endpoints",
+     "event",
+     "event_event_based",
+     "event_resource",
+     "event_time_based",
+     "eventbridge_custom_event_bus_resource",
+     "eventbridge_default_event_bus_resource",
+     "eventbridge_pipes",
+     "eventbridge_saas_partner_event_bus_resource",
+     "eventbridge_scheduler",
+     "eventbridge_schema",
+     "eventbridge_schema_registry",
+     "external_sdk",
+     "external_toolkit",
+     "f1_instance",
+     "factory",
+     "file_cache_hybrid_nfs_linked_datasets",
+     "file_cache_on_premises_nfs_linked_datasets",
+     "file_cache_s3_linked_datasets",
+     "file_gateway",
+     "file_system",
+     "filtering_rule",
+     "finding",
+     "firetv",
+     "firetv_stick",
+     "fleet_management",
+     "flow_logs",
+     "folder",
+     "folders",
+     "forums",
+     "fsx_file_gateway",
+     "g3_instance",
+     "g4ad_instance",
+     "g4dn",
+     "gateway",
+     "gateway_load_balancer",
+     "gear",
+     "general_access_points",
+     "generic",
+     "generic_application",
+     "generic_database",
+     "generic_firewall",
+     "git_repository",
+     "glacier",
+     "glacier_deep_archive",
+     "global_secondary_index",
+     "globe",
+     "glue_crawlers",
+     "glue_data_catalog",
+     "glue_databrew",
+     "h1_instance",
+     "habana_gaudi",
+     "hardware_board",
+     "hdfs_cluster",
+     "high_memory_instance",
+     "hosted_zone",
+     "house",
+     "http2_protocol",
+     "http_notification",
+     "http_protocol",
+     "i2",
+     "i3_instance",
+     "i3en",
+     "identity_access_management_iam_roles_anywhere",
+     "import_export",
+     "inf1",
+     "inferentia",
+     "instance2",
+     "instance_with_cloudwatch2",
+     "instances",
+     "instances_2",
+     "intelligent_tiering",
+     "internet",
+     "internet_alt1",
+     "internet_alt2",
+     "internet_alt22",
+     "internet_gateway",
+     "inventory",
+     "iot_analytics_channel",
+     "iot_analytics_data_store",
+     "iot_analytics_pipeline",
+     "iot_core_device_advisor",
+     "iot_core_device_location",
+     "iot_device_gateway",
+     "iot_device_jobs_resource",
+     "iot_device_management_fleet",
+     "iot_device_tester",
+     "iot_greengrass_artifact",
+     "iot_greengrass_component",
+     "iot_greengrass_component_machine_learning",
+     "iot_greengrass_component_nucleus",
+     "iot_greengrass_component_private",
+     "iot_greengrass_component_public",
+     "iot_greengrass_interprocess_communication",
+     "iot_greengrass_protocol",
+     "iot_greengrass_recipe",
+     "iot_greengrass_stream_manager",
+     "iot_lorawan_protocol",
+     "iot_over_the_air_update",
+     "iot_sailboat",
+     "iot_sitewise_asset",
+     "iot_sitewise_asset_hierarchy",
+     "iot_sitewise_asset_model",
+     "iot_sitewise_asset_properties",
+     "iot_sitewise_data_streams",
+     "iot_thing_freertos_device",
+     "iot_thing_humidity_sensor",
+     "iot_thing_industrial_pc",
+     "iot_thing_plc",
+     "iot_thing_relay",
+     "iot_thing_stacklight",
+     "iot_thing_temperature_humidity_sensor",
+     "iot_thing_temperature_sensor",
+     "iot_thing_temperature_vibration_sensor",
+     "iot_thing_vibration_sensor",
+     "item",
+     "items",
+     "json_script",
+     "key_management_service_external_key_store",
+     "lambda_function",
+     "layers",
+     "license_manager_application_discovery",
+     "license_manager_license_blending",
+     "lightbulb",
+     "location_service_geofence",
+     "location_service_map",
+     "location_service_place",
+     "location_service_routes",
+     "location_service_track",
+     "logs",
+     "long_term_security_credential",
+     "m4_instance",
+     "m5_instance",
+     "m5a_instance",
+     "m5d_instance",
+     "m5dn_instance",
+     "m5n_instance",
+     "m5zn_instance",
+     "m6g_instance",
+     "m6gd_instance",
+     "mac_instance",
+     "magnifying_glass_2",
+     "mainframe_modernization_analyzer",
+     "mainframe_modernization_compiler",
+     "mainframe_modernization_converter",
+     "mainframe_modernization_developer",
+     "mainframe_modernization_runtime",
+     "maintenance_windows",
+     "managed_ms_ad",
+     "management_console2",
+     "marketplace",
+     "mediaconnect_gateway",
+     "medical_emergency",
+     "mesh",
+     "message",
+     "metrics",
+     "mfa_token",
+     "migration_hub_refactor_spaces_applications",
+     "migration_hub_refactor_spaces_environments",
+     "migration_hub_refactor_spaces_services",
+     "mobile_client",
+     "monitoring",
+     "mq_broker",
+     "mqtt_protocol",
+     "msk_amazon_msk_connect",
+     "multimedia",
+     "multiple_volumes_resource",
+     "namespace",
+     "nat_gateway",
+     "network_access_control_list",
+     "network_firewall_endpoints",
+     "network_load_balancer",
+     "non_cached_volume",
+     "notebook",
+     "object",
+     "office_building",
+     "one_zone_ia",
+     "opensearch_dashboards",
+     "opensearch_ingestion",
+     "opensearch_observability",
+     "opensearch_service_cluster_administrator_node",
+     "opensearch_service_data_node",
+     "opensearch_service_index",
+     "opensearch_service_traces",
+     "opensearch_service_ultrawarm_node",
+     "opsworks_apps",
+     "opsworks_permissions",
+     "optimized_instance",
+     "organizations_account",
+     "organizations_account2",
+     "organizations_management_account",
+     "organizations_management_account2",
+     "organizations_organizational_unit",
+     "organizations_organizational_unit2",
+     "p2_instance",
+     "p3_instance",
+     "p3dn_instance",
+     "p4_instance",
+     "p4d_instance",
+     "parameter_store",
+     "patch_manager",
+     "peering",
+     "permissions",
+     "pinpoint_journey",
+     "police_emergency",
+     "policy",
+     "programming_language",
+     "question",
+     "queue",
+     "quicksight_paginated_reports",
+     "r4_instance",
+     "r5_instance",
+     "r5a_instance",
+     "r5ad_instance",
+     "r5b_instance",
+     "r5d_instance",
+     "r5gd_instance",
+     "r5n_instance",
+     "r6g_instance",
+     "rdn_instance",
+     "rds_blue_green_deployments",
+     "rds_instance",
+     "rds_instance_alt",
+     "rds_mariadb_instance",
+     "rds_mariadb_instance_alt",
+     "rds_multi_az",
+     "rds_multi_az_db_cluster",
+     "rds_mysql_instance",
+     "rds_mysql_instance_alt",
+     "rds_optimized_writes",
+     "rds_oracle_instance",
+     "rds_oracle_instance_alt",
+     "rds_piops",
+     "rds_postgresql_instance",
+     "rds_postgresql_instance_alt",
+     "rds_proxy",
+     "rds_proxy_alt",
+     "rds_sql_server_instance",
+     "rds_sql_server_instance_alt",
+     "rds_trusted_language_extensions_for_postgresql",
+     "recover",
+     "redshift_auto_copy",
+     "redshift_data_sharing_governance",
+     "redshift_ml",
+     "redshift_query_editor_v20_light",
+     "redshift_ra3",
+     "redshift_streaming_ingestion",
+     "registry",
+     "rekognition_image",
+     "rekognition_video",
+     "replication",
+     "replication_time_control",
+     "reported_state",
+     "rescue",
+     "resource",
+     "resources",
+     "role",
+     "route_53_application_recovery_controller",
+     "route_53_readiness_checks",
+     "route_53_resolver",
+     "route_53_resolver_dns_firewall",
+     "route_53_resolver_query_logging",
+     "route_53_routing_controls",
+     "route_table",
+     "router",
+     "rule",
+     "rule_2",
+     "rule_3",
+     "run_command",
+     "s3_batch_operations",
+     "s3_express_one_zone",
+     "s3_file_gateway",
+     "s3_multi_region_access_points",
+     "s3_object_lambda",
+     "s3_object_lambda_access_points",
+     "s3_object_lock",
+     "s3_on_outposts",
+     "s3_select",
+     "s3_storage_lens",
+     "s3_tables",
+     "s3_vectors",
+     "sagemaker_canvas",
+     "sagemaker_geospatial_ml",
+     "sagemaker_model",
+     "sagemaker_notebook",
+     "sagemaker_shadow_testing",
+     "sagemaker_train",
+     "saml_token",
+     "search_documents",
+     "sensor",
+     "servers",
+     "service",
+     "servo",
+     "shadow",
+     "shield2",
+     "shield_shield_advanced",
+     "simple_ad",
+     "simple_storage_service_directory_bucket",
+     "simple_storage_service_s3_glacier_instant_retrieval",
+     "simulation",
+     "simulator",
+     "snapshot",
+     "source_code",
+     "spot_instance",
+     "ssl_padlock",
+     "stack",
+     "stack2",
+     "standard_ia",
+     "state_manager",
+     "streaming_distribution",
+     "sts",
+     "sts_alternate",
+     "systems_manager_application_manager",
+     "systems_manager_change_calendar",
+     "systems_manager_change_manager",
+     "systems_manager_compliance",
+     "systems_manager_distributor",
+     "systems_manager_incident_manager",
+     "systems_manager_opscenter",
+     "systems_manager_session_manager",
+     "t2_instance",
+     "t3_instance",
+     "t3a_instance",
+     "t4g_instance",
+     "table",
+     "tape_gateway",
+     "tape_storage",
+     "template",
+     "temporary_security_credential",
+     "textract_analyze_lending",
+     "thermostat",
+     "topic",
+     "topic_2",
+     "traditional_server",
+     "trainium_instance",
+     "transfer_family_aws_as2",
+     "transfer_for_ftp_resource",
+     "transfer_for_ftps_resource",
+     "transfer_for_sftp_resource",
+     "transit_gateway_attachment",
+     "travel",
+     "user",
+     "users",
+     "utility",
+     "vault",
+     "virtual_gateway",
+     "virtual_node",
+     "virtual_router",
+     "virtual_service",
+     "virtual_tape_library",
+     "volume",
+     "volume_gateway",
+     "vpc_access_points",
+     "vpc_carrier_gateway",
+     "vpc_network_access_analyzer",
+     "vpc_reachability_analyzer",
+     "vpc_traffic_mirroring",
+     "vpc_virtual_private_cloud_vpc",
+     "vpn_connection",
+     "vpn_gateway",
+     "waf_bad_bot",
+     "waf_bot",
+     "waf_bot_control",
+     "waf_labels",
+     "waf_managed_rule",
+     "waf_rule",
+     "windfarm",
+     "workspaces_family_amazon_workspaces",
+     "workspaces_family_amazon_workspaces_core",
+     "workspaces_workspaces_web",
+     "x1_instance2",
+     "x1e_instance",
+     "z1d_instance"
+    ]
+   },
+   "drawio_aws4_shapes.AWS4_RESICON_NAMES": {
+    "$set": [
+     "activate",
+     "alexa_for_business",
+     "all_products",
+     "amplify",
+     "analytics",
+     "apache_mxnet_on_aws",
+     "api_gateway",
+     "app_config",
+     "app_mesh",
+     "app_runner",
+     "app_studio",
+     "app_wizard",
+     "appfabric",
+     "appflow",
+     "application_auto_scaling",
+     "application_composer",
+     "application_cost_profiler",
+     "application_discovery_service",
+     "application_integration",
+     "application_recovery_controller",
+     "appstream_20",
+     "appsync",
+     "ar_vr",
+     "artifact",
+     "athena",
+     "audit_manager",
+     "augmented_ai",
+     "aurora",
+     "auto_scaling2",
+     "auto_scaling3",
+     "autoscaling",
+     "b2b_data_interchange",
+     "backint_agent",
+     "backup",
+     "batch",
+     "bedrock",
+     "bedrock_agentcore",
+     "blockchain",
+     "bottlerocket",
+     "braket",
+     "budgets_2",
+     "business_application",
+     "certificate_manager_3",
+     "chatbot",
+     "chime",
+     "chime_sdk",
+     "clean_rooms",
+     "client_vpn",
+     "cloud9",
+     "cloud_control_api",
+     "cloud_development_kit",
+     "cloud_directory",
+     "cloud_map",
+     "cloud_wan",
+     "cloudendure_disaster_recovery",
+     "cloudendure_migration",
+     "cloudformation",
+     "cloudfront",
+     "cloudhsm",
+     "cloudsearch2",
+     "cloudshell",
+     "cloudtrail",
+     "cloudwatch_2",
+     "codeartifact",
+     "codebuild",
+     "codecatalyst",
+     "codecommit",
+     "codedeploy",
+     "codeguru",
+     "codeguru_2",
+     "codepipeline",
+     "codestar",
+     "codewhisperer",
+     "cognito",
+     "command_line_interface",
+     "comprehend",
+     "comprehend_medical",
+     "compute",
+     "compute_optimizer",
+     "config",
+     "connect",
+     "contact_center",
+     "containers",
+     "control_tower",
+     "corretto",
+     "cost_and_usage_report",
+     "cost_explorer",
+     "cost_management",
+     "custom_billing_manager",
+     "customer_enablement",
+     "customer_engagement",
+     "data_exchange",
+     "data_pipeline",
+     "data_transfer_terminal",
+     "database",
+     "database_migration_service",
+     "datasync",
+     "datazone",
+     "deadline_cloud",
+     "deep_learning_amis",
+     "deep_learning_containers",
+     "deepcomposer",
+     "deeplens",
+     "deepracer",
+     "desktop_and_app_streaming",
+     "detective",
+     "developer_tools",
+     "device_farm",
+     "devops_agent",
+     "devops_guru",
+     "direct_connect",
+     "directory_service",
+     "distro_for_opentelemetry",
+     "documentdb_with_mongodb_compatibility",
+     "dynamodb",
+     "ec2",
+     "ec2_image_builder",
+     "ecr",
+     "ecs",
+     "ecs_anywhere",
+     "efs_infrequentaccess",
+     "efs_standard",
+     "eks",
+     "eks_anywhere",
+     "eks_cloud",
+     "eks_distro",
+     "elastic_beanstalk",
+     "elastic_block_store",
+     "elastic_fabric_adapter",
+     "elastic_file_system",
+     "elastic_inference_2",
+     "elastic_load_balancing",
+     "elastic_transcoder",
+     "elastic_vmware_service",
+     "elasticache",
+     "elasticsearch_service",
+     "elemental",
+     "elemental_link",
+     "elemental_mediaconnect",
+     "elemental_mediaconvert",
+     "elemental_medialive",
+     "elemental_mediapackage",
+     "elemental_mediastore",
+     "elemental_mediatailor",
+     "emr",
+     "end_user_messaging",
+     "entity_resolution",
+     "eventbridge",
+     "express_workflow",
+     "fargate",
+     "fault_injection_simulator",
+     "file_cache",
+     "finspace",
+     "firewall_manager",
+     "forecast",
+     "fraud_detector",
+     "freertos",
+     "fsx",
+     "fsx_for_lustre",
+     "fsx_for_netapp_ontap",
+     "fsx_for_openzfs",
+     "fsx_for_windows_file_server",
+     "gamekit",
+     "gamelift_2",
+     "gamelift_streams",
+     "games",
+     "gamesparks",
+     "general",
+     "genomics_cli",
+     "glacier",
+     "global_accelerator",
+     "glue",
+     "glue_databrew",
+     "glue_elastic_views",
+     "greengrass",
+     "ground_station",
+     "guardduty",
+     "healthimaging",
+     "healthlake",
+     "healthscribe",
+     "honeycode",
+     "identity_and_access_management",
+     "infrequent_access_storage_class",
+     "inspector",
+     "interactive_video",
+     "internet_of_things",
+     "iot_1click",
+     "iot_analytics",
+     "iot_button",
+     "iot_core",
+     "iot_device_defender",
+     "iot_device_management",
+     "iot_edukit",
+     "iot_events",
+     "iot_expresslink",
+     "iot_fleetwise",
+     "iot_roborunner",
+     "iot_sitewise",
+     "iot_things_graph",
+     "iot_twinmaker",
+     "iq",
+     "kendra",
+     "key_management_service",
+     "keyspaces",
+     "kinesis",
+     "kinesis_data_analytics",
+     "kinesis_data_firehose",
+     "kinesis_data_streams",
+     "kinesis_video_streams",
+     "lake_formation",
+     "lambda",
+     "lex",
+     "license_manager",
+     "lightsail",
+     "lightsail_for_research",
+     "local_zones",
+     "location_service",
+     "lookout_for_equipment",
+     "lookout_for_metrics",
+     "lookout_for_vision",
+     "lumberyard",
+     "machine_learning",
+     "macie",
+     "mainframe_modernization",
+     "managed_apache_cassandra_service",
+     "managed_blockchain",
+     "managed_service_for_apache_flink",
+     "managed_service_for_grafana",
+     "managed_service_for_prometheus",
+     "managed_services",
+     "managed_streaming_for_kafka",
+     "managed_workflows_for_apache_airflow",
+     "management_and_governance",
+     "management_console",
+     "marketplace",
+     "media_services",
+     "memorydb_for_redis",
+     "migration_and_transfer",
+     "migration_evaluator",
+     "migration_hub",
+     "mobile",
+     "mobile_application",
+     "monitron",
+     "mq",
+     "neptune",
+     "network_firewall",
+     "networking_and_content_delivery",
+     "neuron_ml_sdk",
+     "nice_dcv",
+     "nice_enginframe",
+     "nimble_studio",
+     "nitro_enclaves",
+     "nova2",
+     "omics",
+     "open_3d_engine_2",
+     "opsworks",
+     "oracle_database_at_aws",
+     "organizations",
+     "outposts",
+     "outposts_1u_and_2u_servers",
+     "outposts_family",
+     "panorama",
+     "parallel_cluster",
+     "parallel_computing_service",
+     "partner_central",
+     "payment_cryptography",
+     "personal_health_dashboard",
+     "personalize",
+     "pinpoint",
+     "polly",
+     "private_5g",
+     "private_certificate_authority",
+     "professional_services",
+     "proton",
+     "q",
+     "quantum_ledger_database",
+     "quantum_technologies",
+     "quick_suite",
+     "quicksight",
+     "rds",
+     "rds_on_vmware",
+     "red_hat_openshift",
+     "redshift",
+     "rekognition_2",
+     "repost",
+     "repost_private",
+     "reserved_instance_reporting",
+     "resilience_hub",
+     "resource_access_manager",
+     "resource_explorer",
+     "robomaker",
+     "robotics",
+     "route_53",
+     "rtb_fabric",
+     "s3",
+     "s3_on_outposts_storage",
+     "sagemaker",
+     "sagemaker_2",
+     "sagemaker_ground_truth",
+     "sagemaker_studio_lab",
+     "satellite",
+     "savings_plans",
+     "secrets_manager",
+     "security_agent",
+     "security_hub",
+     "security_identity_and_compliance",
+     "security_incident_response",
+     "security_lake",
+     "server_migration_service",
+     "serverless",
+     "serverless_application_repository",
+     "service_catalog",
+     "service_management_connector",
+     "shield",
+     "signer",
+     "simple_email_service",
+     "simspace_weaver",
+     "single_sign_on",
+     "site_to_site_vpn",
+     "snowball",
+     "snowball_edge",
+     "snowcone",
+     "snowmobile",
+     "sns",
+     "sql_workbench",
+     "sqs",
+     "step_functions",
+     "storage",
+     "storage_gateway",
+     "sumerian",
+     "supply_chain",
+     "support",
+     "systems_manager",
+     "systems_manager_incident_manager",
+     "telco_network_builder",
+     "tensorflow_on_aws",
+     "textract",
+     "thinkbox_deadline",
+     "thinkbox_draft",
+     "thinkbox_frost",
+     "thinkbox_krakatoa",
+     "thinkbox_sequoia",
+     "thinkbox_stoke",
+     "thinkbox_xmesh",
+     "timestream",
+     "tools_and_sdks",
+     "torchserve",
+     "training_certification",
+     "transcribe",
+     "transfer_family",
+     "transfer_for_sftp",
+     "transform",
+     "transit_gateway",
+     "translate",
+     "trusted_advisor",
+     "user_notifications",
+     "verified_access",
+     "verified_permissions",
+     "vmware_cloud_on_aws",
+     "vpc",
+     "vpc_lattice",
+     "vpc_privatelink",
+     "waf",
+     "wavelength",
+     "well_architect_tool",
+     "wickr",
+     "workdocs",
+     "worklink",
+     "workmail",
+     "workspaces",
+     "workspaces_family",
+     "workspaces_thin_client",
+     "xray"
+    ]
+   },
+   "drawio_emitter.GROUP_CENTER_STYLE_MAP": {
+    "AutoscalingGroup": "points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.groupCenter;grIcon=mxgraph.aws4.group_auto_scaling_group;grStroke=1;strokeColor=#D86613;fillColor=none;verticalAlign=top;align=center;fontColor=#D86613;dashed=1;spacingTop=25;",
+    "GenericAutoScalingGroup": "points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.groupCenter;grIcon=mxgraph.aws4.group_auto_scaling_group;grStroke=1;strokeColor=#D86613;fillColor=none;verticalAlign=top;align=center;fontColor=#D86613;dashed=1;spacingTop=25;"
+   },
+   "drawio_emitter.GROUP_SHAPE_MAP": {
+    "AWSGroup": [
+     "group_aws_cloud",
+     "#232F3E",
+     "none",
+     "#232F3E"
+    ],
+    "VPCgroup": [
+     "group_vpc2",
+     "#8C4FFF",
+     "none",
+     "#AAB7B8"
+    ],
+    "SubnetGroup": [
+     "group_security_group",
+     "#7AA116",
+     "none",
+     "#248814"
+    ],
+    "RegionGroup": [
+     "group_region",
+     "#00A4A6",
+     "none",
+     "#147EBA"
+    ],
+    "AccountGroup": [
+     "group_account",
+     "#CD2264",
+     "none",
+     "#CD2264"
+    ],
+    "SpotFleetGroup": [
+     "group_spot_fleet",
+     "#D86613",
+     "none",
+     "#D86613"
+    ],
+    "ElasticBeanstalkGroup": [
+     "group_elastic_beanstalk",
+     "#D86613",
+     "none",
+     "#D86613"
+    ],
+    "StepFunctionsGroup": [
+     "group_aws_step_functions_workflow",
+     "#CD2264",
+     "none",
+     "#CD2264"
+    ],
+    "OnPremGroup": [
+     "group_on_premise",
+     "#7D8998",
+     "none",
+     "#5A6C86"
+    ],
+    "CorporateDataCenterGroup": [
+     "group_corporate_data_center",
+     "#7D8998",
+     "none",
+     "#5A6C86"
+    ]
+   },
+   "drawio_emitter.SIMPLE_GROUP_STYLE_MAP": {
+    "AZGroup": [
+     "#147EBA",
+     "none",
+     "#147EBA",
+     true
+    ],
+    "AvailabilityZone": [
+     "#147EBA",
+     "none",
+     "#147EBA",
+     true
+    ],
+    "SecurityGroup": [
+     "#DD3522",
+     "none",
+     "#DD3522",
+     false
+    ],
+    "EC2SecurityGroup": [
+     "#DD3522",
+     "none",
+     "#DD3522",
+     false
+    ],
+    "GenericGroup": [
+     "#5A6C86",
+     "none",
+     "#5A6C86",
+     true
+    ],
+    "SharedServicesGroup": [
+     "#5A6C86",
+     "#F5F5F5",
+     "#5A6C86",
+     true
+    ]
+   },
+   "drawio_emitter._AWS_SHAPE_OVERRIDES": {
+    "aws_ecr_repository": "mxgraph.aws4.ecr",
+    "aws_ecs_fargate": "mxgraph.aws4.fargate",
+    "aws_rds_sqlserver": "mxgraph.aws4.rds_sql_server_instance",
+    "aws_rds_mysql": "mxgraph.aws4.rds_mysql_instance",
+    "aws_rds_postgres": "mxgraph.aws4.rds_postgresql_instance",
+    "aws_rds_mariadb": "mxgraph.aws4.rds_mariadb_instance",
+    "aws_rds_oracle": "mxgraph.aws4.rds_oracle_instance",
+    "aws_rds_aurora": "mxgraph.aws4.aurora_instance",
+    "aws_rds_aurora_mysql": "mxgraph.aws4.aurora_instance",
+    "aws_rds_aurora_postgres": "mxgraph.aws4.aurora_instance",
+    "aws_ebs_snapshot": "mxgraph.aws4.snapshot",
+    "aws_msk_cluster": "mxgraph.aws4.managed_streaming_for_kafka",
+    "aws_ssm_document": "mxgraph.aws4.systems_manager",
+    "aws_ssm_parameter": "mxgraph.aws4.parameter_store",
+    "aws_kms_key": "mxgraph.aws4.key_management_service",
+    "aws_cloudwatch_metric_alarm": "mxgraph.aws4.alarm"
+   },
+   "drawio_emitter._DRAWIO_NODE_FOOTPRINT": {
+    "aws": 110,
+    "azure": 120,
+    "gcp": 310
+   },
+   "drawio_emitter._ICON_TO_DRAWIO_SVG": {
+    "subnet.png": "img/lib/azure2/networking/Subnet.svg",
+    "virtual-networks.png": "img/lib/azure2/networking/Virtual_Networks_Classic.svg",
+    "resource-groups.png": "img/lib/azure2/general/Resource_Groups.svg",
+    "network-security-groups.png": "img/lib/azure2/networking/Network_Security_Groups.svg",
+    "azure.png": null,
+    "virtual-private-cloud-vpc.png": null,
+    "private-subnet.png": null,
+    "public-subnet.png": null,
+    "cloud-logo.png": null
+   },
+   "drawio_emitter._LOGO_ICON_SIZES": {
+    "azure.png": [
+     200,
+     112
+    ],
+    "gcp.png": [
+     180,
+     32
+    ],
+    "cloud-logo.png": [
+     150,
+     90
+    ]
+   },
+   "drawio_library.AWS4_PALETTE_SIZES": {
+    "a1_instance": [
+     48.0,
+     48.0
+    ],
+    "access_analyzer": [
+     78.0,
+     77.0
+    ],
+    "action": [
+     78.0,
+     78.0
+    ],
+    "actuator": [
+     72.0,
+     78.0
+    ],
+    "ad_connector": [
+     78.0,
+     73.0
+    ],
+    "addon": [
+     78.0,
+     40.0
+    ],
+    "agent": [
+     78.0,
+     74.0
+    ],
+    "agent2": [
+     78.0,
+     78.0
+    ],
+    "alarm": [
+     78.0,
+     78.0
+    ],
+    "alert": [
+     78.0,
+     69.0
+    ],
+    "alexa_enabled_device_2": [
+     78.0,
+     78.0
+    ],
+    "alexa_skill": [
+     78.0,
+     78.0
+    ],
+    "alexa_voice_service_2": [
+     78.0,
+     78.0
+    ],
+    "all_products": [
+     78.0,
+     78.0
+    ],
+    "ami": [
+     48.0,
+     48.0
+    ],
+    "amplify_aws_amplify_studio": [
+     48.0,
+     44.0
+    ],
+    "application": [
+     31.0,
+     48.0
+    ],
+    "application_discovery_service_aws_agentless_collector": [
+     78.0,
+     78.0
+    ],
+    "application_discovery_service_aws_discovery_agent": [
+     78.0,
+     63.0
+    ],
+    "application_discovery_service_migration_evaluator_collector": [
+     78.0,
+     78.0
+    ],
+    "application_load_balancer": [
+     78.0,
+     78.0
+    ],
+    "archive": [
+     63.0,
+     78.0
+    ],
+    "athena_data_source_connectors": [
+     77.0,
+     78.0
+    ],
+    "attribute": [
+     78.0,
+     78.0
+    ],
+    "attributes": [
+     78.0,
+     78.0
+    ],
+    "aurora_instance": [
+     78.0,
+     78.0
+    ],
+    "aurora_instance_alt": [
+     78.0,
+     78.0
+    ],
+    "authenticated_user": [
+     78.0,
+     78.0
+    ],
+    "auto_scaling2": [
+     48.0,
+     48.0
+    ],
+    "automation": [
+     78.0,
+     78.0
+    ],
+    "aws_backup_for_aws_cloudformation": [
+     78.0,
+     64.0
+    ],
+    "aws_backup_legal_hold": [
+     78.0,
+     78.0
+    ],
+    "aws_backup_support_for_amazon_fsx_for_netapp_ontap": [
+     78.0,
+     64.0
+    ],
+    "aws_backup_vault_lock": [
+     78.0,
+     78.0
+    ],
+    "aws_glue_data_quality": [
+     78.0,
+     78.0
+    ],
+    "aws_glue_for_ray": [
+     78.0,
+     78.0
+    ],
+    "aws_managed_microsoft_ad": [
+     78.0,
+     76.0
+    ],
+    "backup_audit_manager": [
+     78.0,
+     78.0
+    ],
+    "backup_aws_backup_support_for_amazon_s3": [
+     78.0,
+     78.0
+    ],
+    "backup_aws_backup_support_for_vmware_workloads": [
+     78.0,
+     78.0
+    ],
+    "backup_compliance_reporting": [
+     64.0,
+     78.0
+    ],
+    "backup_compute": [
+     78.0,
+     77.0
+    ],
+    "backup_database": [
+     78.0,
+     77.0
+    ],
+    "backup_gateway": [
+     78.0,
+     77.0
+    ],
+    "backup_plan": [
+     60.0,
+     78.0
+    ],
+    "backup_recovery_point_objective": [
+     78.0,
+     77.0
+    ],
+    "backup_recovery_time_objective": [
+     78.0,
+     75.0
+    ],
+    "backup_restore": [
+     78.0,
+     78.0
+    ],
+    "backup_storage": [
+     78.0,
+     77.0
+    ],
+    "backup_vault": [
+     78.0,
+     78.0
+    ],
+    "backup_virtual_machine": [
+     78.0,
+     78.0
+    ],
+    "backup_virtual_machine_monitor": [
+     70.0,
+     78.0
+    ],
+    "bank": [
+     78.0,
+     78.0
+    ],
+    "bicycle": [
+     78.0,
+     78.0
+    ],
+    "blockchain_resource": [
+     78.0,
+     25.0
+    ],
+    "braket_chandelier": [
+     53.0,
+     78.0
+    ],
+    "braket_chip": [
+     78.0,
+     78.0
+    ],
+    "braket_embedded_simulator": [
+     78.0,
+     78.0
+    ],
+    "braket_managed_simulator": [
+     78.0,
+     78.0
+    ],
+    "braket_noise_simulator": [
+     78.0,
+     78.0
+    ],
+    "braket_qpu": [
+     78.0,
+     78.0
+    ],
+    "braket_simulator": [
+     78.0,
+     70.0
+    ],
+    "braket_simulator_1": [
+     78.0,
+     78.0
+    ],
+    "braket_simulator_2": [
+     78.0,
+     78.0
+    ],
+    "braket_simulator_3": [
+     78.0,
+     78.0
+    ],
+    "braket_simulator_4": [
+     78.0,
+     78.0
+    ],
+    "braket_state_vector": [
+     78.0,
+     78.0
+    ],
+    "braket_tensor_network": [
+     78.0,
+     78.0
+    ],
+    "bucket": [
+     75.0,
+     78.0
+    ],
+    "bucket_with_objects": [
+     75.0,
+     78.0
+    ],
+    "c4_instance": [
+     48.0,
+     48.0
+    ],
+    "c5_instance": [
+     48.0,
+     48.0
+    ],
+    "c5a": [
+     48.0,
+     48.0
+    ],
+    "c5ad": [
+     48.0,
+     48.0
+    ],
+    "c5d": [
+     48.0,
+     48.0
+    ],
+    "c5n_instance": [
+     48.0,
+     48.0
+    ],
+    "c6g_instance": [
+     48.0,
+     48.0
+    ],
+    "c6gd": [
+     48.0,
+     48.0
+    ],
+    "cache_node": [
+     78.0,
+     78.0
+    ],
+    "cached_volume": [
+     62.0,
+     78.0
+    ],
+    "camera": [
+     78.0,
+     78.0
+    ],
+    "camera2": [
+     78.0,
+     62.0
+    ],
+    "car": [
+     78.0,
+     78.0
+    ],
+    "cart": [
+     78.0,
+     78.0
+    ],
+    "certificate_manager": [
+     59.0,
+     78.0
+    ],
+    "certificate_manager_2": [
+     78.0,
+     72.0
+    ],
+    "change_set": [
+     65.0,
+     78.0
+    ],
+    "chat": [
+     78.0,
+     68.0
+    ],
+    "checklist": [
+     66.0,
+     78.0
+    ],
+    "checklist_cost": [
+     78.0,
+     78.0
+    ],
+    "checklist_fault_tolerant": [
+     78.0,
+     77.0
+    ],
+    "checklist_performance": [
+     78.0,
+     78.0
+    ],
+    "checklist_security": [
+     78.0,
+     78.0
+    ],
+    "classic_load_balancer": [
+     78.0,
+     78.0
+    ],
+    "client": [
+     78.0,
+     76.0
+    ],
+    "cloud9": [
+     78.0,
+     50.0
+    ],
+    "cloud_digital_interface": [
+     78.0,
+     78.0
+    ],
+    "cloud_wan_core_network_edge": [
+     78.0,
+     78.0
+    ],
+    "cloud_wan_segment_network": [
+     78.0,
+     78.0
+    ],
+    "cloud_wan_transit_gateway_route_table_attachment": [
+     78.0,
+     78.0
+    ],
+    "cloud_wan_virtual_pop": [
+     78.0,
+     78.0
+    ],
+    "cloudfront_functions": [
+     78.0,
+     78.0
+    ],
+    "cloudtrail_cloudtrail_lake": [
+     78.0,
+     78.0
+    ],
+    "cloudwatch_cross_account_observability": [
+     78.0,
+     78.0
+    ],
+    "cloudwatch_data_protection": [
+     78.0,
+     69.0
+    ],
+    "cloudwatch_evidently": [
+     78.0,
+     78.0
+    ],
+    "cloudwatch_logs": [
+     78.0,
+     58.0
+    ],
+    "cloudwatch_metrics_insights": [
+     77.0,
+     78.0
+    ],
+    "cloudwatch_rum": [
+     78.0,
+     78.0
+    ],
+    "cloudwatch_synthetics": [
+     78.0,
+     77.0
+    ],
+    "cluster": [
+     78.0,
+     78.0
+    ],
+    "coffee_pot": [
+     78.0,
+     78.0
+    ],
+    "cold_storage": [
+     71.0,
+     78.0
+    ],
+    "connector": [
+     78.0,
+     29.0
+    ],
+    "container_1": [
+     48.0,
+     31.0
+    ],
+    "container_2": [
+     48.0,
+     31.0
+    ],
+    "container_3": [
+     48.0,
+     31.0
+    ],
+    "container_registry_image": [
+     48.0,
+     48.0
+    ],
+    "corporate_data_center": [
+     53.0,
+     78.0
+    ],
+    "credentials": [
+     56.0,
+     78.0
+    ],
+    "customer_gateway": [
+     78.0,
+     78.0
+    ],
+    "d2_instance": [
+     48.0,
+     48.0
+    ],
+    "d3_instance": [
+     48.0,
+     48.0
+    ],
+    "d3en_instance": [
+     48.0,
+     48.0
+    ],
+    "data_encryption_key": [
+     62.0,
+     78.0
+    ],
+    "data_exchange_for_apis": [
+     78.0,
+     78.0
+    ],
+    "data_lake_resource_icon": [
+     78.0,
+     78.0
+    ],
+    "data_stream": [
+     78.0,
+     78.0
+    ],
+    "data_table": [
+     78.0,
+     59.0
+    ],
+    "database_migration_workflow_job": [
+     50.0,
+     78.0
+    ],
+    "datasync_discovery": [
+     78.0,
+     77.0
+    ],
+    "datazone_business_data_catalog": [
+     71.0,
+     78.0
+    ],
+    "datazone_data_portal": [
+     78.0,
+     78.0
+    ],
+    "datazone_data_projects": [
+     78.0,
+     78.0
+    ],
+    "db_on_instance2": [
+     48.0,
+     48.0
+    ],
+    "dense_compute_node": [
+     78.0,
+     78.0
+    ],
+    "dense_storage_node": [
+     78.0,
+     78.0
+    ],
+    "deployment": [
+     48.0,
+     46.0
+    ],
+    "desired_state": [
+     78.0,
+     78.0
+    ],
+    "devops_guru_insights": [
+     77.0,
+     78.0
+    ],
+    "disk": [
+     78.0,
+     78.0
+    ],
+    "document": [
+     57.0,
+     78.0
+    ],
+    "documentdb_elastic_clusters": [
+     78.0,
+     78.0
+    ],
+    "documents": [
+     64.0,
+     78.0
+    ],
+    "documents2": [
+     67.0,
+     78.0
+    ],
+    "documents3": [
+     57.0,
+     78.0
+    ],
+    "door_lock": [
+     78.0,
+     78.0
+    ],
+    "download_distribution": [
+     78.0,
+     78.0
+    ],
+    "dynamodb_dax": [
+     78.0,
+     72.0
+    ],
+    "dynamodb_standard_access_table_class": [
+     75.0,
+     78.0
+    ],
+    "dynamodb_standard_infrequent_access_table_class": [
+     75.0,
+     78.0
+    ],
+    "dynamodb_stream": [
+     78.0,
+     78.0
+    ],
+    "ec2_aws_microservice_extractor_for_net": [
+     48.0,
+     48.0
+    ],
+    "ec2_c6a_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_c6gn_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_c6i_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_c6in_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_c7g_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_c7gn_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_dl1_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_g5_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_g5g_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_hpc6a_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_hpc6id_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_i4i_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_im4gn_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_inf2_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_is4gen_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_m1_mac_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_m6a_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_m6i_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_m6idn_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_m6in_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_p4de_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_r6a_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_r6i_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_r6idn_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_r6in_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_r7iz_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_trn1_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_vt1_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_x2gd_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_x2idn_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_x2iedn_instance": [
+     48.0,
+     48.0
+    ],
+    "ec2_x2iezn_instance": [
+     48.0,
+     48.0
+    ],
+    "echo": [
+     41.0,
+     78.0
+    ],
+    "ecs_anywhere": [
+     44.0,
+     48.0
+    ],
+    "ecs_copilot_cli": [
+     48.0,
+     44.0
+    ],
+    "ecs_service": [
+     39.0,
+     48.0
+    ],
+    "ecs_service_connect": [
+     48.0,
+     44.0
+    ],
+    "ecs_task": [
+     37.0,
+     48.0
+    ],
+    "edge_location": [
+     78.0,
+     78.0
+    ],
+    "eks_on_outposts": [
+     48.0,
+     48.0
+    ],
+    "elastic_block_store_amazon_data_lifecycle_manager": [
+     76.0,
+     78.0
+    ],
+    "elastic_block_store_volume_gp3": [
+     64.0,
+     78.0
+    ],
+    "elastic_file_system_elastic_throughput": [
+     78.0,
+     76.0
+    ],
+    "elastic_file_system_infrequent_access": [
+     78.0,
+     76.0
+    ],
+    "elastic_file_system_intelligent_tiering": [
+     78.0,
+     77.0
+    ],
+    "elastic_file_system_one_zone": [
+     78.0,
+     78.0
+    ],
+    "elastic_file_system_one_zone_infrequent_access": [
+     78.0,
+     78.0
+    ],
+    "elastic_file_system_standard": [
+     78.0,
+     78.0
+    ],
+    "elastic_ip_address": [
+     48.0,
+     20.0
+    ],
+    "elastic_network_adapter": [
+     78.0,
+     78.0
+    ],
+    "elastic_network_interface": [
+     78.0,
+     78.0
+    ],
+    "elasticache_for_memcached": [
+     78.0,
+     69.0
+    ],
+    "elasticache_for_redis": [
+     78.0,
+     69.0
+    ],
+    "elasticache_for_valkey": [
+     78.0,
+     69.0
+    ],
+    "email": [
+     78.0,
+     69.0
+    ],
+    "email_2": [
+     78.0,
+     49.0
+    ],
+    "email_notification": [
+     78.0,
+     78.0
+    ],
+    "emr_engine": [
+     78.0,
+     59.0
+    ],
+    "encrypted_data": [
+     62.0,
+     78.0
+    ],
+    "endpoint": [
+     78.0,
+     78.0
+    ],
+    "endpoints": [
+     78.0,
+     78.0
+    ],
+    "event": [
+     78.0,
+     78.0
+    ],
+    "event_event_based": [
+     78.0,
+     78.0
+    ],
+    "event_time_based": [
+     78.0,
+     78.0
+    ],
+    "eventbridge_custom_event_bus_resource": [
+     78.0,
+     69.0
+    ],
+    "eventbridge_default_event_bus_resource": [
+     78.0,
+     53.0
+    ],
+    "eventbridge_pipes": [
+     78.0,
+     78.0
+    ],
+    "eventbridge_saas_partner_event_bus_resource": [
+     78.0,
+     78.0
+    ],
+    "eventbridge_scheduler": [
+     78.0,
+     78.0
+    ],
+    "eventbridge_schema": [
+     78.0,
+     78.0
+    ],
+    "eventbridge_schema_registry": [
+     78.0,
+     78.0
+    ],
+    "external_sdk": [
+     68.0,
+     78.0
+    ],
+    "external_toolkit": [
+     68.0,
+     78.0
+    ],
+    "f1_instance": [
+     48.0,
+     48.0
+    ],
+    "factory": [
+     78.0,
+     78.0
+    ],
+    "file_cache_hybrid_nfs_linked_datasets": [
+     78.0,
+     78.0
+    ],
+    "file_cache_on_premises_nfs_linked_datasets": [
+     78.0,
+     78.0
+    ],
+    "file_cache_s3_linked_datasets": [
+     78.0,
+     78.0
+    ],
+    "file_gateway": [
+     69.0,
+     78.0
+    ],
+    "file_system": [
+     78.0,
+     73.0
+    ],
+    "filtering_rule": [
+     78.0,
+     78.0
+    ],
+    "finding": [
+     70.0,
+     78.0
+    ],
+    "firetv": [
+     78.0,
+     55.0
+    ],
+    "firetv_stick": [
+     78.0,
+     34.0
+    ],
+    "flow_logs": [
+     78.0,
+     78.0
+    ],
+    "folder": [
+     78.0,
+     71.0
+    ],
+    "folders": [
+     78.0,
+     71.0
+    ],
+    "forums": [
+     78.0,
+     76.0
+    ],
+    "fsx_file_gateway": [
+     75.0,
+     78.0
+    ],
+    "g3_instance": [
+     48.0,
+     48.0
+    ],
+    "g4ad_instance": [
+     48.0,
+     48.0
+    ],
+    "g4dn": [
+     48.0,
+     48.0
+    ],
+    "gateway": [
+     76.0,
+     78.0
+    ],
+    "gateway_load_balancer": [
+     78.0,
+     78.0
+    ],
+    "gear": [
+     78.0,
+     78.0
+    ],
+    "general_access_points": [
+     65.0,
+     78.0
+    ],
+    "generic": [
+     78.0,
+     78.0
+    ],
+    "generic_application": [
+     78.0,
+     78.0
+    ],
+    "generic_database": [
+     59.0,
+     78.0
+    ],
+    "generic_firewall": [
+     78.0,
+     66.0
+    ],
+    "git_repository": [
+     60.0,
+     78.0
+    ],
+    "glacier": [
+     75.0,
+     78.0
+    ],
+    "glacier_deep_archive": [
+     75.0,
+     78.0
+    ],
+    "global_secondary_index": [
+     78.0,
+     78.0
+    ],
+    "globe": [
+     78.0,
+     78.0
+    ],
+    "glue_crawlers": [
+     78.0,
+     78.0
+    ],
+    "glue_data_catalog": [
+     72.0,
+     78.0
+    ],
+    "glue_databrew": [
+     78.0,
+     78.0
+    ],
+    "h1_instance": [
+     48.0,
+     48.0
+    ],
+    "habana_gaudi": [
+     48.0,
+     48.0
+    ],
+    "hardware_board": [
+     78.0,
+     78.0
+    ],
+    "hdfs_cluster": [
+     78.0,
+     78.0
+    ],
+    "high_memory_instance": [
+     48.0,
+     48.0
+    ],
+    "hosted_zone": [
+     78.0,
+     77.0
+    ],
+    "house": [
+     78.0,
+     78.0
+    ],
+    "http2_protocol": [
+     78.0,
+     78.0
+    ],
+    "http_notification": [
+     78.0,
+     78.0
+    ],
+    "http_protocol": [
+     78.0,
+     78.0
+    ],
+    "i2": [
+     48.0,
+     48.0
+    ],
+    "i3_instance": [
+     48.0,
+     48.0
+    ],
+    "i3en": [
+     48.0,
+     48.0
+    ],
+    "identity_access_management_iam_roles_anywhere": [
+     78.0,
+     78.0
+    ],
+    "import_export": [
+     78.0,
+     61.0
+    ],
+    "inf1": [
+     48.0,
+     48.0
+    ],
+    "inferentia": [
+     48.0,
+     48.0
+    ],
+    "instance2": [
+     48.0,
+     48.0
+    ],
+    "instance_with_cloudwatch2": [
+     48.0,
+     48.0
+    ],
+    "instances": [
+     48.0,
+     48.0
+    ],
+    "instances_2": [
+     78.0,
+     78.0
+    ],
+    "intelligent_tiering": [
+     75.0,
+     78.0
+    ],
+    "internet": [
+     78.0,
+     48.0
+    ],
+    "internet_alt1": [
+     78.0,
+     48.0
+    ],
+    "internet_alt2": [
+     78.0,
+     78.0
+    ],
+    "internet_alt22": [
+     78.0,
+     78.0
+    ],
+    "internet_gateway": [
+     78.0,
+     78.0
+    ],
+    "inventory": [
+     78.0,
+     78.0
+    ],
+    "iot_certificate": [
+     60.0,
+     78.0
+    ],
+    "iot_core_device_advisor": [
+     77.0,
+     78.0
+    ],
+    "iot_core_device_location": [
+     78.0,
+     78.0
+    ],
+    "iot_device_gateway": [
+     78.0,
+     73.0
+    ],
+    "iot_device_jobs_resource": [
+     64.0,
+     78.0
+    ],
+    "iot_device_management_fleet": [
+     78.0,
+     78.0
+    ],
+    "iot_device_tester": [
+     78.0,
+     78.0
+    ],
+    "iot_greengrass_artifact": [
+     69.0,
+     78.0
+    ],
+    "iot_greengrass_component": [
+     78.0,
+     78.0
+    ],
+    "iot_greengrass_component_machine_learning": [
+     78.0,
+     78.0
+    ],
+    "iot_greengrass_component_nucleus": [
+     78.0,
+     78.0
+    ],
+    "iot_greengrass_component_private": [
+     78.0,
+     78.0
+    ],
+    "iot_greengrass_component_public": [
+     78.0,
+     78.0
+    ],
+    "iot_greengrass_interprocess_communication": [
+     78.0,
+     78.0
+    ],
+    "iot_greengrass_protocol": [
+     78.0,
+     78.0
+    ],
+    "iot_greengrass_recipe": [
+     55.0,
+     78.0
+    ],
+    "iot_greengrass_stream_manager": [
+     78.0,
+     60.0
+    ],
+    "iot_lorawan_protocol": [
+     78.0,
+     78.0
+    ],
+    "iot_over_the_air_update": [
+     78.0,
+     63.0
+    ],
+    "iot_sailboat": [
+     78.0,
+     78.0
+    ],
+    "iot_sitewise_asset": [
+     77.0,
+     78.0
+    ],
+    "iot_sitewise_asset_hierarchy": [
+     78.0,
+     78.0
+    ],
+    "iot_sitewise_asset_model": [
+     78.0,
+     78.0
+    ],
+    "iot_sitewise_asset_properties": [
+     78.0,
+     78.0
+    ],
+    "iot_sitewise_data_streams": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_freertos_device": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_humidity_sensor": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_industrial_pc": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_plc": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_relay": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_stacklight": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_temperature_humidity_sensor": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_temperature_sensor": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_temperature_vibration_sensor": [
+     78.0,
+     78.0
+    ],
+    "iot_thing_vibration_sensor": [
+     78.0,
+     78.0
+    ],
+    "item": [
+     78.0,
+     78.0
+    ],
+    "items": [
+     78.0,
+     78.0
+    ],
+    "json_script": [
+     57.0,
+     78.0
+    ],
+    "key_management_service_external_key_store": [
+     78.0,
+     78.0
+    ],
+    "lambda_function": [
+     78.0,
+     78.0
+    ],
+    "license_manager_application_discovery": [
+     78.0,
+     78.0
+    ],
+    "license_manager_license_blending": [
+     78.0,
+     78.0
+    ],
+    "lightbulb": [
+     78.0,
+     78.0
+    ],
+    "location_service_geofence": [
+     48.0,
+     48.0
+    ],
+    "location_service_map": [
+     48.0,
+     48.0
+    ],
+    "location_service_place": [
+     37.0,
+     48.0
+    ],
+    "location_service_routes": [
+     48.0,
+     48.0
+    ],
+    "location_service_track": [
+     48.0,
+     48.0
+    ],
+    "logs": [
+     57.0,
+     78.0
+    ],
+    "long_term_security_credential": [
+     78.0,
+     69.0
+    ],
+    "m4_instance": [
+     48.0,
+     48.0
+    ],
+    "m5_instance": [
+     48.0,
+     48.0
+    ],
+    "m5a_instance": [
+     48.0,
+     48.0
+    ],
+    "m5d_instance": [
+     48.0,
+     48.0
+    ],
+    "m5dn_instance": [
+     48.0,
+     48.0
+    ],
+    "m5n_instance": [
+     48.0,
+     48.0
+    ],
+    "m5zn_instance": [
+     48.0,
+     48.0
+    ],
+    "m6g_instance": [
+     48.0,
+     48.0
+    ],
+    "m6gd_instance": [
+     48.0,
+     48.0
+    ],
+    "mac_instance": [
+     48.0,
+     48.0
+    ],
+    "magnifying_glass_2": [
+     78.0,
+     78.0
+    ],
+    "mainframe_modernization_analyzer": [
+     78.0,
+     78.0
+    ],
+    "mainframe_modernization_compiler": [
+     78.0,
+     78.0
+    ],
+    "mainframe_modernization_converter": [
+     78.0,
+     78.0
+    ],
+    "mainframe_modernization_developer": [
+     78.0,
+     78.0
+    ],
+    "mainframe_modernization_runtime": [
+     78.0,
+     45.0
+    ],
+    "maintenance_windows": [
+     78.0,
+     78.0
+    ],
+    "managed_ms_ad": [
+     78.0,
+     77.0
+    ],
+    "management_console2": [
+     78.0,
+     69.0
+    ],
+    "marketplace": [
+     78.0,
+     78.0
+    ],
+    "mediaconnect_gateway": [
+     78.0,
+     78.0
+    ],
+    "medical_emergency": [
+     78.0,
+     78.0
+    ],
+    "mesh": [
+     78.0,
+     77.0
+    ],
+    "message": [
+     67.0,
+     78.0
+    ],
+    "metrics": [
+     78.0,
+     71.0
+    ],
+    "mfa_token": [
+     78.0,
+     78.0
+    ],
+    "mobile_client": [
+     41.0,
+     78.0
+    ],
+    "mq_broker": [
+     78.0,
+     69.0
+    ],
+    "mqtt_protocol": [
+     78.0,
+     78.0
+    ],
+    "msk_amazon_msk_connect": [
+     78.0,
+     77.0
+    ],
+    "multimedia": [
+     78.0,
+     73.0
+    ],
+    "multiple_volumes_resource": [
+     78.0,
+     60.0
+    ],
+    "namespace": [
+     78.0,
+     78.0
+    ],
+    "nat_gateway": [
+     78.0,
+     78.0
+    ],
+    "network_access_control_list": [
+     78.0,
+     78.0
+    ],
+    "network_firewall_endpoints": [
+     78.0,
+     78.0
+    ],
+    "network_load_balancer": [
+     78.0,
+     78.0
+    ],
+    "non_cached_volume": [
+     62.0,
+     78.0
+    ],
+    "notebook": [
+     68.0,
+     78.0
+    ],
+    "object": [
+     78.0,
+     78.0
+    ],
+    "office_building": [
+     50.0,
+     78.0
+    ],
+    "one_zone_ia": [
+     75.0,
+     78.0
+    ],
+    "opensearch_dashboards": [
+     78.0,
+     59.0
+    ],
+    "opensearch_ingestion": [
+     78.0,
+     78.0
+    ],
+    "opensearch_observability": [
+     78.0,
+     78.0
+    ],
+    "opensearch_service_cluster_administrator_node": [
+     78.0,
+     78.0
+    ],
+    "opensearch_service_data_node": [
+     78.0,
+     78.0
+    ],
+    "opensearch_service_index": [
+     78.0,
+     78.0
+    ],
+    "opensearch_service_traces": [
+     78.0,
+     78.0
+    ],
+    "opensearch_service_ultrawarm_node": [
+     78.0,
+     78.0
+    ],
+    "optimized_instance": [
+     48.0,
+     48.0
+    ],
+    "organizations_account": [
+     74.0,
+     78.0
+    ],
+    "organizations_account2": [
+     78.0,
+     78.0
+    ],
+    "organizations_management_account": [
+     74.0,
+     78.0
+    ],
+    "organizations_management_account2": [
+     78.0,
+     78.0
+    ],
+    "organizations_organizational_unit": [
+     78.0,
+     67.0
+    ],
+    "organizations_organizational_unit2": [
+     78.0,
+     78.0
+    ],
+    "p2_instance": [
+     48.0,
+     48.0
+    ],
+    "p3_instance": [
+     48.0,
+     48.0
+    ],
+    "p3dn_instance": [
+     48.0,
+     48.0
+    ],
+    "p4_instance": [
+     48.0,
+     48.0
+    ],
+    "p4d_instance": [
+     48.0,
+     48.0
+    ],
+    "parameter_store": [
+     75.0,
+     78.0
+    ],
+    "patch_manager": [
+     78.0,
+     78.0
+    ],
+    "peering": [
+     78.0,
+     78.0
+    ],
+    "permissions": [
+     62.0,
+     78.0
+    ],
+    "pinpoint_journey": [
+     78.0,
+     75.0
+    ],
+    "police_emergency": [
+     78.0,
+     78.0
+    ],
+    "policy": [
+     78.0,
+     67.0
+    ],
+    "programming_language": [
+     78.0,
+     51.0
+    ],
+    "question": [
+     41.0,
+     78.0
+    ],
+    "queue": [
+     78.0,
+     47.0
+    ],
+    "r4_instance": [
+     48.0,
+     48.0
+    ],
+    "r5_instance": [
+     48.0,
+     48.0
+    ],
+    "r5a_instance": [
+     48.0,
+     48.0
+    ],
+    "r5ad_instance": [
+     48.0,
+     48.0
+    ],
+    "r5b_instance": [
+     48.0,
+     48.0
+    ],
+    "r5d_instance": [
+     48.0,
+     48.0
+    ],
+    "r5gd_instance": [
+     48.0,
+     48.0
+    ],
+    "r5n_instance": [
+     48.0,
+     48.0
+    ],
+    "r6g_instance": [
+     48.0,
+     48.0
+    ],
+    "rdn_instance": [
+     48.0,
+     48.0
+    ],
+    "rds_blue_green_deployments": [
+     78.0,
+     59.0
+    ],
+    "rds_instance": [
+     78.0,
+     78.0
+    ],
+    "rds_instance_alt": [
+     78.0,
+     78.0
+    ],
+    "rds_mariadb_instance": [
+     78.0,
+     78.0
+    ],
+    "rds_mariadb_instance_alt": [
+     78.0,
+     78.0
+    ],
+    "rds_multi_az": [
+     78.0,
+     58.0
+    ],
+    "rds_multi_az_db_cluster": [
+     78.0,
+     78.0
+    ],
+    "rds_mysql_instance": [
+     78.0,
+     78.0
+    ],
+    "rds_mysql_instance_alt": [
+     78.0,
+     78.0
+    ],
+    "rds_optimized_writes": [
+     78.0,
+     78.0
+    ],
+    "rds_oracle_instance": [
+     78.0,
+     78.0
+    ],
+    "rds_oracle_instance_alt": [
+     78.0,
+     78.0
+    ],
+    "rds_piops": [
+     78.0,
+     78.0
+    ],
+    "rds_postgresql_instance": [
+     78.0,
+     78.0
+    ],
+    "rds_postgresql_instance_alt": [
+     78.0,
+     78.0
+    ],
+    "rds_proxy": [
+     78.0,
+     78.0
+    ],
+    "rds_proxy_alt": [
+     78.0,
+     78.0
+    ],
+    "rds_sql_server_instance": [
+     78.0,
+     78.0
+    ],
+    "rds_sql_server_instance_alt": [
+     78.0,
+     78.0
+    ],
+    "rds_trusted_language_extensions_for_postgresql": [
+     59.0,
+     78.0
+    ],
+    "recover": [
+     78.0,
+     78.0
+    ],
+    "redshift_auto_copy": [
+     78.0,
+     78.0
+    ],
+    "redshift_data_sharing_governance": [
+     78.0,
+     78.0
+    ],
+    "redshift_ml": [
+     78.0,
+     78.0
+    ],
+    "redshift_query_editor_v20_light": [
+     78.0,
+     78.0
+    ],
+    "redshift_ra3": [
+     78.0,
+     78.0
+    ],
+    "redshift_streaming_ingestion": [
+     71.0,
+     78.0
+    ],
+    "registry": [
+     48.0,
+     48.0
+    ],
+    "rekognition_image": [
+     77.0,
+     78.0
+    ],
+    "rekognition_video": [
+     77.0,
+     78.0
+    ],
+    "replication": [
+     76.0,
+     78.0
+    ],
+    "replication_time_control": [
+     76.0,
+     78.0
+    ],
+    "reported_state": [
+     78.0,
+     78.0
+    ],
+    "rescue": [
+     48.0,
+     48.0
+    ],
+    "resource": [
+     76.0,
+     78.0
+    ],
+    "role": [
+     78.0,
+     44.0
+    ],
+    "route_53_readiness_checks": [
+     78.0,
+     78.0
+    ],
+    "route_53_resolver": [
+     78.0,
+     78.0
+    ],
+    "route_53_resolver_dns_firewall": [
+     78.0,
+     78.0
+    ],
+    "route_53_resolver_query_logging": [
+     78.0,
+     78.0
+    ],
+    "route_53_routing_controls": [
+     78.0,
+     78.0
+    ],
+    "route_table": [
+     78.0,
+     76.0
+    ],
+    "router": [
+     78.0,
+     78.0
+    ],
+    "rule": [
+     46.0,
+     78.0
+    ],
+    "rule_2": [
+     78.0,
+     76.0
+    ],
+    "rule_3": [
+     78.0,
+     68.0
+    ],
+    "run_command": [
+     78.0,
+     55.0
+    ],
+    "s3_batch_operations": [
+     78.0,
+     78.0
+    ],
+    "s3_express_one_zone": [
+     78.0,
+     78.0
+    ],
+    "s3_file_gateway": [
+     78.0,
+     78.0
+    ],
+    "s3_files": [
+     78.0,
+     78.0
+    ],
+    "s3_multi_region_access_points": [
+     76.0,
+     78.0
+    ],
+    "s3_object_lambda": [
+     53.0,
+     78.0
+    ],
+    "s3_object_lambda_access_points": [
+     78.0,
+     78.0
+    ],
+    "s3_object_lock": [
+     71.0,
+     78.0
+    ],
+    "s3_on_outposts": [
+     78.0,
+     78.0
+    ],
+    "s3_select": [
+     78.0,
+     78.0
+    ],
+    "s3_storage_lens": [
+     78.0,
+     78.0
+    ],
+    "s3_tables": [
+     78.0,
+     78.0
+    ],
+    "s3_vectors": [
+     78.0,
+     78.0
+    ],
+    "sagemaker_canvas": [
+     78.0,
+     78.0
+    ],
+    "sagemaker_geospatial_ml": [
+     78.0,
+     78.0
+    ],
+    "sagemaker_model": [
+     78.0,
+     78.0
+    ],
+    "sagemaker_notebook": [
+     68.0,
+     78.0
+    ],
+    "sagemaker_shadow_testing": [
+     78.0,
+     78.0
+    ],
+    "sagemaker_train": [
+     78.0,
+     65.0
+    ],
+    "saml_token": [
+     78.0,
+     78.0
+    ],
+    "search_documents": [
+     68.0,
+     78.0
+    ],
+    "sensor": [
+     72.0,
+     78.0
+    ],
+    "servers": [
+     78.0,
+     78.0
+    ],
+    "service": [
+     78.0,
+     76.0
+    ],
+    "servo": [
+     78.0,
+     56.0
+    ],
+    "shadow": [
+     78.0,
+     77.0
+    ],
+    "shield2": [
+     78.0,
+     78.0
+    ],
+    "shield_shield_advanced": [
+     70.0,
+     78.0
+    ],
+    "simple_ad": [
+     78.0,
+     77.0
+    ],
+    "simple_storage_service_directory_bucket": [
+     75.0,
+     78.0
+    ],
+    "simple_storage_service_s3_glacier_instant_retrieval": [
+     78.0,
+     78.0
+    ],
+    "simulator": [
+     71.0,
+     78.0
+    ],
+    "snapshot": [
+     56.0,
+     78.0
+    ],
+    "source_code": [
+     57.0,
+     78.0
+    ],
+    "spot_instance": [
+     48.0,
+     48.0
+    ],
+    "ssl_padlock": [
+     78.0,
+     76.0
+    ],
+    "stack": [
+     78.0,
+     76.0
+    ],
+    "stack2": [
+     78.0,
+     78.0
+    ],
+    "standard_ia": [
+     75.0,
+     78.0
+    ],
+    "state_manager": [
+     78.0,
+     78.0
+    ],
+    "streaming_distribution": [
+     78.0,
+     78.0
+    ],
+    "sts": [
+     78.0,
+     50.0
+    ],
+    "sts_alternate": [
+     62.0,
+     78.0
+    ],
+    "systems_manager_application_manager": [
+     78.0,
+     74.0
+    ],
+    "systems_manager_change_calendar": [
+     78.0,
+     72.0
+    ],
+    "systems_manager_change_manager": [
+     78.0,
+     72.0
+    ],
+    "systems_manager_compliance": [
+     67.0,
+     78.0
+    ],
+    "systems_manager_distributor": [
+     78.0,
+     78.0
+    ],
+    "systems_manager_incident_manager": [
+     78.0,
+     78.0
+    ],
+    "systems_manager_opscenter": [
+     78.0,
+     78.0
+    ],
+    "systems_manager_session_manager": [
+     78.0,
+     78.0
+    ],
+    "t2_instance": [
+     48.0,
+     48.0
+    ],
+    "t3_instance": [
+     48.0,
+     48.0
+    ],
+    "t3a_instance": [
+     48.0,
+     48.0
+    ],
+    "t4g_instance": [
+     48.0,
+     48.0
+    ],
+    "table": [
+     78.0,
+     78.0
+    ],
+    "tape_gateway": [
+     74.0,
+     78.0
+    ],
+    "tape_storage": [
+     78.0,
+     38.0
+    ],
+    "template": [
+     65.0,
+     78.0
+    ],
+    "temporary_security_credential": [
+     77.0,
+     78.0
+    ],
+    "textract_analyze_lending": [
+     78.0,
+     78.0
+    ],
+    "thermostat": [
+     78.0,
+     78.0
+    ],
+    "topic": [
+     78.0,
+     67.0
+    ],
+    "topic_2": [
+     53.0,
+     78.0
+    ],
+    "traditional_server": [
+     45.0,
+     78.0
+    ],
+    "trainium_instance": [
+     48.0,
+     48.0
+    ],
+    "transfer_family_aws_as2": [
+     76.0,
+     78.0
+    ],
+    "transfer_for_ftp_resource": [
+     76.0,
+     78.0
+    ],
+    "transfer_for_ftps_resource": [
+     76.0,
+     78.0
+    ],
+    "transfer_for_sftp_resource": [
+     76.0,
+     78.0
+    ],
+    "transit_gateway_attachment": [
+     78.0,
+     78.0
+    ],
+    "travel": [
+     78.0,
+     78.0
+    ],
+    "user": [
+     78.0,
+     78.0
+    ],
+    "users": [
+     78.0,
+     78.0
+    ],
+    "utility": [
+     78.0,
+     78.0
+    ],
+    "vault": [
+     62.0,
+     78.0
+    ],
+    "virtual_gateway": [
+     78.0,
+     78.0
+    ],
+    "virtual_node": [
+     78.0,
+     78.0
+    ],
+    "virtual_router": [
+     78.0,
+     78.0
+    ],
+    "virtual_service": [
+     78.0,
+     74.0
+    ],
+    "virtual_tape_library": [
+     62.0,
+     78.0
+    ],
+    "volume": [
+     62.0,
+     78.0
+    ],
+    "volume_gateway": [
+     65.0,
+     78.0
+    ],
+    "vpc_access_points": [
+     53.0,
+     78.0
+    ],
+    "vpc_carrier_gateway": [
+     78.0,
+     78.0
+    ],
+    "vpc_network_access_analyzer": [
+     77.0,
+     78.0
+    ],
+    "vpc_reachability_analyzer": [
+     78.0,
+     78.0
+    ],
+    "vpc_traffic_mirroring": [
+     78.0,
+     78.0
+    ],
+    "vpc_virtual_private_cloud_vpc": [
+     78.0,
+     76.0
+    ],
+    "vpn_connection": [
+     70.0,
+     78.0
+    ],
+    "vpn_gateway": [
+     78.0,
+     78.0
+    ],
+    "waf_bad_bot": [
+     78.0,
+     71.0
+    ],
+    "waf_bot": [
+     78.0,
+     78.0
+    ],
+    "waf_bot_control": [
+     78.0,
+     78.0
+    ],
+    "waf_labels": [
+     78.0,
+     78.0
+    ],
+    "waf_managed_rule": [
+     78.0,
+     78.0
+    ],
+    "waf_rule": [
+     78.0,
+     78.0
+    ],
+    "windfarm": [
+     78.0,
+     78.0
+    ],
+    "workspaces_family_amazon_workspaces_core": [
+     77.0,
+     78.0
+    ],
+    "workspaces_workspaces_web": [
+     78.0,
+     74.0
+    ],
+    "x1_instance2": [
+     48.0,
+     48.0
+    ],
+    "x1e_instance": [
+     48.0,
+     48.0
+    ],
+    "z1d_instance": [
+     48.0,
+     48.0
+    ]
+   },
+   "drawio_library.AZURE2_PALETTE_SIZES": {
+    "AAD_Licenses.svg": [
+     66,
+     68
+    ],
+    "ABS_Member.svg": [
+     56,
+     65
+    ],
+    "ACS_Solutions_Builder.svg": [
+     68,
+     52
+    ],
+    "AIBuilder.svg": [
+     68,
+     68
+    ],
+    "AI_Foundry.svg": [
+     64,
+     68
+    ],
+    "AI_Foundry_IQ.svg": [
+     68,
+     68
+    ],
+    "AI_Gateway.svg": [
+     68,
+     68
+    ],
+    "AI_Studio.svg": [
+     64,
+     68
+    ],
+    "AI_at_Edge.svg": [
+     68,
+     68
+    ],
+    "AKS_Automatic.svg": [
+     68,
+     68
+    ],
+    "AKS_Istio.svg": [
+     68,
+     68
+    ],
+    "AKS_Network_Policy.svg": [
+     68,
+     62
+    ],
+    "API_Center.svg": [
+     68,
+     68
+    ],
+    "API_Connections.svg": [
+     68,
+     45
+    ],
+    "API_Management_Services.svg": [
+     65,
+     60
+    ],
+    "API_Proxy.svg": [
+     68,
+     38
+    ],
+    "ATM_Multistack.svg": [
+     68,
+     68
+    ],
+    "AVS.svg": [
+     70,
+     56
+    ],
+    "AVS_VM.svg": [
+     68,
+     63
+    ],
+    "Active_Directory_Connect_Health.svg": [
+     69,
+     64
+    ],
+    "Active_Directory_Connect_Health2.svg": [
+     68,
+     60
+    ],
+    "Activity_Log.svg": [
+     56,
+     67
+    ],
+    "Administrative_Units.svg": [
+     68,
+     68
+    ],
+    "Advisor.svg": [
+     66,
+     64
+    ],
+    "Agentic_Web_Apps.svg": [
+     68,
+     59
+    ],
+    "Alerts.svg": [
+     67,
+     56
+    ],
+    "All_Resources.svg": [
+     64,
+     64
+    ],
+    "Analysis_Services.svg": [
+     63,
+     48
+    ],
+    "Anomaly_Detector.svg": [
+     68,
+     68
+    ],
+    "App_Compliance_Automation.svg": [
+     68,
+     49
+    ],
+    "App_Configuration.svg": [
+     64,
+     68
+    ],
+    "App_Registrations.svg": [
+     63,
+     64
+    ],
+    "App_Service_Certificates.svg": [
+     70,
+     64
+    ],
+    "App_Service_Domains.svg": [
+     65,
+     52
+    ],
+    "App_Service_Environments.svg": [
+     64,
+     64
+    ],
+    "App_Service_Plans.svg": [
+     64,
+     64
+    ],
+    "App_Services.svg": [
+     64,
+     64
+    ],
+    "App_Space.svg": [
+     68,
+     68
+    ],
+    "App_Space_Component.svg": [
+     57,
+     68
+    ],
+    "Applens.svg": [
+     68,
+     68
+    ],
+    "Application_Gateway_Containers.svg": [
+     68,
+     64
+    ],
+    "Application_Gateways.svg": [
+     64,
+     64
+    ],
+    "Application_Group.svg": [
+     68,
+     68
+    ],
+    "Application_Insights.svg": [
+     44,
+     63
+    ],
+    "Application_Security_Groups.svg": [
+     56,
+     68
+    ],
+    "Aquila.svg": [
+     68,
+     67
+    ],
+    "Arc_Data_Services.svg": [
+     65,
+     68
+    ],
+    "Arc_Kubernetes.svg": [
+     68,
+     68
+    ],
+    "Arc_Machines.svg": [
+     65,
+     68
+    ],
+    "Arc_PostgreSQL.svg": [
+     65,
+     68
+    ],
+    "Arc_SQL_Managed_Instance.svg": [
+     65,
+     68
+    ],
+    "Arc_SQL_Server.svg": [
+     65,
+     68
+    ],
+    "Automanaged_VM.svg": [
+     68,
+     62
+    ],
+    "Automation_Accounts.svg": [
+     68,
+     68
+    ],
+    "Availability_Sets.svg": [
+     68,
+     68
+    ],
+    "AzureAttestation.svg": [
+     56,
+     68
+    ],
+    "Azure_A.svg": [
+     68,
+     64
+    ],
+    "Azure_AD_B2C.svg": [
+     69,
+     64
+    ],
+    "Azure_AD_B2C2.svg": [
+     68,
+     60
+    ],
+    "Azure_AD_Domain_Services.svg": [
+     70,
+     64
+    ],
+    "Azure_AD_Identity_Protection.svg": [
+     68,
+     62
+    ],
+    "Azure_AD_Privilege_Identity_Management.svg": [
+     68,
+     68
+    ],
+    "Azure_AD_Risky_Signins.svg": [
+     68,
+     68
+    ],
+    "Azure_AD_Risky_Users.svg": [
+     68,
+     68
+    ],
+    "Azure_AD_Roles_and_Administrators.svg": [
+     64,
+     64
+    ],
+    "Azure_API_for_FHIR.svg": [
+     68,
+     65
+    ],
+    "Azure_Access_Point.svg": [
+     68,
+     67
+    ],
+    "Azure_Active_Directory.svg": [
+     70,
+     64
+    ],
+    "Azure_App_Testing.svg": [
+     68,
+     68
+    ],
+    "Azure_Applied_AI.svg": [
+     68,
+     52
+    ],
+    "Azure_Arc.svg": [
+     69,
+     52
+    ],
+    "Azure_Backup_Center.svg": [
+     68,
+     62
+    ],
+    "Azure_Blockchain_Service.svg": [
+     68,
+     68
+    ],
+    "Azure_Center_for_SAP.svg": [
+     68,
+     68
+    ],
+    "Azure_Chaos_Studio.svg": [
+     68,
+     68
+    ],
+    "Azure_Cloud_Shell.svg": [
+     68,
+     48
+    ],
+    "Azure_Communication_Services.svg": [
+     68,
+     50
+    ],
+    "Azure_Communications_Gateway.svg": [
+     68,
+     68
+    ],
+    "Azure_Compute_Galleries.svg": [
+     68,
+     68
+    ],
+    "Azure_Consumption_Commitment.svg": [
+     67,
+     68
+    ],
+    "Azure_Container_Storage.svg": [
+     68,
+     68
+    ],
+    "Azure_Cosmos_DB.svg": [
+     64,
+     64
+    ],
+    "Azure_Data_Catalog.svg": [
+     60,
+     67
+    ],
+    "Azure_Data_Explorer_Clusters.svg": [
+     68,
+     68
+    ],
+    "Azure_Data_Sharing.svg": [
+     68,
+     48
+    ],
+    "Azure_Data_Transfer.svg": [
+     68,
+     58
+    ],
+    "Azure_Database_MariaDB_Server.svg": [
+     48,
+     64
+    ],
+    "Azure_Database_Migration_Services.svg": [
+     64,
+     69
+    ],
+    "Azure_Database_MySQL_Server.svg": [
+     48,
+     64
+    ],
+    "Azure_Database_PostgreSQL_Server.svg": [
+     48,
+     64
+    ],
+    "Azure_Database_PostgreSQL_Server_Group.svg": [
+     60,
+     68
+    ],
+    "Azure_Databricks.svg": [
+     63,
+     68
+    ],
+    "Azure_Defender.svg": [
+     56,
+     68
+    ],
+    "Azure_Deployment_Environments.svg": [
+     68,
+     65
+    ],
+    "Azure_DevOps.svg": [
+     64,
+     64
+    ],
+    "Azure_Dev_Tunnels.svg": [
+     68,
+     68
+    ],
+    "Azure_DocumentDB.svg": [
+     51,
+     68
+    ],
+    "Azure_Edge_Hardware_Center.svg": [
+     68,
+     68
+    ],
+    "Azure_Enclaves.svg": [
+     61,
+     68
+    ],
+    "Azure_Experimentation_Studio.svg": [
+     68,
+     56
+    ],
+    "Azure_Fileshare.svg": [
+     68,
+     68
+    ],
+    "Azure_Firewall_Manager.svg": [
+     70,
+     60
+    ],
+    "Azure_Firewall_Policy.svg": [
+     68,
+     49
+    ],
+    "Azure_HCP_Cache.svg": [
+     68,
+     63
+    ],
+    "Azure_HPC_Workbench.svg": [
+     56,
+     68
+    ],
+    "Azure_Hybrid_Center.svg": [
+     68,
+     48
+    ],
+    "Azure_Information_Protection.svg": [
+     51,
+     68
+    ],
+    "Azure_IoT_Operations.svg": [
+     68,
+     64
+    ],
+    "Azure_Lighthouse.svg": [
+     59,
+     68
+    ],
+    "Azure_Linux.svg": [
+     66,
+     68
+    ],
+    "Azure_Load_Testing.svg": [
+     68,
+     65
+    ],
+    "Azure_Local.svg": [
+     68,
+     67
+    ],
+    "Azure_Machine_Learning.svg": [
+     68,
+     59
+    ],
+    "Azure_Managed_Redis.svg": [
+     68,
+     68
+    ],
+    "Azure_Maps_Accounts.svg": [
+     68,
+     68
+    ],
+    "Azure_Media_Service.svg": [
+     68,
+     68
+    ],
+    "Azure_Migrate.svg": [
+     72,
+     44
+    ],
+    "Azure_Monitor_Dashboard.svg": [
+     68,
+     63
+    ],
+    "Azure_Monitor_Pipeline.svg": [
+     68,
+     49
+    ],
+    "Azure_NetApp_Files.svg": [
+     65,
+     52
+    ],
+    "Azure_Network_Function_Manager.svg": [
+     60,
+     68
+    ],
+    "Azure_Network_Function_Manager_Functions.svg": [
+     68,
+     62
+    ],
+    "Azure_Network_Manager.svg": [
+     64,
+     68
+    ],
+    "Azure_Object_Understanding.svg": [
+     68,
+     68
+    ],
+    "Azure_OpenAI.svg": [
+     68,
+     68
+    ],
+    "Azure_Operator_5G_Core.svg": [
+     68,
+     45
+    ],
+    "Azure_Operator_Insights.svg": [
+     68,
+     68
+    ],
+    "Azure_Operator_Nexus.svg": [
+     68,
+     68
+    ],
+    "Azure_Operator_Service_Manager.svg": [
+     68,
+     68
+    ],
+    "Azure_Orbital.svg": [
+     68,
+     68
+    ],
+    "Azure_Programmable_Connectivity.svg": [
+     68,
+     68
+    ],
+    "Azure_PubSub.svg": [
+     68,
+     68
+    ],
+    "Azure_Purview_Accounts.svg": [
+     68,
+     42
+    ],
+    "Azure_Quotas.svg": [
+     68,
+     48
+    ],
+    "Azure_Red_Hat_OpenShift.svg": [
+     68,
+     68
+    ],
+    "Azure_SQL.svg": [
+     64,
+     46
+    ],
+    "Azure_SQL_Edge.svg": [
+     68,
+     68
+    ],
+    "Azure_SQL_Server_Stretch_Databases.svg": [
+     64,
+     65
+    ],
+    "Azure_SQL_VM.svg": [
+     64,
+     60
+    ],
+    "Azure_Sentinel.svg": [
+     56,
+     68
+    ],
+    "Azure_Sphere.svg": [
+     66,
+     68
+    ],
+    "Azure_Spring_Cloud.svg": [
+     68,
+     68
+    ],
+    "Azure_Stack.svg": [
+     62,
+     64
+    ],
+    "Azure_Stack_Edge.svg": [
+     68,
+     48
+    ],
+    "Azure_Storage_Mover.svg": [
+     68,
+     67
+    ],
+    "Azure_Support_Center_Blue.svg": [
+     60,
+     68
+    ],
+    "Azure_Sustainability.svg": [
+     68,
+     68
+    ],
+    "Azure_Synapse_Analytics.svg": [
+     60,
+     69
+    ],
+    "Azure_Token_Service.svg": [
+     59,
+     68
+    ],
+    "Azure_Video_Indexer.svg": [
+     60,
+     68
+    ],
+    "Azure_Workbooks.svg": [
+     72,
+     72
+    ],
+    "Azurite.svg": [
+     68,
+     66
+    ],
+    "Backlog.svg": [
+     68,
+     60
+    ],
+    "Backup_Vault.svg": [
+     68,
+     58
+    ],
+    "Bare_Metal_Infrastructure.svg": [
+     68,
+     64
+    ],
+    "Bastions.svg": [
+     58,
+     68
+    ],
+    "Batch_AI.svg": [
+     48,
+     68
+    ],
+    "Batch_Accounts.svg": [
+     68,
+     64
+    ],
+    "Biz_Talk.svg": [
+     69,
+     64
+    ],
+    "Blob_Block.svg": [
+     65,
+     52
+    ],
+    "Blob_Page.svg": [
+     65,
+     52
+    ],
+    "Blockchain_Applications.svg": [
+     48,
+     68
+    ],
+    "Blueprints.svg": [
+     65,
+     64
+    ],
+    "Bonsai.svg": [
+     68,
+     66
+    ],
+    "Bot_Services.svg": [
+     68,
+     68
+    ],
+    "Branch.svg": [
+     72,
+     72
+    ],
+    "Breeze.svg": [
+     68,
+     68
+    ],
+    "Browser.svg": [
+     65,
+     52
+    ],
+    "Bug.svg": [
+     59,
+     64
+    ],
+    "Builds.svg": [
+     64,
+     64
+    ],
+    "Business_Process_Tracking.svg": [
+     49,
+     68
+    ],
+    "CDN_Profiles.svg": [
+     68,
+     40
+    ],
+    "Cache.svg": [
+     64,
+     64
+    ],
+    "Cache_Redis.svg": [
+     64,
+     52
+    ],
+    "Capacity.svg": [
+     63,
+     68
+    ],
+    "Central_Service_Instance_for_SAP.svg": [
+     68,
+     36
+    ],
+    "Ceres.svg": [
+     59,
+     68
+    ],
+    "Change_Analysis.svg": [
+     68,
+     68
+    ],
+    "Client_Apps.svg": [
+     68,
+     68
+    ],
+    "CloudTest.svg": [
+     59,
+     68
+    ],
+    "Cloud_Services_(extended_support).svg": [
+     68,
+     58
+    ],
+    "Cloud_Services_Classic.svg": [
+     72,
+     52
+    ],
+    "Code.svg": [
+     64,
+     52
+    ],
+    "Code_Optimization.svg": [
+     68,
+     68
+    ],
+    "Cognitive_Services.svg": [
+     68,
+     48
+    ],
+    "Cognitive_Services_Decisions.svg": [
+     68,
+     68
+    ],
+    "Collaborative_Service.svg": [
+     68,
+     67
+    ],
+    "Commit.svg": [
+     72,
+     68
+    ],
+    "Compliance.svg": [
+     52,
+     64
+    ],
+    "Compliance_Center.svg": [
+     68,
+     68
+    ],
+    "Compute_Fleet.svg": [
+     68,
+     68
+    ],
+    "Computer_Vision.svg": [
+     68,
+     68
+    ],
+    "Conditional_Access.svg": [
+     56,
+     68
+    ],
+    "Confidential_Ledger.svg": [
+     68,
+     68
+    ],
+    "Connected_Cache.svg": [
+     68,
+     56
+    ],
+    "Connected_Vehicle_Platform.svg": [
+     68,
+     52
+    ],
+    "Connections.svg": [
+     68,
+     68
+    ],
+    "Consortium.svg": [
+     68,
+     68
+    ],
+    "Container_App_Environments.svg": [
+     68,
+     68
+    ],
+    "Container_Instances.svg": [
+     64,
+     69
+    ],
+    "Container_Registries.svg": [
+     68,
+     61
+    ],
+    "Container_Services_Deprecated.svg": [
+     68,
+     60
+    ],
+    "Content_Moderators.svg": [
+     68,
+     63
+    ],
+    "Content_Safety.svg": [
+     68,
+     68
+    ],
+    "Controls.svg": [
+     56,
+     69
+    ],
+    "Controls_Horizontal.svg": [
+     69,
+     56
+    ],
+    "CopilotStudio.svg": [
+     68,
+     62
+    ],
+    "Cost_Alerts.svg": [
+     67,
+     56
+    ],
+    "Cost_Analysis.svg": [
+     60,
+     70
+    ],
+    "Cost_Budgets.svg": [
+     67,
+     68
+    ],
+    "Cost_Export.svg": [
+     68,
+     53
+    ],
+    "Cost_Management.svg": [
+     67,
+     60
+    ],
+    "Cost_Management_and_Billing.svg": [
+     68,
+     68
+    ],
+    "Counter.svg": [
+     64,
+     52
+    ],
+    "Cubes.svg": [
+     67,
+     68
+    ],
+    "Custom_Azure_AD_Roles.svg": [
+     68,
+     68
+    ],
+    "Custom_IP_Prefix.svg": [
+     68,
+     68
+    ],
+    "Custom_Vision.svg": [
+     68,
+     68
+    ],
+    "Customer_Lockbox_for_MS_Azure.svg": [
+     68,
+     66
+    ],
+    "DDoS_Custom_Policy.svg": [
+     68,
+     66
+    ],
+    "DDoS_Protection_Plans.svg": [
+     56,
+     68
+    ],
+    "DNS_Multistack.svg": [
+     68,
+     68
+    ],
+    "DNS_Private_Resolver.svg": [
+     68,
+     60
+    ],
+    "DNS_Security_Policy.svg": [
+     68,
+     68
+    ],
+    "DNS_Zones.svg": [
+     64,
+     64
+    ],
+    "Dashboard.svg": [
+     68,
+     48
+    ],
+    "Dashboard2.svg": [
+     68,
+     48
+    ],
+    "Dashboard_Hub.svg": [
+     68,
+     52
+    ],
+    "Data_Box.svg": [
+     71,
+     68
+    ],
+    "Data_Box_Edge.svg": [
+     67,
+     48
+    ],
+    "Data_Collection_Rules.svg": [
+     67,
+     68
+    ],
+    "Data_Factory.svg": [
+     68,
+     68
+    ],
+    "Data_Lake_Analytics.svg": [
+     68,
+     68
+    ],
+    "Data_Lake_Storage_Gen1.svg": [
+     64,
+     52
+    ],
+    "Data_Lake_Store_Gen1.svg": [
+     64,
+     52
+    ],
+    "Data_Share_Invitations.svg": [
+     68,
+     45
+    ],
+    "Data_Shares.svg": [
+     64,
+     55
+    ],
+    "Data_Virtualization.svg": [
+     68,
+     68
+    ],
+    "Database_Instance_for_SAP.svg": [
+     68,
+     65
+    ],
+    "Dataverse.svg": [
+     68,
+     52
+    ],
+    "Dedicated_HSM.svg": [
+     68,
+     62
+    ],
+    "Defender_CM_Local_Manager.svg": [
+     68,
+     68
+    ],
+    "Defender_DCS_Controller.svg": [
+     68,
+     62
+    ],
+    "Defender_Distributer_Control_System.svg": [
+     68,
+     68
+    ],
+    "Defender_Engineering_Station.svg": [
+     68,
+     63
+    ],
+    "Defender_External_Management.svg": [
+     66,
+     68
+    ],
+    "Defender_Freezer_Monitor.svg": [
+     48,
+     68
+    ],
+    "Defender_HMI.svg": [
+     68,
+     53
+    ],
+    "Defender_Historian.svg": [
+     68,
+     67
+    ],
+    "Defender_Industrial_Packaging_System.svg": [
+     68,
+     68
+    ],
+    "Defender_Industrial_Printer.svg": [
+     68,
+     68
+    ],
+    "Defender_Industrial_Robot.svg": [
+     51,
+     68
+    ],
+    "Defender_Industrial_Scale_System.svg": [
+     68,
+     68
+    ],
+    "Defender_Marquee.svg": [
+     68,
+     41
+    ],
+    "Defender_Meter.svg": [
+     68,
+     68
+    ],
+    "Defender_PLC.svg": [
+     68,
+     68
+    ],
+    "Defender_Pneumatic_Device.svg": [
+     68,
+     56
+    ],
+    "Defender_Programable_Board.svg": [
+     68,
+     68
+    ],
+    "Defender_RTU.svg": [
+     68,
+     60
+    ],
+    "Defender_Relay.svg": [
+     68,
+     27
+    ],
+    "Defender_Robot_Controller.svg": [
+     66,
+     68
+    ],
+    "Defender_Sensor.svg": [
+     68,
+     50
+    ],
+    "Defender_Slot.svg": [
+     68,
+     68
+    ],
+    "Defender_Web_Guiding_System.svg": [
+     68,
+     24
+    ],
+    "Detonation.svg": [
+     66,
+     68
+    ],
+    "DevOps_Starter.svg": [
+     68,
+     64
+    ],
+    "DevTest_Labs.svg": [
+     66,
+     64
+    ],
+    "Dev_Console.svg": [
+     65,
+     52
+    ],
+    "Device_Compliance.svg": [
+     62,
+     68
+    ],
+    "Device_Configuration.svg": [
+     62,
+     68
+    ],
+    "Device_Enrollment.svg": [
+     68,
+     60
+    ],
+    "Device_Provisioning_Services.svg": [
+     64,
+     66
+    ],
+    "Device_Security_Apple.svg": [
+     68,
+     69
+    ],
+    "Device_Security_Google.svg": [
+     68,
+     69
+    ],
+    "Device_Security_Windows.svg": [
+     68,
+     68
+    ],
+    "Device_Update_IoT_Hub.svg": [
+     60,
+     68
+    ],
+    "Devices.svg": [
+     68,
+     60
+    ],
+    "Diagnostics_Settings.svg": [
+     56,
+     67
+    ],
+    "Digital_Twins.svg": [
+     68,
+     68
+    ],
+    "Disconnected_Operations.svg": [
+     68,
+     63
+    ],
+    "Disk_Encryption_Sets.svg": [
+     68,
+     68
+    ],
+    "Disk_Pool.svg": [
+     68,
+     66
+    ],
+    "Disks.svg": [
+     57,
+     56
+    ],
+    "Disks_Snapshots.svg": [
+     68,
+     71
+    ],
+    "Download.svg": [
+     64,
+     67
+    ],
+    "Edge_Actions.svg": [
+     68,
+     54
+    ],
+    "Edge_Management.svg": [
+     66,
+     68
+    ],
+    "Edge_Storage_Accelerator.svg": [
+     68,
+     68
+    ],
+    "Education.svg": [
+     67,
+     52
+    ],
+    "Elastic_Job_Agents.svg": [
+     64,
+     64
+    ],
+    "Elastic_SAN.svg": [
+     68,
+     68
+    ],
+    "Elixir.svg": [
+     49,
+     68
+    ],
+    "Elixir_Purple.svg": [
+     49,
+     68
+    ],
+    "Endpoint_Analytics.svg": [
+     68,
+     68
+    ],
+    "Engage_Center_Connect.svg": [
+     68,
+     54
+    ],
+    "Enterprise_Applications.svg": [
+     64,
+     64
+    ],
+    "Entra_Connect.svg": [
+     68,
+     64
+    ],
+    "Entra_Connect_Sync.svg": [
+     68,
+     68
+    ],
+    "Entra_Domain_Services.svg": [
+     68,
+     68
+    ],
+    "Entra_Global_Secure_Access.svg": [
+     68,
+     68
+    ],
+    "Entra_ID_Protection.svg": [
+     68,
+     60
+    ],
+    "Entra_Identity.svg": [
+     68,
+     60
+    ],
+    "Entra_Internet_Access.svg": [
+     68,
+     68
+    ],
+    "Entra_Managed_Identities.svg": [
+     68,
+     60
+    ],
+    "Entra_Private_Access.svg": [
+     68,
+     68
+    ],
+    "Entra_Privileged_Identity_Management.svg": [
+     68,
+     68
+    ],
+    "Entra_Verified_ID.svg": [
+     68,
+     60
+    ],
+    "Error.svg": [
+     71,
+     68
+    ],
+    "Event_Grid_Domains.svg": [
+     67,
+     60
+    ],
+    "Event_Grid_Subscriptions.svg": [
+     67,
+     60
+    ],
+    "Event_Grid_Topics.svg": [
+     67,
+     60
+    ],
+    "Event_Hub_Clusters.svg": [
+     64,
+     52
+    ],
+    "Event_Hubs.svg": [
+     67,
+     60
+    ],
+    "Exchange_Access.svg": [
+     56,
+     68
+    ],
+    "Exchange_On_Premises_Access.svg": [
+     40,
+     68
+    ],
+    "ExpressRoute_Circuits.svg": [
+     70,
+     64
+    ],
+    "ExpressRoute_Direct.svg": [
+     68,
+     60
+    ],
+    "Express_Route_Traffic_Collector.svg": [
+     58,
+     68
+    ],
+    "ExtendedSecurityUpdates.svg": [
+     64,
+     70
+    ],
+    "Extensions.svg": [
+     65,
+     64
+    ],
+    "External_ID.svg": [
+     68,
+     68
+    ],
+    "External_Identities.svg": [
+     62,
+     68
+    ],
+    "FHIR_Service.svg": [
+     68,
+     59
+    ],
+    "FRD_QA.svg": [
+     62,
+     68
+    ],
+    "FTP.svg": [
+     60,
+     48
+    ],
+    "Face_APIs.svg": [
+     68,
+     68
+    ],
+    "Fiji.svg": [
+     54,
+     68
+    ],
+    "File.svg": [
+     56,
+     69
+    ],
+    "Files.svg": [
+     64,
+     70
+    ],
+    "Firewalls.svg": [
+     71,
+     60
+    ],
+    "Folder_Blank.svg": [
+     69,
+     56
+    ],
+    "Folder_Website.svg": [
+     68,
+     56
+    ],
+    "Form_Recognizers.svg": [
+     63,
+     68
+    ],
+    "Foundry_Agent_Service.svg": [
+     61,
+     68
+    ],
+    "Foundry_Application.svg": [
+     68,
+     68
+    ],
+    "Foundry_Control_Plane.svg": [
+     68,
+     68
+    ],
+    "Foundry_Labs.svg": [
+     63,
+     68
+    ],
+    "Foundry_Local.svg": [
+     66,
+     68
+    ],
+    "Foundry_Models.svg": [
+     68,
+     68
+    ],
+    "Foundry_Project.svg": [
+     68,
+     56
+    ],
+    "Free_Services.svg": [
+     68,
+     63
+    ],
+    "Front_Doors.svg": [
+     68,
+     60
+    ],
+    "Function_Apps.svg": [
+     68,
+     60
+    ],
+    "Gear.svg": [
+     64,
+     64
+    ],
+    "Genomics.svg": [
+     36,
+     68
+    ],
+    "Globe.svg": [
+     56,
+     66
+    ],
+    "Globe_Error.svg": [
+     56,
+     66
+    ],
+    "Globe_Success.svg": [
+     56,
+     66
+    ],
+    "Globe_Warning.svg": [
+     56,
+     66
+    ],
+    "Grafana.svg": [
+     68,
+     53
+    ],
+    "Groups.svg": [
+     68,
+     56
+    ],
+    "Guide.svg": [
+     68,
+     68
+    ],
+    "HDI_AKS_Cluster.svg": [
+     60,
+     68
+    ],
+    "HD_Insight_Clusters.svg": [
+     63,
+     62
+    ],
+    "Heart.svg": [
+     64,
+     60
+    ],
+    "Help_and_Support.svg": [
+     56,
+     69
+    ],
+    "Host_Groups.svg": [
+     62,
+     68
+    ],
+    "Host_Pools.svg": [
+     68,
+     68
+    ],
+    "Hosts.svg": [
+     57,
+     68
+    ],
+    "Hybrid_Connectivity_Hub.svg": [
+     68,
+     68
+    ],
+    "IP_Address_Manager.svg": [
+     68,
+     60
+    ],
+    "IP_Groups.svg": [
+     67,
+     52
+    ],
+    "IcM_Troubleshooting.svg": [
+     68,
+     68
+    ],
+    "Identity_Governance.svg": [
+     64,
+     64
+    ],
+    "Identity_Secure_Score.svg": [
+     62,
+     68
+    ],
+    "Image.svg": [
+     64,
+     44
+    ],
+    "Image_Definition.svg": [
+     68,
+     64
+    ],
+    "Image_Definitions.svg": [
+     66,
+     64
+    ],
+    "Image_Templates.svg": [
+     68,
+     60
+    ],
+    "Image_Version.svg": [
+     68,
+     68
+    ],
+    "Image_Versions.svg": [
+     67,
+     64
+    ],
+    "Images.svg": [
+     69,
+     64
+    ],
+    "Immersive_Readers.svg": [
+     68,
+     68
+    ],
+    "Import_Export_Jobs.svg": [
+     64,
+     67
+    ],
+    "Industrial_IoT.svg": [
+     63,
+     68
+    ],
+    "Information.svg": [
+     64,
+     64
+    ],
+    "Infrastructure_Backup.svg": [
+     60,
+     69
+    ],
+    "Input_Output.svg": [
+     64,
+     55
+    ],
+    "Instance_Pools.svg": [
+     65,
+     64
+    ],
+    "Integration_Accounts.svg": [
+     64,
+     64
+    ],
+    "Integration_Environments.svg": [
+     64,
+     68
+    ],
+    "Integration_Service_Environments.svg": [
+     68,
+     68
+    ],
+    "Internet_Analyzer_Profiles.svg": [
+     68,
+     64
+    ],
+    "Intune.svg": [
+     68,
+     62
+    ],
+    "Intune_For_Education.svg": [
+     68,
+     62
+    ],
+    "Intune_Trends.svg": [
+     57,
+     68
+    ],
+    "IoT_Central_Applications.svg": [
+     60,
+     69
+    ],
+    "IoT_Edge.svg": [
+     68,
+     67
+    ],
+    "IoT_Hub.svg": [
+     64,
+     64
+    ],
+    "Journey_Hub.svg": [
+     60,
+     63
+    ],
+    "Key_Vaults.svg": [
+     68,
+     68
+    ],
+    "Keys.svg": [
+     72,
+     76
+    ],
+    "Kubernetes_Fleet_Manager.svg": [
+     68,
+     68
+    ],
+    "Kubernetes_Hub.svg": [
+     68,
+     68
+    ],
+    "Kubernetes_Services.svg": [
+     68,
+     60
+    ],
+    "Lab_Accounts.svg": [
+     65,
+     68
+    ],
+    "Lab_Services.svg": [
+     66,
+     64
+    ],
+    "Landing_Zone.svg": [
+     68,
+     68
+    ],
+    "Language_Services.svg": [
+     68,
+     68
+    ],
+    "Language_Understanding.svg": [
+     68,
+     68
+    ],
+    "Launch_Portal.svg": [
+     68,
+     67
+    ],
+    "Learn.svg": [
+     48,
+     70
+    ],
+    "Load_Balancer_Hub.svg": [
+     54,
+     68
+    ],
+    "Load_Balancer_Hub2.svg": [
+     68,
+     68
+    ],
+    "Load_Balancers.svg": [
+     72,
+     72
+    ],
+    "Load_Test.svg": [
+     68,
+     66
+    ],
+    "Load_Testing.svg": [
+     59,
+     68
+    ],
+    "Local_Network_Gateways.svg": [
+     68,
+     68
+    ],
+    "Location.svg": [
+     40,
+     71
+    ],
+    "Log_Analytics_Query_Pack.svg": [
+     68,
+     68
+    ],
+    "Log_Analytics_Workspaces.svg": [
+     64,
+     64
+    ],
+    "Log_Streaming.svg": [
+     56,
+     67
+    ],
+    "Logic_Apps.svg": [
+     67,
+     52
+    ],
+    "Logic_Apps_Custom_Connector.svg": [
+     68,
+     68
+    ],
+    "Logic_Apps_Template.svg": [
+     68,
+     68
+    ],
+    "MS_Defender_EASM.svg": [
+     55,
+     68
+    ],
+    "MS_Dev_Box.svg": [
+     68,
+     68
+    ],
+    "Machine_Learning.svg": [
+     64,
+     68
+    ],
+    "Machine_Learning_Studio_Classic_Web_Services.svg": [
+     68,
+     68
+    ],
+    "Machine_Learning_Studio_Web_Service_Plans.svg": [
+     68,
+     68
+    ],
+    "Machine_Learning_Studio_Workspaces.svg": [
+     68,
+     68
+    ],
+    "MachinesAzureArc.svg": [
+     44,
+     68
+    ],
+    "Maintenance_Configuration.svg": [
+     68,
+     64
+    ],
+    "Managed_Applications_Center.svg": [
+     68,
+     54
+    ],
+    "Managed_Database.svg": [
+     68,
+     64
+    ],
+    "Managed_Desktop.svg": [
+     68,
+     63
+    ],
+    "Managed_DevOps_Pools.svg": [
+     68,
+     68
+    ],
+    "Managed_File_Shares.svg": [
+     68,
+     68
+    ],
+    "Managed_Identities.svg": [
+     68,
+     66
+    ],
+    "Managed_Instance_Apache_Cassandra.svg": [
+     68,
+     68
+    ],
+    "Managed_Service_Fabric.svg": [
+     68,
+     66
+    ],
+    "Management_Groups.svg": [
+     66,
+     64
+    ],
+    "Management_Portal.svg": [
+     60,
+     48
+    ],
+    "Marketplace.svg": [
+     56,
+     64
+    ],
+    "Marketplace_Management.svg": [
+     58,
+     68
+    ],
+    "MedTech_Service.svg": [
+     68,
+     61
+    ],
+    "Media.svg": [
+     68,
+     68
+    ],
+    "Media_File.svg": [
+     52,
+     64
+    ],
+    "Mesh_Applications.svg": [
+     68,
+     68
+    ],
+    "Metrics.svg": [
+     60,
+     65
+    ],
+    "Metrics_Advisor.svg": [
+     55,
+     68
+    ],
+    "Microsoft_Discovery.svg": [
+     68,
+     66
+    ],
+    "Mindaro.svg": [
+     67,
+     68
+    ],
+    "Mission_Landing_Zone.svg": [
+     68,
+     64
+    ],
+    "Mobile.svg": [
+     40,
+     67
+    ],
+    "Mobile_Engagement.svg": [
+     40,
+     67
+    ],
+    "Modular_Data_Center.svg": [
+     68,
+     68
+    ],
+    "Module.svg": [
+     64,
+     64
+    ],
+    "Monitor.svg": [
+     64,
+     64
+    ],
+    "Monitor_Health_Models.svg": [
+     68,
+     68
+    ],
+    "Multi_Factor_Authentication.svg": [
+     68,
+     68
+    ],
+    "Multi_Tenancy.svg": [
+     68,
+     65
+    ],
+    "Multifactor_Authentication.svg": [
+     55,
+     68
+    ],
+    "My_Customers.svg": [
+     69,
+     56
+    ],
+    "NAT.svg": [
+     68,
+     68
+    ],
+    "Network_Foundation_Hub.svg": [
+     68,
+     68
+    ],
+    "Network_Interfaces.svg": [
+     68,
+     60
+    ],
+    "Network_Security_Groups.svg": [
+     56,
+     68
+    ],
+    "Network_Security_Hub.svg": [
+     63,
+     68
+    ],
+    "Network_Security_Perimeters.svg": [
+     68,
+     68
+    ],
+    "Network_Watcher.svg": [
+     64,
+     64
+    ],
+    "Notification_Hub_Namespaces.svg": [
+     67,
+     56
+    ],
+    "Notification_Hubs.svg": [
+     67,
+     56
+    ],
+    "OSConfig.svg": [
+     68,
+     57
+    ],
+    "OS_Images_Classic.svg": [
+     69,
+     64
+    ],
+    "Offers.svg": [
+     65,
+     64
+    ],
+    "On_Premises_Data_Gateways.svg": [
+     68,
+     65
+    ],
+    "Open_Supply_Chain_Platform.svg": [
+     68,
+     68
+    ],
+    "Operation_Log_Classic.svg": [
+     56,
+     67
+    ],
+    "Oracle_Database.svg": [
+     68,
+     68
+    ],
+    "Outbound_Connection.svg": [
+     71,
+     64
+    ],
+    "PIM.svg": [
+     60,
+     68
+    ],
+    "Partner_Namespace.svg": [
+     68,
+     61
+    ],
+    "Partner_Registration.svg": [
+     68,
+     63
+    ],
+    "Partner_Topic.svg": [
+     68,
+     61
+    ],
+    "Peering_Service.svg": [
+     68,
+     69
+    ],
+    "Peerings.svg": [
+     68,
+     58
+    ],
+    "Personalizers.svg": [
+     68,
+     55
+    ],
+    "Planetary_Computer_Pro.svg": [
+     68,
+     68
+    ],
+    "Plans.svg": [
+     52,
+     64
+    ],
+    "Policy.svg": [
+     60,
+     64
+    ],
+    "Power.svg": [
+     44,
+     68
+    ],
+    "PowerApps.svg": [
+     68,
+     65
+    ],
+    "PowerAutomate.svg": [
+     68,
+     54
+    ],
+    "PowerBI.svg": [
+     51,
+     68
+    ],
+    "PowerFx.svg": [
+     68,
+     65
+    ],
+    "PowerPages.svg": [
+     68,
+     68
+    ],
+    "PowerPlatform.svg": [
+     64,
+     68
+    ],
+    "Power_BI_Embedded.svg": [
+     51,
+     68
+    ],
+    "Power_Platform.svg": [
+     65,
+     68
+    ],
+    "Power_Up.svg": [
+     68,
+     68
+    ],
+    "Powershell.svg": [
+     65,
+     52
+    ],
+    "Preview.svg": [
+     44,
+     64
+    ],
+    "Preview_Features.svg": [
+     68,
+     68
+    ],
+    "Private_Endpoint.svg": [
+     72,
+     66
+    ],
+    "Private_Endpoints.svg": [
+     68,
+     65
+    ],
+    "Private_Link.svg": [
+     72,
+     66
+    ],
+    "Private_Link_Hub.svg": [
+     60,
+     69
+    ],
+    "Private_Link_Service.svg": [
+     69,
+     40
+    ],
+    "Private_Mobile_Network.svg": [
+     68,
+     48
+    ],
+    "Process_Explorer.svg": [
+     70,
+     68
+    ],
+    "Production_Ready_Database.svg": [
+     48,
+     64
+    ],
+    "Prometheus.svg": [
+     68,
+     68
+    ],
+    "Proximity_Placement_Groups.svg": [
+     72,
+     68
+    ],
+    "Public_IP_Addresses.svg": [
+     65,
+     52
+    ],
+    "Public_IP_Addresses_Classic.svg": [
+     64,
+     52
+    ],
+    "Public_IP_Prefixes.svg": [
+     72,
+     56
+    ],
+    "QnA_Makers.svg": [
+     68,
+     68
+    ],
+    "Quickstart_Center.svg": [
+     68,
+     68
+    ],
+    "RTOS.svg": [
+     68,
+     68
+    ],
+    "Recent.svg": [
+     68,
+     68
+    ],
+    "Recovery_Services_Vaults.svg": [
+     69,
+     60
+    ],
+    "Region_Management.svg": [
+     59,
+     68
+    ],
+    "Relays.svg": [
+     67,
+     60
+    ],
+    "Remote_Rendering.svg": [
+     68,
+     48
+    ],
+    "Reservations.svg": [
+     68,
+     68
+    ],
+    "Reserved_Capacity.svg": [
+     58,
+     68
+    ],
+    "Reserved_Capacity_Groups.svg": [
+     58,
+     68
+    ],
+    "Reserved_IP_Addresses_Classic.svg": [
+     68,
+     55
+    ],
+    "Resiliency.svg": [
+     58,
+     68
+    ],
+    "Resource_Explorer.svg": [
+     68,
+     56
+    ],
+    "Resource_Graph_Explorer.svg": [
+     67,
+     64
+    ],
+    "Resource_Group_List.svg": [
+     68,
+     67
+    ],
+    "Resource_Groups.svg": [
+     68,
+     64
+    ],
+    "Resource_Guard.svg": [
+     57,
+     68
+    ],
+    "Resource_Linked.svg": [
+     72,
+     72
+    ],
+    "Resource_Management_Private_Link.svg": [
+     68,
+     66
+    ],
+    "Resource_Mover.svg": [
+     56,
+     68
+    ],
+    "Resources_Provider.svg": [
+     60,
+     68
+    ],
+    "Restore_Points.svg": [
+     68,
+     67
+    ],
+    "Restore_Points_Collections.svg": [
+     68,
+     56
+    ],
+    "Route_Filters.svg": [
+     71,
+     44
+    ],
+    "Route_Tables.svg": [
+     64,
+     62
+    ],
+    "SAP_Azure_Monitor.svg": [
+     70,
+     56
+    ],
+    "SCVMM_Management_Servers.svg": [
+     68,
+     68
+    ],
+    "SQL_Data_Warehouses.svg": [
+     64,
+     65
+    ],
+    "SQL_Database.svg": [
+     48,
+     64
+    ],
+    "SQL_Database_Fleet_Manager.svg": [
+     56,
+     68
+    ],
+    "SQL_Elastic_Pools.svg": [
+     68,
+     68
+    ],
+    "SQL_Managed_Instance.svg": [
+     65,
+     64
+    ],
+    "SQL_Server.svg": [
+     68,
+     68
+    ],
+    "SQL_Server_Registries.svg": [
+     68,
+     62
+    ],
+    "SSD.svg": [
+     66,
+     60
+    ],
+    "SSH_Keys.svg": [
+     68,
+     60
+    ],
+    "SSIS_Lift_And_Shift_IR.svg": [
+     62,
+     68
+    ],
+    "Savings_Plan.svg": [
+     68,
+     68
+    ],
+    "Scale.svg": [
+     60,
+     60
+    ],
+    "Scheduled_Actions.svg": [
+     68,
+     68
+    ],
+    "Scheduler.svg": [
+     68,
+     68
+    ],
+    "Scheduler_Job_Collections.svg": [
+     68,
+     64
+    ],
+    "Search.svg": [
+     64,
+     65
+    ],
+    "Search_Grid.svg": [
+     68,
+     67
+    ],
+    "Search_Services.svg": [
+     72,
+     52
+    ],
+    "Security.svg": [
+     57,
+     68
+    ],
+    "Security_Baselines.svg": [
+     68,
+     68
+    ],
+    "Security_Center.svg": [
+     56,
+     68
+    ],
+    "SendGrid_Accounts.svg": [
+     67,
+     68
+    ],
+    "Server_Farm.svg": [
+     64,
+     64
+    ],
+    "Serverless_Search.svg": [
+     68,
+     68
+    ],
+    "Service_Bus.svg": [
+     68,
+     60
+    ],
+    "Service_Catalog_MAD.svg": [
+     56,
+     68
+    ],
+    "Service_Endpoint_Policies.svg": [
+     62,
+     64
+    ],
+    "Service_Fabric_Clusters.svg": [
+     67,
+     64
+    ],
+    "Service_Group_Relationships.svg": [
+     61,
+     68
+    ],
+    "Service_Groups.svg": [
+     68,
+     64
+    ],
+    "Service_Health.svg": [
+     68,
+     64
+    ],
+    "Service_Providers.svg": [
+     66,
+     68
+    ],
+    "Shared_Image_Galleries.svg": [
+     64,
+     64
+    ],
+    "SignalR.svg": [
+     68,
+     68
+    ],
+    "Software_Updates.svg": [
+     68,
+     60
+    ],
+    "Software_as_a_Service.svg": [
+     64,
+     53
+    ],
+    "Sonic_Dash.svg": [
+     62,
+     68
+    ],
+    "Spatial_Anchor_Accounts.svg": [
+     67,
+     68
+    ],
+    "Speech_Services.svg": [
+     68,
+     68
+    ],
+    "Spot_VM.svg": [
+     68,
+     63
+    ],
+    "Spot_VMSS.svg": [
+     68,
+     64
+    ],
+    "Stage_Maps.svg": [
+     68,
+     68
+    ],
+    "Static_Apps.svg": [
+     70,
+     56
+    ],
+    "StorSimple_Data_Managers.svg": [
+     48,
+     64
+    ],
+    "StorSimple_Device_Managers.svg": [
+     70,
+     64
+    ],
+    "Storage_Accounts.svg": [
+     65,
+     52
+    ],
+    "Storage_Accounts_Classic.svg": [
+     65,
+     52
+    ],
+    "Storage_Actions.svg": [
+     68,
+     68
+    ],
+    "Storage_Azure_Files.svg": [
+     64,
+     52
+    ],
+    "Storage_Container.svg": [
+     64,
+     52
+    ],
+    "Storage_Explorer.svg": [
+     58,
+     68
+    ],
+    "Storage_Hubs.svg": [
+     68,
+     68
+    ],
+    "Storage_Queue.svg": [
+     64,
+     52
+    ],
+    "Storage_Sync_Services.svg": [
+     72,
+     60
+    ],
+    "Storage_Tasks.svg": [
+     68,
+     68
+    ],
+    "Stream_Analytics_Jobs.svg": [
+     68,
+     58
+    ],
+    "Subnet.svg": [
+     68,
+     41
+    ],
+    "Subscriptions.svg": [
+     44,
+     71
+    ],
+    "System_Topic.svg": [
+     68,
+     60
+    ],
+    "TFS_VC_Repository.svg": [
+     68,
+     68
+    ],
+    "Table.svg": [
+     64,
+     52
+    ],
+    "Tag.svg": [
+     68,
+     67
+    ],
+    "Tags.svg": [
+     60,
+     65
+    ],
+    "Targets_Management.svg": [
+     68,
+     68
+    ],
+    "Template_Specs.svg": [
+     57,
+     68
+    ],
+    "Templates.svg": [
+     56,
+     68
+    ],
+    "Tenant_Properties.svg": [
+     68,
+     48
+    ],
+    "Tenant_Status.svg": [
+     64,
+     68
+    ],
+    "Test_Base.svg": [
+     68,
+     48
+    ],
+    "Time_Series_Data_Sets.svg": [
+     48,
+     64
+    ],
+    "Time_Series_Insights_Environments.svg": [
+     67,
+     68
+    ],
+    "Time_Series_Insights_Event_Sources.svg": [
+     67,
+     68
+    ],
+    "Toolbox.svg": [
+     64,
+     56
+    ],
+    "Traffic_Manager_Profiles.svg": [
+     68,
+     68
+    ],
+    "Translator_Text.svg": [
+     68,
+     68
+    ],
+    "Troubleshoot.svg": [
+     66,
+     68
+    ],
+    "Universal_Print.svg": [
+     70,
+     60
+    ],
+    "Update_Center.svg": [
+     68,
+     68
+    ],
+    "Updates.svg": [
+     68,
+     67
+    ],
+    "User_Privacy.svg": [
+     64,
+     68
+    ],
+    "User_Settings.svg": [
+     68,
+     57
+    ],
+    "User_Subscriptions.svg": [
+     68,
+     66
+    ],
+    "Users.svg": [
+     64,
+     70
+    ],
+    "VM_Application_Definition.svg": [
+     68,
+     63
+    ],
+    "VM_Application_Version.svg": [
+     68,
+     68
+    ],
+    "VM_Images_Classic.svg": [
+     69,
+     64
+    ],
+    "VM_Scale_Sets.svg": [
+     68,
+     68
+    ],
+    "VNet_Appliance.svg": [
+     68,
+     68
+    ],
+    "VPN_Client_Windows.svg": [
+     59,
+     68
+    ],
+    "Verifiable_Credentials.svg": [
+     68,
+     68
+    ],
+    "Verification_As_A_Service.svg": [
+     68,
+     68
+    ],
+    "Versions.svg": [
+     62,
+     60
+    ],
+    "Video_Analyzers.svg": [
+     68,
+     48
+    ],
+    "Virtual_Clusters.svg": [
+     66,
+     64
+    ],
+    "Virtual_Enclaves.svg": [
+     60,
+     68
+    ],
+    "Virtual_Instance_for_SAP.svg": [
+     68,
+     63
+    ],
+    "Virtual_Machine.svg": [
+     69,
+     64
+    ],
+    "Virtual_Machines_Classic.svg": [
+     69,
+     64
+    ],
+    "Virtual_Network_Gateways.svg": [
+     52,
+     69
+    ],
+    "Virtual_Networks.svg": [
+     67,
+     40
+    ],
+    "Virtual_Networks_Classic.svg": [
+     67,
+     40
+    ],
+    "Virtual_Router.svg": [
+     68,
+     68
+    ],
+    "Virtual_WAN_Hub.svg": [
+     65,
+     64
+    ],
+    "Virtual_WANs.svg": [
+     65,
+     64
+    ],
+    "WAC.svg": [
+     62,
+     68
+    ],
+    "WAC_Installer.svg": [
+     68,
+     68
+    ],
+    "Web_App_Database.svg": [
+     68,
+     68
+    ],
+    "Web_Application_Firewall_Policies_WAF.svg": [
+     68,
+     68
+    ],
+    "Web_Environment.svg": [
+     64,
+     66
+    ],
+    "Web_Jobs.svg": [
+     66,
+     68
+    ],
+    "Web_Slots.svg": [
+     58,
+     64
+    ],
+    "Web_Test.svg": [
+     72,
+     72
+    ],
+    "Website_Power.svg": [
+     68,
+     68
+    ],
+    "Website_Staging.svg": [
+     64,
+     70
+    ],
+    "Windows10_Core_Services.svg": [
+     68,
+     68
+    ],
+    "Windows_Notification_Services.svg": [
+     68,
+     68
+    ],
+    "Windows_Virtual_Desktop.svg": [
+     68,
+     68
+    ],
+    "Workbooks.svg": [
+     60,
+     65
+    ],
+    "Worker_Container_App.svg": [
+     68,
+     66
+    ],
+    "Workflow.svg": [
+     68,
+     70
+    ],
+    "Workload_Orchestration.svg": [
+     68,
+     66
+    ],
+    "Workspace_Gateway.svg": [
+     68,
+     57
+    ],
+    "Workspaces.svg": [
+     65,
+     56
+    ],
+    "Workspaces2.svg": [
+     68,
+     68
+    ],
+    "eBooks.svg": [
+     68,
+     60
+    ],
+    "solutions.svg": [
+     64,
+     64
+    ]
+   },
+   "drawio_library.AZURE2_SVGS": {
+    "$set": [
+     "img/lib/azure2/ai_machine_learning/AI_Foundry.svg",
+     "img/lib/azure2/ai_machine_learning/AI_Foundry_IQ.svg",
+     "img/lib/azure2/ai_machine_learning/AI_Studio.svg",
+     "img/lib/azure2/ai_machine_learning/Anomaly_Detector.svg",
+     "img/lib/azure2/ai_machine_learning/Azure_Applied_AI.svg",
+     "img/lib/azure2/ai_machine_learning/Azure_Experimentation_Studio.svg",
+     "img/lib/azure2/ai_machine_learning/Azure_Machine_Learning.svg",
+     "img/lib/azure2/ai_machine_learning/Azure_Object_Understanding.svg",
+     "img/lib/azure2/ai_machine_learning/Azure_OpenAI.svg",
+     "img/lib/azure2/ai_machine_learning/Batch_AI.svg",
+     "img/lib/azure2/ai_machine_learning/Bonsai.svg",
+     "img/lib/azure2/ai_machine_learning/Bot_Services.svg",
+     "img/lib/azure2/ai_machine_learning/Cognitive_Services.svg",
+     "img/lib/azure2/ai_machine_learning/Cognitive_Services_Decisions.svg",
+     "img/lib/azure2/ai_machine_learning/Computer_Vision.svg",
+     "img/lib/azure2/ai_machine_learning/Content_Moderators.svg",
+     "img/lib/azure2/ai_machine_learning/Content_Safety.svg",
+     "img/lib/azure2/ai_machine_learning/Custom_Vision.svg",
+     "img/lib/azure2/ai_machine_learning/FRD_QA.svg",
+     "img/lib/azure2/ai_machine_learning/Face_APIs.svg",
+     "img/lib/azure2/ai_machine_learning/Form_Recognizers.svg",
+     "img/lib/azure2/ai_machine_learning/Foundry_Agent_Service.svg",
+     "img/lib/azure2/ai_machine_learning/Foundry_Application.svg",
+     "img/lib/azure2/ai_machine_learning/Foundry_Control_Plane.svg",
+     "img/lib/azure2/ai_machine_learning/Foundry_Labs.svg",
+     "img/lib/azure2/ai_machine_learning/Foundry_Local.svg",
+     "img/lib/azure2/ai_machine_learning/Foundry_Models.svg",
+     "img/lib/azure2/ai_machine_learning/Foundry_Project.svg",
+     "img/lib/azure2/ai_machine_learning/Genomics.svg",
+     "img/lib/azure2/ai_machine_learning/Immersive_Readers.svg",
+     "img/lib/azure2/ai_machine_learning/Language_Services.svg",
+     "img/lib/azure2/ai_machine_learning/Language_Understanding.svg",
+     "img/lib/azure2/ai_machine_learning/Machine_Learning.svg",
+     "img/lib/azure2/ai_machine_learning/Machine_Learning_Studio_Classic_Web_Services.svg",
+     "img/lib/azure2/ai_machine_learning/Machine_Learning_Studio_Web_Service_Plans.svg",
+     "img/lib/azure2/ai_machine_learning/Machine_Learning_Studio_Workspaces.svg",
+     "img/lib/azure2/ai_machine_learning/Personalizers.svg",
+     "img/lib/azure2/ai_machine_learning/Planetary_Computer_Pro.svg",
+     "img/lib/azure2/ai_machine_learning/QnA_Makers.svg",
+     "img/lib/azure2/ai_machine_learning/Serverless_Search.svg",
+     "img/lib/azure2/ai_machine_learning/Speech_Services.svg",
+     "img/lib/azure2/ai_machine_learning/Translator_Text.svg",
+     "img/lib/azure2/analytics/Analysis_Services.svg",
+     "img/lib/azure2/analytics/Azure_Databricks.svg",
+     "img/lib/azure2/analytics/Azure_Synapse_Analytics.svg",
+     "img/lib/azure2/analytics/Azure_Workbooks.svg",
+     "img/lib/azure2/analytics/Data_Lake_Analytics.svg",
+     "img/lib/azure2/analytics/Data_Lake_Store_Gen1.svg",
+     "img/lib/azure2/analytics/Endpoint_Analytics.svg",
+     "img/lib/azure2/analytics/Event_Hub_Clusters.svg",
+     "img/lib/azure2/analytics/Event_Hubs.svg",
+     "img/lib/azure2/analytics/HD_Insight_Clusters.svg",
+     "img/lib/azure2/analytics/Log_Analytics_Workspaces.svg",
+     "img/lib/azure2/analytics/Power_BI_Embedded.svg",
+     "img/lib/azure2/analytics/Power_Platform.svg",
+     "img/lib/azure2/analytics/Stream_Analytics_Jobs.svg",
+     "img/lib/azure2/app_services/API_Management_Services.svg",
+     "img/lib/azure2/app_services/App_Service_Certificates.svg",
+     "img/lib/azure2/app_services/App_Service_Domains.svg",
+     "img/lib/azure2/app_services/App_Service_Environments.svg",
+     "img/lib/azure2/app_services/App_Service_Plans.svg",
+     "img/lib/azure2/app_services/App_Services.svg",
+     "img/lib/azure2/app_services/CDN_Profiles.svg",
+     "img/lib/azure2/app_services/Notification_Hubs.svg",
+     "img/lib/azure2/app_services/Search_Services.svg",
+     "img/lib/azure2/azure_ecosystem/Applens.svg",
+     "img/lib/azure2/azure_ecosystem/Azure_Hybrid_Center.svg",
+     "img/lib/azure2/azure_ecosystem/Collaborative_Service.svg",
+     "img/lib/azure2/azure_stack/Azure_Stack.svg",
+     "img/lib/azure2/azure_stack/Capacity.svg",
+     "img/lib/azure2/azure_stack/Infrastructure_Backup.svg",
+     "img/lib/azure2/azure_stack/Multi_Tenancy.svg",
+     "img/lib/azure2/azure_stack/Offers.svg",
+     "img/lib/azure2/azure_stack/Plans.svg",
+     "img/lib/azure2/azure_stack/Updates.svg",
+     "img/lib/azure2/azure_stack/User_Subscriptions.svg",
+     "img/lib/azure2/azure_vmware_solution/AVS.svg",
+     "img/lib/azure2/blockchain/ABS_Member.svg",
+     "img/lib/azure2/blockchain/Azure_Blockchain_Service.svg",
+     "img/lib/azure2/blockchain/Azure_Token_Service.svg",
+     "img/lib/azure2/blockchain/Blockchain_Applications.svg",
+     "img/lib/azure2/blockchain/Consortium.svg",
+     "img/lib/azure2/blockchain/Outbound_Connection.svg",
+     "img/lib/azure2/compute/App_Services.svg",
+     "img/lib/azure2/compute/Application_Group.svg",
+     "img/lib/azure2/compute/Automanaged_VM.svg",
+     "img/lib/azure2/compute/Availability_Sets.svg",
+     "img/lib/azure2/compute/Azure_Compute_Galleries.svg",
+     "img/lib/azure2/compute/Azure_Linux.svg",
+     "img/lib/azure2/compute/Azure_Spring_Cloud.svg",
+     "img/lib/azure2/compute/Batch_Accounts.svg",
+     "img/lib/azure2/compute/Cloud_Services_Classic.svg",
+     "img/lib/azure2/compute/Container_Instances.svg",
+     "img/lib/azure2/compute/Container_Services_Deprecated.svg",
+     "img/lib/azure2/compute/Disk_Encryption_Sets.svg",
+     "img/lib/azure2/compute/Disks.svg",
+     "img/lib/azure2/compute/Disks_Classic.svg",
+     "img/lib/azure2/compute/Disks_Snapshots.svg",
+     "img/lib/azure2/compute/Function_Apps.svg",
+     "img/lib/azure2/compute/Host_Groups.svg",
+     "img/lib/azure2/compute/Host_Pools.svg",
+     "img/lib/azure2/compute/Hosts.svg",
+     "img/lib/azure2/compute/Image_Definitions.svg",
+     "img/lib/azure2/compute/Image_Templates.svg",
+     "img/lib/azure2/compute/Image_Versions.svg",
+     "img/lib/azure2/compute/Images.svg",
+     "img/lib/azure2/compute/Kubernetes_Services.svg",
+     "img/lib/azure2/compute/Maintenance_Configuration.svg",
+     "img/lib/azure2/compute/Managed_Service_Fabric.svg",
+     "img/lib/azure2/compute/Mesh_Applications.svg",
+     "img/lib/azure2/compute/Metrics_Advisor.svg",
+     "img/lib/azure2/compute/OS_Images_Classic.svg",
+     "img/lib/azure2/compute/Restore_Points.svg",
+     "img/lib/azure2/compute/Restore_Points_Collections.svg",
+     "img/lib/azure2/compute/Scheduled_Actions.svg",
+     "img/lib/azure2/compute/Service_Fabric_Clusters.svg",
+     "img/lib/azure2/compute/Shared_Image_Galleries.svg",
+     "img/lib/azure2/compute/Stage_Maps.svg",
+     "img/lib/azure2/compute/VM_Images_Classic.svg",
+     "img/lib/azure2/compute/VM_Scale_Sets.svg",
+     "img/lib/azure2/compute/Virtual_Machine.svg",
+     "img/lib/azure2/compute/Virtual_Machines_Classic.svg",
+     "img/lib/azure2/compute/Workspaces.svg",
+     "img/lib/azure2/compute/Workspaces2.svg",
+     "img/lib/azure2/containers/AKS_Network_Policy.svg",
+     "img/lib/azure2/containers/App_Services.svg",
+     "img/lib/azure2/containers/Azure_Container_Storage.svg",
+     "img/lib/azure2/containers/Azure_Red_Hat_OpenShift.svg",
+     "img/lib/azure2/containers/Batch_Accounts.svg",
+     "img/lib/azure2/containers/Container_Instances.svg",
+     "img/lib/azure2/containers/Container_Registries.svg",
+     "img/lib/azure2/containers/Kubernetes_Hub.svg",
+     "img/lib/azure2/containers/Kubernetes_Services.svg",
+     "img/lib/azure2/containers/Service_Fabric_Clusters.svg",
+     "img/lib/azure2/containers/Service_Groups.svg",
+     "img/lib/azure2/cxp/Elixir.svg",
+     "img/lib/azure2/cxp/Elixir_Purple.svg",
+     "img/lib/azure2/databases/Azure_Cosmos_DB.svg",
+     "img/lib/azure2/databases/Azure_Data_Explorer_Clusters.svg",
+     "img/lib/azure2/databases/Azure_Database_MariaDB_Server.svg",
+     "img/lib/azure2/databases/Azure_Database_Migration_Services.svg",
+     "img/lib/azure2/databases/Azure_Database_MySQL_Server.svg",
+     "img/lib/azure2/databases/Azure_Database_PostgreSQL_Server.svg",
+     "img/lib/azure2/databases/Azure_Database_PostgreSQL_Server_Group.svg",
+     "img/lib/azure2/databases/Azure_DocumentDB.svg",
+     "img/lib/azure2/databases/Azure_Managed_Redis.svg",
+     "img/lib/azure2/databases/Azure_Purview_Accounts.svg",
+     "img/lib/azure2/databases/Azure_SQL.svg",
+     "img/lib/azure2/databases/Azure_SQL_Edge.svg",
+     "img/lib/azure2/databases/Azure_SQL_Server_Stretch_Databases.svg",
+     "img/lib/azure2/databases/Azure_SQL_VM.svg",
+     "img/lib/azure2/databases/Azure_Synapse_Analytics.svg",
+     "img/lib/azure2/databases/Cache_Redis.svg",
+     "img/lib/azure2/databases/Data_Factory.svg",
+     "img/lib/azure2/databases/Elastic_Job_Agents.svg",
+     "img/lib/azure2/databases/Instance_Pools.svg",
+     "img/lib/azure2/databases/Managed_Database.svg",
+     "img/lib/azure2/databases/Oracle_Database.svg",
+     "img/lib/azure2/databases/SQL_Data_Warehouses.svg",
+     "img/lib/azure2/databases/SQL_Database.svg",
+     "img/lib/azure2/databases/SQL_Database_Fleet_Manager.svg",
+     "img/lib/azure2/databases/SQL_Elastic_Pools.svg",
+     "img/lib/azure2/databases/SQL_Managed_Instance.svg",
+     "img/lib/azure2/databases/SQL_Server.svg",
+     "img/lib/azure2/databases/SQL_Server_Registries.svg",
+     "img/lib/azure2/databases/SSIS_Lift_And_Shift_IR.svg",
+     "img/lib/azure2/databases/Virtual_Clusters.svg",
+     "img/lib/azure2/devops/API_Connections.svg",
+     "img/lib/azure2/devops/Application_Insights.svg",
+     "img/lib/azure2/devops/Azure_App_Testing.svg",
+     "img/lib/azure2/devops/Azure_DevOps.svg",
+     "img/lib/azure2/devops/Change_Analysis.svg",
+     "img/lib/azure2/devops/CloudTest.svg",
+     "img/lib/azure2/devops/Code_Optimization.svg",
+     "img/lib/azure2/devops/DevOps_Starter.svg",
+     "img/lib/azure2/devops/DevTest_Labs.svg",
+     "img/lib/azure2/devops/Lab_Accounts.svg",
+     "img/lib/azure2/devops/Lab_Services.svg",
+     "img/lib/azure2/general/All_Resources.svg",
+     "img/lib/azure2/general/Backlog.svg",
+     "img/lib/azure2/general/Biz_Talk.svg",
+     "img/lib/azure2/general/Blob_Block.svg",
+     "img/lib/azure2/general/Blob_Page.svg",
+     "img/lib/azure2/general/Branch.svg",
+     "img/lib/azure2/general/Browser.svg",
+     "img/lib/azure2/general/Bug.svg",
+     "img/lib/azure2/general/Builds.svg",
+     "img/lib/azure2/general/Cache.svg",
+     "img/lib/azure2/general/Code.svg",
+     "img/lib/azure2/general/Commit.svg",
+     "img/lib/azure2/general/Controls.svg",
+     "img/lib/azure2/general/Controls_Horizontal.svg",
+     "img/lib/azure2/general/Cost_Alerts.svg",
+     "img/lib/azure2/general/Cost_Analysis.svg",
+     "img/lib/azure2/general/Cost_Budgets.svg",
+     "img/lib/azure2/general/Cost_Management.svg",
+     "img/lib/azure2/general/Cost_Management_and_Billing.svg",
+     "img/lib/azure2/general/Counter.svg",
+     "img/lib/azure2/general/Cubes.svg",
+     "img/lib/azure2/general/Dashboard.svg",
+     "img/lib/azure2/general/Dashboard2.svg",
+     "img/lib/azure2/general/Dev_Console.svg",
+     "img/lib/azure2/general/Download.svg",
+     "img/lib/azure2/general/Error.svg",
+     "img/lib/azure2/general/Extensions.svg",
+     "img/lib/azure2/general/FTP.svg",
+     "img/lib/azure2/general/File.svg",
+     "img/lib/azure2/general/Files.svg",
+     "img/lib/azure2/general/Folder_Blank.svg",
+     "img/lib/azure2/general/Folder_Website.svg",
+     "img/lib/azure2/general/Free_Services.svg",
+     "img/lib/azure2/general/Gear.svg",
+     "img/lib/azure2/general/Globe.svg",
+     "img/lib/azure2/general/Globe_Error.svg",
+     "img/lib/azure2/general/Globe_Success.svg",
+     "img/lib/azure2/general/Globe_Warning.svg",
+     "img/lib/azure2/general/Guide.svg",
+     "img/lib/azure2/general/Heart.svg",
+     "img/lib/azure2/general/Help_and_Support.svg",
+     "img/lib/azure2/general/Image.svg",
+     "img/lib/azure2/general/Information.svg",
+     "img/lib/azure2/general/Input_Output.svg",
+     "img/lib/azure2/general/Journey_Hub.svg",
+     "img/lib/azure2/general/Launch_Portal.svg",
+     "img/lib/azure2/general/Learn.svg",
+     "img/lib/azure2/general/Load_Test.svg",
+     "img/lib/azure2/general/Location.svg",
+     "img/lib/azure2/general/Log_Streaming.svg",
+     "img/lib/azure2/general/Management_Groups.svg",
+     "img/lib/azure2/general/Management_Portal.svg",
+     "img/lib/azure2/general/Marketplace.svg",
+     "img/lib/azure2/general/Media.svg",
+     "img/lib/azure2/general/Media_File.svg",
+     "img/lib/azure2/general/Mobile.svg",
+     "img/lib/azure2/general/Mobile_Engagement.svg",
+     "img/lib/azure2/general/Module.svg",
+     "img/lib/azure2/general/Power.svg",
+     "img/lib/azure2/general/Power_Up.svg",
+     "img/lib/azure2/general/Powershell.svg",
+     "img/lib/azure2/general/Preview.svg",
+     "img/lib/azure2/general/Preview_Features.svg",
+     "img/lib/azure2/general/Process_Explorer.svg",
+     "img/lib/azure2/general/Production_Ready_Database.svg",
+     "img/lib/azure2/general/Quickstart_Center.svg",
+     "img/lib/azure2/general/Recent.svg",
+     "img/lib/azure2/general/Region_Management.svg",
+     "img/lib/azure2/general/Reservations.svg",
+     "img/lib/azure2/general/Resource_Explorer.svg",
+     "img/lib/azure2/general/Resource_Group_List.svg",
+     "img/lib/azure2/general/Resource_Groups.svg",
+     "img/lib/azure2/general/Resource_Linked.svg",
+     "img/lib/azure2/general/SSD.svg",
+     "img/lib/azure2/general/Scale.svg",
+     "img/lib/azure2/general/Scheduler.svg",
+     "img/lib/azure2/general/Search.svg",
+     "img/lib/azure2/general/Search_Grid.svg",
+     "img/lib/azure2/general/Server_Farm.svg",
+     "img/lib/azure2/general/Service_Bus.svg",
+     "img/lib/azure2/general/Service_Health.svg",
+     "img/lib/azure2/general/Storage_Azure_Files.svg",
+     "img/lib/azure2/general/Storage_Container.svg",
+     "img/lib/azure2/general/Storage_Queue.svg",
+     "img/lib/azure2/general/Subscriptions.svg",
+     "img/lib/azure2/general/TFS_VC_Repository.svg",
+     "img/lib/azure2/general/Table.svg",
+     "img/lib/azure2/general/Tag.svg",
+     "img/lib/azure2/general/Tags.svg",
+     "img/lib/azure2/general/Templates.svg",
+     "img/lib/azure2/general/Toolbox.svg",
+     "img/lib/azure2/general/Troubleshoot.svg",
+     "img/lib/azure2/general/Versions.svg",
+     "img/lib/azure2/general/Web_Slots.svg",
+     "img/lib/azure2/general/Web_Test.svg",
+     "img/lib/azure2/general/Website_Power.svg",
+     "img/lib/azure2/general/Website_Staging.svg",
+     "img/lib/azure2/general/Workbooks.svg",
+     "img/lib/azure2/general/Workflow.svg",
+     "img/lib/azure2/hybrid_multicloud/AI_at_Edge.svg",
+     "img/lib/azure2/hybrid_multicloud/Azure_Local.svg",
+     "img/lib/azure2/hybrid_multicloud/Azure_Operator_5G_Core.svg",
+     "img/lib/azure2/hybrid_multicloud/Azure_Operator_Insights.svg",
+     "img/lib/azure2/hybrid_multicloud/Azure_Operator_Nexus.svg",
+     "img/lib/azure2/hybrid_multicloud/Azure_Operator_Service_Manager.svg",
+     "img/lib/azure2/hybrid_multicloud/Azure_Programmable_Connectivity.svg",
+     "img/lib/azure2/hybrid_multicloud/Edge_Storage_Accelerator.svg",
+     "img/lib/azure2/hybrid_multicloud/Workload_Orchestration.svg",
+     "img/lib/azure2/identity/AAD_Licenses.svg",
+     "img/lib/azure2/identity/Active_Directory_Connect_Health.svg",
+     "img/lib/azure2/identity/Active_Directory_Connect_Health2.svg",
+     "img/lib/azure2/identity/Administrative_Units.svg",
+     "img/lib/azure2/identity/App_Registrations.svg",
+     "img/lib/azure2/identity/Azure_AD_B2C.svg",
+     "img/lib/azure2/identity/Azure_AD_B2C2.svg",
+     "img/lib/azure2/identity/Azure_AD_Domain_Services.svg",
+     "img/lib/azure2/identity/Azure_AD_Identity_Protection.svg",
+     "img/lib/azure2/identity/Azure_AD_Privilege_Identity_Management.svg",
+     "img/lib/azure2/identity/Azure_Active_Directory.svg",
+     "img/lib/azure2/identity/Azure_Information_Protection.svg",
+     "img/lib/azure2/identity/Custom_Azure_AD_Roles.svg",
+     "img/lib/azure2/identity/Enterprise_Applications.svg",
+     "img/lib/azure2/identity/Entra_Connect.svg",
+     "img/lib/azure2/identity/Entra_Domain_Services.svg",
+     "img/lib/azure2/identity/Entra_Global_Secure_Access.svg",
+     "img/lib/azure2/identity/Entra_ID_Protection.svg",
+     "img/lib/azure2/identity/Entra_Internet_Access.svg",
+     "img/lib/azure2/identity/Entra_Managed_Identities.svg",
+     "img/lib/azure2/identity/Entra_Private_Access.svg",
+     "img/lib/azure2/identity/Entra_Privileged_Identity_Management.svg",
+     "img/lib/azure2/identity/Entra_Verified_ID.svg",
+     "img/lib/azure2/identity/External_ID.svg",
+     "img/lib/azure2/identity/External_Identities.svg",
+     "img/lib/azure2/identity/Groups.svg",
+     "img/lib/azure2/identity/Identity_Governance.svg",
+     "img/lib/azure2/identity/Managed_Identities.svg",
+     "img/lib/azure2/identity/Multi_Factor_Authentication.svg",
+     "img/lib/azure2/identity/PIM.svg",
+     "img/lib/azure2/identity/Security.svg",
+     "img/lib/azure2/identity/Tenant_Properties.svg",
+     "img/lib/azure2/identity/User_Settings.svg",
+     "img/lib/azure2/identity/Users.svg",
+     "img/lib/azure2/identity/Verifiable_Credentials.svg",
+     "img/lib/azure2/identity/Verification_As_A_Service.svg",
+     "img/lib/azure2/integration/AI_Gateway.svg",
+     "img/lib/azure2/integration/API_Management_Services.svg",
+     "img/lib/azure2/integration/App_Configuration.svg",
+     "img/lib/azure2/integration/Azure_API_for_FHIR.svg",
+     "img/lib/azure2/integration/Azure_Data_Catalog.svg",
+     "img/lib/azure2/integration/Azure_PubSub.svg",
+     "img/lib/azure2/integration/Event_Grid_Domains.svg",
+     "img/lib/azure2/integration/Event_Grid_Subscriptions.svg",
+     "img/lib/azure2/integration/Event_Grid_Topics.svg",
+     "img/lib/azure2/integration/Integration_Accounts.svg",
+     "img/lib/azure2/integration/Integration_Environments.svg",
+     "img/lib/azure2/integration/Integration_Service_Environments.svg",
+     "img/lib/azure2/integration/Logic_Apps.svg",
+     "img/lib/azure2/integration/Logic_Apps_Custom_Connector.svg",
+     "img/lib/azure2/integration/Logic_Apps_Template.svg",
+     "img/lib/azure2/integration/Partner_Namespace.svg",
+     "img/lib/azure2/integration/Partner_Registration.svg",
+     "img/lib/azure2/integration/Partner_Topic.svg",
+     "img/lib/azure2/integration/Relays.svg",
+     "img/lib/azure2/integration/SQL_Data_Warehouses.svg",
+     "img/lib/azure2/integration/SendGrid_Accounts.svg",
+     "img/lib/azure2/integration/Service_Bus.svg",
+     "img/lib/azure2/integration/Software_as_a_Service.svg",
+     "img/lib/azure2/integration/System_Topic.svg",
+     "img/lib/azure2/internet_of_things/Digital_Twins.svg",
+     "img/lib/azure2/internet_of_things/Logic_Apps.svg",
+     "img/lib/azure2/internet_of_things/Time_Series_Insights_Access_Policies.svg",
+     "img/lib/azure2/intune/Azure_AD_Roles_and_Administrators.svg",
+     "img/lib/azure2/intune/Client_Apps.svg",
+     "img/lib/azure2/intune/Device_Compliance.svg",
+     "img/lib/azure2/intune/Device_Configuration.svg",
+     "img/lib/azure2/intune/Device_Enrollment.svg",
+     "img/lib/azure2/intune/Device_Security_Apple.svg",
+     "img/lib/azure2/intune/Device_Security_Google.svg",
+     "img/lib/azure2/intune/Device_Security_Windows.svg",
+     "img/lib/azure2/intune/Devices.svg",
+     "img/lib/azure2/intune/Engage_Center_Connect.svg",
+     "img/lib/azure2/intune/Exchange_Access.svg",
+     "img/lib/azure2/intune/Intune.svg",
+     "img/lib/azure2/intune/Intune_For_Education.svg",
+     "img/lib/azure2/intune/Mindaro.svg",
+     "img/lib/azure2/intune/Security_Baselines.svg",
+     "img/lib/azure2/intune/Software_Updates.svg",
+     "img/lib/azure2/intune/Tenant_Status.svg",
+     "img/lib/azure2/intune/eBooks.svg",
+     "img/lib/azure2/iot/Azure_IoT_Operations.svg",
+     "img/lib/azure2/iot/Azure_Maps_Accounts.svg",
+     "img/lib/azure2/iot/Azure_Stack_HCI_Sizer.svg",
+     "img/lib/azure2/iot/Device_Provisioning_Services.svg",
+     "img/lib/azure2/iot/Digital_Twins.svg",
+     "img/lib/azure2/iot/Event_Hubs.svg",
+     "img/lib/azure2/iot/Function_Apps.svg",
+     "img/lib/azure2/iot/Hybrid_Connectivity_Hub.svg",
+     "img/lib/azure2/iot/Industrial_IoT.svg",
+     "img/lib/azure2/iot/IoT_Central_Applications.svg",
+     "img/lib/azure2/iot/IoT_Edge.svg",
+     "img/lib/azure2/iot/IoT_Hub.svg",
+     "img/lib/azure2/iot/Logic_Apps.svg",
+     "img/lib/azure2/iot/Notification_Hubs.svg",
+     "img/lib/azure2/iot/Stack_HCI_Premium.svg",
+     "img/lib/azure2/iot/Stream_Analytics_Jobs.svg",
+     "img/lib/azure2/iot/Time_Series_Data_Sets.svg",
+     "img/lib/azure2/iot/Time_Series_Insights_Environments.svg",
+     "img/lib/azure2/iot/Time_Series_Insights_Event_Sources.svg",
+     "img/lib/azure2/iot/Windows10_Core_Services.svg",
+     "img/lib/azure2/management_governance/Activity_Log.svg",
+     "img/lib/azure2/management_governance/Advisor.svg",
+     "img/lib/azure2/management_governance/Alerts.svg",
+     "img/lib/azure2/management_governance/Application_Insights.svg",
+     "img/lib/azure2/management_governance/Arc_Machines.svg",
+     "img/lib/azure2/management_governance/Automation_Accounts.svg",
+     "img/lib/azure2/management_governance/Azure_Arc.svg",
+     "img/lib/azure2/management_governance/Azure_Lighthouse.svg",
+     "img/lib/azure2/management_governance/Blueprints.svg",
+     "img/lib/azure2/management_governance/Compliance.svg",
+     "img/lib/azure2/management_governance/Cost_Management_and_Billing.svg",
+     "img/lib/azure2/management_governance/Customer_Lockbox_for_MS_Azure.svg",
+     "img/lib/azure2/management_governance/Diagnostics_Settings.svg",
+     "img/lib/azure2/management_governance/Education.svg",
+     "img/lib/azure2/management_governance/Landing_Zone.svg",
+     "img/lib/azure2/management_governance/Log_Analytics_Workspaces.svg",
+     "img/lib/azure2/management_governance/MachinesAzureArc.svg",
+     "img/lib/azure2/management_governance/Managed_Applications_Center.svg",
+     "img/lib/azure2/management_governance/Managed_Desktop.svg",
+     "img/lib/azure2/management_governance/Metrics.svg",
+     "img/lib/azure2/management_governance/Monitor.svg",
+     "img/lib/azure2/management_governance/My_Customers.svg",
+     "img/lib/azure2/management_governance/Operation_Log_Classic.svg",
+     "img/lib/azure2/management_governance/Policy.svg",
+     "img/lib/azure2/management_governance/Recovery_Services_Vaults.svg",
+     "img/lib/azure2/management_governance/Resource_Graph_Explorer.svg",
+     "img/lib/azure2/management_governance/Resources_Provider.svg",
+     "img/lib/azure2/management_governance/Scheduler_Job_Collections.svg",
+     "img/lib/azure2/management_governance/Service_Catalog_MAD.svg",
+     "img/lib/azure2/management_governance/Service_Group_Relationships.svg",
+     "img/lib/azure2/management_governance/Service_Providers.svg",
+     "img/lib/azure2/management_governance/Solutions.svg",
+     "img/lib/azure2/management_governance/Universal_Print.svg",
+     "img/lib/azure2/management_governance/User_Privacy.svg",
+     "img/lib/azure2/menu/Keys.svg",
+     "img/lib/azure2/migrate/Azure_Migrate.svg",
+     "img/lib/azure2/migrate/Cost_Management_and_Billing.svg",
+     "img/lib/azure2/migrate/Data_Box.svg",
+     "img/lib/azure2/migrate/Data_Box_Edge.svg",
+     "img/lib/azure2/migrate/Recovery_Services_Vaults.svg",
+     "img/lib/azure2/mixed_reality/Remote_Rendering.svg",
+     "img/lib/azure2/mixed_reality/Spatial_Anchor_Accounts.svg",
+     "img/lib/azure2/monitor/SAP_Azure_Monitor.svg",
+     "img/lib/azure2/networking/ATM_Multistack.svg",
+     "img/lib/azure2/networking/Application_Gateway_Containers.svg",
+     "img/lib/azure2/networking/Application_Gateways.svg",
+     "img/lib/azure2/networking/Azure_Access_Point.svg",
+     "img/lib/azure2/networking/Azure_Communications_Gateway.svg",
+     "img/lib/azure2/networking/Azure_Firewall_Manager.svg",
+     "img/lib/azure2/networking/Azure_Firewall_Policy.svg",
+     "img/lib/azure2/networking/Bastions.svg",
+     "img/lib/azure2/networking/CDN_Profiles.svg",
+     "img/lib/azure2/networking/Connections.svg",
+     "img/lib/azure2/networking/DDoS_Custom_Policy.svg",
+     "img/lib/azure2/networking/DDoS_Protection_Plans.svg",
+     "img/lib/azure2/networking/DNS_Multistack.svg",
+     "img/lib/azure2/networking/DNS_Private_Resolver.svg",
+     "img/lib/azure2/networking/DNS_Security_Policy.svg",
+     "img/lib/azure2/networking/DNS_Zones.svg",
+     "img/lib/azure2/networking/Edge_Actions.svg",
+     "img/lib/azure2/networking/ExpressRoute_Circuits.svg",
+     "img/lib/azure2/networking/Firewalls.svg",
+     "img/lib/azure2/networking/Front_Doors.svg",
+     "img/lib/azure2/networking/IP_Address_manager.svg",
+     "img/lib/azure2/networking/IP_Groups.svg",
+     "img/lib/azure2/networking/Load_Balancer_Hub.svg",
+     "img/lib/azure2/networking/Load_Balancer_Hub2.svg",
+     "img/lib/azure2/networking/Load_Balancers.svg",
+     "img/lib/azure2/networking/Local_Network_Gateways.svg",
+     "img/lib/azure2/networking/NAT.svg",
+     "img/lib/azure2/networking/Network_Foundation_Hub.svg",
+     "img/lib/azure2/networking/Network_Interfaces.svg",
+     "img/lib/azure2/networking/Network_Security_Groups.svg",
+     "img/lib/azure2/networking/Network_Security_Hub.svg",
+     "img/lib/azure2/networking/Network_Watcher.svg",
+     "img/lib/azure2/networking/On_Premises_Data_Gateways.svg",
+     "img/lib/azure2/networking/Private_Endpoint.svg",
+     "img/lib/azure2/networking/Private_Link.svg",
+     "img/lib/azure2/networking/Private_Link_Hub.svg",
+     "img/lib/azure2/networking/Private_Link_Service.svg",
+     "img/lib/azure2/networking/Proximity_Placement_Groups.svg",
+     "img/lib/azure2/networking/Public_IP_Addresses.svg",
+     "img/lib/azure2/networking/Public_IP_Addresses_Classic.svg",
+     "img/lib/azure2/networking/Public_IP_Prefixes.svg",
+     "img/lib/azure2/networking/Reserved_IP_Addresses_Classic.svg",
+     "img/lib/azure2/networking/Resource_Management_Private_Link.svg",
+     "img/lib/azure2/networking/Route_Filters.svg",
+     "img/lib/azure2/networking/Route_Tables.svg",
+     "img/lib/azure2/networking/Service_Endpoint_Policies.svg",
+     "img/lib/azure2/networking/Spot_VM.svg",
+     "img/lib/azure2/networking/Spot_VMSS.svg",
+     "img/lib/azure2/networking/Subnet.svg",
+     "img/lib/azure2/networking/Traffic_Manager_Profiles.svg",
+     "img/lib/azure2/networking/VNet_Appliance.svg",
+     "img/lib/azure2/networking/VPN_Client_Windows.svg",
+     "img/lib/azure2/networking/Virtual_Network_Gateways.svg",
+     "img/lib/azure2/networking/Virtual_Networks.svg",
+     "img/lib/azure2/networking/Virtual_Networks_Classic.svg",
+     "img/lib/azure2/networking/Virtual_Router.svg",
+     "img/lib/azure2/networking/Virtual_WAN_Hub.svg",
+     "img/lib/azure2/networking/Virtual_WANs.svg",
+     "img/lib/azure2/networking/Web_Application_Firewall_Policies_WAF.svg",
+     "img/lib/azure2/other/ACS_Solutions_Builder.svg",
+     "img/lib/azure2/other/AKS_Automatic.svg",
+     "img/lib/azure2/other/AKS_Istio.svg",
+     "img/lib/azure2/other/API_Proxy.svg",
+     "img/lib/azure2/other/AVS_VM.svg",
+     "img/lib/azure2/other/App_Compliance_Automation.svg",
+     "img/lib/azure2/other/App_Space_Component.svg",
+     "img/lib/azure2/other/Aquila.svg",
+     "img/lib/azure2/other/Arc_Data_services.svg",
+     "img/lib/azure2/other/Arc_Kubernetes.svg",
+     "img/lib/azure2/other/Arc_PostgreSQL.svg",
+     "img/lib/azure2/other/Arc_SQL_Managed_Instance.svg",
+     "img/lib/azure2/other/Arc_SQL_Server.svg",
+     "img/lib/azure2/other/AzureAttestation.svg",
+     "img/lib/azure2/other/Azure_A.svg",
+     "img/lib/azure2/other/Azure_Backup_Center.svg",
+     "img/lib/azure2/other/Azure_Center_for_SAP.svg",
+     "img/lib/azure2/other/Azure_Chaos_Studio.svg",
+     "img/lib/azure2/other/Azure_Cloud_Shell.svg",
+     "img/lib/azure2/other/Azure_Communication_Services.svg",
+     "img/lib/azure2/other/Azure_Consumption_Commitment.svg",
+     "img/lib/azure2/other/Azure_Data_Sharing.svg",
+     "img/lib/azure2/other/Azure_Data_Transfer.svg",
+     "img/lib/azure2/other/Azure_Deployment_Environments.svg",
+     "img/lib/azure2/other/Azure_Dev_Tunnels.svg",
+     "img/lib/azure2/other/Azure_Edge_Hardware_Center.svg",
+     "img/lib/azure2/other/Azure_Enclaves.svg",
+     "img/lib/azure2/other/Azure_HPC_Workbench.svg",
+     "img/lib/azure2/other/Azure_Load_Testing.svg",
+     "img/lib/azure2/other/Azure_Monitor_Dashboard.svg",
+     "img/lib/azure2/other/Azure_Monitor_Pipeline.svg",
+     "img/lib/azure2/other/Azure_Network_Function_Manager.svg",
+     "img/lib/azure2/other/Azure_Network_Function_Manager_Functions.svg",
+     "img/lib/azure2/other/Azure_Network_Manager.svg",
+     "img/lib/azure2/other/Azure_Orbital.svg",
+     "img/lib/azure2/other/Azure_Quotas.svg",
+     "img/lib/azure2/other/Azure_Sphere.svg",
+     "img/lib/azure2/other/Azure_Storage_Mover.svg",
+     "img/lib/azure2/other/Azure_Support_Center_Blue.svg",
+     "img/lib/azure2/other/Azure_Sustainability.svg",
+     "img/lib/azure2/other/Azure_Video_Indexer.svg",
+     "img/lib/azure2/other/Azurite.svg",
+     "img/lib/azure2/other/Backup_Vault.svg",
+     "img/lib/azure2/other/Bare_Metal_Infrastructure.svg",
+     "img/lib/azure2/other/Breeze.svg",
+     "img/lib/azure2/other/Business_Process_Tracking.svg",
+     "img/lib/azure2/other/Central_Service_Instance_for_SAP.svg",
+     "img/lib/azure2/other/Ceres.svg",
+     "img/lib/azure2/other/Cloud_Services_(extended_support).svg",
+     "img/lib/azure2/other/Compliance_Center.svg",
+     "img/lib/azure2/other/Compute_Fleet.svg",
+     "img/lib/azure2/other/Confidential_Ledger.svg",
+     "img/lib/azure2/other/Connected_Cache.svg",
+     "img/lib/azure2/other/Connected_Vehicle_Platform.svg",
+     "img/lib/azure2/other/Container_App_Environments.svg",
+     "img/lib/azure2/other/Cost_Export.svg",
+     "img/lib/azure2/other/Custom_IP_Prefix.svg",
+     "img/lib/azure2/other/Dashboard_Hub.svg",
+     "img/lib/azure2/other/Data_Collection_Rules.svg",
+     "img/lib/azure2/other/Database_Instance_For_SAP.svg",
+     "img/lib/azure2/other/Dedicated_HSM.svg",
+     "img/lib/azure2/other/Defender_CM_Local_Manager.svg",
+     "img/lib/azure2/other/Defender_DCS_Controller.svg",
+     "img/lib/azure2/other/Defender_Distributer_Control_System.svg",
+     "img/lib/azure2/other/Defender_Engineering_Station.svg",
+     "img/lib/azure2/other/Defender_External_Management.svg",
+     "img/lib/azure2/other/Defender_Freezer_Monitor.svg",
+     "img/lib/azure2/other/Defender_HMI.svg",
+     "img/lib/azure2/other/Defender_Historian.svg",
+     "img/lib/azure2/other/Defender_Industrial_Packaging_System.svg",
+     "img/lib/azure2/other/Defender_Industrial_Printer.svg",
+     "img/lib/azure2/other/Defender_Industrial_Robot.svg",
+     "img/lib/azure2/other/Defender_Industrial_Scale_System.svg",
+     "img/lib/azure2/other/Defender_Marquee.svg",
+     "img/lib/azure2/other/Defender_Meter.svg",
+     "img/lib/azure2/other/Defender_PLC.svg",
+     "img/lib/azure2/other/Defender_Pneumatic_Device.svg",
+     "img/lib/azure2/other/Defender_Programable_Board.svg",
+     "img/lib/azure2/other/Defender_RTU.svg",
+     "img/lib/azure2/other/Defender_Relay.svg",
+     "img/lib/azure2/other/Defender_Robot_Controller.svg",
+     "img/lib/azure2/other/Defender_Sensor.svg",
+     "img/lib/azure2/other/Defender_Slot.svg",
+     "img/lib/azure2/other/Defender_Web_Guiding_System.svg",
+     "img/lib/azure2/other/Detonation.svg",
+     "img/lib/azure2/other/Device_Update_IoT_Hub.svg",
+     "img/lib/azure2/other/Disconnected_Operations.svg",
+     "img/lib/azure2/other/Disk_Pool.svg",
+     "img/lib/azure2/other/Edge_Management.svg",
+     "img/lib/azure2/other/Elastic_SAN.svg",
+     "img/lib/azure2/other/Entra_Connect_Health.svg",
+     "img/lib/azure2/other/Entra_Connect_Sync.svg",
+     "img/lib/azure2/other/Entra_Identity.svg",
+     "img/lib/azure2/other/Exchange_On_Premises_Access.svg",
+     "img/lib/azure2/other/ExpressRoute_Direct.svg",
+     "img/lib/azure2/other/Express_Route_Traffic_Collector.svg",
+     "img/lib/azure2/other/FHIR_Service.svg",
+     "img/lib/azure2/other/Fiji.svg",
+     "img/lib/azure2/other/Grafana.svg",
+     "img/lib/azure2/other/HDI_AKS_Cluster.svg",
+     "img/lib/azure2/other/IcM_Troubleshooting.svg",
+     "img/lib/azure2/other/Image_Definition.svg",
+     "img/lib/azure2/other/Image_Version.svg",
+     "img/lib/azure2/other/Instance_Pools.svg",
+     "img/lib/azure2/other/Internet_Analyzer_Profiles.svg",
+     "img/lib/azure2/other/Intune_Trends.svg",
+     "img/lib/azure2/other/Kubernetes_Fleet_Manager.svg",
+     "img/lib/azure2/other/Load_Testing.svg",
+     "img/lib/azure2/other/Local_Network_Gateways.svg",
+     "img/lib/azure2/other/Log_Analytics_Query_Pack.svg",
+     "img/lib/azure2/other/MS_Dev_Box.svg",
+     "img/lib/azure2/other/Managed_DevOps_Pools.svg",
+     "img/lib/azure2/other/Managed_File_Shares.svg",
+     "img/lib/azure2/other/Managed_Instance_Apache_Cassandra.svg",
+     "img/lib/azure2/other/Marketplace_Management.svg",
+     "img/lib/azure2/other/MedTech_Service.svg",
+     "img/lib/azure2/other/Microsoft_Discovery.svg",
+     "img/lib/azure2/other/Mission_Landing_Zone.svg",
+     "img/lib/azure2/other/Modular_Data_Center.svg",
+     "img/lib/azure2/other/Monitor_Health_Models.svg",
+     "img/lib/azure2/other/Network_Security_Perimeters.svg",
+     "img/lib/azure2/other/OSConfig.svg",
+     "img/lib/azure2/other/Open_Supply_Chain_Platform.svg",
+     "img/lib/azure2/other/Peering_Service.svg",
+     "img/lib/azure2/other/Peerings.svg",
+     "img/lib/azure2/other/Private_Endpoints.svg",
+     "img/lib/azure2/other/Private_Mobile_Network.svg",
+     "img/lib/azure2/other/Prometheus.svg",
+     "img/lib/azure2/other/RTOS.svg",
+     "img/lib/azure2/other/Reserved_Capacity.svg",
+     "img/lib/azure2/other/Reserved_Capacity_Groups.svg",
+     "img/lib/azure2/other/Resiliency.svg",
+     "img/lib/azure2/other/Resource_Guard.svg",
+     "img/lib/azure2/other/Resource_Mover.svg",
+     "img/lib/azure2/other/SCVMM_Management_Servers.svg",
+     "img/lib/azure2/other/SSH_Keys.svg",
+     "img/lib/azure2/other/Savings_Plan.svg",
+     "img/lib/azure2/other/Sonic_Dash.svg",
+     "img/lib/azure2/other/Storage_Actions.svg",
+     "img/lib/azure2/other/Storage_Tasks.svg",
+     "img/lib/azure2/other/Targets_Management.svg",
+     "img/lib/azure2/other/Template_Specs.svg",
+     "img/lib/azure2/other/Test_Base.svg",
+     "img/lib/azure2/other/Universal_Print.svg",
+     "img/lib/azure2/other/Update_Center.svg",
+     "img/lib/azure2/other/VM_Application_Definition.svg",
+     "img/lib/azure2/other/VM_Application_Version.svg",
+     "img/lib/azure2/other/Video_Analyzers.svg",
+     "img/lib/azure2/other/Virtual_Enclaves.svg",
+     "img/lib/azure2/other/Virtual_Instance_for_SAP.svg",
+     "img/lib/azure2/other/WAC.svg",
+     "img/lib/azure2/other/WAC_Installer.svg",
+     "img/lib/azure2/other/Web_App_Database.svg",
+     "img/lib/azure2/other/Web_Jobs.svg",
+     "img/lib/azure2/other/Windows_Notification_Services.svg",
+     "img/lib/azure2/other/Windows_Virtual_Desktop.svg",
+     "img/lib/azure2/other/Worker_Container_App.svg",
+     "img/lib/azure2/other/Workspace_Gateway.svg",
+     "img/lib/azure2/power_platform/AIBuilder.svg",
+     "img/lib/azure2/power_platform/CopilotStudio.svg",
+     "img/lib/azure2/power_platform/Dataverse.svg",
+     "img/lib/azure2/power_platform/PowerApps.svg",
+     "img/lib/azure2/power_platform/PowerAutomate.svg",
+     "img/lib/azure2/power_platform/PowerBI.svg",
+     "img/lib/azure2/power_platform/PowerFx.svg",
+     "img/lib/azure2/power_platform/PowerPages.svg",
+     "img/lib/azure2/power_platform/PowerPlatform.svg",
+     "img/lib/azure2/preview/Azure_Cloud_Shell.svg",
+     "img/lib/azure2/preview/Azure_Sphere.svg",
+     "img/lib/azure2/preview/Azure_Workbooks.svg",
+     "img/lib/azure2/preview/IoT_Edge.svg",
+     "img/lib/azure2/preview/Private_Link_Hub.svg",
+     "img/lib/azure2/preview/RTOS.svg",
+     "img/lib/azure2/preview/Static_Apps.svg",
+     "img/lib/azure2/preview/Time_Series_Data_Sets.svg",
+     "img/lib/azure2/preview/Web_Environment.svg",
+     "img/lib/azure2/security/Application_Security_Groups.svg",
+     "img/lib/azure2/security/Azure_AD_Risky_Signins.svg",
+     "img/lib/azure2/security/Azure_AD_Risky_Users.svg",
+     "img/lib/azure2/security/Azure_Defender.svg",
+     "img/lib/azure2/security/Azure_Sentinel.svg",
+     "img/lib/azure2/security/Conditional_Access.svg",
+     "img/lib/azure2/security/Detonation.svg",
+     "img/lib/azure2/security/ExtendedSecurityUpdates.svg",
+     "img/lib/azure2/security/Identity_Secure_Score.svg",
+     "img/lib/azure2/security/Key_Vaults.svg",
+     "img/lib/azure2/security/Keys.svg",
+     "img/lib/azure2/security/MS_Defender_EASM.svg",
+     "img/lib/azure2/security/Multifactor_Authentication.svg",
+     "img/lib/azure2/security/Security_Center.svg",
+     "img/lib/azure2/storage/Azure_Fileshare.svg",
+     "img/lib/azure2/storage/Azure_HCP_Cache.svg",
+     "img/lib/azure2/storage/Azure_NetApp_Files.svg",
+     "img/lib/azure2/storage/Azure_Stack_Edge.svg",
+     "img/lib/azure2/storage/Data_Box.svg",
+     "img/lib/azure2/storage/Data_Box_Edge.svg",
+     "img/lib/azure2/storage/Data_Lake_Storage_Gen1.svg",
+     "img/lib/azure2/storage/Data_Share_Invitations.svg",
+     "img/lib/azure2/storage/Data_Shares.svg",
+     "img/lib/azure2/storage/Data_Virtualization.svg",
+     "img/lib/azure2/storage/Import_Export_Jobs.svg",
+     "img/lib/azure2/storage/Recovery_Services_Vaults.svg",
+     "img/lib/azure2/storage/StorSimple_Data_Managers.svg",
+     "img/lib/azure2/storage/StorSimple_Device_Managers.svg",
+     "img/lib/azure2/storage/Storage_Accounts.svg",
+     "img/lib/azure2/storage/Storage_Accounts_Classic.svg",
+     "img/lib/azure2/storage/Storage_Explorer.svg",
+     "img/lib/azure2/storage/Storage_Hubs.svg",
+     "img/lib/azure2/storage/Storage_Sync_Services.svg",
+     "img/lib/azure2/web/API_Center.svg",
+     "img/lib/azure2/web/Agentic_Web_Apps.svg",
+     "img/lib/azure2/web/App_Space.svg",
+     "img/lib/azure2/web/Azure_Media_Service.svg",
+     "img/lib/azure2/web/Notification_Hub_Namespaces.svg",
+     "img/lib/azure2/web/SignalR.svg"
+    ]
+   },
+   "drawio_library.GCP3_PALETTE_SIZES": {
+    "agents": [
+     50.0,
+     49.6
+    ],
+    "aihypercomputer": [
+     50.0,
+     50.0
+    ],
+    "aimachinelearning": [
+     50.0,
+     49.8
+    ],
+    "alloydb": [
+     49.9,
+     50.0
+    ],
+    "anthos": [
+     50.0,
+     49.5
+    ],
+    "apigee": [
+     50.0,
+     48.7
+    ],
+    "bigquery": [
+     50.0,
+     49.8
+    ],
+    "businessintelligence": [
+     50.0,
+     49.6
+    ],
+    "cloud_storage": [
+     49.9,
+     50.0
+    ],
+    "cloudrun": [
+     50.0,
+     49.7
+    ],
+    "cloudspanner": [
+     50.0,
+     45.7
+    ],
+    "cloudsql": [
+     50.0,
+     49.6
+    ],
+    "collaboration": [
+     50.0,
+     34.5
+    ],
+    "compute": [
+     36.4,
+     50.0
+    ],
+    "computeengine": [
+     50.0,
+     50.0
+    ],
+    "containers": [
+     43.1,
+     50.0
+    ],
+    "dataanalytics": [
+     50.0,
+     49.4
+    ],
+    "databases": [
+     36.3,
+     50.0
+    ],
+    "developer_tools": [
+     50.0,
+     49.8
+    ],
+    "devops": [
+     50.0,
+     50.0
+    ],
+    "distributedcloud": [
+     50.0,
+     50.0
+    ],
+    "gke": [
+     45.4,
+     50.0
+    ],
+    "hybridmulticloud": [
+     50.0,
+     50.0
+    ],
+    "hyperdisk": [
+     50.0,
+     43.3
+    ],
+    "integrationservices": [
+     36.2,
+     50.0
+    ],
+    "looker": [
+     36.6,
+     50.0
+    ],
+    "managementtools": [
+     50.0,
+     50.0
+    ],
+    "mandiant": [
+     46.1,
+     50.0
+    ],
+    "mapsgeospatial": [
+     50.0,
+     49.9
+    ],
+    "marketplace": [
+     50.0,
+     49.9
+    ],
+    "mediaservices": [
+     50.0,
+     50.0
+    ],
+    "migration": [
+     50.0,
+     49.8
+    ],
+    "mixedreality": [
+     50.0,
+     36.4
+    ],
+    "networking": [
+     50.0,
+     50.0
+    ],
+    "observability": [
+     50.0,
+     50.0
+    ],
+    "operations": [
+     50.0,
+     50.0
+    ],
+    "secops": [
+     46.0,
+     50.0
+    ],
+    "securitycommandcenter": [
+     46.1,
+     50.0
+    ],
+    "securityidentity": [
+     44.9,
+     50.0
+    ],
+    "serverlesscomputing": [
+     50.0,
+     50.0
+    ],
+    "storage": [
+     36.3,
+     50.0
+    ],
+    "threatintelligence": [
+     50.0,
+     50.0
+    ],
+    "vertexai": [
+     50.0,
+     49.5
+    ],
+    "web3": [
+     50.0,
+     50.0
+    ],
+    "webmobile": [
+     50.0,
+     50.0
+    ]
+   },
+   "drawio_library.GCP3_SHAPES": {
+    "agents": "#9aa0a6",
+    "aihypercomputer": "#4285f4",
+    "aimachinelearning": "#9aa0a6",
+    "alloydb": "#4285f4",
+    "anthos": "#4285f4",
+    "apigee": "#4285f4",
+    "bigquery": "#4285f4",
+    "businessintelligence": "#9aa0a6",
+    "cloud_storage": "#4285f4",
+    "cloudrun": "#4285f4",
+    "cloudspanner": "#4285f4",
+    "cloudsql": "#4285f4",
+    "collaboration": "#9aa0a6",
+    "compute": "#9aa0a6",
+    "computeengine": "#4285f4",
+    "containers": "#9aa0a6",
+    "dataanalytics": "#9aa0a6",
+    "databases": "#9aa0a6",
+    "developer_tools": "#9aa0a6",
+    "devops": "#9aa0a6",
+    "distributedcloud": "#4285f4",
+    "gke": "#4285f4",
+    "hybridmulticloud": "#9aa0a6",
+    "hyperdisk": "#4285f4",
+    "integrationservices": "#9aa0a6",
+    "looker": "#4285f4",
+    "managementtools": "#9aa0a6",
+    "mandiant": "#4285f4",
+    "mapsgeospatial": "#9aa0a6",
+    "marketplace": "#9aa0a6",
+    "mediaservices": "#9aa0a6",
+    "migration": "#9aa0a6",
+    "mixedreality": "#9aa0a6",
+    "networking": "#9aa0a6",
+    "observability": "#9aa0a6",
+    "operations": "#9aa0a6",
+    "secops": "#4285f4",
+    "securitycommandcenter": "#4285f4",
+    "securityidentity": "#9aa0a6",
+    "serverlesscomputing": "#9aa0a6",
+    "storage": "#9aa0a6",
+    "threatintelligence": "#4285f4",
+    "vertexai": "#4285f4",
+    "web3": "#9aa0a6",
+    "webmobile": "#9aa0a6"
+   },
+   "drawio_resicon_colors.AWS_RESICON_FILL_COLORS": {
+    "activate": "#C925D1",
+    "alexa_for_business": "#DD344C",
+    "all_products": "#5A6C86",
+    "amplify": "#DD344C",
+    "analytics": "#8C4FFF",
+    "apache_mxnet_on_aws": "#01A88D",
+    "api_gateway": "#8C4FFF",
+    "app_config": "#E7157B",
+    "app_mesh": "#8C4FFF",
+    "app_runner": "#ED7100",
+    "app_studio": "#01A88D",
+    "app_wizard": "#E7157B",
+    "appfabric": "#DD344C",
+    "appflow": "#E7157B",
+    "application_auto_scaling": "#E7157B",
+    "application_composer": "#C925D1",
+    "application_cost_profiler": "#7AA116",
+    "application_discovery_service": "#01A88D",
+    "application_integration": "#E7157B",
+    "application_recovery_controller": "#8C4FFF",
+    "appstream_20": "#01A88D",
+    "appsync": "#E7157B",
+    "ar_vr": "#BC1356",
+    "artifact": "#DD344C",
+    "athena": "#8C4FFF",
+    "audit_manager": "#DD344C",
+    "augmented_ai": "#01A88D",
+    "aurora": "#C925D1",
+    "auto_scaling2": "#ED7100",
+    "auto_scaling3": "#ED7100",
+    "autoscaling": "#E7157B",
+    "b2b_data_interchange": "#E7157B",
+    "backint_agent": "#E7157B",
+    "backup": "#7AA116",
+    "batch": "#ED7100",
+    "bedrock": "#01A88D",
+    "bedrock_agentcore": "#01A88D",
+    "blockchain": "#ED7100",
+    "bottlerocket": "#ED7100",
+    "braket": "#ED7100",
+    "budgets_2": "#7AA116",
+    "business_application": "#DD344C",
+    "certificate_manager_3": "#DD344C",
+    "chatbot": "#E7157B",
+    "chime": "#DD344C",
+    "chime_sdk": "#DD344C",
+    "clean_rooms": "#8C4FFF",
+    "client_vpn": "#8C4FFF",
+    "cloud9": "#C925D1",
+    "cloud_control_api": "#C925D1",
+    "cloud_development_kit": "#C925D1",
+    "cloud_directory": "#DD344C",
+    "cloud_map": "#8C4FFF",
+    "cloud_wan": "#8C4FFF",
+    "cloudendure_disaster_recovery": "#7AA116",
+    "cloudendure_migration": "#01A88D",
+    "cloudformation": "#E7157B",
+    "cloudfront": "#8C4FFF",
+    "cloudhsm": "#DD344C",
+    "cloudsearch2": "#8C4FFF",
+    "cloudshell": "#C925D1",
+    "cloudtrail": "#E7157B",
+    "cloudwatch_2": "#E7157B",
+    "codeartifact": "#C925D1",
+    "codebuild": "#C925D1",
+    "codecatalyst": "#C925D1",
+    "codecommit": "#C925D1",
+    "codedeploy": "#C925D1",
+    "codeguru": "#E7157B",
+    "codeguru_2": "#01A88D",
+    "codepipeline": "#C925D1",
+    "codestar": "#C925D1",
+    "codewhisperer": "#01A88D",
+    "cognito": "#DD344C",
+    "command_line_interface": "#E7157B",
+    "comprehend": "#01A88D",
+    "comprehend_medical": "#01A88D",
+    "compute": "#ED7100",
+    "compute_optimizer": "#E7157B",
+    "config": "#E7157B",
+    "connect": "#3334B9",
+    "contact_center": "#DD344C",
+    "containers": "#ED7100",
+    "control_tower": "#E7157B",
+    "corretto": "#C925D1",
+    "cost_and_usage_report": "#7AA116",
+    "cost_explorer": "#7AA116",
+    "cost_management": "#7AA116",
+    "custom_billing_manager": "#7AA116",
+    "customer_enablement": "#C925D1",
+    "customer_engagement": "#3334B9",
+    "data_exchange": "#8C4FFF",
+    "data_pipeline": "#8C4FFF",
+    "data_transfer_terminal": "#01A88D",
+    "database": "#C925D1",
+    "database_migration_service": "#01A88D",
+    "datasync": "#01A88D",
+    "datazone": "#8C4FFF",
+    "deadline_cloud": "#ED7100",
+    "deep_learning_amis": "#01A88D",
+    "deep_learning_containers": "#01A88D",
+    "deepcomposer": "#01A88D",
+    "deeplens": "#01A88D",
+    "deepracer": "#01A88D",
+    "desktop_and_app_streaming": "#01A88D",
+    "detective": "#DD344C",
+    "developer_tools": "#C925D1",
+    "device_farm": "#DD344C",
+    "devops_agent": "#E7157B",
+    "devops_guru": "#01A88D",
+    "direct_connect": "#8C4FFF",
+    "directory_service": "#DD344C",
+    "distro_for_opentelemetry": "#E7157B",
+    "documentdb_with_mongodb_compatibility": "#C925D1",
+    "dynamodb": "#C925D1",
+    "ec2": "#ED7100",
+    "ec2_image_builder": "#ED7100",
+    "ecr": "#ED7100",
+    "ecs": "#ED7100",
+    "ecs_anywhere": "#ED7100",
+    "efs_infrequentaccess": "#7AA116",
+    "efs_standard": "#7AA116",
+    "eks": "#ED7100",
+    "eks_anywhere": "#ED7100",
+    "eks_cloud": "#ED7100",
+    "eks_distro": "#ED7100",
+    "elastic_beanstalk": "#ED7100",
+    "elastic_block_store": "#7AA116",
+    "elastic_fabric_adapter": "#ED7100",
+    "elastic_file_system": "#7AA116",
+    "elastic_inference_2": "#01A88D",
+    "elastic_load_balancing": "#8C4FFF",
+    "elastic_transcoder": "#ED7100",
+    "elastic_vmware_service": "#01A88D",
+    "elasticache": "#C925D1",
+    "elasticsearch_service": "#8C4FFF",
+    "elemental": "#ED7100",
+    "elemental_link": "#ED7100",
+    "elemental_mediaconnect": "#ED7100",
+    "elemental_mediaconvert": "#ED7100",
+    "elemental_medialive": "#ED7100",
+    "elemental_mediapackage": "#ED7100",
+    "elemental_mediastore": "#ED7100",
+    "elemental_mediatailor": "#ED7100",
+    "emr": "#8C4FFF",
+    "end_user_messaging": "#DD344C",
+    "entity_resolution": "#8C4FFF",
+    "eventbridge": "#E7157B",
+    "express_workflow": "#E7157B",
+    "fargate": "#ED7100",
+    "fault_injection_simulator": "#E7157B",
+    "file_cache": "#7AA116",
+    "finspace": "#8C4FFF",
+    "firewall_manager": "#DD344C",
+    "forecast": "#01A88D",
+    "fraud_detector": "#01A88D",
+    "freertos": "#7AA116",
+    "fsx": "#7AA116",
+    "fsx_for_lustre": "#7AA116",
+    "fsx_for_netapp_ontap": "#7AA116",
+    "fsx_for_openzfs": "#7AA116",
+    "fsx_for_windows_file_server": "#7AA116",
+    "gamekit": "#8C4FFF",
+    "gamelift_2": "#8C4FFF",
+    "gamelift_streams": "#8C4FFF",
+    "games": "#8C4FFF",
+    "gamesparks": "#8C4FFF",
+    "general": "#5A6C86",
+    "genomics_cli": "#ED7100",
+    "glacier": "#7AA116",
+    "global_accelerator": "#8C4FFF",
+    "glue": "#8C4FFF",
+    "glue_databrew": "#8C4FFF",
+    "glue_elastic_views": "#8C4FFF",
+    "greengrass": "#7AA116",
+    "ground_station": "#C925D1",
+    "guardduty": "#DD344C",
+    "healthimaging": "#01A88D",
+    "healthlake": "#01A88D",
+    "healthscribe": "#01A88D",
+    "honeycode": "#DD344C",
+    "identity_and_access_management": "#DD344C",
+    "infrequent_access_storage_class": "#7AA116",
+    "inspector": "#DD344C",
+    "interactive_video": "#ED7100",
+    "internet_of_things": "#7AA116",
+    "iot_1click": "#7AA116",
+    "iot_analytics": "#7AA116",
+    "iot_button": "#7AA116",
+    "iot_core": "#7AA116",
+    "iot_device_defender": "#7AA116",
+    "iot_device_management": "#7AA116",
+    "iot_edukit": "#7AA116",
+    "iot_events": "#7AA116",
+    "iot_expresslink": "#7AA116",
+    "iot_fleetwise": "#7AA116",
+    "iot_roborunner": "#7AA116",
+    "iot_sitewise": "#7AA116",
+    "iot_things_graph": "#7AA116",
+    "iot_twinmaker": "#7AA116",
+    "iq": "#C925D1",
+    "kendra": "#01A88D",
+    "key_management_service": "#DD344C",
+    "keyspaces": "#C925D1",
+    "kinesis": "#8C4FFF",
+    "kinesis_data_analytics": "#8C4FFF",
+    "kinesis_data_firehose": "#8C4FFF",
+    "kinesis_data_streams": "#8C4FFF",
+    "kinesis_video_streams": "#ED7100",
+    "lake_formation": "#8C4FFF",
+    "lambda": "#ED7100",
+    "lex": "#01A88D",
+    "license_manager": "#E7157B",
+    "lightsail": "#ED7100",
+    "lightsail_for_research": "#ED7100",
+    "local_zones": "#ED7100",
+    "location_service": "#DD344C",
+    "lookout_for_equipment": "#01A88D",
+    "lookout_for_metrics": "#01A88D",
+    "lookout_for_vision": "#01A88D",
+    "lumberyard": "#8C4FFF",
+    "machine_learning": "#01A88D",
+    "macie": "#DD344C",
+    "mainframe_modernization": "#01A88D",
+    "managed_apache_cassandra_service": "#C925D1",
+    "managed_blockchain": "#ED7100",
+    "managed_service_for_apache_flink": "#8C4FFF",
+    "managed_service_for_grafana": "#E7157B",
+    "managed_service_for_prometheus": "#E7157B",
+    "managed_services": "#E7157B",
+    "managed_streaming_for_kafka": "#8C4FFF",
+    "managed_workflows_for_apache_airflow": "#E7157B",
+    "management_and_governance": "#E7157B",
+    "management_console": "#E7157B",
+    "marketplace": "#5A6C86",
+    "media_services": "#ED7100",
+    "memorydb_for_redis": "#C925D1",
+    "migration_and_transfer": "#01A88D",
+    "migration_evaluator": "#01A88D",
+    "migration_hub": "#01A88D",
+    "mobile": "#DD344C",
+    "mobile_application": "#E7157B",
+    "monitron": "#01A88D",
+    "mq": "#E7157B",
+    "neptune": "#C925D1",
+    "network_firewall": "#DD344C",
+    "networking_and_content_delivery": "#8C4FFF",
+    "neuron_ml_sdk": "#01A88D",
+    "nice_dcv": "#ED7100",
+    "nice_enginframe": "#ED7100",
+    "nimble_studio": "#ED7100",
+    "nitro_enclaves": "#ED7100",
+    "nova2": "#01A88D",
+    "omics": "#01A88D",
+    "open_3d_engine_2": "#8C4FFF",
+    "opsworks": "#E7157B",
+    "oracle_database_at_aws": "#C925D1",
+    "organizations": "#DD344C",
+    "outposts": "#ED7100",
+    "outposts_1u_and_2u_servers": "#ED7100",
+    "outposts_family": "#ED7100",
+    "panorama": "#01A88D",
+    "parallel_cluster": "#ED7100",
+    "parallel_computing_service": "#ED7100",
+    "partner_central": "#E7157B",
+    "payment_cryptography": "#DD344C",
+    "personal_health_dashboard": "#E7157B",
+    "personalize": "#01A88D",
+    "pinpoint": "#3334B9",
+    "polly": "#01A88D",
+    "private_5g": "#8C4FFF",
+    "private_certificate_authority": "#DD344C",
+    "professional_services": "#C925D1",
+    "proton": "#E7157B",
+    "q": "#01A88D",
+    "quantum_ledger_database": "#C925D1",
+    "quantum_technologies": "#ED7100",
+    "quick_suite": "#DD344C",
+    "quicksight": "#8C4FFF",
+    "rds": "#C925D1",
+    "rds_on_vmware": "#C925D1",
+    "red_hat_openshift": "#ED7100",
+    "redshift": "#C925D1",
+    "rekognition_2": "#01A88D",
+    "repost": "#C925D1",
+    "repost_private": "#C925D1",
+    "reserved_instance_reporting": "#7AA116",
+    "resilience_hub": "#E7157B",
+    "resource_access_manager": "#DD344C",
+    "resource_explorer": "#E7157B",
+    "robomaker": "#DD344C",
+    "robotics": "#DD344C",
+    "route_53": "#8C4FFF",
+    "rtb_fabric": "#8C4FFF",
+    "s3": "#7AA116",
+    "s3_on_outposts_storage": "#7AA116",
+    "sagemaker": "#01A88D",
+    "sagemaker_2": "#8C4FFF",
+    "sagemaker_ground_truth": "#01A88D",
+    "sagemaker_studio_lab": "#01A88D",
+    "satellite": "#C925D1",
+    "savings_plans": "#7AA116",
+    "secrets_manager": "#DD344C",
+    "security_agent": "#DD344C",
+    "security_hub": "#DD344C",
+    "security_identity_and_compliance": "#DD344C",
+    "security_incident_response": "#DD344C",
+    "security_lake": "#DD344C",
+    "server_migration_service": "#01A88D",
+    "serverless": "#8C4FFF",
+    "serverless_application_repository": "#ED7100",
+    "service_catalog": "#E7157B",
+    "service_management_connector": "#E7157B",
+    "shield": "#DD344C",
+    "signer": "#DD344C",
+    "simple_email_service": "#3334B9",
+    "simspace_weaver": "#ED7100",
+    "single_sign_on": "#DD344C",
+    "site_to_site_vpn": "#8C4FFF",
+    "snowball": "#7AA116",
+    "snowball_edge": "#7AA116",
+    "snowcone": "#7AA116",
+    "snowmobile": "#7AA116",
+    "sns": "#E7157B",
+    "sql_workbench": "#8C4FFF",
+    "sqs": "#E7157B",
+    "step_functions": "#E7157B",
+    "storage": "#7AA116",
+    "storage_gateway": "#7AA116",
+    "sumerian": "#BC1356",
+    "supply_chain": "#DD344C",
+    "support": "#C925D1",
+    "systems_manager": "#E7157B",
+    "systems_manager_incident_manager": "#E7157B",
+    "telco_network_builder": "#E7157B",
+    "tensorflow_on_aws": "#01A88D",
+    "textract": "#01A88D",
+    "thinkbox_deadline": "#ED7100",
+    "thinkbox_draft": "#ED7100",
+    "thinkbox_frost": "#ED7100",
+    "thinkbox_krakatoa": "#ED7100",
+    "thinkbox_sequoia": "#ED7100",
+    "thinkbox_stoke": "#ED7100",
+    "thinkbox_xmesh": "#ED7100",
+    "timestream": "#C925D1",
+    "tools_and_sdks": "#C925D1",
+    "torchserve": "#01A88D",
+    "training_certification": "#C925D1",
+    "transcribe": "#01A88D",
+    "transfer_family": "#01A88D",
+    "transfer_for_sftp": "#01A88D",
+    "transform": "#01A88D",
+    "transit_gateway": "#8C4FFF",
+    "translate": "#01A88D",
+    "trusted_advisor": "#E7157B",
+    "user_notifications": "#E7157B",
+    "verified_access": "#8C4FFF",
+    "verified_permissions": "#DD344C",
+    "vmware_cloud_on_aws": "#ED7100",
+    "vpc": "#8C4FFF",
+    "vpc_lattice": "#8C4FFF",
+    "vpc_privatelink": "#8C4FFF",
+    "waf": "#DD344C",
+    "wavelength": "#ED7100",
+    "well_architect_tool": "#E7157B",
+    "wickr": "#DD344C",
+    "workdocs": "#01A88D",
+    "worklink": "#01A88D",
+    "workmail": "#DD344C",
+    "workspaces": "#01A88D",
+    "workspaces_family": "#01A88D",
+    "workspaces_thin_client": "#01A88D",
+    "xray": "#C925D1"
+   }
+  }
+ }
+}

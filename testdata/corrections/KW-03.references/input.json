@@ -1,0 +1,73 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_cloudwatch_event_rule.nightly",
+  "aws_lambda_function.f",
+  "aws_lambda_permission.p"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_cloudwatch_event_rule.nightly": [
+   "aws_lambda_permission.p"
+  ],
+  "aws_lambda_function.f": [
+   "aws_lambda_permission.p"
+  ],
+  "aws_lambda_permission.p": []
+ },
+ "original_metadata": {
+  "aws_cloudwatch_event_rule.nightly": {
+   "name": "nightly",
+   "module": "main"
+  },
+  "aws_lambda_function.f": {
+   "function_name": "f",
+   "module": "main"
+  },
+  "aws_lambda_permission.p": {
+   "action": "lambda:InvokeFunction",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_cloudwatch_event_rule": {
+     "nightly": {
+      "name": "nightly",
+      "schedule_expression": "rate(1 day)"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "f": {
+      "function_name": "f"
+     }
+    }
+   },
+   {
+    "aws_lambda_permission": {
+     "p": {
+      "action": "lambda:InvokeFunction",
+      "function_name": "${aws_lambda_function.f.function_name}",
+      "source_arn": "${aws_cloudwatch_event_rule.nightly.arn}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

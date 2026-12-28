@@ -1,0 +1,18 @@
+{
+    "aws_alb.elb": [
+        "tv_aws_fargate.ecs"
+    ],
+    "aws_ecr_repository.ecr": [],
+    "aws_ecs_cluster.ecs": [],
+    "aws_group.shared_services": [
+        "aws_ecr_repository.ecr",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lb.elb": [
+        "aws_alb.elb"
+    ],
+    "tv_aws_fargate.ecs": [
+        "aws_ecr_repository.ecr",
+        "aws_ecs_cluster.ecs"
+    ]
+}

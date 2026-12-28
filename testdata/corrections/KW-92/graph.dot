@@ -1,0 +1,10 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "aws_vpc.blue" [label="aws_vpc.blue"];
+  "aws_vpc.green" [label="aws_vpc.green"];
+  "aws_subnet.blue" [label="aws_subnet.blue"];
+  "aws_subnet.green" [label="aws_subnet.green"];
+  "aws_subnet.blue" -> "aws_vpc.blue";
+  "aws_subnet.green" -> "aws_vpc.green";
+}

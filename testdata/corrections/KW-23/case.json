@@ -1,0 +1,22 @@
+{
+ "title": "A node group in two of three subnets ends in none: its copies are numbered among its own subnets and then checked against all. (Step 16 puts it back if the ids start with subnet-, so here they do not)",
+ "links": [
+  [
+   "aws_subnet.b_private",
+   "aws_eks_node_group.ng~1"
+  ],
+  [
+   "aws_subnet.c_private",
+   "aws_eks_node_group.ng~2"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_subnet.a_public",
+   "aws_eks_node_group.ng~1"
+  ]
+ ],
+ "without": [
+  "KW-130"
+ ]
+}

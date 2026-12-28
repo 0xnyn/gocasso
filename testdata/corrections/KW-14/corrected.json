@@ -1,0 +1,7 @@
+{
+    "module.app.aws_dynamodb_table.t": [],
+    "module.app.aws_lambda_function.fn": [
+        "module.q.aws_sqs_queue.this"
+    ],
+    "module.q.aws_sqs_queue.this": []
+}

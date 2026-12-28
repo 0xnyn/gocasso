@@ -1,0 +1,25 @@
+{
+ "title": "Names are cut at a hyphen, so a reference to my-orders also links my-refunds",
+ "links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.my-orders"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.my-refunds"
+  ]
+ ],
+ "without": [
+  "KW-197",
+  "KW-03"
+ ],
+ "upstream_links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.my-refunds"
+  ]
+ ]
+}

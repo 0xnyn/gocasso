@@ -1,0 +1,72 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_ecs_service.s",
+  "aws_lambda_function.f",
+  "aws_cloudwatch_metric_alarm.a"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_ecs_service.s": [],
+  "aws_lambda_function.f": [],
+  "aws_cloudwatch_metric_alarm.a": []
+ },
+ "original_metadata": {
+  "aws_ecs_service.s": {
+   "name": "s",
+   "launch_type": "FARGATE",
+   "module": "main"
+  },
+  "aws_lambda_function.f": {
+   "function_name": "f",
+   "module": "main"
+  },
+  "aws_cloudwatch_metric_alarm.a": {
+   "alarm_name": "a",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_ecs_service": {
+     "s": {
+      "name": "s",
+      "launch_type": "FARGATE"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "f": {
+      "function_name": "f"
+     }
+    }
+   },
+   {
+    "aws_cloudwatch_metric_alarm": {
+     "a": {
+      "alarm_name": "a",
+      "dimensions": {
+       "A": "${aws_ecs_service.s.name}",
+       "B": "${aws_lambda_function.f.function_name}"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

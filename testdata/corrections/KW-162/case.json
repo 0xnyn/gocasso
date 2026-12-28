@@ -1,0 +1,10 @@
+{
+ "title": "Two databases have one name, one of them in a module. The one outside gets the attributes of the other, and is drawn as Postgres",
+ "nodes": [
+  "tv_aws_rds_mysql.db[0]~1",
+  "module.m.tv_aws_rds_postgres.db[0]~1"
+ ],
+ "no_nodes": [
+  "tv_aws_rds_postgres.db[0]~1"
+ ]
+}

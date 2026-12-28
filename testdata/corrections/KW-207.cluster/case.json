@@ -1,0 +1,21 @@
+{
+ "title": "A GKE cluster holds its node pool, and the node pool holds the cluster",
+ "links": [
+  [
+   "google_container_cluster.c",
+   "google_container_node_pool.p"
+  ]
+ ],
+ "no_links": [
+  [
+   "google_container_node_pool.p",
+   "google_container_cluster.c"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "google_container_node_pool.p",
+   "google_container_cluster.c"
+  ]
+ ]
+}

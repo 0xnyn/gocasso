@@ -1,0 +1,9 @@
+{
+ "title": "Two scaling targets. The table of the second is in no subnet, but the target is drawn twice, as the service of the first is in counted subnets",
+ "nodes": [
+  "aws_appautoscaling_target.t"
+ ],
+ "no_nodes": [
+  "aws_appautoscaling_target.t~1"
+ ]
+}

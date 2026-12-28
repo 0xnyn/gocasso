@@ -1,0 +1,21 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] null_resource.aws_cdn (expand)" [label = "null_resource.aws_cdn", shape = "box"]
+		"[root] null_resource.aws_tagged (expand)" [label = "null_resource.aws_tagged", shape = "box"]
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"]" [label = "provider[\"registry.opentofu.org/hashicorp/null\"]", shape = "diamond"]
+		"[root] var.backend" [label = "var.backend", shape = "note"]
+		"[root] var.network" [label = "var.network", shape = "note"]
+		"[root] null_resource.aws_cdn (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_cdn (expand)" -> "[root] var.backend (expand, reference)"
+		"[root] null_resource.aws_tagged (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"]"
+		"[root] null_resource.aws_tagged (expand)" -> "[root] var.network (expand, reference)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_cdn (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)" -> "[root] null_resource.aws_tagged (expand)"
+		"[root] root" -> "[root] provider[\"registry.opentofu.org/hashicorp/null\"] (close)"
+		"[root] var.backend (expand, reference)" -> "[root] var.backend"
+		"[root] var.network (expand, reference)" -> "[root] var.network"
+	}
+}
+

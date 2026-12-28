@@ -1,0 +1,2375 @@
+{
+ "codepath": "/src",
+ "workdir": "/src",
+ "plandata": {
+  "format_version": "1.2",
+  "terraform_version": "1.17.3",
+  "planned_values": {
+   "root_module": {
+    "resources": [
+     {
+      "address": "azurerm_resource_group.agents",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "agents",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "rg-agents",
+       "location": "swedencentral"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_user_assigned_identity.agent",
+      "mode": "managed",
+      "type": "azurerm_user_assigned_identity",
+      "name": "agent",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "id-agent"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_storage_account.files",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "files",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "stagentfiles",
+       "account_tier": "Standard",
+       "account_replication_type": "LRS"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_key_vault.secrets",
+      "mode": "managed",
+      "type": "azurerm_key_vault",
+      "name": "secrets",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "kv-agents",
+       "tenant_id": "00000000-0000-0000-0000-000000000000",
+       "sku_name": "standard"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_search_service.knowledge",
+      "mode": "managed",
+      "type": "azurerm_search_service",
+      "name": "knowledge",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "srch-agents",
+       "sku": "standard"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_cognitive_account.foundry",
+      "mode": "managed",
+      "type": "azurerm_cognitive_account",
+      "name": "foundry",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "aif-agents",
+       "kind": "AIServices",
+       "sku_name": "S0",
+       "project_management_enabled": true,
+       "custom_subdomain_name": "aif-agents",
+       "identity": [
+        {
+         "type": "UserAssigned"
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_cognitive_account_project.support",
+      "mode": "managed",
+      "type": "azurerm_cognitive_account_project",
+      "name": "support",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "support",
+       "identity": [
+        {
+         "type": "SystemAssigned"
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_cognitive_deployment.chat",
+      "mode": "managed",
+      "type": "azurerm_cognitive_deployment",
+      "name": "chat",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "gpt-4o",
+       "model": [
+        {
+         "format": "OpenAI",
+         "name": "gpt-4o",
+         "version": "2024-11-20"
+        }
+       ],
+       "sku": [
+        {
+         "name": "GlobalStandard",
+         "capacity": 10
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_cognitive_deployment.embedding",
+      "mode": "managed",
+      "type": "azurerm_cognitive_deployment",
+      "name": "embedding",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "text-embedding-3-large",
+       "model": [
+        {
+         "format": "OpenAI",
+         "name": "text-embedding-3-large",
+         "version": "1"
+        }
+       ],
+       "sku": [
+        {
+         "name": "Standard",
+         "capacity": 10
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_ai_foundry.hub",
+      "mode": "managed",
+      "type": "azurerm_ai_foundry",
+      "name": "hub",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "hub-agents",
+       "identity": [
+        {
+         "type": "SystemAssigned"
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_ai_foundry_project.research",
+      "mode": "managed",
+      "type": "azurerm_ai_foundry_project",
+      "name": "research",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "research",
+       "identity": [
+        {
+         "type": "SystemAssigned"
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "azurerm_linux_function_app.api",
+      "mode": "managed",
+      "type": "azurerm_linux_function_app",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "schema_version": 0,
+      "values": {
+       "name": "func-agent",
+       "site_config": [
+        {
+         "application_insights_key": "none"
+        }
+       ],
+       "connection_string": "(sensitive)"
+      },
+      "sensitive_values": {}
+     }
+    ]
+   }
+  },
+  "resource_changes": [
+   {
+    "address": "azurerm_resource_group.agents",
+    "mode": "managed",
+    "type": "azurerm_resource_group",
+    "name": "agents",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "rg-agents",
+      "location": "swedencentral",
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_user_assigned_identity.agent",
+    "mode": "managed",
+    "type": "azurerm_user_assigned_identity",
+    "name": "agent",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "id-agent",
+      "resource_group_name": true,
+      "location": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "resource_group_name": true,
+      "location": true,
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_storage_account.files",
+    "mode": "managed",
+    "type": "azurerm_storage_account",
+    "name": "files",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "stagentfiles",
+      "account_tier": "Standard",
+      "account_replication_type": "LRS",
+      "resource_group_name": true,
+      "location": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "resource_group_name": true,
+      "location": true,
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_key_vault.secrets",
+    "mode": "managed",
+    "type": "azurerm_key_vault",
+    "name": "secrets",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "kv-agents",
+      "tenant_id": "00000000-0000-0000-0000-000000000000",
+      "sku_name": "standard",
+      "resource_group_name": true,
+      "location": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "resource_group_name": true,
+      "location": true,
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_search_service.knowledge",
+    "mode": "managed",
+    "type": "azurerm_search_service",
+    "name": "knowledge",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "srch-agents",
+      "sku": "standard",
+      "resource_group_name": true,
+      "location": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "resource_group_name": true,
+      "location": true,
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_cognitive_account.foundry",
+    "mode": "managed",
+    "type": "azurerm_cognitive_account",
+    "name": "foundry",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "aif-agents",
+      "kind": "AIServices",
+      "sku_name": "S0",
+      "project_management_enabled": true,
+      "custom_subdomain_name": "aif-agents",
+      "identity": [
+       {
+        "type": "UserAssigned"
+       }
+      ],
+      "resource_group_name": true,
+      "location": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "resource_group_name": true,
+      "location": true,
+      "identity": [
+       {
+        "identity_ids": true
+       }
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_cognitive_account_project.support",
+    "mode": "managed",
+    "type": "azurerm_cognitive_account_project",
+    "name": "support",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "support",
+      "identity": [
+       {
+        "type": "SystemAssigned"
+       }
+      ],
+      "cognitive_account_id": true,
+      "location": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "cognitive_account_id": true,
+      "location": true,
+      "identity": [
+       {}
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_cognitive_deployment.chat",
+    "mode": "managed",
+    "type": "azurerm_cognitive_deployment",
+    "name": "chat",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "gpt-4o",
+      "model": [
+       {
+        "format": "OpenAI",
+        "name": "gpt-4o",
+        "version": "2024-11-20"
+       }
+      ],
+      "sku": [
+       {
+        "name": "GlobalStandard",
+        "capacity": 10
+       }
+      ],
+      "cognitive_account_id": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "cognitive_account_id": true,
+      "model": [
+       {}
+      ],
+      "sku": [
+       {}
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_cognitive_deployment.embedding",
+    "mode": "managed",
+    "type": "azurerm_cognitive_deployment",
+    "name": "embedding",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "text-embedding-3-large",
+      "model": [
+       {
+        "format": "OpenAI",
+        "name": "text-embedding-3-large",
+        "version": "1"
+       }
+      ],
+      "sku": [
+       {
+        "name": "Standard",
+        "capacity": 10
+       }
+      ],
+      "cognitive_account_id": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "cognitive_account_id": true,
+      "model": [
+       {}
+      ],
+      "sku": [
+       {}
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_ai_foundry.hub",
+    "mode": "managed",
+    "type": "azurerm_ai_foundry",
+    "name": "hub",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "hub-agents",
+      "identity": [
+       {
+        "type": "SystemAssigned"
+       }
+      ],
+      "resource_group_name": true,
+      "location": true,
+      "storage_account_id": true,
+      "key_vault_id": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "resource_group_name": true,
+      "location": true,
+      "storage_account_id": true,
+      "key_vault_id": true,
+      "identity": [
+       {}
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_ai_foundry_project.research",
+    "mode": "managed",
+    "type": "azurerm_ai_foundry_project",
+    "name": "research",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "research",
+      "identity": [
+       {
+        "type": "SystemAssigned"
+       }
+      ],
+      "location": true,
+      "ai_services_hub_id": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "location": true,
+      "ai_services_hub_id": true,
+      "identity": [
+       {}
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "azurerm_linux_function_app.api",
+    "mode": "managed",
+    "type": "azurerm_linux_function_app",
+    "name": "api",
+    "provider_name": "registry.terraform.io/hashicorp/azurerm",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "func-agent",
+      "site_config": [
+       {
+        "application_insights_key": "none"
+       }
+      ],
+      "connection_string": "(sensitive)",
+      "resource_group_name": true,
+      "location": true,
+      "storage_account_name": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "resource_group_name": true,
+      "location": true,
+      "storage_account_name": true,
+      "site_config": [
+       {}
+      ],
+      "connection_string": [
+       {
+        "value": true
+       },
+       {
+        "value": true
+       }
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   }
+  ],
+  "configuration": {
+   "provider_config": {
+    "azurerm": {
+     "name": "azurerm",
+     "full_name": "registry.terraform.io/hashicorp/azurerm"
+    }
+   },
+   "root_module": {
+    "resources": [
+     {
+      "address": "azurerm_resource_group.agents",
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "agents",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "rg-agents"
+       },
+       "location": {
+        "constant_value": "swedencentral"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_user_assigned_identity.agent",
+      "mode": "managed",
+      "type": "azurerm_user_assigned_identity",
+      "name": "agent",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "id-agent"
+       },
+       "resource_group_name": {
+        "references": [
+         "azurerm_resource_group.agents.name",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "location": {
+        "references": [
+         "azurerm_resource_group.agents.location",
+         "azurerm_resource_group.agents"
+        ]
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_storage_account.files",
+      "mode": "managed",
+      "type": "azurerm_storage_account",
+      "name": "files",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "stagentfiles"
+       },
+       "resource_group_name": {
+        "references": [
+         "azurerm_resource_group.agents.name",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "location": {
+        "references": [
+         "azurerm_resource_group.agents.location",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "account_tier": {
+        "constant_value": "Standard"
+       },
+       "account_replication_type": {
+        "constant_value": "LRS"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_key_vault.secrets",
+      "mode": "managed",
+      "type": "azurerm_key_vault",
+      "name": "secrets",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "kv-agents"
+       },
+       "resource_group_name": {
+        "references": [
+         "azurerm_resource_group.agents.name",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "location": {
+        "references": [
+         "azurerm_resource_group.agents.location",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "tenant_id": {
+        "constant_value": "00000000-0000-0000-0000-000000000000"
+       },
+       "sku_name": {
+        "constant_value": "standard"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_search_service.knowledge",
+      "mode": "managed",
+      "type": "azurerm_search_service",
+      "name": "knowledge",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "srch-agents"
+       },
+       "resource_group_name": {
+        "references": [
+         "azurerm_resource_group.agents.name",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "location": {
+        "references": [
+         "azurerm_resource_group.agents.location",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "sku": {
+        "constant_value": "standard"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_cognitive_account.foundry",
+      "mode": "managed",
+      "type": "azurerm_cognitive_account",
+      "name": "foundry",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "aif-agents"
+       },
+       "resource_group_name": {
+        "references": [
+         "azurerm_resource_group.agents.name",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "location": {
+        "references": [
+         "azurerm_resource_group.agents.location",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "kind": {
+        "constant_value": "AIServices"
+       },
+       "sku_name": {
+        "constant_value": "S0"
+       },
+       "project_management_enabled": {
+        "constant_value": true
+       },
+       "custom_subdomain_name": {
+        "constant_value": "aif-agents"
+       },
+       "identity": [
+        {
+         "type": {
+          "constant_value": "UserAssigned"
+         },
+         "identity_ids": {
+          "references": [
+           "azurerm_user_assigned_identity.agent.id",
+           "azurerm_user_assigned_identity.agent"
+          ]
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_cognitive_account_project.support",
+      "mode": "managed",
+      "type": "azurerm_cognitive_account_project",
+      "name": "support",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "support"
+       },
+       "cognitive_account_id": {
+        "references": [
+         "azurerm_cognitive_account.foundry.id",
+         "azurerm_cognitive_account.foundry"
+        ]
+       },
+       "location": {
+        "references": [
+         "azurerm_resource_group.agents.location",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "identity": [
+        {
+         "type": {
+          "constant_value": "SystemAssigned"
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_cognitive_deployment.chat",
+      "mode": "managed",
+      "type": "azurerm_cognitive_deployment",
+      "name": "chat",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "gpt-4o"
+       },
+       "cognitive_account_id": {
+        "references": [
+         "azurerm_cognitive_account.foundry.id",
+         "azurerm_cognitive_account.foundry"
+        ]
+       },
+       "model": [
+        {
+         "format": {
+          "constant_value": "OpenAI"
+         },
+         "name": {
+          "constant_value": "gpt-4o"
+         },
+         "version": {
+          "constant_value": "2024-11-20"
+         }
+        }
+       ],
+       "sku": [
+        {
+         "name": {
+          "constant_value": "GlobalStandard"
+         },
+         "capacity": {
+          "constant_value": 10
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_cognitive_deployment.embedding",
+      "mode": "managed",
+      "type": "azurerm_cognitive_deployment",
+      "name": "embedding",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "text-embedding-3-large"
+       },
+       "cognitive_account_id": {
+        "references": [
+         "azurerm_cognitive_account.foundry.id",
+         "azurerm_cognitive_account.foundry"
+        ]
+       },
+       "model": [
+        {
+         "format": {
+          "constant_value": "OpenAI"
+         },
+         "name": {
+          "constant_value": "text-embedding-3-large"
+         },
+         "version": {
+          "constant_value": "1"
+         }
+        }
+       ],
+       "sku": [
+        {
+         "name": {
+          "constant_value": "Standard"
+         },
+         "capacity": {
+          "constant_value": 10
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_ai_foundry.hub",
+      "mode": "managed",
+      "type": "azurerm_ai_foundry",
+      "name": "hub",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "hub-agents"
+       },
+       "resource_group_name": {
+        "references": [
+         "azurerm_resource_group.agents.name",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "location": {
+        "references": [
+         "azurerm_resource_group.agents.location",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "storage_account_id": {
+        "references": [
+         "azurerm_storage_account.files.id",
+         "azurerm_storage_account.files"
+        ]
+       },
+       "key_vault_id": {
+        "references": [
+         "azurerm_key_vault.secrets.id",
+         "azurerm_key_vault.secrets"
+        ]
+       },
+       "identity": [
+        {
+         "type": {
+          "constant_value": "SystemAssigned"
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_ai_foundry_project.research",
+      "mode": "managed",
+      "type": "azurerm_ai_foundry_project",
+      "name": "research",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "research"
+       },
+       "location": {
+        "references": [
+         "azurerm_ai_foundry.hub.location",
+         "azurerm_ai_foundry.hub"
+        ]
+       },
+       "ai_services_hub_id": {
+        "references": [
+         "azurerm_ai_foundry.hub.id",
+         "azurerm_ai_foundry.hub"
+        ]
+       },
+       "identity": [
+        {
+         "type": {
+          "constant_value": "SystemAssigned"
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "azurerm_linux_function_app.api",
+      "mode": "managed",
+      "type": "azurerm_linux_function_app",
+      "name": "api",
+      "provider_config_key": "azurerm",
+      "expressions": {
+       "name": {
+        "constant_value": "func-agent"
+       },
+       "resource_group_name": {
+        "references": [
+         "azurerm_resource_group.agents.name",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "location": {
+        "references": [
+         "azurerm_resource_group.agents.location",
+         "azurerm_resource_group.agents"
+        ]
+       },
+       "storage_account_name": {
+        "references": [
+         "azurerm_storage_account.files.name",
+         "azurerm_storage_account.files"
+        ]
+       },
+       "site_config": [
+        {
+         "application_insights_key": {
+          "constant_value": "none"
+         }
+        }
+       ],
+       "connection_string": [
+        {
+         "name": {
+          "constant_value": "(sensitive)"
+         },
+         "type": {
+          "constant_value": "(sensitive)"
+         },
+         "value": {
+          "references": [
+           "azurerm_cognitive_account.foundry.endpoint",
+           "azurerm_cognitive_account.foundry"
+          ]
+         }
+        },
+        {
+         "name": {
+          "constant_value": "(sensitive)"
+         },
+         "type": {
+          "constant_value": "(sensitive)"
+         },
+         "value": {
+          "references": [
+           "azurerm_search_service.knowledge.name",
+           "azurerm_search_service.knowledge"
+          ]
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     }
+    ]
+   }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false
+ },
+ "tf_resources_created": [
+  {
+   "address": "azurerm_resource_group.agents",
+   "mode": "managed",
+   "type": "azurerm_resource_group",
+   "name": "agents",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "rg-agents",
+     "location": "swedencentral",
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_user_assigned_identity.agent",
+   "mode": "managed",
+   "type": "azurerm_user_assigned_identity",
+   "name": "agent",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "id-agent",
+     "resource_group_name": true,
+     "location": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "resource_group_name": true,
+     "location": true,
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_storage_account.files",
+   "mode": "managed",
+   "type": "azurerm_storage_account",
+   "name": "files",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "stagentfiles",
+     "account_tier": "Standard",
+     "account_replication_type": "LRS",
+     "resource_group_name": true,
+     "location": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "resource_group_name": true,
+     "location": true,
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_key_vault.secrets",
+   "mode": "managed",
+   "type": "azurerm_key_vault",
+   "name": "secrets",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "kv-agents",
+     "tenant_id": "00000000-0000-0000-0000-000000000000",
+     "sku_name": "standard",
+     "resource_group_name": true,
+     "location": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "resource_group_name": true,
+     "location": true,
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_search_service.knowledge",
+   "mode": "managed",
+   "type": "azurerm_search_service",
+   "name": "knowledge",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "srch-agents",
+     "sku": "standard",
+     "resource_group_name": true,
+     "location": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "resource_group_name": true,
+     "location": true,
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_cognitive_account.foundry",
+   "mode": "managed",
+   "type": "azurerm_cognitive_account",
+   "name": "foundry",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "aif-agents",
+     "kind": "AIServices",
+     "sku_name": "S0",
+     "project_management_enabled": true,
+     "custom_subdomain_name": "aif-agents",
+     "identity": [
+      {
+       "type": "UserAssigned"
+      }
+     ],
+     "resource_group_name": true,
+     "location": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "resource_group_name": true,
+     "location": true,
+     "identity": [
+      {
+       "identity_ids": true
+      }
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_cognitive_account_project.support",
+   "mode": "managed",
+   "type": "azurerm_cognitive_account_project",
+   "name": "support",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "support",
+     "identity": [
+      {
+       "type": "SystemAssigned"
+      }
+     ],
+     "cognitive_account_id": true,
+     "location": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "cognitive_account_id": true,
+     "location": true,
+     "identity": [
+      {}
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_cognitive_deployment.chat",
+   "mode": "managed",
+   "type": "azurerm_cognitive_deployment",
+   "name": "chat",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "gpt-4o",
+     "model": [
+      {
+       "format": "OpenAI",
+       "name": "gpt-4o",
+       "version": "2024-11-20"
+      }
+     ],
+     "sku": [
+      {
+       "name": "GlobalStandard",
+       "capacity": 10
+      }
+     ],
+     "cognitive_account_id": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "cognitive_account_id": true,
+     "model": [
+      {}
+     ],
+     "sku": [
+      {}
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_cognitive_deployment.embedding",
+   "mode": "managed",
+   "type": "azurerm_cognitive_deployment",
+   "name": "embedding",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "text-embedding-3-large",
+     "model": [
+      {
+       "format": "OpenAI",
+       "name": "text-embedding-3-large",
+       "version": "1"
+      }
+     ],
+     "sku": [
+      {
+       "name": "Standard",
+       "capacity": 10
+      }
+     ],
+     "cognitive_account_id": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "cognitive_account_id": true,
+     "model": [
+      {}
+     ],
+     "sku": [
+      {}
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_ai_foundry.hub",
+   "mode": "managed",
+   "type": "azurerm_ai_foundry",
+   "name": "hub",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "hub-agents",
+     "identity": [
+      {
+       "type": "SystemAssigned"
+      }
+     ],
+     "resource_group_name": true,
+     "location": true,
+     "storage_account_id": true,
+     "key_vault_id": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "resource_group_name": true,
+     "location": true,
+     "storage_account_id": true,
+     "key_vault_id": true,
+     "identity": [
+      {}
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_ai_foundry_project.research",
+   "mode": "managed",
+   "type": "azurerm_ai_foundry_project",
+   "name": "research",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "research",
+     "identity": [
+      {
+       "type": "SystemAssigned"
+      }
+     ],
+     "location": true,
+     "ai_services_hub_id": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "location": true,
+     "ai_services_hub_id": true,
+     "identity": [
+      {}
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "azurerm_linux_function_app.api",
+   "mode": "managed",
+   "type": "azurerm_linux_function_app",
+   "name": "api",
+   "provider_name": "registry.terraform.io/hashicorp/azurerm",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "func-agent",
+     "site_config": [
+      {
+       "application_insights_key": "none"
+      }
+     ],
+     "connection_string": "(sensitive)",
+     "resource_group_name": true,
+     "location": true,
+     "storage_account_name": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "resource_group_name": true,
+     "location": true,
+     "storage_account_name": true,
+     "site_config": [
+      {}
+     ],
+     "connection_string": [
+      {
+       "value": true
+      },
+      {
+       "value": true
+      }
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  }
+ ],
+ "tfgraph": {
+  "name": "G",
+  "directed": true,
+  "strict": false,
+  "rankdir": "RL",
+  "_subgraph_cnt": 0,
+  "objects": [
+   {
+    "_gvid": 0,
+    "name": "azurerm_ai_foundry.hub",
+    "fontname": "sans-serif",
+    "label": "azurerm_ai_foundry.hub",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 1,
+    "name": "azurerm_ai_foundry_project.research",
+    "fontname": "sans-serif",
+    "label": "azurerm_ai_foundry_project.research",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 2,
+    "name": "azurerm_cognitive_account.foundry",
+    "fontname": "sans-serif",
+    "label": "azurerm_cognitive_account.foundry",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 3,
+    "name": "azurerm_cognitive_account_project.support",
+    "fontname": "sans-serif",
+    "label": "azurerm_cognitive_account_project.support",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 4,
+    "name": "azurerm_cognitive_deployment.chat",
+    "fontname": "sans-serif",
+    "label": "azurerm_cognitive_deployment.chat",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 5,
+    "name": "azurerm_cognitive_deployment.embedding",
+    "fontname": "sans-serif",
+    "label": "azurerm_cognitive_deployment.embedding",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 6,
+    "name": "azurerm_key_vault.secrets",
+    "fontname": "sans-serif",
+    "label": "azurerm_key_vault.secrets",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 7,
+    "name": "azurerm_linux_function_app.api",
+    "fontname": "sans-serif",
+    "label": "azurerm_linux_function_app.api",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 8,
+    "name": "azurerm_resource_group.agents",
+    "fontname": "sans-serif",
+    "label": "azurerm_resource_group.agents",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 9,
+    "name": "azurerm_search_service.knowledge",
+    "fontname": "sans-serif",
+    "label": "azurerm_search_service.knowledge",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 10,
+    "name": "azurerm_storage_account.files",
+    "fontname": "sans-serif",
+    "label": "azurerm_storage_account.files",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 11,
+    "name": "azurerm_user_assigned_identity.agent",
+    "fontname": "sans-serif",
+    "label": "azurerm_user_assigned_identity.agent",
+    "shape": "rect"
+   }
+  ],
+  "edges": [
+   {
+    "_gvid": 17,
+    "tail": 11,
+    "head": 8
+   },
+   {
+    "_gvid": 16,
+    "tail": 10,
+    "head": 8
+   },
+   {
+    "_gvid": 10,
+    "tail": 6,
+    "head": 8
+   },
+   {
+    "_gvid": 15,
+    "tail": 9,
+    "head": 8
+   },
+   {
+    "_gvid": 4,
+    "tail": 2,
+    "head": 8
+   },
+   {
+    "_gvid": 5,
+    "tail": 2,
+    "head": 11
+   },
+   {
+    "_gvid": 6,
+    "tail": 3,
+    "head": 2
+   },
+   {
+    "_gvid": 7,
+    "tail": 3,
+    "head": 8
+   },
+   {
+    "_gvid": 8,
+    "tail": 4,
+    "head": 2
+   },
+   {
+    "_gvid": 9,
+    "tail": 5,
+    "head": 2
+   },
+   {
+    "_gvid": 0,
+    "tail": 0,
+    "head": 6
+   },
+   {
+    "_gvid": 1,
+    "tail": 0,
+    "head": 8
+   },
+   {
+    "_gvid": 2,
+    "tail": 0,
+    "head": 10
+   },
+   {
+    "_gvid": 3,
+    "tail": 1,
+    "head": 0
+   },
+   {
+    "_gvid": 11,
+    "tail": 7,
+    "head": 2
+   },
+   {
+    "_gvid": 12,
+    "tail": 7,
+    "head": 8
+   },
+   {
+    "_gvid": 13,
+    "tail": 7,
+    "head": 9
+   },
+   {
+    "_gvid": 14,
+    "tail": 7,
+    "head": 10
+   }
+  ]
+ },
+ "graphdict": {
+  "azurerm_resource_group.agents": [
+   "azurerm_user_assigned_identity.agent",
+   "azurerm_storage_account.files",
+   "azurerm_key_vault.secrets",
+   "azurerm_search_service.knowledge",
+   "azurerm_cognitive_account.foundry",
+   "azurerm_cognitive_account_project.support",
+   "azurerm_ai_foundry.hub",
+   "azurerm_linux_function_app.api"
+  ],
+  "azurerm_user_assigned_identity.agent": [
+   "azurerm_cognitive_account.foundry"
+  ],
+  "azurerm_storage_account.files": [
+   "azurerm_ai_foundry.hub",
+   "azurerm_linux_function_app.api"
+  ],
+  "azurerm_key_vault.secrets": [
+   "azurerm_ai_foundry.hub"
+  ],
+  "azurerm_search_service.knowledge": [
+   "azurerm_linux_function_app.api"
+  ],
+  "azurerm_cognitive_account.foundry": [
+   "azurerm_cognitive_account_project.support",
+   "azurerm_cognitive_deployment.chat",
+   "azurerm_cognitive_deployment.embedding",
+   "azurerm_linux_function_app.api"
+  ],
+  "azurerm_cognitive_account_project.support": [],
+  "azurerm_cognitive_deployment.chat": [],
+  "azurerm_cognitive_deployment.embedding": [],
+  "azurerm_ai_foundry.hub": [
+   "azurerm_ai_foundry_project.research"
+  ],
+  "azurerm_ai_foundry_project.research": [],
+  "azurerm_linux_function_app.api": []
+ },
+ "meta_data": {
+  "azurerm_resource_group.agents": {
+   "name": "rg-agents",
+   "location": "swedencentral",
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_user_assigned_identity.agent": {
+   "name": "id-agent",
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_storage_account.files": {
+   "name": "stagentfiles",
+   "account_tier": "Standard",
+   "account_replication_type": "LRS",
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_key_vault.secrets": {
+   "name": "kv-agents",
+   "tenant_id": "00000000-0000-0000-0000-000000000000",
+   "sku_name": "standard",
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_search_service.knowledge": {
+   "name": "srch-agents",
+   "sku": "standard",
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_cognitive_account.foundry": {
+   "name": "aif-agents",
+   "kind": "AIServices",
+   "sku_name": "S0",
+   "project_management_enabled": true,
+   "custom_subdomain_name": "aif-agents",
+   "identity": [
+    {
+     "type": "UserAssigned"
+    }
+   ],
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_cognitive_account_project.support": {
+   "name": "support",
+   "identity": [
+    {
+     "type": "SystemAssigned"
+    }
+   ],
+   "cognitive_account_id": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_cognitive_deployment.chat": {
+   "name": "gpt-4o",
+   "model": [
+    {
+     "format": "OpenAI",
+     "name": "gpt-4o",
+     "version": "2024-11-20"
+    }
+   ],
+   "sku": [
+    {
+     "name": "GlobalStandard",
+     "capacity": 10
+    }
+   ],
+   "cognitive_account_id": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_cognitive_deployment.embedding": {
+   "name": "text-embedding-3-large",
+   "model": [
+    {
+     "format": "OpenAI",
+     "name": "text-embedding-3-large",
+     "version": "1"
+    }
+   ],
+   "sku": [
+    {
+     "name": "Standard",
+     "capacity": 10
+    }
+   ],
+   "cognitive_account_id": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_ai_foundry.hub": {
+   "name": "hub-agents",
+   "identity": [
+    {
+     "type": "SystemAssigned"
+    }
+   ],
+   "resource_group_name": true,
+   "location": true,
+   "storage_account_id": true,
+   "key_vault_id": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_ai_foundry_project.research": {
+   "name": "research",
+   "identity": [
+    {
+     "type": "SystemAssigned"
+    }
+   ],
+   "location": true,
+   "ai_services_hub_id": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_linux_function_app.api": {
+   "name": "func-agent",
+   "site_config": [
+    {
+     "application_insights_key": "none"
+    }
+   ],
+   "connection_string": [
+    {
+     "name": "(sensitive)",
+     "type": "(sensitive)"
+    },
+    {
+     "name": "(sensitive)",
+     "type": "(sensitive)"
+    }
+   ],
+   "resource_group_name": true,
+   "location": true,
+   "storage_account_name": true,
+   "id": true,
+   "module": "main"
+  }
+ },
+ "all_output": {},
+ "node_list": [
+  "azurerm_resource_group.agents",
+  "azurerm_user_assigned_identity.agent",
+  "azurerm_storage_account.files",
+  "azurerm_key_vault.secrets",
+  "azurerm_search_service.knowledge",
+  "azurerm_cognitive_account.foundry",
+  "azurerm_cognitive_account_project.support",
+  "azurerm_cognitive_deployment.chat",
+  "azurerm_cognitive_deployment.embedding",
+  "azurerm_ai_foundry.hub",
+  "azurerm_ai_foundry_project.research",
+  "azurerm_linux_function_app.api"
+ ],
+ "hidden": [
+  "azurerm_network_security_rule",
+  "azurerm_network_interface_security_group_association",
+  "azurerm_subnet_network_security_group_association",
+  "azurerm_virtual_network_peering",
+  "azurerm_route",
+  "azurerm_role_assignment",
+  "azurerm_role_definition",
+  "azuread_group_member",
+  "azuread_app_role_assignment",
+  "azuread_directory_role_assignment",
+  "azuread_directory_role_member",
+  "azuread_administrative_unit_member",
+  "azuread_administrative_unit_role_member",
+  "azuread_service_principal_delegated_permission_grant",
+  "azuread_access_package_catalog_role_assignment",
+  "azuread_privileged_access_group_assignment_schedule",
+  "azuread_privileged_access_group_eligibility_schedule",
+  "azuread_directory_role_eligibility_schedule_request",
+  "azuread_application_api_access",
+  "azuread_application_app_role",
+  "azuread_application_certificate",
+  "azuread_application_fallback_public_client",
+  "azuread_application_federated_identity_credential",
+  "azuread_application_flexible_federated_identity_credential",
+  "azuread_application_identifier_uri",
+  "azuread_application_known_clients",
+  "azuread_application_optional_claims",
+  "azuread_application_owner",
+  "azuread_application_password",
+  "azuread_application_permission_scope",
+  "azuread_application_pre_authorized",
+  "azuread_application_redirect_uris",
+  "azuread_service_principal_certificate",
+  "azuread_service_principal_claims_mapping_policy_assignment",
+  "azuread_service_principal_password",
+  "azuread_service_principal_token_signing_certificate",
+  "azuread_claims_mapping_policy",
+  "azuread_authentication_strength_policy_fido2_combination_configuration",
+  "azuread_authentication_strength_policy_x509_combination_configuration",
+  "azuread_access_package_assignment_policy",
+  "azuread_access_package_resource_catalog_association",
+  "azuread_access_package_resource_package_association",
+  "azuread_group_license",
+  "azuread_group_role_management_policy",
+  "azuread_named_location",
+  "azuread_synchronization_job_provision_on_demand",
+  "azuread_synchronization_secret",
+  "azuread_user_flow_attribute",
+  "azuread_user_license",
+  "null_resource",
+  "terraform_data",
+  "time_sleep",
+  "local_file",
+  "random_string"
+ ],
+ "annotations": {},
+ "original_graphdict": {
+  "azurerm_resource_group.agents": [
+   "azurerm_user_assigned_identity.agent",
+   "azurerm_storage_account.files",
+   "azurerm_key_vault.secrets",
+   "azurerm_search_service.knowledge",
+   "azurerm_cognitive_account.foundry",
+   "azurerm_cognitive_account_project.support",
+   "azurerm_ai_foundry.hub",
+   "azurerm_linux_function_app.api"
+  ],
+  "azurerm_user_assigned_identity.agent": [
+   "azurerm_cognitive_account.foundry"
+  ],
+  "azurerm_storage_account.files": [
+   "azurerm_ai_foundry.hub",
+   "azurerm_linux_function_app.api"
+  ],
+  "azurerm_key_vault.secrets": [
+   "azurerm_ai_foundry.hub"
+  ],
+  "azurerm_search_service.knowledge": [
+   "azurerm_linux_function_app.api"
+  ],
+  "azurerm_cognitive_account.foundry": [
+   "azurerm_cognitive_account_project.support",
+   "azurerm_cognitive_deployment.chat",
+   "azurerm_cognitive_deployment.embedding",
+   "azurerm_linux_function_app.api"
+  ],
+  "azurerm_cognitive_account_project.support": [],
+  "azurerm_cognitive_deployment.chat": [],
+  "azurerm_cognitive_deployment.embedding": [],
+  "azurerm_ai_foundry.hub": [
+   "azurerm_ai_foundry_project.research"
+  ],
+  "azurerm_ai_foundry_project.research": [],
+  "azurerm_linux_function_app.api": []
+ },
+ "original_metadata": {
+  "azurerm_resource_group.agents": {
+   "name": "rg-agents",
+   "location": "swedencentral",
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_user_assigned_identity.agent": {
+   "name": "id-agent",
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_storage_account.files": {
+   "name": "stagentfiles",
+   "account_tier": "Standard",
+   "account_replication_type": "LRS",
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_key_vault.secrets": {
+   "name": "kv-agents",
+   "tenant_id": "00000000-0000-0000-0000-000000000000",
+   "sku_name": "standard",
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_search_service.knowledge": {
+   "name": "srch-agents",
+   "sku": "standard",
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_cognitive_account.foundry": {
+   "name": "aif-agents",
+   "kind": "AIServices",
+   "sku_name": "S0",
+   "project_management_enabled": true,
+   "custom_subdomain_name": "aif-agents",
+   "identity": [
+    {
+     "type": "UserAssigned"
+    }
+   ],
+   "resource_group_name": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_cognitive_account_project.support": {
+   "name": "support",
+   "identity": [
+    {
+     "type": "SystemAssigned"
+    }
+   ],
+   "cognitive_account_id": true,
+   "location": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_cognitive_deployment.chat": {
+   "name": "gpt-4o",
+   "model": [
+    {
+     "format": "OpenAI",
+     "name": "gpt-4o",
+     "version": "2024-11-20"
+    }
+   ],
+   "sku": [
+    {
+     "name": "GlobalStandard",
+     "capacity": 10
+    }
+   ],
+   "cognitive_account_id": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_cognitive_deployment.embedding": {
+   "name": "text-embedding-3-large",
+   "model": [
+    {
+     "format": "OpenAI",
+     "name": "text-embedding-3-large",
+     "version": "1"
+    }
+   ],
+   "sku": [
+    {
+     "name": "Standard",
+     "capacity": 10
+    }
+   ],
+   "cognitive_account_id": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_ai_foundry.hub": {
+   "name": "hub-agents",
+   "identity": [
+    {
+     "type": "SystemAssigned"
+    }
+   ],
+   "resource_group_name": true,
+   "location": true,
+   "storage_account_id": true,
+   "key_vault_id": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_ai_foundry_project.research": {
+   "name": "research",
+   "identity": [
+    {
+     "type": "SystemAssigned"
+    }
+   ],
+   "location": true,
+   "ai_services_hub_id": true,
+   "id": true,
+   "module": "main"
+  },
+  "azurerm_linux_function_app.api": {
+   "name": "func-agent",
+   "site_config": [
+    {
+     "application_insights_key": "none"
+    }
+   ],
+   "connection_string": [
+    {
+     "name": "(sensitive)",
+     "type": "(sensitive)"
+    },
+    {
+     "name": "(sensitive)",
+     "type": "(sensitive)"
+    }
+   ],
+   "resource_group_name": true,
+   "location": true,
+   "storage_account_name": true,
+   "id": true,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "azurerm_resource_group": {
+     "agents": {
+      "name": "rg-agents",
+      "location": "swedencentral"
+     }
+    }
+   },
+   {
+    "azurerm_user_assigned_identity": {
+     "agent": {
+      "name": "id-agent",
+      "resource_group_name": "${azurerm_resource_group.agents.name}",
+      "location": "${azurerm_resource_group.agents.location}"
+     }
+    }
+   },
+   {
+    "azurerm_storage_account": {
+     "files": {
+      "name": "stagentfiles",
+      "resource_group_name": "${azurerm_resource_group.agents.name}",
+      "location": "${azurerm_resource_group.agents.location}",
+      "account_tier": "Standard",
+      "account_replication_type": "LRS"
+     }
+    }
+   },
+   {
+    "azurerm_key_vault": {
+     "secrets": {
+      "name": "kv-agents",
+      "resource_group_name": "${azurerm_resource_group.agents.name}",
+      "location": "${azurerm_resource_group.agents.location}",
+      "tenant_id": "00000000-0000-0000-0000-000000000000",
+      "sku_name": "standard"
+     }
+    }
+   },
+   {
+    "azurerm_search_service": {
+     "knowledge": {
+      "name": "srch-agents",
+      "resource_group_name": "${azurerm_resource_group.agents.name}",
+      "location": "${azurerm_resource_group.agents.location}",
+      "sku": "standard"
+     }
+    }
+   },
+   {
+    "azurerm_cognitive_account": {
+     "foundry": {
+      "name": "aif-agents",
+      "resource_group_name": "${azurerm_resource_group.agents.name}",
+      "location": "${azurerm_resource_group.agents.location}",
+      "kind": "AIServices",
+      "sku_name": "S0",
+      "project_management_enabled": true,
+      "custom_subdomain_name": "aif-agents",
+      "identity": [
+       {
+        "type": "UserAssigned",
+        "identity_ids": [
+         "${azurerm_user_assigned_identity.agent.id}"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_cognitive_account_project": {
+     "support": {
+      "name": "support",
+      "cognitive_account_id": "${azurerm_cognitive_account.foundry.id}",
+      "location": "${azurerm_resource_group.agents.location}",
+      "identity": [
+       {
+        "type": "SystemAssigned"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_cognitive_deployment": {
+     "chat": {
+      "name": "gpt-4o",
+      "cognitive_account_id": "${azurerm_cognitive_account.foundry.id}",
+      "model": [
+       {
+        "format": "OpenAI",
+        "name": "gpt-4o",
+        "version": "2024-11-20"
+       }
+      ],
+      "sku": [
+       {
+        "name": "GlobalStandard",
+        "capacity": 10
+       }
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_cognitive_deployment": {
+     "embedding": {
+      "name": "text-embedding-3-large",
+      "cognitive_account_id": "${azurerm_cognitive_account.foundry.id}",
+      "model": [
+       {
+        "format": "OpenAI",
+        "name": "text-embedding-3-large",
+        "version": "1"
+       }
+      ],
+      "sku": [
+       {
+        "name": "Standard",
+        "capacity": 10
+       }
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_ai_foundry": {
+     "hub": {
+      "name": "hub-agents",
+      "resource_group_name": "${azurerm_resource_group.agents.name}",
+      "location": "${azurerm_resource_group.agents.location}",
+      "storage_account_id": "${azurerm_storage_account.files.id}",
+      "key_vault_id": "${azurerm_key_vault.secrets.id}",
+      "identity": [
+       {
+        "type": "SystemAssigned"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_ai_foundry_project": {
+     "research": {
+      "name": "research",
+      "location": "${azurerm_ai_foundry.hub.location}",
+      "ai_services_hub_id": "${azurerm_ai_foundry.hub.id}",
+      "identity": [
+       {
+        "type": "SystemAssigned"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "azurerm_linux_function_app": {
+     "api": {
+      "name": "func-agent",
+      "resource_group_name": "${azurerm_resource_group.agents.name}",
+      "location": "${azurerm_resource_group.agents.location}",
+      "storage_account_name": "${azurerm_storage_account.files.name}",
+      "site_config": [
+       {
+        "application_insights_key": "none"
+       }
+      ],
+      "connection_string": [
+       {
+        "name": "(sensitive)",
+        "type": "(sensitive)",
+        "value": "${azurerm_cognitive_account.foundry.endpoint}"
+       },
+       {
+        "name": "(sensitive)",
+        "type": "(sensitive)",
+        "value": "${azurerm_search_service.knowledge.name}"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_provider": {
+  "/src/main.tf": [
+   {
+    "azurerm": {
+     "features": [
+      {}
+     ]
+    }
+   }
+  ]
+ },
+ "varfile_list": [],
+ "varfile_values": {},
+ "ai_annotations": {},
+ "tf_comments": {},
+ "tf_unattached_comments": [
+  "Written by hand from the documentation of the azurerm provider; never applied."
+ ]
+}

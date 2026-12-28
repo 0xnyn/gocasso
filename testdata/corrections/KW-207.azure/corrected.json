@@ -1,0 +1,13 @@
+{
+    "azurerm_container_registry.acr": [],
+    "azurerm_group.shared_services": [
+        "azurerm_container_registry.acr",
+        "azurerm_log_analytics_workspace.log",
+        "azurerm_storage_account.st"
+    ],
+    "azurerm_log_analytics_workspace.log": [],
+    "azurerm_resource_group.rg": [
+        "azurerm_group.shared_services"
+    ],
+    "azurerm_storage_account.st": []
+}

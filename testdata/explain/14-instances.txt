@@ -1,0 +1,12 @@
+aws/eks-basic
+aws_eks_node_group.main
+
+aws_eks_node_group.main
+  Status: not in the graph
+  Now: aws_eks_node_group.main~1, aws_eks_node_group.main~2, aws_eks_node_group.main~3, aws_eks_node_group.main~4
+  Stands for: aws_eks_node_group.main
+  History:
+    00 base graph
+       aws_eks_node_group.main is added: the resource aws_eks_node_group.main in the plan (create)
+    10 handle_special_resources (handler aws_eks_node_group, operation expand_to_numbered_instances)
+       aws_eks_node_group.main goes on as aws_eks_node_group.main~1, aws_eks_node_group.main~2, aws_eks_node_group.main~3, aws_eks_node_group.main~4

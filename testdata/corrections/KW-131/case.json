@@ -1,0 +1,13 @@
+{
+ "title": "The network of a module is in another region than that of the root",
+ "links": [
+  [
+   "tv_aws_region.us-east-1",
+   "aws_vpc.main"
+  ],
+  [
+   "tv_aws_region.us-west-2",
+   "module.net.aws_vpc.this"
+  ]
+ ]
+}

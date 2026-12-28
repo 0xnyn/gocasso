@@ -1,0 +1,20 @@
+{
+    "aws_acm_certificate.acm": [
+        "aws_lb.elb"
+    ],
+    "aws_alb.elb": [],
+    "aws_group.shared_services": [
+        "aws_acm_certificate.acm",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lb.elb": [
+        "aws_acm_certificate.acm",
+        "aws_alb.elb"
+    ],
+    "aws_route53_record.route_53": [
+        "aws_acm_certificate.acm"
+    ],
+    "tv_aws_users.users": [
+        "aws_route53_record.route_53"
+    ]
+}

@@ -1,0 +1,58 @@
+{
+ "title": "Two networks, with --simplified: one with a NAT gateway for its private subnet, and one without. A machine in a public subnet goes to the internet by the internet gateway in both. The one in a private subnet uses the NAT gateway, and the one whose subnet has no route has no arrow",
+ "simplified": true,
+ "links": [
+  [
+   "aws_instance.bastion",
+   "aws_internet_gateway.main"
+  ],
+  [
+   "aws_instance.proxy",
+   "aws_internet_gateway.main"
+  ],
+  [
+   "aws_instance.app",
+   "aws_nat_gateway.main"
+  ],
+  [
+   "aws_instance.web",
+   "aws_internet_gateway.plain"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_instance.app",
+   "aws_internet_gateway.main"
+  ],
+  [
+   "aws_instance.batch",
+   "aws_internet_gateway.main"
+  ],
+  [
+   "aws_instance.batch",
+   "aws_nat_gateway.main"
+  ],
+  [
+   "aws_instance.bastion",
+   "aws_nat_gateway.main"
+  ],
+  [
+   "aws_instance.web",
+   "aws_internet_gateway.main"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_instance.web",
+   "aws_internet_gateway.igw"
+  ],
+  [
+   "aws_instance.bastion",
+   "aws_nat_gateway.main"
+  ],
+  [
+   "aws_instance.proxy",
+   "aws_nat_gateway.main"
+  ]
+ ]
+}

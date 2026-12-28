@@ -1,0 +1,17 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_dynamodb_table.orders": [
+        "aws_lambda_function.worker"
+    ],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lambda_function.worker": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_dynamodb_table.orders"
+    ],
+    "aws_sns_topic.sns": [
+        "aws_lambda_function.worker"
+    ]
+}

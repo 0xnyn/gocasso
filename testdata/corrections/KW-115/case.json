@@ -1,0 +1,25 @@
+{
+ "title": "The part web_app of a security group is in one subnet and web_app2 in two others. Copies of web_app are put into the subnets of web_app2",
+ "links": [
+  [
+   "aws_subnet.c",
+   "aws_security_group.web_app"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_subnet.a",
+   "aws_security_group.web_app~1"
+  ],
+  [
+   "aws_subnet.b",
+   "aws_security_group.web_app~2"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_subnet.a",
+   "aws_security_group.web_app~1"
+  ]
+ ]
+}

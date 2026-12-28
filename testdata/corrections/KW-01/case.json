@@ -1,0 +1,28 @@
+{
+ "title": "A permission refers to its function, one dependency, and the reference draws an arrow each way (KW-02 is the same with other types)",
+ "links": [
+  [
+   "aws_lambda_permission.p",
+   "aws_lambda_function.fn"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_lambda_permission.p"
+  ]
+ ],
+ "without": [
+  "KW-03"
+ ],
+ "upstream_links": [
+  [
+   "aws_lambda_permission.p",
+   "aws_lambda_function.fn"
+  ],
+  [
+   "aws_lambda_function.fn",
+   "aws_lambda_permission.p"
+  ]
+ ]
+}

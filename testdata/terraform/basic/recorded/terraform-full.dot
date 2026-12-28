@@ -1,0 +1,55 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] data.local_file.aws_notes (expand)" [label = "data.local_file.aws_notes", shape = "box"]
+		"[root] null_resource.aws_peer (expand)" [label = "null_resource.aws_peer", shape = "box"]
+		"[root] null_resource.aws_rule (expand)" [label = "null_resource.aws_rule", shape = "box"]
+		"[root] provider[\"registry.terraform.io/hashicorp/local\"]" [label = "provider[\"registry.terraform.io/hashicorp/local\"]", shape = "diamond"]
+		"[root] provider[\"registry.terraform.io/hashicorp/null\"]" [label = "provider[\"registry.terraform.io/hashicorp/null\"]", shape = "diamond"]
+		"[root] provider[\"registry.terraform.io/hashicorp/random\"]" [label = "provider[\"registry.terraform.io/hashicorp/random\"]", shape = "diamond"]
+		"[root] provider[\"registry.terraform.io/hashicorp/time\"]" [label = "provider[\"registry.terraform.io/hashicorp/time\"]", shape = "diamond"]
+		"[root] provider[\"registry.terraform.io/hashicorp/tls\"]" [label = "provider[\"registry.terraform.io/hashicorp/tls\"]", shape = "diamond"]
+		"[root] provider[\"terraform.io/builtin/terraform\"]" [label = "provider[\"terraform.io/builtin/terraform\"]", shape = "diamond"]
+		"[root] random_id.aws_web (expand)" [label = "random_id.aws_web", shape = "box"]
+		"[root] random_id.aws_web_admin (expand)" [label = "random_id.aws_web_admin", shape = "box"]
+		"[root] random_pet.aws_vpc (expand)" [label = "random_pet.aws_vpc", shape = "box"]
+		"[root] terraform_data.aws_last (expand)" [label = "terraform_data.aws_last", shape = "box"]
+		"[root] time_static.aws_created (expand)" [label = "time_static.aws_created", shape = "box"]
+		"[root] tls_cert_request.aws_cert (expand)" [label = "tls_cert_request.aws_cert", shape = "box"]
+		"[root] tls_private_key.aws_key (expand)" [label = "tls_private_key.aws_key", shape = "box"]
+		"[root] data.local_file.aws_notes (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/local\"]"
+		"[root] local.vpc_id (expand)" -> "[root] random_pet.aws_vpc (expand)"
+		"[root] null_resource.aws_peer (expand)" -> "[root] null_resource.aws_rule (expand)"
+		"[root] null_resource.aws_peer (expand)" -> "[root] random_id.aws_web_admin (expand)"
+		"[root] null_resource.aws_rule (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/null\"]"
+		"[root] null_resource.aws_rule (expand)" -> "[root] random_id.aws_web (expand)"
+		"[root] output.web (expand)" -> "[root] random_id.aws_web (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/local\"] (close)" -> "[root] data.local_file.aws_notes (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/null\"] (close)" -> "[root] null_resource.aws_peer (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/random\"] (close)" -> "[root] random_id.aws_web (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/random\"] (close)" -> "[root] random_id.aws_web_admin (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/time\"] (close)" -> "[root] time_static.aws_created (expand)"
+		"[root] provider[\"registry.terraform.io/hashicorp/tls\"] (close)" -> "[root] tls_cert_request.aws_cert (expand)"
+		"[root] provider[\"terraform.io/builtin/terraform\"] (close)" -> "[root] terraform_data.aws_last (expand)"
+		"[root] random_id.aws_web (expand)" -> "[root] local.names (expand)"
+		"[root] random_id.aws_web (expand)" -> "[root] local.vpc_id (expand)"
+		"[root] random_id.aws_web_admin (expand)" -> "[root] random_pet.aws_vpc (expand)"
+		"[root] random_pet.aws_vpc (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/random\"]"
+		"[root] root" -> "[root] output.web (expand)"
+		"[root] root" -> "[root] provider[\"registry.terraform.io/hashicorp/local\"] (close)"
+		"[root] root" -> "[root] provider[\"registry.terraform.io/hashicorp/null\"] (close)"
+		"[root] root" -> "[root] provider[\"registry.terraform.io/hashicorp/random\"] (close)"
+		"[root] root" -> "[root] provider[\"registry.terraform.io/hashicorp/time\"] (close)"
+		"[root] root" -> "[root] provider[\"registry.terraform.io/hashicorp/tls\"] (close)"
+		"[root] root" -> "[root] provider[\"terraform.io/builtin/terraform\"] (close)"
+		"[root] terraform_data.aws_last (expand)" -> "[root] provider[\"terraform.io/builtin/terraform\"]"
+		"[root] terraform_data.aws_last (expand)" -> "[root] time_static.aws_created (expand)"
+		"[root] terraform_data.aws_last (expand)" -> "[root] tls_cert_request.aws_cert (expand)"
+		"[root] time_static.aws_created (expand)" -> "[root] data.local_file.aws_notes (expand)"
+		"[root] time_static.aws_created (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/time\"]"
+		"[root] tls_cert_request.aws_cert (expand)" -> "[root] random_id.aws_web (expand)"
+		"[root] tls_cert_request.aws_cert (expand)" -> "[root] tls_private_key.aws_key (expand)"
+		"[root] tls_private_key.aws_key (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/tls\"]"
+	}
+}

@@ -1,0 +1,69 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.old",
+  "aws_sqs_queue.q[0]~1",
+  "aws_batch_job_queue.j"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_sqs_queue.old": [
+   "aws_sqs_queue.q[0]~1"
+  ],
+  "aws_sqs_queue.q[0]~1": [],
+  "aws_batch_job_queue.j": [
+   "aws_sqs_queue.q"
+  ]
+ },
+ "original_metadata": {
+  "aws_sqs_queue.q[0]~1": {
+   "name": "q",
+   "module": "main"
+  },
+  "aws_batch_job_queue.j": {
+   "name": "j",
+   "desired_count": 2,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "old": {
+      "name": "old"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q": {
+      "count": 1,
+      "name": "q"
+     }
+    }
+   },
+   {
+    "aws_batch_job_queue": {
+     "j": {
+      "name": "j",
+      "desired_count": 2
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

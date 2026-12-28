@@ -1,0 +1,121 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.a",
+  "aws_security_group.cache",
+  "aws_elasticache_replication_group.cache",
+  "aws_lambda_function.reader"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.a",
+   "aws_security_group.cache"
+  ],
+  "aws_subnet.a": [
+   "aws_lambda_function.reader"
+  ],
+  "aws_security_group.cache": [
+   "aws_elasticache_replication_group.cache",
+   "aws_lambda_function.reader"
+  ],
+  "aws_elasticache_replication_group.cache": [],
+  "aws_lambda_function.reader": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": true,
+   "module": "main"
+  },
+  "aws_subnet.a": {
+   "cidr_block": "10.0.1.0/24",
+   "id": true,
+   "module": "main"
+  },
+  "aws_security_group.cache": {
+   "name": "cache",
+   "id": true,
+   "module": "main"
+  },
+  "aws_elasticache_replication_group.cache": {
+   "id": true,
+   "module": "main"
+  },
+  "aws_lambda_function.reader": {
+   "function_name": "reader",
+   "vpc_config": [
+    {
+     "ipv6_allowed_for_dual_stack": null
+    }
+   ],
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_security_group": {
+     "cache": {
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_elasticache_replication_group": {
+     "cache": {
+      "security_group_ids": [
+       "${aws_security_group.cache.id}"
+      ]
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "reader": {
+      "function_name": "reader",
+      "vpc_config": [
+       {
+        "subnet_ids": [
+         "${aws_subnet.a.id}"
+        ],
+        "security_group_ids": [
+         "${aws_security_group.cache.id}"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

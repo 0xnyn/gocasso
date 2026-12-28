@@ -1,0 +1,4 @@
+{
+    "module.a.tv_aws_rds_postgres.this": [],
+    "module.b.tv_aws_rds_mysql.this": []
+}

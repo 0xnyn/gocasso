@@ -1,0 +1,16 @@
+{
+    "google_compute_instance.vm[\"a\"][a]": [
+        "google_logging_project_sink.logging"
+    ],
+    "google_compute_instance.vm[\"b\"][b]": [
+        "google_logging_project_sink.logging"
+    ],
+    "google_compute_instance_group.g": [
+        "google_compute_instance.vm[\"a\"][a]",
+        "google_compute_instance.vm[\"b\"][b]"
+    ],
+    "google_logging_project_sink.logging": [],
+    "tv_gcp_zone.us_central1_a": [
+        "google_compute_instance_group.g"
+    ]
+}

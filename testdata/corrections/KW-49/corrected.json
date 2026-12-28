@@ -1,0 +1,26 @@
+{
+    "aws_az.availability_zone_1~1": [
+        "aws_subnet.a[0]~1"
+    ],
+    "aws_az.availability_zone_2~2": [
+        "aws_subnet.a[1]~2"
+    ],
+    "aws_route_table.rt": [],
+    "aws_route_table_association.x[0]~1": [
+        "aws_route_table.rt"
+    ],
+    "aws_route_table_association.x[1]~2": [
+        "aws_route_table.rt"
+    ],
+    "aws_subnet.a[0]~1": [
+        "aws_route_table_association.x[0]~1"
+    ],
+    "aws_subnet.a[1]~2": [
+        "aws_route_table_association.x[1]~2"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_1~1",
+        "aws_az.availability_zone_2~2",
+        "aws_route_table.rt"
+    ]
+}

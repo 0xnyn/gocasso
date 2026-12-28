@@ -1,0 +1,36 @@
+{
+    "aws_alb.admin~1": [],
+    "aws_alb.admin~2": [],
+    "aws_alb.shop~1": [],
+    "aws_alb.shop~2": [],
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.a"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "aws_subnet.b"
+    ],
+    "aws_security_group.admin_admin~1": [
+        "aws_alb.admin~1"
+    ],
+    "aws_security_group.admin_admin~2": [
+        "aws_alb.admin~2"
+    ],
+    "aws_security_group.shop_shop~1": [
+        "aws_alb.shop~1"
+    ],
+    "aws_security_group.shop_shop~2": [
+        "aws_alb.shop~2"
+    ],
+    "aws_subnet.a": [
+        "aws_security_group.admin_admin~1",
+        "aws_security_group.shop_shop~1"
+    ],
+    "aws_subnet.b": [
+        "aws_security_group.admin_admin~2",
+        "aws_security_group.shop_shop~2"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2"
+    ]
+}

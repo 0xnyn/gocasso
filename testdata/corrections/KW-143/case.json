@@ -1,0 +1,9 @@
+{
+ "title": "A function is in a subnet whose network is not in the plan. It leaves the subnet and is in no box",
+ "links": [
+  [
+   "aws_subnet.a",
+   "aws_lambda_function.fn"
+  ]
+ ]
+}

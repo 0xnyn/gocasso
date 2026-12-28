@@ -1,0 +1,13 @@
+{
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_vpc.main": [
+        "tv_blank.empty~1"
+    ],
+    "module.net.aws_vpc.this": [
+        "tv_blank.empty~2"
+    ],
+    "tv_blank.empty~1": [],
+    "tv_blank.empty~2": []
+}

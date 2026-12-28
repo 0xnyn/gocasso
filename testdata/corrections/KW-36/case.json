@@ -1,0 +1,9 @@
+{
+ "title": "Under update, \"queue*\" also finds names with queue in the middle; under connect and remove it does not",
+ "nodes": [
+  "aws_sqs_queue.orders"
+ ],
+ "no_nodes": [
+  "aws_sqs_queue.orders~2"
+ ]
+}

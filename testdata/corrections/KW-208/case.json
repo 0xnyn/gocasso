@@ -1,0 +1,18 @@
+{
+ "title": "A GKE cluster gets an arrow to the image registry from the automatic annotations. As a cluster is a box, the registry is drawn inside it",
+ "no_links": [
+  [
+   "google_container_cluster.c",
+   "google_container_registry.gcr"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "google_container_cluster.c",
+   "google_container_registry.gcr"
+  ]
+ ],
+ "nodes": [
+  "google_container_registry.gcr"
+ ]
+}

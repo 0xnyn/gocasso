@@ -1,0 +1,21 @@
+{
+ "title": "A task of module a has container definitions. That links it to every image repository in the project, that of module b too",
+ "links": [
+  [
+   "module.a.aws_ecs_task_definition.t",
+   "module.a.aws_ecr_repository.app"
+  ]
+ ],
+ "no_links": [
+  [
+   "module.a.aws_ecs_task_definition.t",
+   "module.b.aws_ecr_repository.other"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_ecs_service.ecs",
+   "module.b.aws_ecr_repository.other"
+  ]
+ ]
+}

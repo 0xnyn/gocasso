@@ -1,0 +1,7 @@
+{
+    "aws_dynamodb_table.t": [],
+    "aws_lambda_function.fn": [
+        "aws_sqs_queue.shared"
+    ],
+    "aws_sqs_queue.shared": []
+}

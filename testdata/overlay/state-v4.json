@@ -1,0 +1,38 @@
+{
+  "version": 4,
+  "terraform_version": "1.13.3",
+  "serial": 7,
+  "lineage": "00000000-0000-0000-0000-000000000000",
+  "outputs": {"dsn": {"value": "dsn-from-an-output", "type": "string", "sensitive": true}},
+  "resources": [
+    {
+      "mode": "managed", "type": "aws_db_instance", "name": "main", "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "endpoint": "db.example.internal:5432", "password": "hunter2-do-not-show", "tags": {"team": "data"},
+            "description": "see dsn-from-an-output", "replicas": [{"host": "r1", "key": "marked-in-a-list"}]
+          },
+          "sensitive_attributes": [
+            [{"type": "get_attr", "value": "password"}],
+            [{"type": "get_attr", "value": "replicas"}, {"type": "index", "value": {"value": 0, "type": "number"}}, {"type": "get_attr", "value": "key"}]
+          ]
+        },
+        {"deposed": "abcd1234", "attributes": {"endpoint": "old"}}
+      ]
+    },
+    {
+      "mode": "data", "type": "aws_caller_identity", "name": "me", "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [{"attributes": {"account_id": "123456789012"}}]
+    },
+    {
+      "mode": "managed", "type": "aws_subnet", "name": "p", "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [{"index_key": 0, "attributes": {"id": "subnet-0"}}, {"index_key": 1, "attributes": {"id": "subnet-1"}}]
+    },
+    {
+      "module": "module.app[\"web\"]", "mode": "managed", "type": "aws_s3_bucket", "name": "site", "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [{"index_key": "eu.west", "attributes": {"arn": "arn:aws:s3:::site"}}]
+    }
+  ]
+}

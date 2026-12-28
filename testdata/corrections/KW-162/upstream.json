@@ -1,0 +1,7 @@
+{
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "module.m.aws_db_instance.db[0]~1": [],
+    "tv_aws_rds_postgres.db[0]~1": []
+}

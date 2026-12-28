@@ -1,0 +1,16 @@
+aws/waf-alb
+aws_lb_target_group.main
+
+aws_lb_target_group.main
+  Status: not in the graph
+  Now: aws_alb.elb~1, aws_alb.elb~2, aws_lb.elb
+  Stands for: aws_lb_target_group.main
+  History:
+    00 base graph
+       aws_lb_target_group.main is added: the resource aws_lb_target_group.main in the plan (create)
+    07 consolidate_nodes
+       aws_lb_target_group.main goes on as aws_lb.elb
+    10 handle_special_resources (handler aws_lb, function aws_handle_lb)
+       aws_lb.elb is redrawn as aws_alb.elb: by its attributes, the aws_lb is the variant aws_alb
+    12 create_multiple_resources
+       aws_alb.elb is copied as aws_alb.elb~1, aws_alb.elb~2: one copy for each instance, by count, for_each or the size of a group

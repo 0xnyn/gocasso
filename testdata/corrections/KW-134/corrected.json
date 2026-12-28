@@ -1,0 +1,9 @@
+{
+    "aws_lambda_function.f": [],
+    "aws_sqs_queue.q": [],
+    "aws_sqs_queue_policy.a": [],
+    "aws_sqs_queue_policy.b": [
+        "aws_lambda_function.f",
+        "aws_sqs_queue_policy.a"
+    ]
+}

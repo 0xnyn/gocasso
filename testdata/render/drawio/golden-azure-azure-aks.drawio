@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="gocasso" agent="gocasso" compressed="false">
+  <diagram id="gocasso" name="Architecture">
+    <mxGraphModel dx="1114" dy="1340" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1114" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cloud" value="" style="html=1;fontSize=14;fillColor=none;strokeColor=none;dashed=0;pointerEvents=0;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="39.23" y="109.58" width="1035.46" height="1083.79" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_resource_group.aks" value="Resource Group AKS" style="html=1;fontSize=16;fillColor=none;strokeColor=#0078D4;dashed=1;strokeWidth=1.31;pointerEvents=0;fontColor=#2D3436;spacing=0;verticalAlign=bottom;spacingBottom=14;align=left;spacingLeft=48;container=1;collapsible=0;recursiveResize=0;" parent="cloud" vertex="1">
+          <mxGeometry x="39.23" y="39.24" width="957" height="933.1" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_group.shared_services" value="Shared Services Group" style="html=1;fontSize=18;fillColor=none;strokeColor=#605E5C;dashed=1;strokeWidth=1.31;pointerEvents=0;fontColor=#2D3436;spacing=0;verticalAlign=top;spacingTop=3;align=left;spacingLeft=8;container=1;collapsible=0;recursiveResize=0;" parent="resource:azurerm_resource_group.aks" vertex="1">
+          <mxGeometry x="335.97" y="647.7" width="597.49" height="228.06" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_container_registry.acr" value="ACR" style="fillColor=#F2F2F2;strokeColor=#D0D0D0;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontSize=18;fontColor=#2C2C2C;html=1;align=center;shape=label;image=img/lib/azure2/containers/Container_Registries.svg;imageAlign=center;imageVerticalAlign=top;imageWidth=68;imageHeight=61;spacing=10;verticalAlign=top;spacingTop=73;container=0;collapsible=0;" parent="resource:azurerm_group.shared_services" vertex="1">
+          <mxGeometry x="31.39" y="53.35" width="150.38" height="121.35" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_log_analytics_workspace.aks" value="Log Analytics&lt;br&gt;Workspace AKS" style="fillColor=#F2F2F2;strokeColor=#D0D0D0;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontSize=18;fontColor=#2C2C2C;html=1;align=center;shape=label;image=img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;imageAlign=center;imageVerticalAlign=top;imageWidth=64;imageHeight=64;spacing=9;verticalAlign=top;spacingTop=74;container=0;collapsible=0;" parent="resource:azurerm_group.shared_services" vertex="1">
+          <mxGeometry x="221" y="53.35" width="155.49" height="143.32" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_storage_account.aks" value="Storage AKS" style="fillColor=#F2F2F2;strokeColor=#D0D0D0;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontSize=18;fontColor=#2C2C2C;html=1;align=center;shape=label;image=img/lib/azure2/storage/Storage_Accounts.svg;imageAlign=center;imageVerticalAlign=top;imageWidth=65;imageHeight=52;spacing=15;verticalAlign=top;spacingTop=68;container=0;collapsible=0;" parent="resource:azurerm_group.shared_services" vertex="1">
+          <mxGeometry x="415.72" y="53.35" width="150.38" height="121.35" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_virtual_network.aks" value="VNET AKS (10.0.0.0/16)" style="html=1;fontSize=16;fillColor=#E8F4FC;strokeColor=#0078D4;dashed=1;strokeWidth=1.31;fontColor=#2D3436;spacing=0;verticalAlign=bottom;spacingBottom=14;align=right;spacingRight=48;container=1;collapsible=0;recursiveResize=0;" parent="resource:azurerm_resource_group.aks" vertex="1">
+          <mxGeometry x="23.54" y="23.53" width="838.02" height="571.86" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_subnet.aks_nodes" value="Subnet AKS Nodes (10.0.1.0/24)" style="html=1;fontSize=16;fillColor=#FFFFFF;strokeColor=#CCCCCC;dashed=0;strokeWidth=1.31;fontColor=#2D3436;spacing=0;verticalAlign=bottom;spacingBottom=14;align=left;spacingLeft=48;container=1;collapsible=0;recursiveResize=0;" parent="resource:azurerm_virtual_network.aks" vertex="1">
+          <mxGeometry x="31.38" y="31.39" width="775.26" height="480.51" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_kubernetes_cluster.aks" value="AKS" style="fillColor=#F2F2F2;strokeColor=#D0D0D0;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontSize=18;fontColor=#2C2C2C;html=1;align=center;shape=label;image=img/lib/azure2/compute/Kubernetes_Services.svg;imageAlign=center;imageVerticalAlign=top;imageWidth=68;imageHeight=60;spacing=11;verticalAlign=top;spacingTop=72;container=0;collapsible=0;" parent="resource:azurerm_subnet.aks_nodes" vertex="1">
+          <mxGeometry x="312.44" y="303.12" width="150.38" height="121.36" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:tv_azurerm_zone.zone_1" value="Zone 1" style="html=1;fontSize=16;fillColor=#FAFAFA;strokeColor=#FFB900;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontColor=#2D3436;spacing=0;verticalAlign=bottom;spacingBottom=7;align=center;container=1;collapsible=0;recursiveResize=0;" parent="resource:azurerm_subnet.aks_nodes" vertex="1">
+          <mxGeometry x="19.62" y="19.61" width="219.19" height="231.2" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_kubernetes_cluster_node_pool.workload~1" value="Kubernetes&lt;br&gt;Cluster Node Pool&lt;br&gt;Workload" style="fillColor=#F2F2F2;strokeColor=#D0D0D0;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontSize=18;fontColor=#2C2C2C;html=1;align=center;shape=label;image=img/lib/azure2/compute/Kubernetes_Services.svg;imageAlign=center;imageVerticalAlign=top;imageWidth=68;imageHeight=60;spacing=11;verticalAlign=top;spacingTop=72;container=0;collapsible=0;" parent="resource:tv_azurerm_zone.zone_1" vertex="1">
+          <mxGeometry x="23.54" y="23.54" width="172.11" height="165.29" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:tv_azurerm_zone.zone_2" value="Zone 2" style="html=1;fontSize=16;fillColor=#FAFAFA;strokeColor=#FFB900;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontColor=#2D3436;spacing=0;verticalAlign=bottom;spacingBottom=7;align=center;container=1;collapsible=0;recursiveResize=0;" parent="resource:azurerm_subnet.aks_nodes" vertex="1">
+          <mxGeometry x="278.04" y="19.61" width="219.19" height="231.2" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_kubernetes_cluster_node_pool.workload~2" value="Kubernetes&lt;br&gt;Cluster Node Pool&lt;br&gt;Workload" style="fillColor=#F2F2F2;strokeColor=#D0D0D0;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontSize=18;fontColor=#2C2C2C;html=1;align=center;shape=label;image=img/lib/azure2/compute/Kubernetes_Services.svg;imageAlign=center;imageVerticalAlign=top;imageWidth=68;imageHeight=60;spacing=11;verticalAlign=top;spacingTop=72;container=0;collapsible=0;" parent="resource:tv_azurerm_zone.zone_2" vertex="1">
+          <mxGeometry x="23.54" y="23.54" width="172.11" height="165.29" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:tv_azurerm_zone.zone_3" value="Zone 3" style="html=1;fontSize=16;fillColor=#FAFAFA;strokeColor=#FFB900;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontColor=#2D3436;spacing=0;verticalAlign=bottom;spacingBottom=7;align=center;container=1;collapsible=0;recursiveResize=0;" parent="resource:azurerm_subnet.aks_nodes" vertex="1">
+          <mxGeometry x="536.46" y="19.61" width="219.19" height="231.2" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:azurerm_kubernetes_cluster_node_pool.workload~3" value="Kubernetes&lt;br&gt;Cluster Node Pool&lt;br&gt;Workload" style="fillColor=#F2F2F2;strokeColor=#D0D0D0;dashed=0;strokeWidth=1.31;rounded=1;absoluteArcSize=1;arcSize=13;fontSize=18;fontColor=#2C2C2C;html=1;align=center;shape=label;image=img/lib/azure2/compute/Kubernetes_Services.svg;imageAlign=center;imageVerticalAlign=top;imageWidth=68;imageHeight=60;spacing=11;verticalAlign=top;spacingTop=72;container=0;collapsible=0;" parent="resource:tv_azurerm_zone.zone_3" vertex="1">
+          <mxGeometry x="23.54" y="23.54" width="172.11" height="165.29" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud/icon" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;image=data:sha256,26f0aff19ff8f4cc890b0636271ff3fe86c1986bc44546bf8639a3de6f651655;connectable=0;" parent="cloud" vertex="1">
+          <mxGeometry x="0" y="1" width="147.11" height="82.68" relative="1" as="geometry">
+            <mxPoint x="7.85" y="-90.53" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="resource:azurerm_resource_group.aks/icon" value="" style="image;aspect=fixed;html=1;image=img/lib/azure2/general/Resource_Groups.svg;connectable=0;" parent="resource:azurerm_resource_group.aks" vertex="1">
+          <mxGeometry x="0" y="1" width="33.8" height="31.81" relative="1" as="geometry">
+            <mxPoint x="7.85" y="-40.66" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="resource:azurerm_virtual_network.aks/icon" value="" style="image;aspect=fixed;html=1;image=img/lib/azure2/networking/Virtual_Networks_Classic.svg;connectable=0;" parent="resource:azurerm_virtual_network.aks" vertex="1">
+          <mxGeometry x="1" y="1" width="33.81" height="20.19" relative="1" as="geometry">
+            <mxPoint x="-41.65" y="-34.85" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="resource:azurerm_subnet.aks_nodes/icon" value="" style="image;aspect=fixed;html=1;image=img/lib/azure2/networking/Subnet.svg;connectable=0;" parent="resource:azurerm_subnet.aks_nodes" vertex="1">
+          <mxGeometry x="0" y="1" width="33.8" height="20.38" relative="1" as="geometry">
+            <mxPoint x="7.85" y="-34.94" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:azurerm_kubernetes_cluster.aks-&gt;resource:azurerm_container_registry.acr" value="AcrPull" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.63;endArrow=classic;endFill=1;dashed=1;dashPattern=4 3;exitX=1;exitY=0.791;exitPerimeter=0;exitDx=0;exitDy=-0.01;entryX=1;entryY=0.403;entryPerimeter=0;entryDx=0;entryDy=0.01;labelBackgroundColor=#FFFFFF;fontSize=14;fontColor=#1F6FB2;align=center;verticalAlign=middle;" parent="resource:azurerm_resource_group.aks" edge="1" source="resource:azurerm_kubernetes_cluster.aks" target="resource:azurerm_container_registry.acr">
+          <mxGeometry x="0.03443" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="536.05" y="454.03"/>
+              <mxPoint x="536.05" y="749.96"/>
+            </Array>
+            <mxPoint x="0" y="-0.04" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:azurerm_kubernetes_cluster_node_pool.workload~1-&gt;resource:azurerm_kubernetes_cluster.aks" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.63;endArrow=classic;endFill=1;exitX=1;exitY=0.5712;exitPerimeter=0;exitDx=0;exitDy=0.01;entryX=0;entryY=0.209;entryPerimeter=0;entryDx=0;entryDy=0.01;" parent="resource:azurerm_subnet.aks_nodes" edge="1" source="resource:azurerm_kubernetes_cluster_node_pool.workload~1" target="resource:azurerm_kubernetes_cluster.aks">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="223.12" y="137.57"/>
+              <mxPoint x="223.12" y="328.49"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:azurerm_kubernetes_cluster_node_pool.workload~2-&gt;resource:azurerm_kubernetes_cluster.aks" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.63;endArrow=classic;endFill=1;exitX=0.4316;exitY=1;exitPerimeter=0;exitDx=0;exitDy=0;entryX=0.2652;entryY=0;entryPerimeter=0;entryDx=0;entryDy=0;" parent="resource:azurerm_subnet.aks_nodes" edge="1" source="resource:azurerm_kubernetes_cluster_node_pool.workload~2" target="resource:azurerm_kubernetes_cluster.aks">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375.86" y="216.29"/>
+              <mxPoint x="352.32" y="216.29"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:azurerm_kubernetes_cluster_node_pool.workload~3-&gt;resource:azurerm_kubernetes_cluster.aks" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.63;endArrow=classic;endFill=1;exitX=0;exitY=0.5712;exitPerimeter=0;exitDx=0;exitDy=0.01;entryX=1;entryY=0.209;entryPerimeter=0;entryDx=0;entryDy=0.01;" parent="resource:azurerm_subnet.aks_nodes" edge="1" source="resource:azurerm_kubernetes_cluster_node_pool.workload~3" target="resource:azurerm_kubernetes_cluster.aks">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="552.15" y="137.57"/>
+              <mxPoint x="552.15" y="328.49"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="Cloud Architecture Diagram" style="text;html=1;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontSize=31;fontColor=#2D3436;" parent="1" vertex="1">
+          <mxGeometry x="365.08" y="39.23" width="383.76" height="37.66" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="" style="html=1;connectable=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#2D3436;dashed=0;strokeWidth=0.98;" parent="1" vertex="1">
+          <mxGeometry x="383.4" y="1232.6" width="347.12" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text" value="gocasso test" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=13;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="9.15" y="26.15" width="73.42" height="15.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.98;" parent="footer" vertex="1">
+          <mxGeometry x="91.72" y="0" width="86.13" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#2" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.98;" parent="footer" vertex="1">
+          <mxGeometry x="177.85" y="0" width="169.27" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#2" value="Timestamp:" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=13;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="100.87" y="9.15" width="67.82" height="15.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#3" value="2023-11-14 22:13:20 UTC" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=13;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="187" y="9.15" width="150.97" height="15.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#3" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.98;" parent="footer" vertex="1">
+          <mxGeometry x="91.72" y="34" width="86.13" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#4" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.98;" parent="footer" vertex="1">
+          <mxGeometry x="177.85" y="34" width="169.27" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#4" value="Source:" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=13;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="100.87" y="43.15" width="45.07" height="15.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#5" value="test" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=13;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="187" y="43.15" width="21.08" height="15.69" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,26 @@
+{
+ "title": "A machine is in two security groups. The reference draws the box of one and loses the other",
+ "links": [
+  [
+   "aws_subnet.a",
+   "aws_security_group.admin_web"
+  ],
+  [
+   "aws_security_group.admin_web",
+   "aws_security_group.web_web"
+  ],
+  [
+   "aws_security_group.web_web",
+   "aws_instance.web"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_security_group.admin_web",
+   "aws_instance.web"
+  ]
+ ],
+ "nodes": [
+  "aws_security_group.web_web"
+ ]
+}

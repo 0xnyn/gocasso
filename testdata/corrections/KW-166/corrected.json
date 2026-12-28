@@ -1,0 +1,8 @@
+{
+    "module.app.aws_lambda_function.f": [
+        "module.net.aws_sqs_queue.q[0]~1",
+        "module.net.aws_sqs_queue.q[1]~2"
+    ],
+    "module.net.aws_sqs_queue.q[0]~1": [],
+    "module.net.aws_sqs_queue.q[1]~2": []
+}

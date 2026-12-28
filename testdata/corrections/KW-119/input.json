@@ -1,0 +1,83 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_efs_file_system.a",
+  "aws_efs_file_system.b",
+  "aws_efs_mount_target.a",
+  "aws_efs_mount_target.b"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_efs_file_system.a": [
+   "aws_efs_mount_target.a"
+  ],
+  "aws_efs_file_system.b": [
+   "aws_efs_mount_target.b"
+  ],
+  "aws_efs_mount_target.a": [],
+  "aws_efs_mount_target.b": []
+ },
+ "original_metadata": {
+  "aws_efs_file_system.a": {
+   "creation_token": "a",
+   "module": "main"
+  },
+  "aws_efs_file_system.b": {
+   "creation_token": "b",
+   "module": "main"
+  },
+  "aws_efs_mount_target.a": {
+   "ip_address": "10.0.0.1",
+   "module": "main"
+  },
+  "aws_efs_mount_target.b": {
+   "ip_address": "10.0.0.1",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_efs_file_system": {
+     "a": {
+      "creation_token": "a"
+     }
+    }
+   },
+   {
+    "aws_efs_file_system": {
+     "b": {
+      "creation_token": "b"
+     }
+    }
+   },
+   {
+    "aws_efs_mount_target": {
+     "a": {
+      "file_system_id": "${aws_efs_file_system.a.id}"
+     }
+    }
+   },
+   {
+    "aws_efs_mount_target": {
+     "b": {
+      "file_system_id": "${aws_efs_file_system.b.id}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

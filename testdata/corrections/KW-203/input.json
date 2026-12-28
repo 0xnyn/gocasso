@@ -1,0 +1,116 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {
+  "/src/modules/q/main.tf": [
+   {
+    "arn": {
+     "value": "${aws_sqs_queue.this.arn}"
+    }
+   }
+  ]
+ },
+ "node_list": [
+  "module.q[\"a\"].aws_sqs_queue.this",
+  "module.q[\"b\"].aws_sqs_queue.this",
+  "aws_lambda_function.worker",
+  "aws_lambda_event_source_mapping.m[\"a\"][a]",
+  "aws_lambda_event_source_mapping.m[\"b\"][b]"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "module.q[\"a\"].aws_sqs_queue.this": [
+   "aws_lambda_event_source_mapping.m[\"a\"][a]",
+   "aws_lambda_event_source_mapping.m[\"b\"][b]"
+  ],
+  "module.q[\"b\"].aws_sqs_queue.this": [
+   "aws_lambda_event_source_mapping.m[\"a\"][a]",
+   "aws_lambda_event_source_mapping.m[\"b\"][b]"
+  ],
+  "aws_lambda_function.worker": [
+   "aws_lambda_event_source_mapping.m[\"a\"][a]",
+   "aws_lambda_event_source_mapping.m[\"b\"][b]"
+  ],
+  "aws_lambda_event_source_mapping.m[\"a\"][a]": [],
+  "aws_lambda_event_source_mapping.m[\"b\"][b]": []
+ },
+ "original_metadata": {
+  "module.q[\"a\"].aws_sqs_queue.this": {
+   "name": "x",
+   "module": "q"
+  },
+  "module.q[\"b\"].aws_sqs_queue.this": {
+   "name": "x",
+   "module": "q"
+  },
+  "aws_lambda_function.worker": {
+   "function_name": "worker",
+   "module": "main"
+  },
+  "aws_lambda_event_source_mapping.m[\"a\"][a]": {
+   "batch_size": 1,
+   "module": "main"
+  },
+  "aws_lambda_event_source_mapping.m[\"b\"][b]": {
+   "batch_size": 1,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {
+  "q": "/src/modules/q"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "q": {
+     "source": "./modules/q",
+     "for_each": "${toset([\"a\", \"b\"])}"
+    }
+   }
+  ]
+ },
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/modules/q/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "this": {
+      "name": "x"
+     }
+    }
+   }
+  ],
+  "/src/main.tf": [
+   {
+    "aws_lambda_function": {
+     "worker": {
+      "function_name": "worker"
+     }
+    }
+   },
+   {
+    "aws_lambda_event_source_mapping": {
+     "m": {
+      "for_each": "${local.sources}",
+      "event_source_arn": "${each.value}",
+      "function_name": "${aws_lambda_function.worker.arn}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {
+  "/src/main.tf": [
+   {
+    "sources": "${{for k, m in module.q : k => m.arn}}"
+   }
+  ]
+ },
+ "varfile_list": []
+}

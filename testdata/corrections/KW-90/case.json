@@ -1,0 +1,6 @@
+{
+ "title": "The network is known only by its id, and gets the first subnet's range made larger",
+ "no_attributes": {
+  "aws_vpc.vpc-9": "cidr_block"
+ }
+}

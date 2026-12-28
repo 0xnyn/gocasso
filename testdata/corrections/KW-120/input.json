@@ -1,0 +1,85 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_eks_cluster.a",
+  "aws_eks_cluster.batch",
+  "aws_eks_node_group.one",
+  "aws_eks_node_group.two"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_eks_cluster.a": [
+   "aws_eks_node_group.one"
+  ],
+  "aws_eks_cluster.batch": [
+   "aws_eks_node_group.two"
+  ],
+  "aws_eks_node_group.one": [],
+  "aws_eks_node_group.two": []
+ },
+ "original_metadata": {
+  "aws_eks_cluster.a": {
+   "name": "a",
+   "module": "main"
+  },
+  "aws_eks_cluster.batch": {
+   "name": "batch",
+   "module": "main"
+  },
+  "aws_eks_node_group.one": {
+   "node_group_name": "g-a",
+   "module": "main"
+  },
+  "aws_eks_node_group.two": {
+   "node_group_name": "g-batch",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_eks_cluster": {
+     "a": {
+      "name": "a"
+     }
+    }
+   },
+   {
+    "aws_eks_cluster": {
+     "batch": {
+      "name": "batch"
+     }
+    }
+   },
+   {
+    "aws_eks_node_group": {
+     "one": {
+      "cluster_name": "${aws_eks_cluster.a.name}",
+      "node_group_name": "g-a"
+     }
+    }
+   },
+   {
+    "aws_eks_node_group": {
+     "two": {
+      "cluster_name": "${aws_eks_cluster.batch.name}",
+      "node_group_name": "g-batch"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

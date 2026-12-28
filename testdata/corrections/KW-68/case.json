@@ -1,0 +1,6 @@
+{
+ "title": "A host name that starts with local. ends the run if the project has no locals",
+ "nodes": [
+  "aws_sqs_queue.q"
+ ]
+}

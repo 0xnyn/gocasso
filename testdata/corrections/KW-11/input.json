@@ -1,0 +1,77 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.my-orders",
+  "aws_sqs_queue.my-refunds",
+  "aws_lambda_function.fn"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_sqs_queue.my-orders": [
+   "aws_lambda_function.fn"
+  ],
+  "aws_sqs_queue.my-refunds": [],
+  "aws_lambda_function.fn": []
+ },
+ "original_metadata": {
+  "aws_sqs_queue.my-orders": {
+   "name": "o",
+   "id": "https://sqs/o",
+   "module": "main"
+  },
+  "aws_sqs_queue.my-refunds": {
+   "name": "r",
+   "id": "https://sqs/r",
+   "module": "main"
+  },
+  "aws_lambda_function.fn": {
+   "function_name": "fn",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "my-orders": {
+      "name": "o"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "my-refunds": {
+      "name": "r"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "fn": {
+      "function_name": "fn",
+      "environment": [
+       {
+        "variables": {
+         "QUEUE": "${aws_sqs_queue.my-orders.url}"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

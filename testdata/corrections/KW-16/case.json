@@ -1,0 +1,16 @@
+{
+ "title": "A machine uses the database of a data source, and there is a resource with the same type and name",
+ "no_links": [
+  [
+   "tv_aws_rds_postgres.main",
+   "aws_instance.web"
+  ],
+  [
+   "aws_instance.web",
+   "tv_aws_rds_postgres.main"
+  ]
+ ],
+ "nodes": [
+  "tv_aws_rds_postgres.main"
+ ]
+}

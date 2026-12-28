@@ -1,0 +1,800 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.13.13",
+ "variables": {
+  "constant": {
+   "value": "mock"
+  },
+  "first_subnet": {
+   "value": "mock-a"
+  },
+  "label": {
+   "value": "dependency.network.outputs.vpc_id"
+  },
+  "name": {
+   "value": "app-mock-vpc-mock-endpoint"
+  },
+  "peers": {
+   "value": [
+    "MOCK-A",
+    "MOCK-B",
+    "STATIC"
+   ]
+  },
+  "settings": {
+   "value": {
+    "store": {
+     "endpoint": "mock-endpoint"
+    },
+    "zones": [
+     {
+      "name": "mock-zone"
+     }
+    ]
+   }
+  },
+  "store_endpoint": {
+   "value": "mock-endpoint"
+  },
+  "subnet_id": {
+   "value": "mock-a"
+  },
+  "unused": {
+   "value": "mock-vpc"
+  }
+ },
+ "planned_values": {
+  "outputs": {
+   "server_id": {
+    "sensitive": false
+   },
+   "vpc_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "app-mock-vpc-mock-endpoint"
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "null_resource.aws_constant",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_constant",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "constant": "mock"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    },
+    {
+     "address": "null_resource.aws_first",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_first",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "subnet": "mock-a"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    },
+    {
+     "address": "null_resource.aws_included",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_included",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "endpoint": "mock-endpoint"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    },
+    {
+     "address": "null_resource.aws_peer[0]",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_peer",
+     "index": 0,
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": null
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "null_resource.aws_peer[1]",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_peer",
+     "index": 1,
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": null
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "null_resource.aws_peer[2]",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_peer",
+     "index": 2,
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": null
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "null_resource.aws_record",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_record",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "zone": "mock-zone"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    },
+    {
+     "address": "null_resource.aws_server",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_server",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "label": "dependency.network.outputs.vpc_id",
+       "subnet": "mock-a"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    },
+    {
+     "address": "null_resource.aws_worker",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_worker",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "endpoint": "mock-endpoint"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    }
+   ],
+   "child_modules": [
+    {
+     "resources": [
+      {
+       "address": "module.part.null_resource.aws_named[\"a\"]",
+       "mode": "managed",
+       "type": "null_resource",
+       "name": "aws_named",
+       "index": "a",
+       "provider_name": "registry.opentofu.org/hashicorp/null",
+       "schema_version": 0,
+       "values": {
+        "triggers": {
+         "name": "app-mock-vpc-mock-endpoint-a"
+        }
+       },
+       "sensitive_values": {
+        "triggers": {}
+       }
+      },
+      {
+       "address": "module.part.null_resource.aws_named[\"b.c\"]",
+       "mode": "managed",
+       "type": "null_resource",
+       "name": "aws_named",
+       "index": "b.c",
+       "provider_name": "registry.opentofu.org/hashicorp/null",
+       "schema_version": 0,
+       "values": {
+        "triggers": {
+         "name": "app-mock-vpc-mock-endpoint-b.c"
+        }
+       },
+       "sensitive_values": {
+        "triggers": {}
+       }
+      }
+     ],
+     "address": "module.part"
+    }
+   ]
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "null_resource.aws_constant",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_constant",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "constant": "mock"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  },
+  {
+   "address": "null_resource.aws_first",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_first",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "subnet": "mock-a"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  },
+  {
+   "address": "null_resource.aws_included",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_included",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "endpoint": "mock-endpoint"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  },
+  {
+   "address": "null_resource.aws_peer[0]",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_peer",
+   "index": 0,
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": null
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "null_resource.aws_peer[1]",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_peer",
+   "index": 1,
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": null
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "null_resource.aws_peer[2]",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_peer",
+   "index": 2,
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": null
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "null_resource.aws_record",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_record",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "zone": "mock-zone"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  },
+  {
+   "address": "null_resource.aws_server",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_server",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "label": "dependency.network.outputs.vpc_id",
+      "subnet": "mock-a"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  },
+  {
+   "address": "null_resource.aws_worker",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_worker",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "endpoint": "mock-endpoint"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  },
+  {
+   "address": "module.part.null_resource.aws_named[\"a\"]",
+   "module_address": "module.part",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_named",
+   "index": "a",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "name": "app-mock-vpc-mock-endpoint-a"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  },
+  {
+   "address": "module.part.null_resource.aws_named[\"b.c\"]",
+   "module_address": "module.part",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_named",
+   "index": "b.c",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "name": "app-mock-vpc-mock-endpoint-b.c"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  }
+ ],
+ "output_changes": {
+  "server_id": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after_unknown": true,
+   "before_sensitive": false,
+   "after_sensitive": false
+  },
+  "vpc_name": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after": "app-mock-vpc-mock-endpoint",
+   "after_unknown": false,
+   "before_sensitive": false,
+   "after_sensitive": false
+  }
+ },
+ "prior_state": {
+  "format_version": "1.0",
+  "terraform_version": "1.13.13",
+  "values": {
+   "outputs": {
+    "vpc_name": {
+     "sensitive": false,
+     "value": "app-mock-vpc-mock-endpoint",
+     "type": "string"
+    }
+   },
+   "root_module": {}
+  }
+ },
+ "configuration": {
+  "provider_config": {
+   "null": {
+    "name": "null",
+    "full_name": "registry.opentofu.org/hashicorp/null"
+   }
+  },
+  "root_module": {
+   "outputs": {
+    "server_id": {
+     "expression": {
+      "references": [
+       "null_resource.aws_server.id",
+       "null_resource.aws_server"
+      ]
+     }
+    },
+    "vpc_name": {
+     "expression": {
+      "references": [
+       "var.name"
+      ]
+     }
+    }
+   },
+   "resources": [
+    {
+     "address": "null_resource.aws_constant",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_constant",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "var.constant"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "null_resource.aws_first",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_first",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "var.first_subnet"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "null_resource.aws_included",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_included",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "var.store_endpoint"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "null_resource.aws_peer",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_peer",
+     "provider_config_key": "null",
+     "schema_version": 0,
+     "count_expression": {
+      "references": [
+       "var.peers"
+      ]
+     }
+    },
+    {
+     "address": "null_resource.aws_record",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_record",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "var.settings.zones[0].name",
+        "var.settings.zones[0]",
+        "var.settings.zones",
+        "var.settings"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "null_resource.aws_server",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_server",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "var.subnet_id",
+        "var.label"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "null_resource.aws_worker",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_worker",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "local.store.endpoint",
+        "local.store"
+       ]
+      }
+     },
+     "schema_version": 0
+    }
+   ],
+   "module_calls": {
+    "part": {
+     "source": "./part",
+     "expressions": {
+      "name": {
+       "references": [
+        "var.name"
+       ]
+      }
+     },
+     "module": {
+      "resources": [
+       {
+        "address": "null_resource.aws_named",
+        "mode": "managed",
+        "type": "null_resource",
+        "name": "aws_named",
+        "provider_config_key": "null",
+        "expressions": {
+         "triggers": {
+          "references": [
+           "var.name",
+           "each.key"
+          ]
+         }
+        },
+        "schema_version": 0
+       }
+      ],
+      "variables": {
+       "name": {
+        "type": "string",
+        "required": true
+       }
+      }
+     }
+    }
+   },
+   "variables": {
+    "constant": {
+     "type": "string",
+     "required": true
+    },
+    "first_subnet": {
+     "type": "string",
+     "required": true
+    },
+    "label": {
+     "type": "string",
+     "required": true
+    },
+    "name": {
+     "type": "string",
+     "required": true
+    },
+    "peers": {
+     "type": [
+      "list",
+      "string"
+     ],
+     "required": true
+    },
+    "settings": {
+     "type": [
+      "object",
+      {
+       "store": [
+        "object",
+        {
+         "endpoint": "string"
+        }
+       ],
+       "zones": [
+        "list",
+        [
+         "object",
+         {
+          "name": "string"
+         }
+        ]
+       ]
+      }
+     ],
+     "required": true
+    },
+    "store_endpoint": {
+     "type": "string",
+     "required": true
+    },
+    "subnet_id": {
+     "type": "string",
+     "required": true
+    },
+    "unused": {
+     "type": "string",
+     "required": true
+    }
+   }
+  }
+ },
+ "relevant_attributes": [
+  {
+   "resource": "null_resource.aws_server",
+   "attribute": [
+    "id"
+   ]
+  }
+ ],
+ "timestamp": "2026-01-01T00:00:00Z",
+ "errored": false
+}

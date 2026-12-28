@@ -1,0 +1,2253 @@
+{
+ "codepath": "/src",
+ "workdir": "/src",
+ "plandata": {
+  "format_version": "1.2",
+  "terraform_version": "1.17.3",
+  "planned_values": {
+   "root_module": {
+    "resources": [
+     {
+      "address": "google_service_account.agent",
+      "mode": "managed",
+      "type": "google_service_account",
+      "name": "agent",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "account_id": "agent"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_storage_bucket.staging",
+      "mode": "managed",
+      "type": "google_storage_bucket",
+      "name": "staging",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "name": "agent-staging",
+       "location": "US"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_secret_manager_secret.api_key",
+      "mode": "managed",
+      "type": "google_secret_manager_secret",
+      "name": "api_key",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "secret_id": "(sensitive)",
+       "replication": [
+        {
+         "auto": [
+          {
+           "customer_managed_encryption": []
+          }
+         ]
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_vertex_ai_endpoint.model",
+      "mode": "managed",
+      "type": "google_vertex_ai_endpoint",
+      "name": "model",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "name": "model",
+       "display_name": "model",
+       "location": "us-central1"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_discovery_engine_data_store.docs",
+      "mode": "managed",
+      "type": "google_discovery_engine_data_store",
+      "name": "docs",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "location": "global",
+       "data_store_id": "docs",
+       "display_name": "docs",
+       "industry_vertical": "GENERIC",
+       "content_config": "CONTENT_REQUIRED"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_discovery_engine_search_engine.search",
+      "mode": "managed",
+      "type": "google_discovery_engine_search_engine",
+      "name": "search",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "engine_id": "search",
+       "collection_id": "default_collection",
+       "display_name": "search",
+       "search_engine_config": [
+        {
+         "search_tier": "SEARCH_TIER_STANDARD"
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_vertex_ai_reasoning_engine.support",
+      "mode": "managed",
+      "type": "google_vertex_ai_reasoning_engine",
+      "name": "support",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "display_name": "support",
+       "region": "us-central1",
+       "spec": [
+        {
+         "agent_framework": "google-adk",
+         "package_spec": [
+          {
+           "python_version": "3.12"
+          }
+         ],
+         "deployment_spec": [
+          {
+           "env": [
+            {
+             "name": "MODEL"
+            },
+            {
+             "name": "SEARCH"
+            }
+           ],
+           "secret_env": "(sensitive)"
+          }
+         ]
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_dialogflow_cx_agent.desk",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_agent",
+      "name": "desk",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "display_name": "desk",
+       "location": "global",
+       "default_language_code": "en",
+       "time_zone": "Europe/Paris"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_dialogflow_cx_tool.kb",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_tool",
+      "name": "kb",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "display_name": "kb",
+       "description": "looks in the documents",
+       "data_store_spec": [
+        {
+         "data_store_connections": [
+          {
+           "data_store_type": "UNSTRUCTURED"
+          }
+         ]
+        }
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_cloudfunctions2_function.orders",
+      "mode": "managed",
+      "type": "google_cloudfunctions2_function",
+      "name": "orders",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "name": "orders",
+       "location": "us-central1"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_dialogflow_cx_webhook.orders",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_webhook",
+      "name": "orders",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "display_name": "orders",
+       "generic_web_service": [
+        {}
+       ]
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_dialogflow_cx_playbook.answers",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_playbook",
+      "name": "answers",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "display_name": "answers",
+       "goal": "answer questions"
+      },
+      "sensitive_values": {}
+     },
+     {
+      "address": "google_dialogflow_cx_flow.main",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_flow",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/google",
+      "schema_version": 0,
+      "values": {
+       "display_name": "main"
+      },
+      "sensitive_values": {}
+     }
+    ]
+   }
+  },
+  "resource_changes": [
+   {
+    "address": "google_service_account.agent",
+    "mode": "managed",
+    "type": "google_service_account",
+    "name": "agent",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "account_id": "agent",
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_storage_bucket.staging",
+    "mode": "managed",
+    "type": "google_storage_bucket",
+    "name": "staging",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "agent-staging",
+      "location": "US",
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_secret_manager_secret.api_key",
+    "mode": "managed",
+    "type": "google_secret_manager_secret",
+    "name": "api_key",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "secret_id": "(sensitive)",
+      "replication": [
+       {
+        "auto": [
+         {
+          "customer_managed_encryption": []
+         }
+        ]
+       }
+      ],
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "replication": [
+       {
+        "auto": [
+         {}
+        ]
+       }
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_vertex_ai_endpoint.model",
+    "mode": "managed",
+    "type": "google_vertex_ai_endpoint",
+    "name": "model",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "model",
+      "display_name": "model",
+      "location": "us-central1",
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_discovery_engine_data_store.docs",
+    "mode": "managed",
+    "type": "google_discovery_engine_data_store",
+    "name": "docs",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "location": "global",
+      "data_store_id": "docs",
+      "display_name": "docs",
+      "industry_vertical": "GENERIC",
+      "content_config": "CONTENT_REQUIRED",
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_discovery_engine_search_engine.search",
+    "mode": "managed",
+    "type": "google_discovery_engine_search_engine",
+    "name": "search",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "engine_id": "search",
+      "collection_id": "default_collection",
+      "display_name": "search",
+      "search_engine_config": [
+       {
+        "search_tier": "SEARCH_TIER_STANDARD"
+       }
+      ],
+      "location": true,
+      "data_store_ids": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "location": true,
+      "data_store_ids": true,
+      "search_engine_config": [
+       {}
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_vertex_ai_reasoning_engine.support",
+    "mode": "managed",
+    "type": "google_vertex_ai_reasoning_engine",
+    "name": "support",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "display_name": "support",
+      "region": "us-central1",
+      "spec": [
+       {
+        "agent_framework": "google-adk",
+        "package_spec": [
+         {
+          "python_version": "3.12"
+         }
+        ],
+        "deployment_spec": [
+         {
+          "env": [
+           {
+            "name": "MODEL"
+           },
+           {
+            "name": "SEARCH"
+           }
+          ],
+          "secret_env": "(sensitive)"
+         }
+        ]
+       }
+      ],
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "spec": [
+       {
+        "service_account": true,
+        "package_spec": [
+         {
+          "pickle_object_gcs_uri": true
+         }
+        ],
+        "deployment_spec": [
+         {
+          "env": [
+           {
+            "value": true
+           },
+           {
+            "value": true
+           }
+          ],
+          "secret_env": [
+           {
+            "secret_ref": [
+             {
+              "secret": true
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_dialogflow_cx_agent.desk",
+    "mode": "managed",
+    "type": "google_dialogflow_cx_agent",
+    "name": "desk",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "display_name": "desk",
+      "location": "global",
+      "default_language_code": "en",
+      "time_zone": "Europe/Paris",
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_dialogflow_cx_tool.kb",
+    "mode": "managed",
+    "type": "google_dialogflow_cx_tool",
+    "name": "kb",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "display_name": "kb",
+      "description": "looks in the documents",
+      "data_store_spec": [
+       {
+        "data_store_connections": [
+         {
+          "data_store_type": "UNSTRUCTURED"
+         }
+        ]
+       }
+      ],
+      "parent": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "parent": true,
+      "data_store_spec": [
+       {
+        "data_store_connections": [
+         {
+          "data_store": true
+         }
+        ]
+       }
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_cloudfunctions2_function.orders",
+    "mode": "managed",
+    "type": "google_cloudfunctions2_function",
+    "name": "orders",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "name": "orders",
+      "location": "us-central1",
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_dialogflow_cx_webhook.orders",
+    "mode": "managed",
+    "type": "google_dialogflow_cx_webhook",
+    "name": "orders",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "display_name": "orders",
+      "generic_web_service": [
+       {}
+      ],
+      "parent": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "parent": true,
+      "generic_web_service": [
+       {
+        "uri": true
+       }
+      ],
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_dialogflow_cx_playbook.answers",
+    "mode": "managed",
+    "type": "google_dialogflow_cx_playbook",
+    "name": "answers",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "display_name": "answers",
+      "goal": "answer questions",
+      "parent": true,
+      "referenced_tools": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "parent": true,
+      "referenced_tools": true,
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   },
+   {
+    "address": "google_dialogflow_cx_flow.main",
+    "mode": "managed",
+    "type": "google_dialogflow_cx_flow",
+    "name": "main",
+    "provider_name": "registry.terraform.io/hashicorp/google",
+    "change": {
+     "actions": [
+      "create"
+     ],
+     "before": null,
+     "after": {
+      "display_name": "main",
+      "parent": true,
+      "id": true,
+      "module": "main"
+     },
+     "after_unknown": {
+      "parent": true,
+      "id": true
+     },
+     "before_sensitive": false,
+     "after_sensitive": {}
+    }
+   }
+  ],
+  "configuration": {
+   "provider_config": {
+    "google": {
+     "name": "google",
+     "full_name": "registry.terraform.io/hashicorp/google"
+    }
+   },
+   "root_module": {
+    "resources": [
+     {
+      "address": "google_service_account.agent",
+      "mode": "managed",
+      "type": "google_service_account",
+      "name": "agent",
+      "provider_config_key": "google",
+      "expressions": {
+       "account_id": {
+        "constant_value": "agent"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_storage_bucket.staging",
+      "mode": "managed",
+      "type": "google_storage_bucket",
+      "name": "staging",
+      "provider_config_key": "google",
+      "expressions": {
+       "name": {
+        "constant_value": "agent-staging"
+       },
+       "location": {
+        "constant_value": "US"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_secret_manager_secret.api_key",
+      "mode": "managed",
+      "type": "google_secret_manager_secret",
+      "name": "api_key",
+      "provider_config_key": "google",
+      "expressions": {
+       "secret_id": {
+        "constant_value": "(sensitive)"
+       },
+       "replication": [
+        {
+         "auto": [
+          {
+           "customer_managed_encryption": {
+            "constant_value": []
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_vertex_ai_endpoint.model",
+      "mode": "managed",
+      "type": "google_vertex_ai_endpoint",
+      "name": "model",
+      "provider_config_key": "google",
+      "expressions": {
+       "name": {
+        "constant_value": "model"
+       },
+       "display_name": {
+        "constant_value": "model"
+       },
+       "location": {
+        "constant_value": "us-central1"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_discovery_engine_data_store.docs",
+      "mode": "managed",
+      "type": "google_discovery_engine_data_store",
+      "name": "docs",
+      "provider_config_key": "google",
+      "expressions": {
+       "location": {
+        "constant_value": "global"
+       },
+       "data_store_id": {
+        "constant_value": "docs"
+       },
+       "display_name": {
+        "constant_value": "docs"
+       },
+       "industry_vertical": {
+        "constant_value": "GENERIC"
+       },
+       "content_config": {
+        "constant_value": "CONTENT_REQUIRED"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_discovery_engine_search_engine.search",
+      "mode": "managed",
+      "type": "google_discovery_engine_search_engine",
+      "name": "search",
+      "provider_config_key": "google",
+      "expressions": {
+       "engine_id": {
+        "constant_value": "search"
+       },
+       "collection_id": {
+        "constant_value": "default_collection"
+       },
+       "location": {
+        "references": [
+         "google_discovery_engine_data_store.docs.location",
+         "google_discovery_engine_data_store.docs"
+        ]
+       },
+       "display_name": {
+        "constant_value": "search"
+       },
+       "data_store_ids": {
+        "references": [
+         "google_discovery_engine_data_store.docs.data_store_id",
+         "google_discovery_engine_data_store.docs"
+        ]
+       },
+       "search_engine_config": [
+        {
+         "search_tier": {
+          "constant_value": "SEARCH_TIER_STANDARD"
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_vertex_ai_reasoning_engine.support",
+      "mode": "managed",
+      "type": "google_vertex_ai_reasoning_engine",
+      "name": "support",
+      "provider_config_key": "google",
+      "expressions": {
+       "display_name": {
+        "constant_value": "support"
+       },
+       "region": {
+        "constant_value": "us-central1"
+       },
+       "spec": [
+        {
+         "agent_framework": {
+          "constant_value": "google-adk"
+         },
+         "service_account": {
+          "references": [
+           "google_service_account.agent.email",
+           "google_service_account.agent"
+          ]
+         },
+         "package_spec": [
+          {
+           "pickle_object_gcs_uri": {
+            "references": [
+             "google_storage_bucket.staging.url",
+             "google_storage_bucket.staging"
+            ]
+           },
+           "python_version": {
+            "constant_value": "3.12"
+           }
+          }
+         ],
+         "deployment_spec": [
+          {
+           "env": [
+            {
+             "name": {
+              "constant_value": "MODEL"
+             },
+             "value": {
+              "references": [
+               "google_vertex_ai_endpoint.model.name",
+               "google_vertex_ai_endpoint.model"
+              ]
+             }
+            },
+            {
+             "name": {
+              "constant_value": "SEARCH"
+             },
+             "value": {
+              "references": [
+               "google_discovery_engine_search_engine.search.engine_id",
+               "google_discovery_engine_search_engine.search"
+              ]
+             }
+            }
+           ],
+           "secret_env": [
+            {
+             "name": {
+              "constant_value": "(sensitive)"
+             },
+             "secret_ref": [
+              {
+               "secret": {
+                "references": [
+                 "google_secret_manager_secret.api_key.secret_id",
+                 "google_secret_manager_secret.api_key"
+                ]
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_dialogflow_cx_agent.desk",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_agent",
+      "name": "desk",
+      "provider_config_key": "google",
+      "expressions": {
+       "display_name": {
+        "constant_value": "desk"
+       },
+       "location": {
+        "constant_value": "global"
+       },
+       "default_language_code": {
+        "constant_value": "en"
+       },
+       "time_zone": {
+        "constant_value": "Europe/Paris"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_dialogflow_cx_tool.kb",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_tool",
+      "name": "kb",
+      "provider_config_key": "google",
+      "expressions": {
+       "parent": {
+        "references": [
+         "google_dialogflow_cx_agent.desk.id",
+         "google_dialogflow_cx_agent.desk"
+        ]
+       },
+       "display_name": {
+        "constant_value": "kb"
+       },
+       "description": {
+        "constant_value": "looks in the documents"
+       },
+       "data_store_spec": [
+        {
+         "data_store_connections": [
+          {
+           "data_store_type": {
+            "constant_value": "UNSTRUCTURED"
+           },
+           "data_store": {
+            "references": [
+             "google_discovery_engine_data_store.docs.name",
+             "google_discovery_engine_data_store.docs"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_cloudfunctions2_function.orders",
+      "mode": "managed",
+      "type": "google_cloudfunctions2_function",
+      "name": "orders",
+      "provider_config_key": "google",
+      "expressions": {
+       "name": {
+        "constant_value": "orders"
+       },
+       "location": {
+        "constant_value": "us-central1"
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_dialogflow_cx_webhook.orders",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_webhook",
+      "name": "orders",
+      "provider_config_key": "google",
+      "expressions": {
+       "parent": {
+        "references": [
+         "google_dialogflow_cx_agent.desk.id",
+         "google_dialogflow_cx_agent.desk"
+        ]
+       },
+       "display_name": {
+        "constant_value": "orders"
+       },
+       "generic_web_service": [
+        {
+         "uri": {
+          "references": [
+           "google_cloudfunctions2_function.orders.url",
+           "google_cloudfunctions2_function.orders"
+          ]
+         }
+        }
+       ]
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_dialogflow_cx_playbook.answers",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_playbook",
+      "name": "answers",
+      "provider_config_key": "google",
+      "expressions": {
+       "parent": {
+        "references": [
+         "google_dialogflow_cx_agent.desk.id",
+         "google_dialogflow_cx_agent.desk"
+        ]
+       },
+       "display_name": {
+        "constant_value": "answers"
+       },
+       "goal": {
+        "constant_value": "answer questions"
+       },
+       "referenced_tools": {
+        "references": [
+         "google_dialogflow_cx_tool.kb.id",
+         "google_dialogflow_cx_tool.kb"
+        ]
+       }
+      },
+      "schema_version": 0
+     },
+     {
+      "address": "google_dialogflow_cx_flow.main",
+      "mode": "managed",
+      "type": "google_dialogflow_cx_flow",
+      "name": "main",
+      "provider_config_key": "google",
+      "expressions": {
+       "parent": {
+        "references": [
+         "google_dialogflow_cx_agent.desk.id",
+         "google_dialogflow_cx_agent.desk"
+        ]
+       },
+       "display_name": {
+        "constant_value": "main"
+       }
+      },
+      "schema_version": 0
+     }
+    ]
+   }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false
+ },
+ "tf_resources_created": [
+  {
+   "address": "google_service_account.agent",
+   "mode": "managed",
+   "type": "google_service_account",
+   "name": "agent",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "account_id": "agent",
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_storage_bucket.staging",
+   "mode": "managed",
+   "type": "google_storage_bucket",
+   "name": "staging",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "agent-staging",
+     "location": "US",
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_secret_manager_secret.api_key",
+   "mode": "managed",
+   "type": "google_secret_manager_secret",
+   "name": "api_key",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "secret_id": "(sensitive)",
+     "replication": [
+      {
+       "auto": [
+        {
+         "customer_managed_encryption": []
+        }
+       ]
+      }
+     ],
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "replication": [
+      {
+       "auto": [
+        {}
+       ]
+      }
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_vertex_ai_endpoint.model",
+   "mode": "managed",
+   "type": "google_vertex_ai_endpoint",
+   "name": "model",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "model",
+     "display_name": "model",
+     "location": "us-central1",
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_discovery_engine_data_store.docs",
+   "mode": "managed",
+   "type": "google_discovery_engine_data_store",
+   "name": "docs",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "location": "global",
+     "data_store_id": "docs",
+     "display_name": "docs",
+     "industry_vertical": "GENERIC",
+     "content_config": "CONTENT_REQUIRED",
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_discovery_engine_search_engine.search",
+   "mode": "managed",
+   "type": "google_discovery_engine_search_engine",
+   "name": "search",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "engine_id": "search",
+     "collection_id": "default_collection",
+     "display_name": "search",
+     "search_engine_config": [
+      {
+       "search_tier": "SEARCH_TIER_STANDARD"
+      }
+     ],
+     "location": true,
+     "data_store_ids": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "location": true,
+     "data_store_ids": true,
+     "search_engine_config": [
+      {}
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_vertex_ai_reasoning_engine.support",
+   "mode": "managed",
+   "type": "google_vertex_ai_reasoning_engine",
+   "name": "support",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "display_name": "support",
+     "region": "us-central1",
+     "spec": [
+      {
+       "agent_framework": "google-adk",
+       "package_spec": [
+        {
+         "python_version": "3.12"
+        }
+       ],
+       "deployment_spec": [
+        {
+         "env": [
+          {
+           "name": "MODEL"
+          },
+          {
+           "name": "SEARCH"
+          }
+         ],
+         "secret_env": "(sensitive)"
+        }
+       ]
+      }
+     ],
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "spec": [
+      {
+       "service_account": true,
+       "package_spec": [
+        {
+         "pickle_object_gcs_uri": true
+        }
+       ],
+       "deployment_spec": [
+        {
+         "env": [
+          {
+           "value": true
+          },
+          {
+           "value": true
+          }
+         ],
+         "secret_env": [
+          {
+           "secret_ref": [
+            {
+             "secret": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_dialogflow_cx_agent.desk",
+   "mode": "managed",
+   "type": "google_dialogflow_cx_agent",
+   "name": "desk",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "display_name": "desk",
+     "location": "global",
+     "default_language_code": "en",
+     "time_zone": "Europe/Paris",
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_dialogflow_cx_tool.kb",
+   "mode": "managed",
+   "type": "google_dialogflow_cx_tool",
+   "name": "kb",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "display_name": "kb",
+     "description": "looks in the documents",
+     "data_store_spec": [
+      {
+       "data_store_connections": [
+        {
+         "data_store_type": "UNSTRUCTURED"
+        }
+       ]
+      }
+     ],
+     "parent": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "parent": true,
+     "data_store_spec": [
+      {
+       "data_store_connections": [
+        {
+         "data_store": true
+        }
+       ]
+      }
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_cloudfunctions2_function.orders",
+   "mode": "managed",
+   "type": "google_cloudfunctions2_function",
+   "name": "orders",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "orders",
+     "location": "us-central1",
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_dialogflow_cx_webhook.orders",
+   "mode": "managed",
+   "type": "google_dialogflow_cx_webhook",
+   "name": "orders",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "display_name": "orders",
+     "generic_web_service": [
+      {}
+     ],
+     "parent": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "parent": true,
+     "generic_web_service": [
+      {
+       "uri": true
+      }
+     ],
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_dialogflow_cx_playbook.answers",
+   "mode": "managed",
+   "type": "google_dialogflow_cx_playbook",
+   "name": "answers",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "display_name": "answers",
+     "goal": "answer questions",
+     "parent": true,
+     "referenced_tools": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "parent": true,
+     "referenced_tools": true,
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "google_dialogflow_cx_flow.main",
+   "mode": "managed",
+   "type": "google_dialogflow_cx_flow",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/google",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "display_name": "main",
+     "parent": true,
+     "id": true,
+     "module": "main"
+    },
+    "after_unknown": {
+     "parent": true,
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  }
+ ],
+ "tfgraph": {
+  "name": "G",
+  "directed": true,
+  "strict": false,
+  "rankdir": "RL",
+  "_subgraph_cnt": 0,
+  "objects": [
+   {
+    "_gvid": 0,
+    "name": "google_cloudfunctions2_function.orders",
+    "fontname": "sans-serif",
+    "label": "google_cloudfunctions2_function.orders",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 1,
+    "name": "google_dialogflow_cx_agent.desk",
+    "fontname": "sans-serif",
+    "label": "google_dialogflow_cx_agent.desk",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 2,
+    "name": "google_dialogflow_cx_flow.main",
+    "fontname": "sans-serif",
+    "label": "google_dialogflow_cx_flow.main",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 3,
+    "name": "google_dialogflow_cx_playbook.answers",
+    "fontname": "sans-serif",
+    "label": "google_dialogflow_cx_playbook.answers",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 4,
+    "name": "google_dialogflow_cx_tool.kb",
+    "fontname": "sans-serif",
+    "label": "google_dialogflow_cx_tool.kb",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 5,
+    "name": "google_dialogflow_cx_webhook.orders",
+    "fontname": "sans-serif",
+    "label": "google_dialogflow_cx_webhook.orders",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 6,
+    "name": "google_discovery_engine_data_store.docs",
+    "fontname": "sans-serif",
+    "label": "google_discovery_engine_data_store.docs",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 7,
+    "name": "google_discovery_engine_search_engine.search",
+    "fontname": "sans-serif",
+    "label": "google_discovery_engine_search_engine.search",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 8,
+    "name": "google_secret_manager_secret.api_key",
+    "fontname": "sans-serif",
+    "label": "google_secret_manager_secret.api_key",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 9,
+    "name": "google_service_account.agent",
+    "fontname": "sans-serif",
+    "label": "google_service_account.agent",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 10,
+    "name": "google_storage_bucket.staging",
+    "fontname": "sans-serif",
+    "label": "google_storage_bucket.staging",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 11,
+    "name": "google_vertex_ai_endpoint.model",
+    "fontname": "sans-serif",
+    "label": "google_vertex_ai_endpoint.model",
+    "shape": "rect"
+   },
+   {
+    "_gvid": 12,
+    "name": "google_vertex_ai_reasoning_engine.support",
+    "fontname": "sans-serif",
+    "label": "google_vertex_ai_reasoning_engine.support",
+    "shape": "rect"
+   }
+  ],
+  "edges": [
+   {
+    "_gvid": 7,
+    "tail": 7,
+    "head": 6
+   },
+   {
+    "_gvid": 8,
+    "tail": 12,
+    "head": 7
+   },
+   {
+    "_gvid": 9,
+    "tail": 12,
+    "head": 8
+   },
+   {
+    "_gvid": 10,
+    "tail": 12,
+    "head": 9
+   },
+   {
+    "_gvid": 11,
+    "tail": 12,
+    "head": 10
+   },
+   {
+    "_gvid": 12,
+    "tail": 12,
+    "head": 11
+   },
+   {
+    "_gvid": 3,
+    "tail": 4,
+    "head": 1
+   },
+   {
+    "_gvid": 4,
+    "tail": 4,
+    "head": 6
+   },
+   {
+    "_gvid": 5,
+    "tail": 5,
+    "head": 0
+   },
+   {
+    "_gvid": 6,
+    "tail": 5,
+    "head": 1
+   },
+   {
+    "_gvid": 1,
+    "tail": 3,
+    "head": 1
+   },
+   {
+    "_gvid": 2,
+    "tail": 3,
+    "head": 4
+   },
+   {
+    "_gvid": 0,
+    "tail": 2,
+    "head": 1
+   }
+  ]
+ },
+ "graphdict": {
+  "google_service_account.agent": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_storage_bucket.staging": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_secret_manager_secret.api_key": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_vertex_ai_endpoint.model": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_discovery_engine_data_store.docs": [
+   "google_discovery_engine_search_engine.search",
+   "google_dialogflow_cx_tool.kb"
+  ],
+  "google_discovery_engine_search_engine.search": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_vertex_ai_reasoning_engine.support": [],
+  "google_dialogflow_cx_agent.desk": [
+   "google_dialogflow_cx_tool.kb",
+   "google_dialogflow_cx_webhook.orders",
+   "google_dialogflow_cx_playbook.answers",
+   "google_dialogflow_cx_flow.main"
+  ],
+  "google_dialogflow_cx_tool.kb": [
+   "google_dialogflow_cx_playbook.answers"
+  ],
+  "google_cloudfunctions2_function.orders": [
+   "google_dialogflow_cx_webhook.orders"
+  ],
+  "google_dialogflow_cx_webhook.orders": [],
+  "google_dialogflow_cx_playbook.answers": [],
+  "google_dialogflow_cx_flow.main": []
+ },
+ "meta_data": {
+  "google_service_account.agent": {
+   "account_id": "agent",
+   "id": true,
+   "module": "main"
+  },
+  "google_storage_bucket.staging": {
+   "name": "agent-staging",
+   "location": "US",
+   "id": true,
+   "module": "main"
+  },
+  "google_secret_manager_secret.api_key": {
+   "secret_id": "(sensitive)",
+   "replication": [
+    {
+     "auto": [
+      {
+       "customer_managed_encryption": []
+      }
+     ]
+    }
+   ],
+   "id": true,
+   "module": "main"
+  },
+  "google_vertex_ai_endpoint.model": {
+   "name": "model",
+   "display_name": "model",
+   "location": "us-central1",
+   "id": true,
+   "module": "main"
+  },
+  "google_discovery_engine_data_store.docs": {
+   "location": "global",
+   "data_store_id": "docs",
+   "display_name": "docs",
+   "industry_vertical": "GENERIC",
+   "content_config": "CONTENT_REQUIRED",
+   "id": true,
+   "module": "main"
+  },
+  "google_discovery_engine_search_engine.search": {
+   "engine_id": "search",
+   "collection_id": "default_collection",
+   "display_name": "search",
+   "search_engine_config": [
+    {
+     "search_tier": "SEARCH_TIER_STANDARD"
+    }
+   ],
+   "location": true,
+   "data_store_ids": true,
+   "id": true,
+   "module": "main"
+  },
+  "google_vertex_ai_reasoning_engine.support": {
+   "display_name": "support",
+   "region": "us-central1",
+   "spec": [
+    {
+     "agent_framework": "google-adk",
+     "package_spec": [
+      {
+       "python_version": "3.12"
+      }
+     ],
+     "deployment_spec": [
+      {
+       "env": [
+        {
+         "name": "MODEL"
+        },
+        {
+         "name": "SEARCH"
+        }
+       ],
+       "secret_env": [
+        {
+         "name": "(sensitive)",
+         "secret_ref": [
+          {}
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_agent.desk": {
+   "display_name": "desk",
+   "location": "global",
+   "default_language_code": "en",
+   "time_zone": "Europe/Paris",
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_tool.kb": {
+   "display_name": "kb",
+   "description": "looks in the documents",
+   "data_store_spec": [
+    {
+     "data_store_connections": [
+      {
+       "data_store_type": "UNSTRUCTURED"
+      }
+     ]
+    }
+   ],
+   "parent": true,
+   "id": true,
+   "module": "main"
+  },
+  "google_cloudfunctions2_function.orders": {
+   "name": "orders",
+   "location": "us-central1",
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_webhook.orders": {
+   "display_name": "orders",
+   "generic_web_service": [
+    {}
+   ],
+   "parent": true,
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_playbook.answers": {
+   "display_name": "answers",
+   "goal": "answer questions",
+   "parent": true,
+   "referenced_tools": true,
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_flow.main": {
+   "display_name": "main",
+   "parent": true,
+   "id": true,
+   "module": "main"
+  }
+ },
+ "all_output": {},
+ "node_list": [
+  "google_service_account.agent",
+  "google_storage_bucket.staging",
+  "google_secret_manager_secret.api_key",
+  "google_vertex_ai_endpoint.model",
+  "google_discovery_engine_data_store.docs",
+  "google_discovery_engine_search_engine.search",
+  "google_vertex_ai_reasoning_engine.support",
+  "google_dialogflow_cx_agent.desk",
+  "google_dialogflow_cx_tool.kb",
+  "google_cloudfunctions2_function.orders",
+  "google_dialogflow_cx_webhook.orders",
+  "google_dialogflow_cx_playbook.answers",
+  "google_dialogflow_cx_flow.main"
+ ],
+ "hidden": [
+  "google_cloud_run_service_iam_member"
+ ],
+ "annotations": {},
+ "original_graphdict": {
+  "google_service_account.agent": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_storage_bucket.staging": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_secret_manager_secret.api_key": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_vertex_ai_endpoint.model": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_discovery_engine_data_store.docs": [
+   "google_discovery_engine_search_engine.search",
+   "google_dialogflow_cx_tool.kb"
+  ],
+  "google_discovery_engine_search_engine.search": [
+   "google_vertex_ai_reasoning_engine.support"
+  ],
+  "google_vertex_ai_reasoning_engine.support": [],
+  "google_dialogflow_cx_agent.desk": [
+   "google_dialogflow_cx_tool.kb",
+   "google_dialogflow_cx_webhook.orders",
+   "google_dialogflow_cx_playbook.answers",
+   "google_dialogflow_cx_flow.main"
+  ],
+  "google_dialogflow_cx_tool.kb": [
+   "google_dialogflow_cx_playbook.answers"
+  ],
+  "google_cloudfunctions2_function.orders": [
+   "google_dialogflow_cx_webhook.orders"
+  ],
+  "google_dialogflow_cx_webhook.orders": [],
+  "google_dialogflow_cx_playbook.answers": [],
+  "google_dialogflow_cx_flow.main": []
+ },
+ "original_metadata": {
+  "google_service_account.agent": {
+   "account_id": "agent",
+   "id": true,
+   "module": "main"
+  },
+  "google_storage_bucket.staging": {
+   "name": "agent-staging",
+   "location": "US",
+   "id": true,
+   "module": "main"
+  },
+  "google_secret_manager_secret.api_key": {
+   "secret_id": "(sensitive)",
+   "replication": [
+    {
+     "auto": [
+      {
+       "customer_managed_encryption": []
+      }
+     ]
+    }
+   ],
+   "id": true,
+   "module": "main"
+  },
+  "google_vertex_ai_endpoint.model": {
+   "name": "model",
+   "display_name": "model",
+   "location": "us-central1",
+   "id": true,
+   "module": "main"
+  },
+  "google_discovery_engine_data_store.docs": {
+   "location": "global",
+   "data_store_id": "docs",
+   "display_name": "docs",
+   "industry_vertical": "GENERIC",
+   "content_config": "CONTENT_REQUIRED",
+   "id": true,
+   "module": "main"
+  },
+  "google_discovery_engine_search_engine.search": {
+   "engine_id": "search",
+   "collection_id": "default_collection",
+   "display_name": "search",
+   "search_engine_config": [
+    {
+     "search_tier": "SEARCH_TIER_STANDARD"
+    }
+   ],
+   "location": true,
+   "data_store_ids": true,
+   "id": true,
+   "module": "main"
+  },
+  "google_vertex_ai_reasoning_engine.support": {
+   "display_name": "support",
+   "region": "us-central1",
+   "spec": [
+    {
+     "agent_framework": "google-adk",
+     "package_spec": [
+      {
+       "python_version": "3.12"
+      }
+     ],
+     "deployment_spec": [
+      {
+       "env": [
+        {
+         "name": "MODEL"
+        },
+        {
+         "name": "SEARCH"
+        }
+       ],
+       "secret_env": [
+        {
+         "name": "(sensitive)",
+         "secret_ref": [
+          {}
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_agent.desk": {
+   "display_name": "desk",
+   "location": "global",
+   "default_language_code": "en",
+   "time_zone": "Europe/Paris",
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_tool.kb": {
+   "display_name": "kb",
+   "description": "looks in the documents",
+   "data_store_spec": [
+    {
+     "data_store_connections": [
+      {
+       "data_store_type": "UNSTRUCTURED"
+      }
+     ]
+    }
+   ],
+   "parent": true,
+   "id": true,
+   "module": "main"
+  },
+  "google_cloudfunctions2_function.orders": {
+   "name": "orders",
+   "location": "us-central1",
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_webhook.orders": {
+   "display_name": "orders",
+   "generic_web_service": [
+    {}
+   ],
+   "parent": true,
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_playbook.answers": {
+   "display_name": "answers",
+   "goal": "answer questions",
+   "parent": true,
+   "referenced_tools": true,
+   "id": true,
+   "module": "main"
+  },
+  "google_dialogflow_cx_flow.main": {
+   "display_name": "main",
+   "parent": true,
+   "id": true,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "google_service_account": {
+     "agent": {
+      "account_id": "agent"
+     }
+    }
+   },
+   {
+    "google_storage_bucket": {
+     "staging": {
+      "name": "agent-staging",
+      "location": "US"
+     }
+    }
+   },
+   {
+    "google_secret_manager_secret": {
+     "api_key": {
+      "secret_id": "(sensitive)",
+      "replication": [
+       {
+        "auto": [
+         {
+          "customer_managed_encryption": []
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "google_vertex_ai_endpoint": {
+     "model": {
+      "name": "model",
+      "display_name": "model",
+      "location": "us-central1"
+     }
+    }
+   },
+   {
+    "google_discovery_engine_data_store": {
+     "docs": {
+      "location": "global",
+      "data_store_id": "docs",
+      "display_name": "docs",
+      "industry_vertical": "GENERIC",
+      "content_config": "CONTENT_REQUIRED"
+     }
+    }
+   },
+   {
+    "google_discovery_engine_search_engine": {
+     "search": {
+      "engine_id": "search",
+      "collection_id": "default_collection",
+      "location": "${google_discovery_engine_data_store.docs.location}",
+      "display_name": "search",
+      "data_store_ids": [
+       "${google_discovery_engine_data_store.docs.data_store_id}"
+      ],
+      "search_engine_config": [
+       {
+        "search_tier": "SEARCH_TIER_STANDARD"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "google_vertex_ai_reasoning_engine": {
+     "support": {
+      "display_name": "support",
+      "region": "us-central1",
+      "spec": [
+       {
+        "agent_framework": "google-adk",
+        "service_account": "${google_service_account.agent.email}",
+        "package_spec": [
+         {
+          "pickle_object_gcs_uri": "${google_storage_bucket.staging.url}/agent.pkl",
+          "python_version": "3.12"
+         }
+        ],
+        "deployment_spec": [
+         {
+          "env": [
+           {
+            "name": "MODEL",
+            "value": "${google_vertex_ai_endpoint.model.name}"
+           },
+           {
+            "name": "SEARCH",
+            "value": "${google_discovery_engine_search_engine.search.engine_id}"
+           }
+          ],
+          "secret_env": [
+           {
+            "name": "(sensitive)",
+            "secret_ref": [
+             {
+              "secret": "${google_secret_manager_secret.api_key.secret_id}"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "google_dialogflow_cx_agent": {
+     "desk": {
+      "display_name": "desk",
+      "location": "global",
+      "default_language_code": "en",
+      "time_zone": "Europe/Paris"
+     }
+    }
+   },
+   {
+    "google_dialogflow_cx_tool": {
+     "kb": {
+      "parent": "${google_dialogflow_cx_agent.desk.id}",
+      "display_name": "kb",
+      "description": "looks in the documents",
+      "data_store_spec": [
+       {
+        "data_store_connections": [
+         {
+          "data_store_type": "UNSTRUCTURED",
+          "data_store": "${google_discovery_engine_data_store.docs.name}"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "google_cloudfunctions2_function": {
+     "orders": {
+      "name": "orders",
+      "location": "us-central1"
+     }
+    }
+   },
+   {
+    "google_dialogflow_cx_webhook": {
+     "orders": {
+      "parent": "${google_dialogflow_cx_agent.desk.id}",
+      "display_name": "orders",
+      "generic_web_service": [
+       {
+        "uri": "${google_cloudfunctions2_function.orders.url}"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "google_dialogflow_cx_playbook": {
+     "answers": {
+      "parent": "${google_dialogflow_cx_agent.desk.id}",
+      "display_name": "answers",
+      "goal": "answer questions",
+      "referenced_tools": [
+       "${google_dialogflow_cx_tool.kb.id}"
+      ]
+     }
+    }
+   },
+   {
+    "google_dialogflow_cx_flow": {
+     "main": {
+      "parent": "${google_dialogflow_cx_agent.desk.id}",
+      "display_name": "main"
+     }
+    }
+   }
+  ]
+ },
+ "all_provider": {
+  "/src/main.tf": [
+   {
+    "google": {
+     "project": "agents",
+     "region": "us-central1"
+    }
+   }
+  ]
+ },
+ "varfile_list": [],
+ "varfile_values": {},
+ "ai_annotations": {},
+ "tf_comments": {},
+ "tf_unattached_comments": [
+  "Written by hand from the documentation of the google provider; never applied."
+ ]
+}

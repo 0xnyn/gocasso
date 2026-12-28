@@ -1,0 +1,18 @@
+{
+    "aws_cloudwatch_event_rule.eventbridge": [
+        "aws_lambda_permission.p"
+    ],
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lambda_function.f": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_lambda_permission.p"
+    ],
+    "aws_lambda_permission.p": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_lambda_function.f"
+    ]
+}

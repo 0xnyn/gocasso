@@ -1,0 +1,22 @@
+{
+ "title": "Two topics are drawn as one node. Of what the user connects to them, only that of the last is kept",
+ "links": [
+  [
+   "aws_sns_topic.sns",
+   "aws_sqs_queue.x"
+  ],
+  [
+   "aws_sns_topic.sns",
+   "aws_sqs_queue.y"
+  ]
+ ],
+ "without": [
+  "KW-05"
+ ],
+ "upstream_links": [
+  [
+   "aws_sns_topic.sns",
+   "aws_sqs_queue.y"
+  ]
+ ]
+}

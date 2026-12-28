@@ -1,0 +1,13 @@
+{
+ "title": "A bucket is copied from the default region to another, and only the copy counts",
+ "links": [
+  [
+   "tv_aws_region.us-east-1",
+   "aws_s3_bucket.data"
+  ],
+  [
+   "tv_aws_region.us-west-2",
+   "aws_s3_bucket.copy"
+  ]
+ ]
+}

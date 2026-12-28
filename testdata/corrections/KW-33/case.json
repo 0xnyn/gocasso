@@ -1,0 +1,12 @@
+{
+ "title": "A Direct Connect gets a made-up customer gateway. A gateway of the plan is drawn in the data centre of the customer, and this one among the resources of AWS",
+ "links": [
+  [
+   "tv_aws_onprem.corporate_datacenter",
+   "aws_customer_gateway.this"
+  ]
+ ],
+ "without": [
+  "KW-07"
+ ]
+}

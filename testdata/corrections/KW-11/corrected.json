@@ -1,0 +1,7 @@
+{
+    "aws_lambda_function.fn": [
+        "aws_sqs_queue.my-orders"
+    ],
+    "aws_sqs_queue.my-orders": [],
+    "aws_sqs_queue.my-refunds": []
+}

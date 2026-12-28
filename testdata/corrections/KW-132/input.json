@@ -1,0 +1,134 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.a",
+  "aws_security_group.web",
+  "aws_instance.app",
+  "aws_mq_broker.app",
+  "aws_db_proxy.app"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.a",
+   "aws_security_group.web"
+  ],
+  "aws_subnet.a": [
+   "aws_instance.app",
+   "aws_mq_broker.app",
+   "aws_db_proxy.app"
+  ],
+  "aws_security_group.web": [
+   "aws_instance.app",
+   "aws_mq_broker.app",
+   "aws_db_proxy.app"
+  ],
+  "aws_instance.app": [],
+  "aws_mq_broker.app": [],
+  "aws_db_proxy.app": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.a": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0001",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_security_group.web": {
+   "name": "web",
+   "vpc_id": "vpc-1",
+   "id": "sg-web",
+   "module": "main"
+  },
+  "aws_instance.app": {
+   "instance_type": "t3.micro",
+   "module": "main"
+  },
+  "aws_mq_broker.app": {
+   "instance_type": "t3.micro",
+   "module": "main"
+  },
+  "aws_db_proxy.app": {
+   "instance_type": "t3.micro",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_security_group": {
+     "web": {
+      "name": "web",
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "app": {
+      "subnet_id": "${aws_subnet.a.id}",
+      "vpc_security_group_ids": [
+       "${aws_security_group.web.id}"
+      ]
+     }
+    }
+   },
+   {
+    "aws_mq_broker": {
+     "app": {
+      "subnet_id": "${aws_subnet.a.id}",
+      "vpc_security_group_ids": [
+       "${aws_security_group.web.id}"
+      ]
+     }
+    }
+   },
+   {
+    "aws_db_proxy": {
+     "app": {
+      "subnet_id": "${aws_subnet.a.id}",
+      "vpc_security_group_ids": [
+       "${aws_security_group.web.id}"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

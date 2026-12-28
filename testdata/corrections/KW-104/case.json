@@ -1,0 +1,13 @@
+{
+ "title": "The lists of the exported graph are sorted by names that the file does not have, before the types get their tv_ names",
+ "links": [
+  [
+   "aws_cloudwatch_metric_alarm.a",
+   "tv_aws_fargate.s"
+  ],
+  [
+   "aws_cloudwatch_metric_alarm.a",
+   "aws_lambda_function.f"
+  ]
+ ]
+}

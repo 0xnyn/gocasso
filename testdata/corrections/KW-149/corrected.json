@@ -1,0 +1,6 @@
+{
+    "aws_lambda_function.later": [],
+    "aws_sqs_queue.q": [
+        "aws_lambda_function.later"
+    ]
+}

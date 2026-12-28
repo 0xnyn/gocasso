@@ -1,0 +1,17 @@
+{
+ "title": "Two queues in a module feed a function, through a for_each that only Terraform can work out. The mappings stay as nodes without an icon",
+ "links": [
+  [
+   "module.q[\"a\"].aws_sqs_queue.this",
+   "aws_lambda_function.worker"
+  ],
+  [
+   "module.q[\"b\"].aws_sqs_queue.this",
+   "aws_lambda_function.worker"
+  ]
+ ],
+ "no_nodes": [
+  "aws_lambda_event_source_mapping.m[\"a\"][a]",
+  "aws_lambda_event_source_mapping.m[\"b\"][b]"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.a_public",
+  "aws_subnet.b_private",
+  "aws_subnet.c_private",
+  "aws_eks_node_group.ng"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.a_public",
+   "aws_subnet.b_private",
+   "aws_subnet.c_private"
+  ],
+  "aws_subnet.a_public": [],
+  "aws_subnet.b_private": [
+   "aws_eks_node_group.ng"
+  ],
+  "aws_subnet.c_private": [
+   "aws_eks_node_group.ng"
+  ],
+  "aws_eks_node_group.ng": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.a_public": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "sn-0001",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.b_private": {
+   "cidr_block": "10.0.2.0/24",
+   "availability_zone": "us-east-1b",
+   "region": "us-east-1",
+   "id": "sn-0002",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.c_private": {
+   "cidr_block": "10.0.3.0/24",
+   "availability_zone": "us-east-1c",
+   "region": "us-east-1",
+   "id": "sn-0003",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_eks_node_group.ng": {
+   "subnet_ids": [
+    "sn-0002",
+    "sn-0003"
+   ],
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "a_public": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "b_private": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.2.0/24"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "c_private": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.3.0/24"
+     }
+    }
+   },
+   {
+    "aws_eks_node_group": {
+     "ng": {
+      "subnet_ids": [
+       "sn-0002",
+       "sn-0003"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

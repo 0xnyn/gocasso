@@ -1,0 +1,21 @@
+{
+ "title": "A machine has an instance profile with a role. The profile is not drawn, and the arrow goes from the role to the machine",
+ "links": [
+  [
+   "aws_instance.web",
+   "aws_iam_role.r"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_iam_role.r",
+   "aws_instance.web"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_iam_role.r",
+   "aws_instance.web"
+  ]
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.q",
+  "aws_batch_job_queue.web",
+  "aws_batch_job_queue.web_admin"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_sqs_queue.q": [
+   "aws_batch_job_queue.web_admin"
+  ],
+  "aws_batch_job_queue.web": [],
+  "aws_batch_job_queue.web_admin": []
+ },
+ "original_metadata": {
+  "aws_sqs_queue.q": {
+   "name": "q",
+   "id": "https://sqs/q",
+   "module": "main"
+  },
+  "aws_batch_job_queue.web": {
+   "name": "web",
+   "desired_count": 2,
+   "module": "main"
+  },
+  "aws_batch_job_queue.web_admin": {
+   "name": "admin",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "q": {
+      "name": "q"
+     }
+    }
+   },
+   {
+    "aws_batch_job_queue": {
+     "web": {
+      "name": "web",
+      "desired_count": 2
+     }
+    }
+   },
+   {
+    "aws_batch_job_queue": {
+     "web_admin": {
+      "name": "admin"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

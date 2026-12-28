@@ -1,0 +1,6 @@
+{
+ "title": "Two groups in different zones have the same base name for their machines, and share the machines",
+ "nodes": [
+  "google_compute_instance.web~4"
+ ]
+}

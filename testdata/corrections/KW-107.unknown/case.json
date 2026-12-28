@@ -1,0 +1,9 @@
+{
+ "title": "Nobody knows the least number of instances, and the target is drawn as copy 1 of nothing",
+ "nodes": [
+  "aws_appautoscaling_target.api"
+ ],
+ "no_nodes": [
+  "aws_appautoscaling_target.api~1"
+ ]
+}

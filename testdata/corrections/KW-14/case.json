@@ -1,0 +1,24 @@
+{
+ "title": "The address of a queue is an argument of a module. Only the function uses it, but the table of the module is linked to the queue as well",
+ "links": [
+  [
+   "module.app.aws_lambda_function.fn",
+   "module.q.aws_sqs_queue.this"
+  ]
+ ],
+ "no_links": [
+  [
+   "module.app.aws_dynamodb_table.t",
+   "module.q.aws_sqs_queue.this"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "module.app.aws_dynamodb_table.t",
+   "module.q.aws_sqs_queue.this"
+  ]
+ ],
+ "without": [
+  "KW-197"
+ ]
+}

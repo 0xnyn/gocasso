@@ -1,0 +1,139 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [
+  {
+   "address": "aws_db_instance.db",
+   "mode": "managed",
+   "type": "aws_db_instance",
+   "name": "db",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "engine": "custom",
+     "multi_az": true,
+     "db_subnet_group_name": "main"
+    },
+    "after_unknown": {
+     "multi_az": true
+    }
+   }
+  }
+ ],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.a",
+  "aws_subnet.b",
+  "aws_db_subnet_group.main",
+  "aws_db_instance.db"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.a",
+   "aws_subnet.b"
+  ],
+  "aws_subnet.a": [],
+  "aws_subnet.b": [],
+  "aws_db_subnet_group.main": [
+   "aws_db_instance.db"
+  ],
+  "aws_db_instance.db": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.a": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0001",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.b": {
+   "cidr_block": "10.0.2.0/24",
+   "availability_zone": "us-east-1b",
+   "region": "us-east-1",
+   "id": "subnet-0002",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_db_subnet_group.main": {
+   "name": "main",
+   "subnet_ids": [
+    "subnet-0001",
+    "subnet-0002"
+   ],
+   "module": "main"
+  },
+  "aws_db_instance.db": {
+   "engine": "custom",
+   "multi_az": true,
+   "db_subnet_group_name": "main",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "b": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.2.0/24"
+     }
+    }
+   },
+   {
+    "aws_db_subnet_group": {
+     "main": {
+      "name": "main",
+      "subnet_ids": [
+       "${aws_subnet.a.id}",
+       "${aws_subnet.b.id}"
+      ]
+     }
+    }
+   },
+   {
+    "aws_db_instance": {
+     "db": {
+      "engine": "custom",
+      "db_subnet_group_name": "${aws_db_subnet_group.main.name}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

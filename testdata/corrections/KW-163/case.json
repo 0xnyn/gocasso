@@ -1,0 +1,6 @@
+{
+ "title": "A policy without text ends the run",
+ "nodes": [
+  "aws_lambda_function.f"
+ ]
+}

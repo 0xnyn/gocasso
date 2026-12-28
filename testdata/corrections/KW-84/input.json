@@ -1,0 +1,77 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_iam_role.updater",
+  "module.aws_route53.aws_lambda_function.updater"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_iam_role.updater": [
+   "module.aws_route53.aws_lambda_function.updater"
+  ],
+  "module.aws_route53.aws_lambda_function.updater": []
+ },
+ "original_metadata": {
+  "aws_iam_role.updater": {
+   "name": "updater",
+   "module": "main"
+  },
+  "module.aws_route53.aws_lambda_function.updater": {
+   "function_name": "updater",
+   "module": "aws_route53"
+  }
+ },
+ "module_source_dict": {
+  "aws_route53": "/src/modules/aws_route53"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "aws_route53": {
+     "source": "./modules/aws_route53",
+     "role_arn": "${aws_iam_role.updater.arn}"
+    }
+   }
+  ]
+ },
+ "all_variable": {
+  "/src/modules/aws_route53/main.tf": [
+   {
+    "role_arn": {
+     "type": "string"
+    }
+   }
+  ]
+ },
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_iam_role": {
+     "updater": {
+      "name": "updater"
+     }
+    }
+   }
+  ],
+  "/src/modules/aws_route53/main.tf": [
+   {
+    "aws_lambda_function": {
+     "updater": {
+      "function_name": "updater",
+      "role": "${var.role_arn}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

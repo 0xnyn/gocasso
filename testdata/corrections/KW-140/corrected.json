@@ -1,0 +1,19 @@
+{
+    "azurerm_linux_virtual_machine.web[0]~1": [
+        "azurerm_network_interface.web[0]~1"
+    ],
+    "azurerm_linux_virtual_machine.web[1]~2": [
+        "azurerm_network_interface.web[1]~2"
+    ],
+    "azurerm_network_interface.web[0]~1": [],
+    "azurerm_network_interface.web[1]~2": [],
+    "azurerm_subnet.web": [
+        "azurerm_linux_virtual_machine.web[0]~1",
+        "azurerm_linux_virtual_machine.web[1]~2",
+        "azurerm_network_interface.web[0]~1",
+        "azurerm_network_interface.web[1]~2"
+    ],
+    "azurerm_virtual_network.v": [
+        "azurerm_subnet.web"
+    ]
+}

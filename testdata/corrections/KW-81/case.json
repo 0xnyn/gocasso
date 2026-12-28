@@ -1,0 +1,22 @@
+{
+ "title": "One reference with an index hides another one to all instances in the same text",
+ "links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.a[0]~1"
+  ],
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.b[0]~1"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.a[0]~1"
+  ]
+ ],
+ "without": [
+  "KW-197"
+ ]
+}

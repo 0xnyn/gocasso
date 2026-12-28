@@ -1,0 +1,479 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_vpc.plain",
+  "aws_subnet.public",
+  "aws_subnet.edge",
+  "aws_subnet.private",
+  "aws_subnet.isolated",
+  "aws_subnet.plain",
+  "aws_internet_gateway.main",
+  "aws_internet_gateway.plain",
+  "aws_nat_gateway.main",
+  "aws_route_table.public",
+  "aws_route_table.edge",
+  "aws_route_table.private",
+  "aws_route_table.plain",
+  "aws_route.edge",
+  "aws_route_table_association.public",
+  "aws_route_table_association.edge",
+  "aws_route_table_association.private",
+  "aws_route_table_association.plain",
+  "aws_instance.bastion",
+  "aws_instance.proxy",
+  "aws_instance.app",
+  "aws_instance.batch",
+  "aws_instance.web"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.public",
+   "aws_subnet.edge",
+   "aws_subnet.private",
+   "aws_subnet.isolated"
+  ],
+  "aws_vpc.plain": [
+   "aws_subnet.plain"
+  ],
+  "aws_subnet.public": [
+   "aws_instance.bastion"
+  ],
+  "aws_subnet.edge": [
+   "aws_instance.proxy"
+  ],
+  "aws_subnet.private": [
+   "aws_instance.app"
+  ],
+  "aws_subnet.isolated": [
+   "aws_instance.batch"
+  ],
+  "aws_subnet.plain": [
+   "aws_instance.web"
+  ],
+  "aws_internet_gateway.main": [],
+  "aws_internet_gateway.plain": [],
+  "aws_nat_gateway.main": [],
+  "aws_route_table.public": [],
+  "aws_route_table.edge": [],
+  "aws_route_table.private": [],
+  "aws_route_table.plain": [],
+  "aws_route.edge": [],
+  "aws_route_table_association.public": [],
+  "aws_route_table_association.edge": [],
+  "aws_route_table_association.private": [],
+  "aws_route_table_association.plain": [],
+  "aws_instance.bastion": [],
+  "aws_instance.proxy": [],
+  "aws_instance.app": [],
+  "aws_instance.batch": [],
+  "aws_instance.web": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "id": true,
+   "cidr_block": "10.0.0.0/16",
+   "module": "main"
+  },
+  "aws_vpc.plain": {
+   "id": true,
+   "cidr_block": "10.1.0.0/16",
+   "module": "main"
+  },
+  "aws_subnet.public": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.edge": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.2.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.private": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.11.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.isolated": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.0.21.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_subnet.plain": {
+   "id": true,
+   "vpc_id": true,
+   "cidr_block": "10.1.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "module": "main"
+  },
+  "aws_internet_gateway.main": {
+   "id": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_internet_gateway.plain": {
+   "id": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_nat_gateway.main": {
+   "id": true,
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_route_table.public": {
+   "id": true,
+   "vpc_id": true,
+   "route": [
+    {
+     "cidr_block": "0.0.0.0/0",
+     "gateway_id": true,
+     "nat_gateway_id": ""
+    }
+   ],
+   "module": "main"
+  },
+  "aws_route_table.edge": {
+   "id": true,
+   "vpc_id": true,
+   "module": "main"
+  },
+  "aws_route_table.private": {
+   "id": true,
+   "vpc_id": true,
+   "route": [
+    {
+     "cidr_block": "0.0.0.0/0",
+     "gateway_id": "",
+     "nat_gateway_id": true
+    }
+   ],
+   "module": "main"
+  },
+  "aws_route_table.plain": {
+   "id": true,
+   "vpc_id": true,
+   "route": [
+    {
+     "cidr_block": "0.0.0.0/0",
+     "gateway_id": true,
+     "nat_gateway_id": ""
+    }
+   ],
+   "module": "main"
+  },
+  "aws_route.edge": {
+   "id": true,
+   "route_table_id": true,
+   "destination_cidr_block": "0.0.0.0/0",
+   "gateway_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.public": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.edge": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.private": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_route_table_association.plain": {
+   "id": true,
+   "subnet_id": true,
+   "route_table_id": true,
+   "module": "main"
+  },
+  "aws_instance.bastion": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_instance.proxy": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_instance.app": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_instance.batch": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  },
+  "aws_instance.web": {
+   "id": true,
+   "ami": "ami-1",
+   "instance_type": "t3.micro",
+   "subnet_id": true,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_vpc": {
+     "plain": {
+      "cidr_block": "10.1.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "public": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "edge": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.2.0/24",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "private": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.11.0/24",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "isolated": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.21.0/24",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "plain": {
+      "vpc_id": "${aws_vpc.plain.id}",
+      "cidr_block": "10.1.1.0/24",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_internet_gateway": {
+     "main": {
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_internet_gateway": {
+     "plain": {
+      "vpc_id": "${aws_vpc.plain.id}"
+     }
+    }
+   },
+   {
+    "aws_nat_gateway": {
+     "main": {
+      "subnet_id": "${aws_subnet.public.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table": {
+     "public": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "route": [
+       {
+        "cidr_block": "0.0.0.0/0",
+        "gateway_id": "${aws_internet_gateway.main.id}",
+        "nat_gateway_id": ""
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_route_table": {
+     "edge": {
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table": {
+     "private": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "route": [
+       {
+        "cidr_block": "0.0.0.0/0",
+        "gateway_id": "",
+        "nat_gateway_id": "${aws_nat_gateway.main.id}"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_route_table": {
+     "plain": {
+      "vpc_id": "${aws_vpc.plain.id}",
+      "route": [
+       {
+        "cidr_block": "0.0.0.0/0",
+        "gateway_id": "${aws_internet_gateway.plain.id}",
+        "nat_gateway_id": ""
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_route": {
+     "edge": {
+      "route_table_id": "${aws_route_table.edge.id}",
+      "destination_cidr_block": "0.0.0.0/0",
+      "gateway_id": "${aws_internet_gateway.main.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "public": {
+      "subnet_id": "${aws_subnet.public.id}",
+      "route_table_id": "${aws_route_table.public.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "edge": {
+      "subnet_id": "${aws_subnet.edge.id}",
+      "route_table_id": "${aws_route_table.edge.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "private": {
+      "subnet_id": "${aws_subnet.private.id}",
+      "route_table_id": "${aws_route_table.private.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "plain": {
+      "subnet_id": "${aws_subnet.plain.id}",
+      "route_table_id": "${aws_route_table.plain.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "bastion": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.public.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "proxy": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.edge.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "app": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.private.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "batch": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.isolated.id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "web": {
+      "ami": "ami-1",
+      "instance_type": "t3.micro",
+      "subnet_id": "${aws_subnet.plain.id}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

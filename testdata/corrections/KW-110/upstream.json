@@ -1,0 +1,15 @@
+{
+    "aws_batch_job_queue.web_admin~1": [],
+    "aws_batch_job_queue.web_admin~2": [],
+    "aws_batch_job_queue.web~1": [],
+    "aws_batch_job_queue.web~2": [],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_sqs_queue.q": [
+        "aws_batch_job_queue.web_admin~1",
+        "aws_batch_job_queue.web_admin~2",
+        "aws_batch_job_queue.web~1",
+        "aws_batch_job_queue.web~2"
+    ]
+}

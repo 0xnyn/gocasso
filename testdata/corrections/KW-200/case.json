@@ -1,0 +1,29 @@
+{
+ "title": "The annotations take an arrow away that is drawn from the topic to the function, and label another the other way round",
+ "links": [
+  [
+   "aws_lambda_function.worker",
+   "aws_dynamodb_table.orders"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_sns_topic.sns",
+   "aws_lambda_function.worker"
+  ],
+  [
+   "aws_lambda_function.worker",
+   "aws_sns_topic.sns"
+  ],
+  [
+   "aws_dynamodb_table.orders",
+   "aws_lambda_function.worker"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_sns_topic.sns",
+   "aws_lambda_function.worker"
+  ]
+ ]
+}

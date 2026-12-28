@@ -1,0 +1,22 @@
+{
+    "aws_az.availability_zone_unknown": [
+        "aws_subnet.a"
+    ],
+    "aws_elasticache_replication_group.cache": [],
+    "aws_lambda_function.reader": [],
+    "aws_security_group.cache_cache": [
+        "aws_elasticache_replication_group.cache"
+    ],
+    "aws_security_group.cache_reader": [
+        "aws_lambda_function.reader"
+    ],
+    "aws_subnet.a": [
+        "tv_blank.empty~1"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_unknown",
+        "aws_security_group.cache_cache",
+        "aws_security_group.cache_reader"
+    ],
+    "tv_blank.empty~1": []
+}

@@ -1,0 +1,18 @@
+{
+ "title": "The variable queue_url of module b has no value anywhere. It gets the one that module a was given",
+ "no_links": [
+  [
+   "module.b.aws_lambda_function.fn",
+   "aws_sqs_queue.q"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "module.b.aws_lambda_function.fn",
+   "aws_sqs_queue.q"
+  ]
+ ],
+ "without": [
+  "KW-197"
+ ]
+}

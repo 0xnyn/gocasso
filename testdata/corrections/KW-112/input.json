@@ -1,0 +1,56 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_cloudwatch_log_group.g",
+  "aws_sqs_queue.q[\"~home\"]"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_sqs_queue.q[\"~home\"]": [],
+  "aws_cloudwatch_log_group.g": []
+ },
+ "original_metadata": {
+  "aws_sqs_queue.q[\"~home\"]": {
+   "name": "h",
+   "module": "main"
+  },
+  "aws_cloudwatch_log_group.g": {
+   "name": "g",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "q": {
+      "for_each": "${toset(['~home'])}"
+     }
+    }
+   },
+   {
+    "aws_cloudwatch_log_group": {
+     "g": {
+      "name": "g",
+      "tags": {
+       "x": "${aws_sqs_queue.q[\"~home\"].arn}"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

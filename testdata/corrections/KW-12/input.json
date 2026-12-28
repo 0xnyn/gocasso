@@ -1,0 +1,84 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.this",
+  "module.m.aws_sqs_queue.this",
+  "module.m.aws_sqs_queue.dlq"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_sqs_queue.this": [],
+  "module.m.aws_sqs_queue.this": [],
+  "module.m.aws_sqs_queue.dlq": [
+   "module.m.aws_sqs_queue.this"
+  ]
+ },
+ "original_metadata": {
+  "aws_sqs_queue.this": {
+   "name": "root",
+   "id": "https://sqs/root",
+   "module": "main"
+  },
+  "module.m.aws_sqs_queue.this": {
+   "name": "m",
+   "id": "https://sqs/m",
+   "module": "m"
+  },
+  "module.m.aws_sqs_queue.dlq": {
+   "name": "dlq",
+   "id": "https://sqs/dlq",
+   "module": "m"
+  }
+ },
+ "module_source_dict": {
+  "m": "acme/queue/aws"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "m": {
+     "source": "acme/queue/aws"
+    }
+   }
+  ]
+ },
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/cache/acme_queue_aws;m;/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "this": {
+      "name": "m",
+      "redrive_policy": "${jsonencode({\"deadLetterTargetArn\": aws_sqs_queue.dlq.arn})}"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "dlq": {
+      "name": "dlq"
+     }
+    }
+   }
+  ],
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "this": {
+      "name": "root"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

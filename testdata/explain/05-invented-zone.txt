@@ -1,0 +1,15 @@
+aws/waf-alb
+aws_az.availability_zone_us_west_2a~1
+
+aws_az.availability_zone_us_west_2a~1
+  Status: in the graph
+  Stands for: no planned resource
+  History:
+    10 handle_special_resources (handler aws_subnet, operation insert_intermediate_node)
+       aws_az.availability_zone_us_west_2a~1 is added: rule: Give each subnet its own copy of a shared NAT gateway, then create availability zone nodes and link to subnets, reading each subnet's zone from the plan
+  Inside:
+    aws_vpc.main
+       since 10 handle_special_resources: rule: Give each subnet its own copy of a shared NAT gateway, then create availability zone nodes and link to subnets, reading each subnet's zone from the plan
+  Holds:
+    aws_subnet.public_a
+       since 10 handle_special_resources: rule: Give each subnet its own copy of a shared NAT gateway, then create availability zone nodes and link to subnets, reading each subnet's zone from the plan

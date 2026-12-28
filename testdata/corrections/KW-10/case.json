@@ -1,0 +1,24 @@
+{
+ "title": "A reference to the queue web also links the queue web_admin",
+ "links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.web"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.web_admin"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_sqs_queue.web_admin"
+  ]
+ ],
+ "without": [
+  "KW-197"
+ ]
+}

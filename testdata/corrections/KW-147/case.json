@@ -1,0 +1,22 @@
+{
+ "title": "The annotations remove a queue, but the links to it stay, and a pattern in connect links a topic to itself",
+ "no_nodes": [
+  "aws_sqs_queue.q"
+ ],
+ "no_links": [
+  [
+   "aws_dynamodb_table.t",
+   "aws_dynamodb_table.t"
+  ],
+  [
+   "aws_sns_topic.a",
+   "aws_sqs_queue.q"
+  ]
+ ],
+ "links": [
+  [
+   "aws_dynamodb_table.u",
+   "aws_dynamodb_table.t"
+  ]
+ ]
+}

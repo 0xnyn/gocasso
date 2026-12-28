@@ -1,0 +1,19 @@
+{
+ "title": "The service uses the target group of the load balancer web. With a node for each load balancer, it is linked to the other one too",
+ "links": [
+  [
+   "aws_alb.web",
+   "tv_aws_fargate.app"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_alb.other",
+   "tv_aws_fargate.app"
+  ],
+  [
+   "tv_aws_fargate.app",
+   "aws_alb.web"
+  ]
+ ]
+}

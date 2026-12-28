@@ -1,0 +1,25 @@
+{
+    "aws_instance.app": [
+        "aws_nat_gateway.main"
+    ],
+    "aws_instance.bastion": [
+        "aws_nat_gateway.main"
+    ],
+    "aws_instance.batch": [
+        "aws_nat_gateway.main"
+    ],
+    "aws_instance.proxy": [
+        "aws_nat_gateway.main"
+    ],
+    "aws_instance.web": [
+        "aws_nat_gateway.main",
+        "aws_internet_gateway.igw"
+    ],
+    "aws_internet_gateway.igw": [
+        "tv_aws_internet.internet"
+    ],
+    "aws_nat_gateway.main": [
+        "aws_internet_gateway.igw"
+    ],
+    "tv_aws_internet.internet": []
+}

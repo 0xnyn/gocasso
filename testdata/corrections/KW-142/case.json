@@ -1,0 +1,9 @@
+{
+ "title": "The zone of the instance is null in the plan, and it is in a box called None",
+ "nodes": [
+  "tv_gcp_zone.unknown_zone"
+ ],
+ "no_nodes": [
+  "tv_gcp_zone.None"
+ ]
+}

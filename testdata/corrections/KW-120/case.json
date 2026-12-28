@@ -1,0 +1,15 @@
+{
+ "title": "Two clusters with a node group each. The cluster a is also linked to the node group of the cluster batch, whose name has an a in it",
+ "no_links": [
+  [
+   "aws_eks_cluster.a",
+   "aws_eks_node_group.two"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_eks_cluster.a",
+   "aws_eks_node_group.two"
+  ]
+ ]
+}

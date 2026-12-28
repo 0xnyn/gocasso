@@ -1,0 +1,10 @@
+{
+    "aws_appautoscaling_target.api~1": [
+        "aws_ssm_parameter.ssmparam"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services",
+        "aws_ssm_parameter.ssmparam"
+    ],
+    "aws_ssm_parameter.ssmparam": []
+}

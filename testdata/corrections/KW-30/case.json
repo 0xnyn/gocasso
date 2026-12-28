@@ -1,0 +1,39 @@
+{
+ "title": "Two load balancers of Google Cloud and an address for something else are in one box",
+ "links": [
+  [
+   "tv_gcp_load_balancer.api",
+   "google_compute_backend_service.api"
+  ],
+  [
+   "tv_gcp_load_balancer.shop",
+   "google_compute_backend_service.shop"
+  ]
+ ],
+ "no_links": [
+  [
+   "tv_gcp_load_balancer.api",
+   "google_compute_backend_service.shop"
+  ],
+  [
+   "tv_gcp_load_balancer.shop",
+   "google_compute_global_address.peering"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "tv_gcp_load_balancer.http_load_balancer",
+   "google_compute_backend_service.api"
+  ],
+  [
+   "tv_gcp_load_balancer.http_load_balancer",
+   "google_compute_global_address.peering"
+  ]
+ ],
+ "nodes": [
+  "google_compute_global_address.peering"
+ ],
+ "no_nodes": [
+  "tv_gcp_load_balancer.http_load_balancer"
+ ]
+}

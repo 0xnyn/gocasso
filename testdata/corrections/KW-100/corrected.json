@@ -1,0 +1,35 @@
+{
+    "aws_group.aws_sqs_queue": [
+        "aws_sqs_queue.q0",
+        "aws_sqs_queue.q1",
+        "aws_sqs_queue.q10",
+        "aws_sqs_queue.q2",
+        "aws_sqs_queue.q3",
+        "aws_sqs_queue.q4",
+        "aws_sqs_queue.q5",
+        "aws_sqs_queue.q6",
+        "aws_sqs_queue.q7",
+        "aws_sqs_queue.q8",
+        "aws_sqs_queue.q9"
+    ],
+    "aws_lambda_function.f": [],
+    "aws_sqs_queue.q0": [
+        "aws_vpc.main"
+    ],
+    "aws_sqs_queue.q1": [
+        "aws_vpc.main"
+    ],
+    "aws_sqs_queue.q10": [],
+    "aws_sqs_queue.q2": [],
+    "aws_sqs_queue.q3": [],
+    "aws_sqs_queue.q4": [],
+    "aws_sqs_queue.q5": [],
+    "aws_sqs_queue.q6": [],
+    "aws_sqs_queue.q7": [],
+    "aws_sqs_queue.q8": [],
+    "aws_sqs_queue.q9": [],
+    "aws_vpc.main": [
+        "tv_blank.empty~1"
+    ],
+    "tv_blank.empty~1": []
+}

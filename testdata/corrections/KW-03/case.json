@@ -1,0 +1,21 @@
+{
+ "title": "A function uses a role, but the arrow goes from the role to the function, as for all roles",
+ "links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_iam_role.r"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_iam_role.r",
+   "aws_lambda_function.fn"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_iam_role.r",
+   "aws_lambda_function.fn"
+  ]
+ ]
+}

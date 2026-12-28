@@ -1,0 +1,19 @@
+{
+ "title": "An endpoint is in the subnets b and c of a for_each over a, b and c",
+ "links": [
+  [
+   "aws_subnet.s[\"b\"][b]",
+   "aws_vpc_endpoint.logs~1"
+  ],
+  [
+   "aws_subnet.s[\"c\"][c]",
+   "aws_vpc_endpoint.logs~2"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_subnet.s[\"a\"][a]",
+   "aws_vpc_endpoint.logs~1"
+  ]
+ ]
+}

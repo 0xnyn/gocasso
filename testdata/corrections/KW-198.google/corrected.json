@@ -1,0 +1,44 @@
+{
+    "google_cloudfunctions2_function.orders": [],
+    "google_dialogflow_cx_agent.desk": [
+        "google_dialogflow_cx_flow.main",
+        "google_dialogflow_cx_playbook.answers",
+        "google_dialogflow_cx_webhook.orders"
+    ],
+    "google_dialogflow_cx_flow.main": [],
+    "google_dialogflow_cx_playbook.answers": [
+        "google_dialogflow_cx_tool.kb"
+    ],
+    "google_dialogflow_cx_tool.kb": [
+        "google_discovery_engine_data_store.docs"
+    ],
+    "google_dialogflow_cx_webhook.orders": [
+        "google_cloudfunctions2_function.orders"
+    ],
+    "google_discovery_engine_data_store.docs": [],
+    "google_discovery_engine_search_engine.search": [
+        "google_discovery_engine_data_store.docs"
+    ],
+    "google_secret_manager_secret.api_key": [],
+    "google_service_account.agent": [],
+    "google_storage_bucket.staging": [],
+    "google_vertex_ai_endpoint.model": [],
+    "google_vertex_ai_reasoning_engine.support": [
+        "google_discovery_engine_search_engine.search",
+        "google_secret_manager_secret.api_key",
+        "google_service_account.agent",
+        "google_storage_bucket.staging",
+        "google_vertex_ai_endpoint.model"
+    ],
+    "tv_gcp_logical_group.vertex_ai_agents": [
+        "google_dialogflow_cx_agent.desk",
+        "google_dialogflow_cx_flow.main",
+        "google_dialogflow_cx_playbook.answers",
+        "google_dialogflow_cx_tool.kb",
+        "google_dialogflow_cx_webhook.orders",
+        "google_discovery_engine_data_store.docs",
+        "google_discovery_engine_search_engine.search",
+        "google_vertex_ai_endpoint.model",
+        "google_vertex_ai_reasoning_engine.support"
+    ]
+}

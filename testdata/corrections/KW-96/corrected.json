@@ -1,0 +1,12 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_cloudwatch_metric_alarm.a": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "aws_lambda_function.fn": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ]
+}

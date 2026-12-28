@@ -1,0 +1,17 @@
+{
+    "aws_acm_certificate.c": [
+        "aws_route53_zone.z"
+    ],
+    "aws_alb.web": [
+        "aws_acm_certificate.c"
+    ],
+    "aws_group.shared_services": [
+        "aws_acm_certificate.c"
+    ],
+    "aws_route53_zone.z": [
+        "aws_alb.web"
+    ],
+    "tv_aws_users.users": [
+        "aws_route53_zone.z"
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "aws_s3_bucket.up": [],
+    "aws_s3_bucket_notification.n": [
+        "aws_s3_bucket.up"
+    ]
+}

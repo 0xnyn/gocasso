@@ -1,0 +1,79 @@
+{
+  "version": "0.2",
+  "metadata": {"infracostCommand": "breakdown", "vcsBranch": "main", "vcsCommitSha": "0000000"},
+  "currency": "USD",
+  "projects": [
+    {
+      "name": "eks-basic",
+      "displayName": "",
+      "metadata": {"path": "plan.json", "type": "terraform_plan_json"},
+      "pastBreakdown": {"resources": [], "totalHourlyCost": "0", "totalMonthlyCost": "0", "totalMonthlyUsageCost": "0"},
+      "breakdown": {
+        "resources": [
+          {
+            "name": "aws_eks_cluster.main", "resourceType": "aws_eks_cluster", "metadata": {}, "tags": {},
+            "hourlyCost": "0.1", "monthlyCost": "73",
+            "costComponents": [
+              {"name": "EKS cluster", "unit": "hours", "hourlyQuantity": "1", "monthlyQuantity": "730", "price": "0.1", "hourlyCost": "0.1", "monthlyCost": "73", "priceNotFound": false}
+            ]
+          },
+          {
+            "name": "aws_eks_node_group.main", "resourceType": "aws_eks_node_group", "metadata": {}, "tags": {},
+            "hourlyCost": "0.0887671232876712", "monthlyCost": "64.8",
+            "costComponents": [
+              {"name": "Instance usage (Linux/UNIX, on-demand, t3.medium)", "unit": "hours", "hourlyQuantity": "2", "monthlyQuantity": "1460", "price": "0.0416", "hourlyCost": "0.0832", "monthlyCost": "60.736", "priceNotFound": false},
+              {"name": "CPU credits", "unit": "vCPU-hours", "hourlyQuantity": null, "monthlyQuantity": null, "price": "0.05", "hourlyCost": null, "monthlyCost": null, "usageBased": true, "priceNotFound": false}
+            ],
+            "subresources": [
+              {
+                "name": "root_block_device", "metadata": {}, "hourlyCost": "0.0055671232876712", "monthlyCost": "4.064",
+                "costComponents": [
+                  {"name": "Storage (general purpose SSD, gp3)", "unit": "GB", "hourlyQuantity": "0.0695890410958904", "monthlyQuantity": "50.8", "price": "0.08", "hourlyCost": "0.0055671232876712", "monthlyCost": "4.064", "priceNotFound": false}
+                ]
+              }
+            ]
+          },
+          {
+            "name": "aws_nat_gateway.main", "resourceType": "aws_nat_gateway", "metadata": {}, "tags": {},
+            "hourlyCost": "0.0573", "monthlyCost": "41.85", "monthlyUsageCost": "9",
+            "costComponents": [
+              {"name": "NAT gateway", "unit": "hours", "hourlyQuantity": "1", "monthlyQuantity": "730", "price": "0.045", "hourlyCost": "0.045", "monthlyCost": "32.85", "priceNotFound": false},
+              {"name": "Data processed", "unit": "GB", "hourlyQuantity": "0.273972602739726", "monthlyQuantity": "200", "price": "0.045", "hourlyCost": "0.0123287671232877", "monthlyCost": "9", "usageBased": true, "priceNotFound": false}
+            ]
+          },
+          {
+            "name": "aws_cloudwatch_log_group.eks", "resourceType": "aws_cloudwatch_log_group", "metadata": {}, "tags": {},
+            "hourlyCost": null, "monthlyCost": null,
+            "costComponents": [
+              {"name": "Data ingested", "unit": "GB", "hourlyQuantity": null, "monthlyQuantity": null, "price": "0.5", "hourlyCost": null, "monthlyCost": null, "usageBased": true, "priceNotFound": false}
+            ]
+          },
+          {
+            "name": "aws_eip.nat", "resourceType": "aws_eip", "metadata": {}, "tags": {},
+            "hourlyCost": "0", "monthlyCost": "0",
+            "costComponents": [
+              {"name": "IP address", "unit": "hours", "hourlyQuantity": "1", "monthlyQuantity": "730", "price": "0", "hourlyCost": "0", "monthlyCost": "0", "priceNotFound": true}
+            ]
+          },
+          {
+            "name": "module.old.aws_instance.gone[0]", "resourceType": "aws_instance", "metadata": {}, "tags": {},
+            "costComponents": [
+              {"name": "Instance usage", "unit": "hours", "hourlyQuantity": "1", "monthlyQuantity": "730", "price": "0.0104", "hourlyCost": "0.0104", "monthlyCost": "7.592", "priceNotFound": false}
+            ]
+          }
+        ],
+        "freeResources": [{"name": "aws_vpc.main", "resourceType": "aws_vpc", "metadata": {}}],
+        "totalHourlyCost": "0.2565", "totalMonthlyCost": "187.242", "totalMonthlyUsageCost": "9"
+      },
+      "summary": {"totalDetectedResources": 24}
+    }
+  ],
+  "totalHourlyCost": "0.2565",
+  "totalMonthlyCost": "187.242",
+  "totalMonthlyUsageCost": "9",
+  "timeGenerated": "2026-01-01T00:00:00Z",
+  "summary": {
+    "totalDetectedResources": 24, "totalSupportedResources": 6, "totalUnsupportedResources": 1, "totalUsageBasedResources": 3, "totalNoPriceResources": 17,
+    "unsupportedResourceCounts": {"aws_example_unsupported": 1}, "noPriceResourceCounts": {"aws_vpc": 1}
+  }
+}

@@ -1,0 +1,7 @@
+{
+    "aws_alb.other": [],
+    "aws_alb.web": [
+        "tv_aws_fargate.app"
+    ],
+    "tv_aws_fargate.app": []
+}

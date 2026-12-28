@@ -1,0 +1,1 @@
+{"aws_vpc.main": ["aws_subnet.a"], "aws_subnet.a": ["aws_instance.web"], "aws_instance.web": []}

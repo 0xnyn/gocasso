@@ -1,0 +1,9 @@
+{
+ "title": "An instance uses the database main2, found by a data source; main, whose name main2 starts with, is taken for referenced as well",
+ "no_nodes": [
+  "tv_aws_rds_mysql.main"
+ ],
+ "nodes": [
+  "tv_aws_rds_mysql.main2"
+ ]
+}

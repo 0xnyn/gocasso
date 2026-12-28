@@ -1,0 +1,12 @@
+{
+ "title": "The second copy of the autoscaling group lists its security group twice, which the validator of graph files rejects (the code of aws/eks-self-managed)",
+ "links": [
+  [
+   "aws_autoscaling_group.node~2",
+   "aws_security_group.node~2"
+  ]
+ ],
+ "without": [
+  "KW-199"
+ ]
+}

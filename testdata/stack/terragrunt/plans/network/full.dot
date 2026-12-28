@@ -1,0 +1,33 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] module.zone.random_string.aws_route53_zone (expand)" [label = "module.zone.random_string.aws_route53_zone", shape = "box"]
+		"[root] provider[\"registry.opentofu.org/hashicorp/random\"]" [label = "provider[\"registry.opentofu.org/hashicorp/random\"]", shape = "diamond"]
+		"[root] random_id.aws_subnet (expand)" [label = "random_id.aws_subnet", shape = "box"]
+		"[root] random_pet.aws_vpc (expand)" [label = "random_pet.aws_vpc", shape = "box"]
+		"[root] local.zone (expand)" -> "[root] module.zone.output.name (expand)"
+		"[root] module.zone (close)" -> "[root] module.zone.output.name (expand)"
+		"[root] module.zone.output.name (expand)" -> "[root] module.zone.random_string.aws_route53_zone (expand)"
+		"[root] module.zone.random_string.aws_route53_zone (expand)" -> "[root] module.zone.var.prefix (expand, reference)"
+		"[root] module.zone.var.prefix (expand, input)" -> "[root] module.zone (expand)"
+		"[root] module.zone.var.prefix (expand, input)" -> "[root] random_pet.aws_vpc (expand)"
+		"[root] module.zone.var.prefix (expand, reference)" -> "[root] module.zone.var.prefix (expand, input)"
+		"[root] output.net (expand)" -> "[root] random_id.aws_subnet (expand)"
+		"[root] output.subnet_ids (expand)" -> "[root] random_id.aws_subnet (expand)"
+		"[root] output.vpc_id (expand)" -> "[root] random_pet.aws_vpc (expand)"
+		"[root] output.zone-name (expand)" -> "[root] local.zone (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/random\"] (close)" -> "[root] module.zone.random_string.aws_route53_zone (expand)"
+		"[root] provider[\"registry.opentofu.org/hashicorp/random\"] (close)" -> "[root] random_id.aws_subnet (expand)"
+		"[root] random_id.aws_subnet (expand)" -> "[root] random_pet.aws_vpc (expand)"
+		"[root] random_pet.aws_vpc (expand)" -> "[root] provider[\"registry.opentofu.org/hashicorp/random\"]"
+		"[root] root" -> "[root] module.zone (close)"
+		"[root] root" -> "[root] output.constant (expand)"
+		"[root] root" -> "[root] output.net (expand)"
+		"[root] root" -> "[root] output.subnet_ids (expand)"
+		"[root] root" -> "[root] output.vpc_id (expand)"
+		"[root] root" -> "[root] output.zone-name (expand)"
+		"[root] root" -> "[root] provider[\"registry.opentofu.org/hashicorp/random\"] (close)"
+	}
+}
+

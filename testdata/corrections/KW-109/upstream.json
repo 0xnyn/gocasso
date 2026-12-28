@@ -1,0 +1,9 @@
+{
+    "aws_group.iam_roles": [
+        "aws_iam_role.api"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_iam_role.api": []
+}

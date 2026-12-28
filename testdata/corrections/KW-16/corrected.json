@@ -1,0 +1,4 @@
+{
+    "aws_instance.web": [],
+    "tv_aws_rds_postgres.main": []
+}

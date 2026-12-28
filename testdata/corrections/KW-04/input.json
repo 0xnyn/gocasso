@@ -1,0 +1,70 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_instance.web",
+  "aws_rds_cluster.db",
+  "aws_cloudwatch_metric_alarm.cpu"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_instance.web": [],
+  "aws_rds_cluster.db": [
+   "aws_cloudwatch_metric_alarm.cpu"
+  ],
+  "aws_cloudwatch_metric_alarm.cpu": []
+ },
+ "original_metadata": {
+  "aws_instance.web": {
+   "instance_type": "t3.micro",
+   "module": "main"
+  },
+  "aws_rds_cluster.db": {
+   "cluster_identifier": "db",
+   "module": "main"
+  },
+  "aws_cloudwatch_metric_alarm.cpu": {
+   "alarm_name": "cpu",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_instance": {
+     "web": {
+      "user_data": "${aws_rds_cluster.db.endpoint}"
+     }
+    }
+   },
+   {
+    "aws_rds_cluster": {
+     "db": {
+      "cluster_identifier": "db"
+     }
+    }
+   },
+   {
+    "aws_cloudwatch_metric_alarm": {
+     "cpu": {
+      "dimensions": {
+       "DB": "${aws_rds_cluster.db.id}"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

@@ -1,0 +1,8 @@
+aws/eks-managed-nodes
+aws_iam_role.cluster_autoscaler -> aws_eks_cluster.main
+
+aws_iam_role.cluster_autoscaler -> aws_eks_cluster.main
+  Status: in the graph: an arrow
+  History:
+    05 add_relations
+       aws_iam_role.cluster_autoscaler -> aws_eks_cluster.main is added: the attribute role_arn of aws_eks_cluster.main refers to aws_iam_role.cluster, which is part of the name of aws_iam_role.cluster_autoscaler

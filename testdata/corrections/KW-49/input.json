@@ -1,0 +1,107 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_route_table.rt",
+  "aws_route_table_association.x[0]~1",
+  "aws_route_table_association.x[1]~2",
+  "aws_subnet.a[0]~1",
+  "aws_subnet.a[1]~2",
+  "aws_vpc.main"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.a[0]~1",
+   "aws_subnet.a[1]~2",
+   "aws_route_table.rt"
+  ],
+  "aws_subnet.a[0]~1": [
+   "aws_route_table_association.x[0]~1"
+  ],
+  "aws_subnet.a[1]~2": [
+   "aws_route_table_association.x[1]~2"
+  ],
+  "aws_route_table.rt": [
+   "aws_route_table_association.x"
+  ],
+  "aws_route_table_association.x[0]~1": [],
+  "aws_route_table_association.x[1]~2": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.a[0]~1": {
+   "id": "subnet-1",
+   "vpc_id": "vpc-1",
+   "count": 2,
+   "module": "main"
+  },
+  "aws_subnet.a[1]~2": {
+   "id": "subnet-2",
+   "vpc_id": "vpc-1",
+   "count": 2,
+   "module": "main"
+  },
+  "aws_route_table_association.x[0]~1": {
+   "count": 2,
+   "module": "main"
+  },
+  "aws_route_table_association.x[1]~2": {
+   "count": 2,
+   "module": "main"
+  },
+  "aws_route_table.rt": {
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "a": {
+      "count": 2,
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table": {
+     "rt": {
+      "vpc_id": "${aws_vpc.main.id}"
+     }
+    }
+   },
+   {
+    "aws_route_table_association": {
+     "x": {
+      "count": 2,
+      "subnet_id": "${aws_subnet.a[count.index].id}",
+      "route_table_id": "${aws_route_table.rt.id}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

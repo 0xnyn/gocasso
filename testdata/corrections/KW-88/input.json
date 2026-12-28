@@ -1,0 +1,125 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {
+  "/src/modules/a/main.tf": [
+   {
+    "url": {
+     "value": "${aws_sqs_queue.this.url}"
+    }
+   }
+  ],
+  "/src/modules/b/main.tf": [
+   {
+    "url": {
+     "value": "${aws_sqs_queue.this.url}"
+    }
+   }
+  ]
+ },
+ "node_list": [
+  "module.a.aws_sqs_queue.this",
+  "module.b.aws_sqs_queue.this",
+  "module.app.aws_lambda_function.fn"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "module.a.aws_sqs_queue.this": [],
+  "module.b.aws_sqs_queue.this": [],
+  "module.app.aws_lambda_function.fn": []
+ },
+ "original_metadata": {
+  "module.a.aws_sqs_queue.this": {
+   "name": "a",
+   "id": "https://sqs/a",
+   "module": "a"
+  },
+  "module.b.aws_sqs_queue.this": {
+   "name": "b",
+   "id": "https://sqs/b",
+   "module": "b"
+  },
+  "module.app.aws_lambda_function.fn": {
+   "function_name": "fn",
+   "module": "app"
+  }
+ },
+ "module_source_dict": {
+  "a": "/src/modules/a",
+  "b": "/src/modules/b",
+  "app": "/src/modules/app"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "a": {
+     "source": "./modules/a"
+    }
+   },
+   {
+    "b": {
+     "source": "./modules/b"
+    }
+   },
+   {
+    "app": {
+     "source": "./modules/app",
+     "queue_url": "${module.a.url}"
+    }
+   }
+  ]
+ },
+ "all_variable": {
+  "/src/modules/app/main.tf": [
+   {
+    "queue_url": {
+     "type": "string"
+    }
+   }
+  ]
+ },
+ "all_data": {},
+ "all_resource": {
+  "/src/modules/a/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "this": {
+      "name": "a"
+     }
+    }
+   }
+  ],
+  "/src/modules/b/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "this": {
+      "name": "b"
+     }
+    }
+   }
+  ],
+  "/src/modules/app/main.tf": [
+   {
+    "aws_lambda_function": {
+     "fn": {
+      "function_name": "fn",
+      "environment": [
+       {
+        "variables": {
+         "QUEUE": "${var.queue_url}"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

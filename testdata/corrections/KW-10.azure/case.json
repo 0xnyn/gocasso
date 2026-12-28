@@ -1,0 +1,21 @@
+{
+ "title": "Azure: a subnet of the network app2 is put into the network app as well, because app is part of the reference",
+ "links": [
+  [
+   "azurerm_virtual_network.app2",
+   "azurerm_subnet.s"
+  ]
+ ],
+ "no_links": [
+  [
+   "azurerm_virtual_network.app",
+   "azurerm_subnet.s"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "azurerm_virtual_network.app",
+   "azurerm_subnet.s"
+  ]
+ ]
+}

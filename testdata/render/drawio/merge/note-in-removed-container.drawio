@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="gocasso" agent="gocasso" compressed="false">
+  <diagram id="gocasso" name="Architecture">
+    <mxGraphModel dx="596" dy="1007" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="449" pageHeight="1159" math="0" shadow="0">
+      <root>
+        <object label="" gocassoSnapshot="..." id="0"><mxCell/></object>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="resource:tv_aws_internet.gateway" value="Gateway" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#232F3D;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.internet;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=15;container=0;collapsible=0;" parent="1" vertex="1">
+          <mxGeometry x="185.19" y="117.13" width="78" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud" value="AWS Cloud" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="36.56" y="254.23" width="514.18" height="767.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_sqs_queue.jobs" value="SQS Queue Jobs" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#E7157B;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="cloud" vertex="1">
+          <mxGeometry x="63.96" y="627.78" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_s3_bucket.assets" value="S3 Bucket Assets" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#7AA116;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="cloud" vertex="1">
+          <mxGeometry x="233.3" y="627.78" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_vpc.main" value="VPC Main" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#2D3436;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="cloud" vertex="1">
+          <mxGeometry x="76.15" y="49.79" width="374.08" height="529.24" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_instance.web" value="EC2 Web" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:aws_subnet.b" vertex="1">
+          <mxGeometry x="54.2" y="39" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_instance.api" value="EC2 API" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];fillColor=#ED7100;strokeColor=#ffffff;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:aws_subnet.b" vertex="1">
+          <mxGeometry x="54.2" y="191.1" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_subnet.b" value="Subnet B" style="sketch=0;outlineConnect=0;gradientColor=none;html=1;fontSize=17;fontStyle=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;pointerEvents=0;container=1;collapsible=0;recursiveResize=0;" parent="resource:aws_vpc.main" vertex="1">
+          <mxGeometry x="169.4" y="46.13" width="186.4" height="464.83" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:aws_db_instance.orders" value="DB Instance Orders" style="sketch=0;outlineConnect=0;gradientColor=none;dashed=0;html=1;fontStyle=0;aspect=fixed;fillColor=#C925D1;strokeColor=none;pointerEvents=1;shape=mxgraph.aws4.rds_instance;fontSize=17;fontColor=#2D3436;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacing=0;spacingTop=0;container=0;collapsible=0;" parent="resource:aws_subnet.b" vertex="1">
+          <mxGeometry x="54.2" y="343.2" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge:resource:aws_instance.api-&gt;resource:aws_db_instance.orders" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;exitDx=0;exitDy=25.35;entryX=0.5;entryY=0;entryPerimeter=0;entryDx=0;entryDy=0;" parent="resource:aws_subnet.b" edge="1" source="resource:aws_instance.api" target="resource:aws_db_instance.orders">
+          <mxGeometry x="0" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:aws_instance.api-&gt;resource:aws_sqs_queue.jobs" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;exitX=0.2187;exitY=1;exitPerimeter=0;exitDx=0;exitDy=25.35;entryX=0.5;entryY=0;entryPerimeter=0;entryDx=0;entryDy=0;" parent="cloud" edge="1" source="resource:aws_instance.api" target="resource:aws_sqs_queue.jobs">
+          <mxGeometry x="0" relative="1" as="geometry">
+          <Array as="points"><mxPoint x="316.81" y="397.68"/><mxPoint x="102.96" y="397.68"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:aws_instance.web-&gt;resource:aws_instance.api" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;exitDx=0;exitDy=25.35;entryX=0.5;entryY=0;entryPerimeter=0;entryDx=0;entryDy=0;" parent="resource:aws_subnet.b" edge="1" source="resource:aws_instance.web" target="resource:aws_instance.api">
+          <mxGeometry x="0" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:aws_instance.web-&gt;resource:aws_s3_bucket.assets" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;" parent="cloud" edge="1" source="resource:aws_instance.web" target="resource:aws_s3_bucket.assets">
+          <mxGeometry x="0" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge:resource:tv_aws_internet.gateway-&gt;resource:aws_instance.web" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7B8894;strokeWidth=1.52;endArrow=classic;endFill=1;" parent="1" edge="1" source="resource:tv_aws_internet.gateway" target="resource:aws_instance.web">
+          <mxGeometry x="0" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="Cloud Architecture Diagram" style="text;html=1;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontSize=29;fontColor=#2D3436;" parent="1" vertex="1">
+          <mxGeometry x="45.36" y="36.56" width="357.65" height="35.1" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="" style="html=1;connectable=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="1" vertex="1">
+          <mxGeometry x="62.43" y="1058.48" width="323.52" height="63.38" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text" value="gocasso test" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="8.53" y="24.38" width="68.43" height="14.62" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="footer" vertex="1">
+          <mxGeometry x="85.49" y="0" width="80.26" height="31.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#2" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="footer" vertex="1">
+          <mxGeometry x="165.75" y="0" width="157.77" height="31.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#2" value="Timestamp:" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="94.02" y="8.54" width="63.2" height="14.62" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#3" value="2023-11-14 22:13:20 UTC" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="174.29" y="8.54" width="140.69" height="14.62" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#3" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="footer" vertex="1">
+          <mxGeometry x="85.49" y="31.69" width="80.26" height="31.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#4" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.91;" parent="footer" vertex="1">
+          <mxGeometry x="165.75" y="31.69" width="157.77" height="31.69" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#4" value="Source:" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="94.02" y="40.22" width="42" height="14.63" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#5" value="test" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=12;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="174.29" y="40.22" width="19.64" height="14.63" as="geometry"/>
+        </mxCell>
+      <mxCell id="n0te-1" value="Ask Ana" style="shape=note;whiteSpace=wrap;" vertex="1" parent="resource:aws_vpc.main"><mxGeometry x="23.28" y="446.13" width="90" height="40" as="geometry"/></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

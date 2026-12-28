@@ -1,0 +1,21 @@
+{
+    "aws_cloudwatch_log_group.cloudwatch": [],
+    "aws_cloudwatch_metric_alarm.a": [
+        "tv_aws_fargate.ecs",
+        "aws_lambda_function.f"
+    ],
+    "aws_ecr_repository.ecr": [],
+    "aws_ecs_cluster.ecs": [],
+    "aws_group.shared_services": [
+        "aws_cloudwatch_log_group.cloudwatch",
+        "aws_ecr_repository.ecr",
+        "aws_iam_group.of_services"
+    ],
+    "aws_lambda_function.f": [
+        "aws_cloudwatch_log_group.cloudwatch"
+    ],
+    "tv_aws_fargate.ecs": [
+        "aws_ecr_repository.ecr",
+        "aws_ecs_cluster.ecs"
+    ]
+}

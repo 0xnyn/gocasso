@@ -1,0 +1,196 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "google_compute_global_address.api",
+  "google_compute_global_forwarding_rule.api",
+  "google_compute_target_http_proxy.api",
+  "google_compute_url_map.api",
+  "google_compute_backend_service.api",
+  "google_compute_global_address.shop",
+  "google_compute_global_forwarding_rule.shop",
+  "google_compute_target_http_proxy.shop",
+  "google_compute_url_map.shop",
+  "google_compute_backend_service.shop",
+  "google_compute_global_address.peering"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "google_compute_global_address.api": [
+   "google_compute_global_forwarding_rule.api"
+  ],
+  "google_compute_global_forwarding_rule.api": [],
+  "google_compute_target_http_proxy.api": [
+   "google_compute_global_forwarding_rule.api"
+  ],
+  "google_compute_url_map.api": [
+   "google_compute_target_http_proxy.api"
+  ],
+  "google_compute_backend_service.api": [
+   "google_compute_url_map.api"
+  ],
+  "google_compute_global_address.shop": [
+   "google_compute_global_forwarding_rule.shop"
+  ],
+  "google_compute_global_forwarding_rule.shop": [],
+  "google_compute_target_http_proxy.shop": [
+   "google_compute_global_forwarding_rule.shop"
+  ],
+  "google_compute_url_map.shop": [
+   "google_compute_target_http_proxy.shop"
+  ],
+  "google_compute_backend_service.shop": [
+   "google_compute_url_map.shop"
+  ],
+  "google_compute_global_address.peering": []
+ },
+ "original_metadata": {
+  "google_compute_global_address.api": {
+   "name": "api",
+   "module": "main"
+  },
+  "google_compute_global_forwarding_rule.api": {
+   "name": "api",
+   "module": "main"
+  },
+  "google_compute_target_http_proxy.api": {
+   "name": "api",
+   "module": "main"
+  },
+  "google_compute_url_map.api": {
+   "name": "api",
+   "module": "main"
+  },
+  "google_compute_backend_service.api": {
+   "name": "api",
+   "module": "main"
+  },
+  "google_compute_global_address.shop": {
+   "name": "shop",
+   "module": "main"
+  },
+  "google_compute_global_forwarding_rule.shop": {
+   "name": "shop",
+   "module": "main"
+  },
+  "google_compute_target_http_proxy.shop": {
+   "name": "shop",
+   "module": "main"
+  },
+  "google_compute_url_map.shop": {
+   "name": "shop",
+   "module": "main"
+  },
+  "google_compute_backend_service.shop": {
+   "name": "shop",
+   "module": "main"
+  },
+  "google_compute_global_address.peering": {
+   "name": "peering",
+   "purpose": "VPC_PEERING",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "google_compute_global_address": {
+     "api": {
+      "name": "api"
+     }
+    }
+   },
+   {
+    "google_compute_global_forwarding_rule": {
+     "api": {
+      "name": "api",
+      "target": "${google_compute_target_http_proxy.api.id}",
+      "ip_address": "${google_compute_global_address.api.id}"
+     }
+    }
+   },
+   {
+    "google_compute_target_http_proxy": {
+     "api": {
+      "name": "api",
+      "url_map": "${google_compute_url_map.api.id}"
+     }
+    }
+   },
+   {
+    "google_compute_url_map": {
+     "api": {
+      "name": "api",
+      "default_service": "${google_compute_backend_service.api.id}"
+     }
+    }
+   },
+   {
+    "google_compute_backend_service": {
+     "api": {
+      "name": "api"
+     }
+    }
+   },
+   {
+    "google_compute_global_address": {
+     "shop": {
+      "name": "shop"
+     }
+    }
+   },
+   {
+    "google_compute_global_forwarding_rule": {
+     "shop": {
+      "name": "shop",
+      "target": "${google_compute_target_http_proxy.shop.id}",
+      "ip_address": "${google_compute_global_address.shop.id}"
+     }
+    }
+   },
+   {
+    "google_compute_target_http_proxy": {
+     "shop": {
+      "name": "shop",
+      "url_map": "${google_compute_url_map.shop.id}"
+     }
+    }
+   },
+   {
+    "google_compute_url_map": {
+     "shop": {
+      "name": "shop",
+      "default_service": "${google_compute_backend_service.shop.id}"
+     }
+    }
+   },
+   {
+    "google_compute_backend_service": {
+     "shop": {
+      "name": "shop"
+     }
+    }
+   },
+   {
+    "google_compute_global_address": {
+     "peering": {
+      "name": "peering",
+      "purpose": "VPC_PEERING"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

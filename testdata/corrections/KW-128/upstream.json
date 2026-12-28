@@ -1,0 +1,36 @@
+{
+    "aws_az.availability_zone_use1_az1": [
+        "module.s[\"pvt-1\"].aws_subnet.this"
+    ],
+    "aws_az.availability_zone_use1_az2": [
+        "module.s[\"pub-2\"].aws_subnet.this"
+    ],
+    "aws_az.availability_zone_use1_az3": [
+        "module.s[\"pub-3\"].aws_subnet.this"
+    ],
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_internet_gateway.this": [],
+    "aws_nat_gateway.n~2": [
+        "aws_internet_gateway.this"
+    ],
+    "aws_nat_gateway.n~3": [
+        "aws_internet_gateway.this"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_use1_az1",
+        "aws_az.availability_zone_use1_az2",
+        "aws_az.availability_zone_use1_az3"
+    ],
+    "module.s[\"pub-2\"].aws_subnet.this": [
+        "aws_nat_gateway.n~2"
+    ],
+    "module.s[\"pub-3\"].aws_subnet.this": [
+        "aws_nat_gateway.n~3"
+    ],
+    "module.s[\"pvt-1\"].aws_subnet.this": [
+        "tv_blank.empty~1"
+    ],
+    "tv_blank.empty~1": []
+}

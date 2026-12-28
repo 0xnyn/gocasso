@@ -1,0 +1,158 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.13.13",
+ "variables": {
+  "backend": {
+   "value": "mock-server"
+  },
+  "network": {
+   "value": "mock-vpc"
+  }
+ },
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "null_resource.aws_cdn",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_cdn",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "backend": "mock-server"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    },
+    {
+     "address": "null_resource.aws_tagged",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_tagged",
+     "provider_name": "registry.opentofu.org/hashicorp/null",
+     "schema_version": 0,
+     "values": {
+      "triggers": {
+       "network": "mock-vpc"
+      }
+     },
+     "sensitive_values": {
+      "triggers": {}
+     }
+    }
+   ]
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "null_resource.aws_cdn",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_cdn",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "backend": "mock-server"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  },
+  {
+   "address": "null_resource.aws_tagged",
+   "mode": "managed",
+   "type": "null_resource",
+   "name": "aws_tagged",
+   "provider_name": "registry.opentofu.org/hashicorp/null",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "triggers": {
+      "network": "mock-vpc"
+     }
+    },
+    "after_unknown": {
+     "id": true,
+     "triggers": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "triggers": {}
+    }
+   }
+  }
+ ],
+ "configuration": {
+  "provider_config": {
+   "null": {
+    "name": "null",
+    "full_name": "registry.opentofu.org/hashicorp/null"
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "null_resource.aws_cdn",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_cdn",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "var.backend"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "null_resource.aws_tagged",
+     "mode": "managed",
+     "type": "null_resource",
+     "name": "aws_tagged",
+     "provider_config_key": "null",
+     "expressions": {
+      "triggers": {
+       "references": [
+        "var.network"
+       ]
+      }
+     },
+     "schema_version": 0
+    }
+   ],
+   "variables": {
+    "backend": {
+     "type": "string",
+     "required": true
+    },
+    "network": {
+     "type": "string",
+     "required": true
+    }
+   }
+  }
+ },
+ "timestamp": "2026-01-01T00:00:00Z",
+ "errored": false
+}

@@ -1,0 +1,8 @@
+{
+    "aws_batch_job_queue.web_admin": [
+        "aws_sqs_queue.q"
+    ],
+    "aws_batch_job_queue.web~1": [],
+    "aws_batch_job_queue.web~2": [],
+    "aws_sqs_queue.q": []
+}

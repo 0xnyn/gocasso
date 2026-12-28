@@ -1,0 +1,8 @@
+{
+    "aws_cloudwatch_metric_alarm.a": [
+        "aws_lambda_function.f",
+        "tv_aws_fargate.s"
+    ],
+    "aws_lambda_function.f": [],
+    "tv_aws_fargate.s": []
+}

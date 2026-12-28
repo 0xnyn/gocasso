@@ -1,0 +1,17 @@
+{
+ "title": "Three tasks run in two subnets, and the third is in none",
+ "links": [
+  [
+   "aws_subnet.a",
+   "tv_aws_fargate.api~1"
+  ],
+  [
+   "aws_subnet.b",
+   "tv_aws_fargate.api~2"
+  ],
+  [
+   "aws_subnet.a",
+   "tv_aws_fargate.api~3"
+  ]
+ ]
+}

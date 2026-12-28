@@ -1,0 +1,15 @@
+{
+ "title": "A queue policy that points at another policy counts as its queue",
+ "no_links": [
+  [
+   "aws_lambda_function.f",
+   "aws_sqs_queue_policy.a"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_lambda_function.f",
+   "aws_sqs_queue_policy.a"
+  ]
+ ]
+}

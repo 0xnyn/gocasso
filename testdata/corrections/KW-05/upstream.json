@@ -1,0 +1,9 @@
+{
+    "aws_group.shared_services": [
+        "aws_iam_group.of_services"
+    ],
+    "aws_lb.elb": [
+        "tv_aws_nlb.elb"
+    ],
+    "tv_aws_nlb.elb": []
+}

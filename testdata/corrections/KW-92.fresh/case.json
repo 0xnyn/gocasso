@@ -1,0 +1,23 @@
+{
+ "title": "Two networks have the same range, and nothing is made yet, so there are no ids. Each gets the subnets of both, and so one box for the zone holds them all",
+ "links": [
+  [
+   "aws_vpc.blue",
+   "aws_az.availability_zone_us_east_1a~1"
+  ],
+  [
+   "aws_vpc.green",
+   "aws_az.availability_zone_us_east_1a~2"
+  ],
+  [
+   "aws_az.availability_zone_us_east_1a~2",
+   "aws_subnet.green"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_az.availability_zone_us_east_1a~1",
+   "aws_subnet.green"
+  ]
+ ]
+}

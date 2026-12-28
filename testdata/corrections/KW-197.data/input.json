@@ -1,0 +1,155 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {
+  "prior_state": {
+   "values": {
+    "root_module": {
+     "resources": [
+      {
+       "address": "data.aws_route53_zone.z",
+       "mode": "data",
+       "type": "aws_route53_zone",
+       "name": "z",
+       "values": {
+        "name": "example.com",
+        "zone_id": "Z1",
+        "id": "Z1"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tf_resources_created": [],
+ "tfgraph": {
+  "objects": [
+   {
+    "_gvid": 0,
+    "name": "data.aws_route53_zone.z",
+    "label": "data.aws_route53_zone.z"
+   },
+   {
+    "_gvid": 1,
+    "name": "aws_acm_certificate.c",
+    "label": "aws_acm_certificate.c"
+   },
+   {
+    "_gvid": 2,
+    "name": "aws_lb.web",
+    "label": "aws_lb.web"
+   },
+   {
+    "_gvid": 3,
+    "name": "aws_route53_record.www",
+    "label": "aws_route53_record.www"
+   }
+  ],
+  "edges": [
+   {
+    "tail": 1,
+    "head": 0
+   },
+   {
+    "tail": 2,
+    "head": 1
+   },
+   {
+    "tail": 3,
+    "head": 2
+   }
+  ]
+ },
+ "all_output": {},
+ "node_list": [
+  "aws_acm_certificate.c",
+  "aws_lb.web",
+  "aws_route53_record.www"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_acm_certificate.c": [
+   "aws_lb.web"
+  ],
+  "aws_lb.web": [],
+  "aws_route53_record.www": [
+   "aws_lb.web"
+  ]
+ },
+ "original_metadata": {
+  "aws_acm_certificate.c": {
+   "domain_name": "example.com",
+   "module": "main"
+  },
+  "aws_lb.web": {
+   "name": "web",
+   "load_balancer_type": "application",
+   "module": "main"
+  },
+  "aws_route53_record.www": {
+   "zone_id": "Z1",
+   "name": "www",
+   "type": "A",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {
+  "/src/main.tf": [
+   {
+    "aws_route53_zone": {
+     "z": {
+      "name": "example.com"
+     }
+    }
+   }
+  ]
+ },
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_acm_certificate": {
+     "c": {
+      "domain_name": "example.com",
+      "tags": {
+       "zone": "${data.aws_route53_zone.z.zone_id}"
+      }
+     }
+    }
+   },
+   {
+    "aws_lb": {
+     "web": {
+      "name": "web",
+      "load_balancer_type": "application",
+      "tags": {
+       "c": "${aws_acm_certificate.c.arn}"
+      }
+     }
+    }
+   },
+   {
+    "aws_route53_record": {
+     "www": {
+      "zone_id": "${data.aws_route53_zone.z.zone_id}",
+      "name": "www",
+      "type": "A",
+      "alias": [
+       {
+        "name": "${aws_lb.web.dns_name}",
+        "zone_id": "${aws_lb.web.zone_id}"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

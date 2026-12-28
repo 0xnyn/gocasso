@@ -1,0 +1,10 @@
+{
+  "aws_apigatewayv2_api.orders": ["aws_lambda_function.intake"],
+  "aws_dynamodb_table.orders": [],
+  "aws_lambda_function.intake": ["aws_sqs_queue.orders"],
+  "aws_lambda_function.worker": ["aws_dynamodb_table.orders"],
+  "aws_sns_topic.sns": ["aws_lambda_function.worker"],
+  "aws_sqs_queue.failed": [],
+  "aws_sqs_queue.orders": ["aws_lambda_function.worker", "aws_sqs_queue.failed"],
+  "tv_aws_users.customers": ["aws_apigatewayv2_api.orders"]
+}

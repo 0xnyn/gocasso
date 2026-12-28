@@ -1,0 +1,13 @@
+{
+    "aws_group.iam_roles": [
+        "aws_iam_role.r"
+    ],
+    "aws_iam_instance_profile.p": [
+        "aws_iam_role.r"
+    ],
+    "aws_iam_role.r": [],
+    "aws_instance.web": [
+        "aws_iam_instance_profile.p",
+        "aws_iam_role.r"
+    ]
+}

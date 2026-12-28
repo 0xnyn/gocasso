@@ -1,0 +1,9 @@
+{
+ "title": "A for_each key has quotes in it, and the name of the node has the key twice",
+ "links": [
+  [
+   "aws_kms_key.k",
+   "aws_sqs_queue.q[\"say \\\"hi\\\"\"]"
+  ]
+ ]
+}

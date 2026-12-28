@@ -1,0 +1,457 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.13.13",
+ "planned_values": {
+  "outputs": {
+   "constant": {
+    "sensitive": false,
+    "type": "string",
+    "value": "eu"
+   },
+   "net": {
+    "sensitive": false
+   },
+   "subnet_ids": {
+    "sensitive": false
+   },
+   "vpc_id": {
+    "sensitive": false
+   },
+   "zone-name": {
+    "sensitive": false
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "random_id.aws_subnet[0]",
+     "mode": "managed",
+     "type": "random_id",
+     "name": "aws_subnet",
+     "index": 0,
+     "provider_name": "registry.opentofu.org/hashicorp/random",
+     "schema_version": 0,
+     "values": {
+      "byte_length": 2,
+      "keepers": null
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "random_id.aws_subnet[1]",
+     "mode": "managed",
+     "type": "random_id",
+     "name": "aws_subnet",
+     "index": 1,
+     "provider_name": "registry.opentofu.org/hashicorp/random",
+     "schema_version": 0,
+     "values": {
+      "byte_length": 2,
+      "keepers": null
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "random_pet.aws_vpc",
+     "mode": "managed",
+     "type": "random_pet",
+     "name": "aws_vpc",
+     "provider_name": "registry.opentofu.org/hashicorp/random",
+     "schema_version": 0,
+     "values": {
+      "keepers": null,
+      "length": 2,
+      "prefix": null,
+      "separator": "-"
+     },
+     "sensitive_values": {}
+    }
+   ],
+   "child_modules": [
+    {
+     "resources": [
+      {
+       "address": "module.zone.random_string.aws_route53_zone",
+       "mode": "managed",
+       "type": "random_string",
+       "name": "aws_route53_zone",
+       "provider_name": "registry.opentofu.org/hashicorp/random",
+       "schema_version": 2,
+       "values": {
+        "keepers": {},
+        "length": 8,
+        "lower": true,
+        "min_lower": 0,
+        "min_numeric": 0,
+        "min_special": 0,
+        "min_upper": 0,
+        "number": true,
+        "numeric": true,
+        "override_special": null,
+        "special": true,
+        "upper": true
+       },
+       "sensitive_values": {
+        "keepers": {}
+       }
+      }
+     ],
+     "address": "module.zone"
+    }
+   ]
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "random_id.aws_subnet[0]",
+   "mode": "managed",
+   "type": "random_id",
+   "name": "aws_subnet",
+   "index": 0,
+   "provider_name": "registry.opentofu.org/hashicorp/random",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "byte_length": 2,
+     "keepers": null
+    },
+    "after_unknown": {
+     "b64_std": true,
+     "b64_url": true,
+     "dec": true,
+     "hex": true,
+     "id": true,
+     "prefix": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "random_id.aws_subnet[1]",
+   "mode": "managed",
+   "type": "random_id",
+   "name": "aws_subnet",
+   "index": 1,
+   "provider_name": "registry.opentofu.org/hashicorp/random",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "byte_length": 2,
+     "keepers": null
+    },
+    "after_unknown": {
+     "b64_std": true,
+     "b64_url": true,
+     "dec": true,
+     "hex": true,
+     "id": true,
+     "prefix": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "random_pet.aws_vpc",
+   "mode": "managed",
+   "type": "random_pet",
+   "name": "aws_vpc",
+   "provider_name": "registry.opentofu.org/hashicorp/random",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "keepers": null,
+     "length": 2,
+     "prefix": null,
+     "separator": "-"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "module.zone.random_string.aws_route53_zone",
+   "module_address": "module.zone",
+   "mode": "managed",
+   "type": "random_string",
+   "name": "aws_route53_zone",
+   "provider_name": "registry.opentofu.org/hashicorp/random",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "keepers": {},
+     "length": 8,
+     "lower": true,
+     "min_lower": 0,
+     "min_numeric": 0,
+     "min_special": 0,
+     "min_upper": 0,
+     "number": true,
+     "numeric": true,
+     "override_special": null,
+     "special": true,
+     "upper": true
+    },
+    "after_unknown": {
+     "id": true,
+     "keepers": {
+      "prefix": true
+     },
+     "result": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "keepers": {}
+    }
+   }
+  }
+ ],
+ "output_changes": {
+  "constant": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after": "eu",
+   "after_unknown": false,
+   "before_sensitive": false,
+   "after_sensitive": false
+  },
+  "net": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after": {},
+   "after_unknown": {
+    "first_subnet": true,
+    "vpc": true
+   },
+   "before_sensitive": false,
+   "after_sensitive": false
+  },
+  "subnet_ids": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after": [
+    null,
+    null
+   ],
+   "after_unknown": [
+    true,
+    true
+   ],
+   "before_sensitive": false,
+   "after_sensitive": false
+  },
+  "vpc_id": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after_unknown": true,
+   "before_sensitive": false,
+   "after_sensitive": false
+  },
+  "zone-name": {
+   "actions": [
+    "create"
+   ],
+   "before": null,
+   "after_unknown": true,
+   "before_sensitive": false,
+   "after_sensitive": false
+  }
+ },
+ "prior_state": {
+  "format_version": "1.0",
+  "terraform_version": "1.13.13",
+  "values": {
+   "outputs": {
+    "constant": {
+     "sensitive": false,
+     "value": "eu",
+     "type": "string"
+    }
+   },
+   "root_module": {}
+  }
+ },
+ "configuration": {
+  "provider_config": {
+   "random": {
+    "name": "random",
+    "full_name": "registry.opentofu.org/hashicorp/random"
+   }
+  },
+  "root_module": {
+   "outputs": {
+    "constant": {
+     "expression": {
+      "constant_value": "eu"
+     }
+    },
+    "net": {
+     "expression": {
+      "references": [
+       "random_pet.aws_vpc.id",
+       "random_pet.aws_vpc",
+       "random_id.aws_subnet[0].hex",
+       "random_id.aws_subnet[0]",
+       "random_id.aws_subnet"
+      ]
+     }
+    },
+    "subnet_ids": {
+     "expression": {
+      "references": [
+       "random_id.aws_subnet"
+      ]
+     }
+    },
+    "vpc_id": {
+     "expression": {
+      "references": [
+       "random_pet.aws_vpc.id",
+       "random_pet.aws_vpc"
+      ]
+     }
+    },
+    "zone-name": {
+     "expression": {
+      "references": [
+       "local.zone"
+      ]
+     }
+    }
+   },
+   "resources": [
+    {
+     "address": "random_id.aws_subnet",
+     "mode": "managed",
+     "type": "random_id",
+     "name": "aws_subnet",
+     "provider_config_key": "random",
+     "expressions": {
+      "byte_length": {
+       "constant_value": 2
+      },
+      "prefix": {
+       "references": [
+        "random_pet.aws_vpc.id",
+        "random_pet.aws_vpc"
+       ]
+      }
+     },
+     "schema_version": 0,
+     "count_expression": {
+      "constant_value": 2
+     }
+    },
+    {
+     "address": "random_pet.aws_vpc",
+     "mode": "managed",
+     "type": "random_pet",
+     "name": "aws_vpc",
+     "provider_config_key": "random",
+     "schema_version": 0
+    }
+   ],
+   "module_calls": {
+    "zone": {
+     "source": "./zone",
+     "expressions": {
+      "prefix": {
+       "references": [
+        "random_pet.aws_vpc.id",
+        "random_pet.aws_vpc"
+       ]
+      }
+     },
+     "module": {
+      "outputs": {
+       "name": {
+        "expression": {
+         "references": [
+          "random_string.aws_route53_zone.result",
+          "random_string.aws_route53_zone"
+         ]
+        }
+       }
+      },
+      "resources": [
+       {
+        "address": "random_string.aws_route53_zone",
+        "mode": "managed",
+        "type": "random_string",
+        "name": "aws_route53_zone",
+        "provider_config_key": "random",
+        "expressions": {
+         "keepers": {
+          "references": [
+           "var.prefix"
+          ]
+         },
+         "length": {
+          "constant_value": 8
+         }
+        },
+        "schema_version": 2
+       }
+      ],
+      "variables": {
+       "prefix": {
+        "type": "string",
+        "required": true
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "relevant_attributes": [
+  {
+   "resource": "module.zone.random_string.aws_route53_zone",
+   "attribute": [
+    "result"
+   ]
+  },
+  {
+   "resource": "random_id.aws_subnet",
+   "attribute": []
+  },
+  {
+   "resource": "random_id.aws_subnet[0]",
+   "attribute": [
+    "hex"
+   ]
+  },
+  {
+   "resource": "random_pet.aws_vpc",
+   "attribute": [
+    "id"
+   ]
+  }
+ ],
+ "timestamp": "2026-01-01T00:00:00Z",
+ "errored": false
+}

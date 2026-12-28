@@ -1,0 +1,117 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_eks_cluster.c",
+  "aws_subnet.a",
+  "aws_subnet.b",
+  "aws_vpc.v"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.v": [
+   "aws_subnet.a",
+   "aws_subnet.b"
+  ],
+  "aws_subnet.a": [
+   "aws_eks_cluster.c"
+  ],
+  "aws_subnet.b": [
+   "aws_eks_cluster.c"
+  ],
+  "aws_eks_cluster.c": []
+ },
+ "original_metadata": {
+  "aws_vpc.v": {
+   "id": "vpc-1",
+   "cidr_block": "10.0.0.0/16",
+   "module": "main"
+  },
+  "aws_subnet.a": {
+   "id": "subnet-a",
+   "vpc_id": "vpc-1",
+   "availability_zone": "us-east-1a",
+   "module": "main"
+  },
+  "aws_subnet.b": {
+   "id": "subnet-b",
+   "vpc_id": "vpc-1",
+   "availability_zone": "us-east-1b",
+   "module": "main"
+  },
+  "aws_eks_cluster.c": {
+   "name": "c",
+   "compute_config": [
+    {
+     "enabled": false,
+     "node_pools": [
+      "system"
+     ]
+    }
+   ],
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "v": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "a": {
+      "vpc_id": "${aws_vpc.v.id}",
+      "availability_zone": "us-east-1a"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "b": {
+      "vpc_id": "${aws_vpc.v.id}",
+      "availability_zone": "us-east-1b"
+     }
+    }
+   },
+   {
+    "aws_eks_cluster": {
+     "c": {
+      "name": "c",
+      "compute_config": [
+       {
+        "enabled": false,
+        "node_pools": [
+         "system"
+        ]
+       }
+      ],
+      "vpc_config": [
+       {
+        "subnet_ids": [
+         "${aws_subnet.a.id}",
+         "${aws_subnet.b.id}"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

@@ -1,0 +1,63 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_s3_bucket.up",
+  "aws_s3_bucket_notification.n"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_s3_bucket.up": [
+   "aws_s3_bucket_notification.n"
+  ],
+  "aws_s3_bucket_notification.n": []
+ },
+ "original_metadata": {
+  "aws_s3_bucket.up": {
+   "bucket": "up",
+   "module": "main"
+  },
+  "aws_s3_bucket_notification.n": {
+   "bucket": "up",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_s3_bucket": {
+     "up": {
+      "bucket": "up"
+     }
+    }
+   },
+   {
+    "aws_s3_bucket_notification": {
+     "n": {
+      "bucket": "${aws_s3_bucket.up.id}",
+      "lambda_function": [
+       {
+        "lambda_function_arn": "arn:aws:lambda:us-east-1:111111111111:function:other",
+        "events": [
+         "s3:ObjectCreated:*"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

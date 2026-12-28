@@ -1,0 +1,9 @@
+{
+ "title": "An EKS cluster has auto mode switched off, with node pools still listed. It is drawn with managed instances in each subnet",
+ "no_nodes": [
+  "aws_group.aws_managed_ec2_1"
+ ],
+ "nodes": [
+  "aws_eks_cluster.c"
+ ]
+}

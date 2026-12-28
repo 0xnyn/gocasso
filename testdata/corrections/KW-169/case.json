@@ -1,0 +1,19 @@
+{
+ "title": "The subnets of a node group come from a data source, which reads UNKNOWN. The plan knows them",
+ "links": [
+  [
+   "aws_subnet.a",
+   "aws_eks_node_group.g~1"
+  ],
+  [
+   "aws_subnet.b",
+   "aws_eks_node_group.g~2"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_subnet.c",
+   "aws_eks_node_group.g~1"
+  ]
+ ]
+}

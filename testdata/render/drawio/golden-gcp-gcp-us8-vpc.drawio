@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="gocasso" agent="gocasso" compressed="false">
+  <diagram id="gocasso" name="Architecture">
+    <mxGraphModel dx="1223" dy="1007" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1223" pageHeight="1007" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cloud" value="" style="html=1;fontSize=14;fillColor=#1A73E8;strokeColor=#000000;dashed=0;strokeWidth=1.09;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#232F3E;container=1;collapsible=0;recursiveResize=0;" parent="1" vertex="1">
+          <mxGeometry x="32.61" y="91.09" width="1157.53" height="793.84" as="geometry"/>
+        </mxCell>
+        <UserObject label="&lt;b&gt;Logging Project Sink&lt;/b&gt;" tooltip="Inferred: not in the plan, but usual with what is" id="resource:google_logging_project_sink.logging">
+        <mxCell style="fillColor=#FFFFFF;strokeColor=#6B7280;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontSize=15;fontColor=#2D3436;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=72;container=0;collapsible=0;" parent="cloud" vertex="1">
+          <mxGeometry x="32.61" y="46.67" width="234.79" height="69.57" as="geometry"/>
+        </mxCell>
+        </UserObject>
+        <mxCell id="resource:google_logging_project_sink.logging/icon" value="" style="sketch=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.gcp3.observability;fillColor=#9aa0a6;strokeColor=none;connectable=0;" parent="resource:google_logging_project_sink.logging" vertex="1">
+          <mxGeometry x="10.87" y="9.78" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_network.main" value="VPC Main" style="html=1;fontSize=17;fillColor=none;strokeColor=#FFFFFF;dashed=0;strokeWidth=2.17;pointerEvents=0;fontColor=#FFFFFF;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="cloud" vertex="1">
+          <mxGeometry x="300" y="46.67" width="824.92" height="714.57" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_firewall.allow_app_to_db" value="Firewall Allow App To DB" style="html=1;fontSize=17;fillColor=#E8F4EB;strokeColor=#0D652D;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:google_compute_network.main" vertex="1">
+          <mxGeometry x="22.83" y="46.96" width="205.08" height="69.78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_firewall.allow_http" value="Firewall Allow HTTP" style="html=1;fontSize=17;fillColor=#E8F4EB;strokeColor=#0D652D;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:google_compute_network.main" vertex="1">
+          <mxGeometry x="260.52" y="46.96" width="168.63" height="69.78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_firewall.allow_internal" value="Firewall Allow Internal" style="html=1;fontSize=17;fillColor=#E8F4EB;strokeColor=#0D652D;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:google_compute_network.main" vertex="1">
+          <mxGeometry x="461.75" y="46.96" width="181.23" height="69.78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_firewall.allow_ssh" value="Firewall Allow Ssh" style="html=1;fontSize=17;fillColor=#E8F4EB;strokeColor=#0D652D;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:google_compute_network.main" vertex="1">
+          <mxGeometry x="22.83" y="160.22" width="153.19" height="69.78" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:tv_gcp_region.us_central1" value="US Central1" style="html=1;fontSize=17;fillColor=#FFFFFF;strokeColor=#202124;dashed=0;strokeWidth=1.09;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:google_compute_network.main" vertex="1">
+          <mxGeometry x="260.52" y="160.22" width="541.57" height="531.52" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_subnetwork.app" value="Subnet App (10.2.0.0/24)" style="html=1;fontSize=17;fillColor=#E4EEFD;strokeColor=#174EA6;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:tv_gcp_region.us_central1" vertex="1">
+          <mxGeometry x="22.83" y="46.95" width="262.7" height="209.14" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:tv_gcp_zone.us_central1_a" value="Us Central1 A" style="html=1;fontSize=17;fillColor=#E8F4EB;strokeColor=#0D652D;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:google_compute_subnetwork.app" vertex="1">
+          <mxGeometry x="22.82" y="46.96" width="217.06" height="139.35" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_instance.app" value="&lt;b&gt;VM Instance&lt;/b&gt;&lt;br&gt;App" style="fillColor=#FFFFFF;strokeColor=#000000;dashed=0;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontSize=15;fontColor=#2D3436;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=72;container=0;collapsible=0;" parent="resource:tv_gcp_zone.us_central1_a" vertex="1">
+          <mxGeometry x="22.83" y="46.96" width="171.4" height="69.56" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_instance.app/icon" value="" style="sketch=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.gcp3.computeengine;fillColor=#4285f4;strokeColor=none;connectable=0;" parent="resource:google_compute_instance.app" vertex="1">
+          <mxGeometry x="10.87" y="9.78" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_subnetwork.db" value="Subnet DB (10.3.0.0/24)" style="html=1;fontSize=17;fillColor=#E4EEFD;strokeColor=#174EA6;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:tv_gcp_region.us_central1" vertex="1">
+          <mxGeometry x="318.14" y="46.95" width="200.61" height="69.79" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_subnetwork.web" value="Subnet Web (10.1.0.0/24)" style="html=1;fontSize=17;fillColor=#E4EEFD;strokeColor=#174EA6;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:tv_gcp_region.us_central1" vertex="1">
+          <mxGeometry x="22.83" y="299.56" width="262.7" height="209.13" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:tv_gcp_zone.us_central1_a~2" value="Us Central1 A" style="html=1;fontSize=17;fillColor=#E8F4EB;strokeColor=#0D652D;dashed=1;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontColor=#202124;spacing=0;verticalAlign=top;spacingTop=2;align=left;spacingLeft=7;container=1;collapsible=0;recursiveResize=0;" parent="resource:google_compute_subnetwork.web" vertex="1">
+          <mxGeometry x="22.82" y="46.96" width="217.06" height="139.35" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_instance.web" value="&lt;b&gt;VM Instance&lt;/b&gt;&lt;br&gt;Web" style="fillColor=#FFFFFF;strokeColor=#000000;dashed=0;strokeWidth=1.63;rounded=1;absoluteArcSize=1;arcSize=11;fontSize=15;fontColor=#2D3436;html=1;align=left;verticalAlign=middle;spacing=0;spacingLeft=72;container=0;collapsible=0;" parent="resource:tv_gcp_zone.us_central1_a~2" vertex="1">
+          <mxGeometry x="22.83" y="46.95" width="171.4" height="69.57" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource:google_compute_instance.web/icon" value="" style="sketch=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.gcp3.computeengine;fillColor=#4285f4;strokeColor=none;connectable=0;" parent="resource:google_compute_instance.web" vertex="1">
+          <mxGeometry x="10.87" y="9.78" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud/icon" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;image=data:sha256,a41649bd498efb9d391648a04179b99458a7e4716db7cea85bdd2e5f973e3aa9;connectable=0;" parent="cloud" vertex="1">
+          <mxGeometry x="0" y="0" width="97.83" height="17.32" relative="1" as="geometry">
+            <mxPoint x="6.52" y="6.52" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="Cloud Architecture Diagram" style="text;html=1;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontSize=26;fontColor=#2D3436;" parent="1" vertex="1">
+          <mxGeometry x="451.88" y="32.61" width="318.98" height="31.3" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="" style="html=1;connectable=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#2D3436;dashed=0;strokeWidth=0.82;" parent="1" vertex="1">
+          <mxGeometry x="320.12" y="917.54" width="288.54" height="56.53" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text" value="gocasso test" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=11;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="7.61" y="21.74" width="61.03" height="13.05" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.82;" parent="footer" vertex="1">
+          <mxGeometry x="76.25" y="0" width="71.58" height="28.26" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#2" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.82;" parent="footer" vertex="1">
+          <mxGeometry x="147.83" y="0" width="140.71" height="28.26" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#2" value="Timestamp:" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=11;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="83.86" y="7.61" width="56.37" height="13.05" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#3" value="2023-11-14 22:13:20 UTC" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=11;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="155.44" y="7.61" width="125.49" height="13.05" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#3" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.82;" parent="footer" vertex="1">
+          <mxGeometry x="76.25" y="28.26" width="71.58" height="28.27" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/panel#4" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#2D3436;dashed=0;strokeWidth=0.82;" parent="footer" vertex="1">
+          <mxGeometry x="147.83" y="28.26" width="140.71" height="28.27" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#4" value="Source:" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=11;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="83.86" y="35.87" width="37.46" height="13.05" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer/text#5" value="test" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=11;fontColor=#2D3436;" parent="footer" vertex="1">
+          <mxGeometry x="155.44" y="35.87" width="17.52" height="13.05" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="" style="html=1;connectable=0;container=1;collapsible=0;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#2D3436;dashed=0;strokeWidth=0.82;" parent="1" vertex="1">
+          <mxGeometry x="641.26" y="917.54" width="261.36" height="28.26" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend/panel" value="" style="html=1;connectable=0;fillColor=none;strokeColor=#6B7280;dashed=1;strokeWidth=1.09;rounded=1;absoluteArcSize=1;arcSize=5;" parent="legend" vertex="1">
+          <mxGeometry x="7.61" y="7.61" width="18.48" height="13.05" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend/text" value="Inferred: not in the plan, but usual with what is" style="text;html=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;connectable=0;fontStyle=0;fontSize=11;fontColor=#2D3436;" parent="legend" vertex="1">
+          <mxGeometry x="32.61" y="7.61" width="221.14" height="13.05" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

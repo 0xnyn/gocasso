@@ -1,0 +1,31 @@
+# The diagram of docs/tutorials/annotating-diagrams.md as it once was: a label lay
+# over the arrowhead beside it, and step 3 over the end of the line to its node.
+format: 0.3
+title: How an order is taken
+
+connect:
+  tv_aws_users.customers:
+    - aws_apigatewayv2_api.orders: places an order
+
+update:
+  aws_apigatewayv2_api.orders:
+    label: Orders API
+  aws_sqs_queue.failed:
+    label: Orders that failed five times
+  aws_sqs_queue.orders:
+    edge_labels:
+      - aws_lambda_function.worker: up to 10 at a time
+
+flows:
+  order:
+    description: A customer places an order
+    steps:
+      - resource: tv_aws_users.customers -> aws_apigatewayv2_api.orders
+        xlabel: Order
+        detail: The shop's page sends the order to the API
+      - resource: aws_lambda_function.intake
+        xlabel: Check
+        detail: The function checks it and puts it in the queue
+      - resource: aws_lambda_function.worker
+        xlabel: Store
+        detail: The worker takes it from there and stores it

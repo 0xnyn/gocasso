@@ -1,0 +1,16 @@
+aws/wordpress
+aws_fargate.ecs~1 -> aws_rds_aurora_mysql.this~1
+
+tv_aws_fargate.ecs~1 (aws_fargate.ecs~1) -> tv_aws_rds_aurora_mysql.this~1 (aws_rds_aurora_mysql.this~1)
+  Status: in the graph: an arrow
+  History:
+    05 add_relations
+       aws_ecs_task_definition.this -> aws_rds_cluster.this is added: the attribute container_definitions of aws_ecs_task_definition.this refers to aws_rds_cluster.this
+    07 consolidate_nodes
+       aws_ecs_service.ecs -> aws_rds_cluster.this continues aws_ecs_task_definition.this -> aws_rds_cluster.this
+    11 handle_variants
+       tv_aws_fargate.ecs (aws_fargate.ecs) -> tv_aws_rds_aurora_mysql.this (aws_rds_aurora_mysql.this) continues aws_ecs_service.ecs -> aws_rds_cluster.this
+    12 create_multiple_resources
+       tv_aws_fargate.ecs~1 -> tv_aws_rds_aurora_mysql.this continues tv_aws_fargate.ecs -> tv_aws_rds_aurora_mysql.this
+    16 match_resources
+       tv_aws_fargate.ecs~1 -> tv_aws_rds_aurora_mysql.this~1 continues tv_aws_fargate.ecs~1 -> tv_aws_rds_aurora_mysql.this

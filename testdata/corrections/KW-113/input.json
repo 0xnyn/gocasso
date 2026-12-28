@@ -1,0 +1,122 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_subnet.a",
+  "aws_subnet.b",
+  "aws_vpc_endpoint.logs",
+  "module.aws_subnets.aws_lambda_function.check"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_vpc.main": [
+   "aws_subnet.a",
+   "aws_subnet.b"
+  ],
+  "aws_subnet.a": [
+   "aws_vpc_endpoint.logs"
+  ],
+  "aws_subnet.b": [
+   "aws_vpc_endpoint.logs"
+  ],
+  "aws_vpc_endpoint.logs": [],
+  "module.aws_subnets.aws_lambda_function.check": [
+   "aws_vpc_endpoint.logs"
+  ]
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.a": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0001",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_subnet.b": {
+   "cidr_block": "10.0.2.0/24",
+   "availability_zone": "us-east-1b",
+   "region": "us-east-1",
+   "id": "subnet-0002",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "aws_vpc_endpoint.logs": {
+   "service_name": "logs",
+   "vpc_endpoint_type": "Interface",
+   "vpc_id": "vpc-1",
+   "module": "main"
+  },
+  "module.aws_subnets.aws_lambda_function.check": {
+   "function_name": "check",
+   "module": "aws_subnets"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "a": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "b": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "cidr_block": "10.0.2.0/24"
+     }
+    }
+   },
+   {
+    "aws_vpc_endpoint": {
+     "logs": {
+      "vpc_id": "${aws_vpc.main.id}",
+      "service_name": "logs",
+      "vpc_endpoint_type": "Interface",
+      "subnet_ids": [
+       "${aws_subnet.a.id}",
+       "${aws_subnet.b.id}"
+      ]
+     }
+    }
+   }
+  ],
+  "/src/modules/aws_subnets/main.tf": [
+   {
+    "aws_lambda_function": {
+     "check": {
+      "function_name": "check"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

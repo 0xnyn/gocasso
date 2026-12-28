@@ -1,0 +1,41 @@
+{
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "Example",
+     "rules": [
+      {
+       "id": "EX-1",
+       "shortDescription": {
+        "text": "Not <encrypted>"
+       },
+       "helpUri": "https://example.com/ex-1",
+       "properties": {
+        "security-severity": "7.5"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "EX-1",
+     "message": {
+      "text": "Not <encrypted>"
+     },
+     "locations": [
+      {
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "aws_db_instance.main"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "title": "The graph of Terraform links a route table to its association, which the plan has twice. The link names neither copy, so the exported file names something that is not in it",
+ "upstream_links": [
+  [
+   "aws_route_table.rt",
+   "aws_route_table_association.x"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_route_table.rt",
+   "aws_route_table_association.x"
+  ]
+ ]
+}

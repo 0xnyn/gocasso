@@ -1,0 +1,25 @@
+{
+ "title": "Two load balancers in two subnets, one of them made with a count. Each is in both subnets, in its own security group",
+ "links": [
+  [
+   "aws_subnet.a",
+   "aws_security_group.shop_shop~1"
+  ],
+  [
+   "aws_security_group.shop_shop~1",
+   "aws_alb.shop~1"
+  ],
+  [
+   "aws_security_group.shop_shop~2",
+   "aws_alb.shop~2"
+  ],
+  [
+   "aws_subnet.b",
+   "aws_security_group.admin_admin~2"
+  ],
+  [
+   "aws_security_group.admin_admin~2",
+   "aws_alb.admin~2"
+  ]
+ ]
+}

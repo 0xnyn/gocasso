@@ -1,0 +1,16 @@
+{
+ "title": "A user of a log group without attributes, such as one that the plan deletes, is not linked to what the group was merged into",
+ "links": [
+  [
+   "aws_cloudwatch_metric_alarm.a",
+   "aws_cloudwatch_log_group.cloudwatch"
+  ]
+ ],
+ "no_nodes": [
+  "aws_cloudwatch_log_group.old"
+ ],
+ "without": [
+  "KW-05",
+  "KW-03"
+ ]
+}

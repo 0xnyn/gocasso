@@ -1,0 +1,16 @@
+{
+ "title": "A network load balancer names its subnets in subnet_mapping blocks",
+ "links": [
+  [
+   "aws_subnet.a",
+   "tv_aws_nlb.elb~1"
+  ],
+  [
+   "aws_subnet.b",
+   "tv_aws_nlb.elb~2"
+  ]
+ ],
+ "without": [
+  "KW-05"
+ ]
+}

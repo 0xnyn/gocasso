@@ -1,0 +1,25 @@
+aws/wordpress
+aws_rds_aurora_mysql.this~2
+
+tv_aws_rds_aurora_mysql.this~2 (aws_rds_aurora_mysql.this~2)
+  Status: in the graph
+  Stands for: aws_rds_cluster.this
+  History:
+    00 base graph
+       aws_rds_cluster.this is added: the resource aws_rds_cluster.this in the plan (create)
+    11 handle_variants
+       aws_rds_cluster.this is redrawn as tv_aws_rds_aurora_mysql.this (aws_rds_aurora_mysql.this): by its attributes, the aws_rds_cluster is the variant aws_rds_aurora_mysql
+    16 match_resources
+       tv_aws_rds_aurora_mysql.this~2 is a copy of tv_aws_rds_aurora_mysql.this: the provider's last step, which puts copies in the subnet or zone of their own
+  Inside:
+    module.vpc.aws_subnet.private[1]~2
+       since 16 match_resources: the provider's last step, which puts copies in the subnet or zone of their own
+  Arrows:
+    aws_db_subnet_group.this -> tv_aws_rds_aurora_mysql.this~2
+       since 00 base graph: Terraform's graph: aws_rds_cluster.this depends on aws_db_subnet_group.this
+    tv_aws_fargate.ecs~1 (aws_fargate.ecs~1) -> tv_aws_rds_aurora_mysql.this~2
+       since 05 add_relations: the attribute container_definitions of aws_ecs_task_definition.this refers to aws_rds_cluster.this
+    tv_aws_fargate.ecs~2 (aws_fargate.ecs~2) -> tv_aws_rds_aurora_mysql.this~2
+       since 05 add_relations: the attribute container_definitions of aws_ecs_task_definition.this refers to aws_rds_cluster.this
+    tv_aws_fargate.ecs~3 (aws_fargate.ecs~3) -> tv_aws_rds_aurora_mysql.this~2
+       since 05 add_relations: the attribute container_definitions of aws_ecs_task_definition.this refers to aws_rds_cluster.this

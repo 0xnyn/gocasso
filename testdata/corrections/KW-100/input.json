@@ -1,0 +1,207 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_vpc.main",
+  "aws_sqs_queue.q0",
+  "aws_sqs_queue.q1",
+  "aws_sqs_queue.q2",
+  "aws_sqs_queue.q3",
+  "aws_sqs_queue.q4",
+  "aws_sqs_queue.q5",
+  "aws_sqs_queue.q6",
+  "aws_sqs_queue.q7",
+  "aws_sqs_queue.q8",
+  "aws_sqs_queue.q9",
+  "aws_sqs_queue.q10",
+  "aws_lambda_function.f"
+ ],
+ "hidden": {},
+ "annotations": {
+  "format": "0.2",
+  "connect": {
+   "aws_sqs_queue.q0": [
+    "aws_vpc.main"
+   ],
+   "aws_sqs_queue.q1": [
+    "aws_vpc.main"
+   ]
+  }
+ },
+ "original_graphdict": {
+  "aws_vpc.main": [],
+  "aws_sqs_queue.q0": [],
+  "aws_sqs_queue.q1": [],
+  "aws_sqs_queue.q2": [],
+  "aws_sqs_queue.q3": [],
+  "aws_sqs_queue.q4": [],
+  "aws_sqs_queue.q5": [],
+  "aws_sqs_queue.q6": [],
+  "aws_sqs_queue.q7": [],
+  "aws_sqs_queue.q8": [],
+  "aws_sqs_queue.q9": [],
+  "aws_sqs_queue.q10": [],
+  "aws_lambda_function.f": []
+ },
+ "original_metadata": {
+  "aws_vpc.main": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "main"
+  },
+  "aws_sqs_queue.q0": {
+   "name": ".q0",
+   "module": "main"
+  },
+  "aws_sqs_queue.q1": {
+   "name": ".q1",
+   "module": "main"
+  },
+  "aws_sqs_queue.q2": {
+   "name": ".q2",
+   "module": "main"
+  },
+  "aws_sqs_queue.q3": {
+   "name": ".q3",
+   "module": "main"
+  },
+  "aws_sqs_queue.q4": {
+   "name": ".q4",
+   "module": "main"
+  },
+  "aws_sqs_queue.q5": {
+   "name": ".q5",
+   "module": "main"
+  },
+  "aws_sqs_queue.q6": {
+   "name": ".q6",
+   "module": "main"
+  },
+  "aws_sqs_queue.q7": {
+   "name": ".q7",
+   "module": "main"
+  },
+  "aws_sqs_queue.q8": {
+   "name": ".q8",
+   "module": "main"
+  },
+  "aws_sqs_queue.q9": {
+   "name": ".q9",
+   "module": "main"
+  },
+  "aws_sqs_queue.q10": {
+   "name": "q10",
+   "module": "main"
+  },
+  "aws_lambda_function.f": {
+   "function_name": "f",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_vpc": {
+     "main": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q0": {
+      "name": ".q0"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q1": {
+      "name": ".q1"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q2": {
+      "name": ".q2"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q3": {
+      "name": ".q3"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q4": {
+      "name": ".q4"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q5": {
+      "name": ".q5"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q6": {
+      "name": ".q6"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q7": {
+      "name": ".q7"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q8": {
+      "name": ".q8"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q9": {
+      "name": ".q9"
+     }
+    }
+   },
+   {
+    "aws_sqs_queue": {
+     "q10": {
+      "name": "q10"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "f": {
+      "function_name": "f"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

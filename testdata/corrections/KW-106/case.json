@@ -1,0 +1,10 @@
+{
+ "title": "A queue with for_each has one node for each key. Each is taken for a resource with copies, and becomes copy 1 of itself",
+ "nodes": [
+  "aws_sqs_queue.q[\"a\"]",
+  "aws_sqs_queue.q[\"b\"]"
+ ],
+ "no_nodes": [
+  "aws_sqs_queue.q[\"a\"]~1"
+ ]
+}

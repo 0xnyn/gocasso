@@ -1,0 +1,37 @@
+{
+  "title": "web has no instances, so its line to the key is not one of web_admin; jobs has one instance; and a DNS record in a module points the same way as one outside",
+  "links": [
+    [
+      "aws_kms_key.data",
+      "aws_sqs_queue.jobs[0]~1"
+    ],
+    [
+      "module.dns.aws_route53_record.www",
+      "module.dns.aws_route53_zone.zone"
+    ]
+  ],
+  "no_links": [
+    [
+      "aws_kms_key.data",
+      "aws_lambda_function.web_admin"
+    ],
+    [
+      "module.dns.aws_route53_zone.zone",
+      "module.dns.aws_route53_record.www"
+    ]
+  ],
+  "upstream_links": [
+    [
+      "aws_kms_key.data",
+      "aws_lambda_function.web_admin"
+    ],
+    [
+      "aws_kms_key.data",
+      "aws_sqs_queue.jobs"
+    ],
+    [
+      "module.dns.aws_route53_zone.zone",
+      "module.dns.aws_route53_record.www"
+    ]
+  ]
+}

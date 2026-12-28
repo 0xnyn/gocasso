@@ -1,0 +1,6 @@
+{
+ "title": "A module is given all ids of an output that lists the ids of all subnets. The reference stops",
+ "nodes": [
+  "module.app.aws_lambda_function.f"
+ ]
+}

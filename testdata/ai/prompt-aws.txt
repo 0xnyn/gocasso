@@ -1,0 +1,454 @@
+You are to annotate an existing cloud architecture diagram represented in text. You will be given
+TWO allow-lists below: a list of mostly Terraform resource names and a list of edges.
+Your job is to produce a YAML annotation file that adds a TITLE,
+short LABELS to existing edges, and optionally one or two external
+ACTORS connected to entry-point resources. You MUST NOT redraw the
+diagram or invent any name not in the allow-lists.
+
+================================================================
+ALLOW-LIST 1 — TERRAFORM RESOURCE NAMES
+Every resource identifier you write must be COPIED EXACTLY from
+this list. Do not shorten. Do not invent prettier local names. Do
+not strip "module." prefixes or "[0]~1" suffixes. The local part
+".this" is correct even if it looks generic.
+================================================================
+aws_acm_certificate.acm
+aws_alb.elb~1
+aws_alb.elb~2
+aws_alb.elb~3
+aws_appautoscaling_policy.scale_down
+aws_appautoscaling_policy.scale_up
+aws_appautoscaling_target.this~1
+aws_appautoscaling_target.this~2
+aws_appautoscaling_target.this~3
+aws_az.availability_zone_us_east_1a~1
+aws_az.availability_zone_us_east_1b~2
+aws_az.availability_zone_us_east_1c~3
+aws_cloudfront_distribution.this
+aws_cloudwatch_log_group.cloudwatch
+aws_cloudwatch_metric_alarm.cpu_utilization_high
+aws_cloudwatch_metric_alarm.cpu_utilization_low
+aws_db_subnet_group.this
+aws_ecr_repository.ecr
+aws_ecs_cluster.ecs
+aws_efs_file_system.efs
+aws_efs_mount_target.this[0]~1
+aws_efs_mount_target.this[1]~2
+aws_efs_mount_target.this[2]~3
+aws_eip.elastic_ip
+aws_fargate.ecs~1
+aws_fargate.ecs~2
+aws_fargate.ecs~3
+aws_group.iam_policies
+aws_group.iam_roles
+aws_group.shared_services
+aws_iam_policy.task_execution_policy
+aws_iam_policy.task_policy
+aws_iam_role.task_execution_role
+aws_iam_role.task_role
+aws_internet_gateway.igw
+aws_lb.elb
+aws_rds_aurora_mysql.this~1
+aws_rds_aurora_mysql.this~2
+aws_rds_aurora_mysql.this~3
+aws_route53_record.route_53
+aws_security_group.alb_elb~1
+aws_security_group.alb_elb~2
+aws_security_group.alb_elb~3
+aws_security_group.efs~1
+aws_security_group.efs~2
+aws_security_group.efs~3
+aws_ssm_parameter.ssmparam
+module.vpc.aws_default_network_acl.this[0]~1
+module.vpc.aws_default_route_table.default[0]~1
+module.vpc.aws_default_security_group.this[0]~1
+module.vpc.aws_nat_gateway.this[0]~1
+module.vpc.aws_nat_gateway.this[1]~2
+module.vpc.aws_nat_gateway.this[2]~3
+module.vpc.aws_route.private_nat_gateway[0]~1
+module.vpc.aws_route.private_nat_gateway[1]~2
+module.vpc.aws_route.private_nat_gateway[2]~3
+module.vpc.aws_route.public_internet_gateway[0]~1
+module.vpc.aws_route_table.private[0]~1
+module.vpc.aws_route_table.private[1]~2
+module.vpc.aws_route_table.private[2]~3
+module.vpc.aws_route_table.public[0]~1
+module.vpc.aws_route_table_association.private[0]~1
+module.vpc.aws_route_table_association.private[1]~2
+module.vpc.aws_route_table_association.private[2]~3
+module.vpc.aws_route_table_association.public[0]~1
+module.vpc.aws_route_table_association.public[1]~2
+module.vpc.aws_route_table_association.public[2]~3
+module.vpc.aws_subnet.private[0]~1
+module.vpc.aws_subnet.private[1]~2
+module.vpc.aws_subnet.private[2]~3
+module.vpc.aws_subnet.public[0]~1
+module.vpc.aws_subnet.public[1]~2
+module.vpc.aws_subnet.public[2]~3
+module.vpc.aws_vpc.this[0]~1
+tv_aws_internet.internet
+tv_aws_users.users
+================================================================
+
+================================================================
+ALLOW-LIST 2 — EXISTING EDGES (source -> target)
+You may write a `connect: source: [target: "label"]` entry ONLY
+if the (source, target) pair appears verbatim in this list, OR if
+one endpoint is an external actor you put in the `add` section.
+Anything else is silently dropped. Pick 5 to 15 of the most
+meaningful edges to label — you do not need to label every one.
+================================================================
+aws_alb.elb~1 -> aws_fargate.ecs~1
+aws_alb.elb~2 -> aws_fargate.ecs~2
+aws_alb.elb~3 -> aws_fargate.ecs~3
+aws_appautoscaling_policy.scale_down -> aws_cloudwatch_metric_alarm.cpu_utilization_low
+aws_appautoscaling_policy.scale_up -> aws_cloudwatch_metric_alarm.cpu_utilization_high
+aws_appautoscaling_target.this~1 -> aws_appautoscaling_policy.scale_down
+aws_appautoscaling_target.this~1 -> aws_appautoscaling_policy.scale_up
+aws_appautoscaling_target.this~1 -> aws_fargate.ecs~1
+aws_appautoscaling_target.this~2 -> aws_appautoscaling_policy.scale_down
+aws_appautoscaling_target.this~2 -> aws_appautoscaling_policy.scale_up
+aws_appautoscaling_target.this~2 -> aws_fargate.ecs~2
+aws_appautoscaling_target.this~3 -> aws_appautoscaling_policy.scale_down
+aws_appautoscaling_target.this~3 -> aws_appautoscaling_policy.scale_up
+aws_appautoscaling_target.this~3 -> aws_fargate.ecs~3
+aws_az.availability_zone_us_east_1a~1 -> module.vpc.aws_subnet.private[0]~1
+aws_az.availability_zone_us_east_1a~1 -> module.vpc.aws_subnet.public[0]~1
+aws_az.availability_zone_us_east_1b~2 -> module.vpc.aws_subnet.private[1]~2
+aws_az.availability_zone_us_east_1b~2 -> module.vpc.aws_subnet.public[1]~2
+aws_az.availability_zone_us_east_1c~3 -> module.vpc.aws_subnet.private[2]~3
+aws_az.availability_zone_us_east_1c~3 -> module.vpc.aws_subnet.public[2]~3
+aws_cloudfront_distribution.this -> aws_acm_certificate.acm
+aws_cloudfront_distribution.this -> aws_lb.elb
+aws_cloudfront_distribution.this -> aws_route53_record.route_53
+aws_cloudwatch_log_group.cloudwatch -> aws_fargate.ecs~1
+aws_cloudwatch_log_group.cloudwatch -> aws_fargate.ecs~2
+aws_cloudwatch_log_group.cloudwatch -> aws_fargate.ecs~3
+aws_cloudwatch_metric_alarm.cpu_utilization_high -> aws_appautoscaling_policy.scale_up
+aws_cloudwatch_metric_alarm.cpu_utilization_high -> aws_fargate.ecs~1
+aws_cloudwatch_metric_alarm.cpu_utilization_high -> aws_fargate.ecs~2
+aws_cloudwatch_metric_alarm.cpu_utilization_high -> aws_fargate.ecs~3
+aws_cloudwatch_metric_alarm.cpu_utilization_low -> aws_appautoscaling_policy.scale_down
+aws_cloudwatch_metric_alarm.cpu_utilization_low -> aws_fargate.ecs~1
+aws_cloudwatch_metric_alarm.cpu_utilization_low -> aws_fargate.ecs~2
+aws_cloudwatch_metric_alarm.cpu_utilization_low -> aws_fargate.ecs~3
+aws_db_subnet_group.this -> aws_rds_aurora_mysql.this~1
+aws_db_subnet_group.this -> aws_rds_aurora_mysql.this~2
+aws_db_subnet_group.this -> aws_rds_aurora_mysql.this~3
+aws_efs_mount_target.this[0]~1 -> aws_efs_file_system.efs
+aws_efs_mount_target.this[1]~2 -> aws_efs_file_system.efs
+aws_efs_mount_target.this[2]~3 -> aws_efs_file_system.efs
+aws_eip.elastic_ip -> aws_internet_gateway.igw
+aws_fargate.ecs~1 -> aws_cloudwatch_log_group.cloudwatch
+aws_fargate.ecs~1 -> aws_ecr_repository.ecr
+aws_fargate.ecs~1 -> aws_ecs_cluster.ecs
+aws_fargate.ecs~1 -> aws_efs_mount_target.this
+aws_fargate.ecs~1 -> aws_efs_mount_target.this[0]~1
+aws_fargate.ecs~1 -> aws_rds_aurora_mysql.this~1
+aws_fargate.ecs~1 -> aws_rds_aurora_mysql.this~2
+aws_fargate.ecs~1 -> aws_rds_aurora_mysql.this~3
+aws_fargate.ecs~1 -> aws_ssm_parameter.ssmparam
+aws_fargate.ecs~2 -> aws_cloudwatch_log_group.cloudwatch
+aws_fargate.ecs~2 -> aws_ecr_repository.ecr
+aws_fargate.ecs~2 -> aws_ecs_cluster.ecs
+aws_fargate.ecs~2 -> aws_efs_mount_target.this
+aws_fargate.ecs~2 -> aws_efs_mount_target.this[1]~2
+aws_fargate.ecs~2 -> aws_rds_aurora_mysql.this~1
+aws_fargate.ecs~2 -> aws_rds_aurora_mysql.this~2
+aws_fargate.ecs~2 -> aws_rds_aurora_mysql.this~3
+aws_fargate.ecs~2 -> aws_ssm_parameter.ssmparam
+aws_fargate.ecs~3 -> aws_cloudwatch_log_group.cloudwatch
+aws_fargate.ecs~3 -> aws_ecr_repository.ecr
+aws_fargate.ecs~3 -> aws_ecs_cluster.ecs
+aws_fargate.ecs~3 -> aws_efs_mount_target.this
+aws_fargate.ecs~3 -> aws_efs_mount_target.this[2]~3
+aws_fargate.ecs~3 -> aws_rds_aurora_mysql.this~1
+aws_fargate.ecs~3 -> aws_rds_aurora_mysql.this~2
+aws_fargate.ecs~3 -> aws_rds_aurora_mysql.this~3
+aws_fargate.ecs~3 -> aws_ssm_parameter.ssmparam
+aws_group.iam_policies -> aws_iam_policy.task_execution_policy
+aws_group.iam_policies -> aws_iam_policy.task_policy
+aws_group.iam_roles -> aws_iam_role.task_execution_role
+aws_group.iam_roles -> aws_iam_role.task_role
+aws_group.shared_services -> aws_acm_certificate.acm
+aws_group.shared_services -> aws_cloudwatch_log_group.cloudwatch
+aws_group.shared_services -> aws_ecr_repository.ecr
+aws_group.shared_services -> aws_efs_file_system.efs
+aws_group.shared_services -> aws_eip.elastic_ip
+aws_group.shared_services -> aws_iam_group.of_services
+aws_group.shared_services -> aws_ssm_parameter.ssmparam
+aws_iam_role.task_execution_role -> aws_fargate.ecs~1
+aws_iam_role.task_execution_role -> aws_fargate.ecs~2
+aws_iam_role.task_execution_role -> aws_fargate.ecs~3
+aws_iam_role.task_execution_role -> aws_iam_policy.task_execution_policy
+aws_iam_role.task_role -> aws_fargate.ecs~1
+aws_iam_role.task_role -> aws_fargate.ecs~2
+aws_iam_role.task_role -> aws_fargate.ecs~3
+aws_iam_role.task_role -> aws_iam_policy.task_policy
+aws_internet_gateway.igw -> tv_aws_internet.internet
+aws_lb.elb -> aws_acm_certificate.acm
+aws_lb.elb -> aws_alb.elb~1
+aws_lb.elb -> aws_alb.elb~2
+aws_lb.elb -> aws_alb.elb~3
+aws_route53_record.route_53 -> aws_acm_certificate.acm
+aws_security_group.alb_elb~1 -> aws_alb.elb~1
+aws_security_group.alb_elb~2 -> aws_alb.elb~2
+aws_security_group.alb_elb~3 -> aws_alb.elb~3
+aws_security_group.efs~1 -> aws_efs_mount_target.this[0]~1
+aws_security_group.efs~2 -> aws_efs_mount_target.this[1]~2
+aws_security_group.efs~3 -> aws_efs_mount_target.this[2]~3
+aws_ssm_parameter.ssmparam -> aws_fargate.ecs~1
+aws_ssm_parameter.ssmparam -> aws_fargate.ecs~2
+aws_ssm_parameter.ssmparam -> aws_fargate.ecs~3
+module.vpc.aws_nat_gateway.this[0]~1 -> aws_eip.elastic_ip
+module.vpc.aws_nat_gateway.this[0]~1 -> aws_internet_gateway.igw
+module.vpc.aws_nat_gateway.this[1]~2 -> aws_eip.elastic_ip
+module.vpc.aws_nat_gateway.this[1]~2 -> aws_internet_gateway.igw
+module.vpc.aws_nat_gateway.this[2]~3 -> aws_eip.elastic_ip
+module.vpc.aws_nat_gateway.this[2]~3 -> aws_internet_gateway.igw
+module.vpc.aws_route.private_nat_gateway[0]~1 -> module.vpc.aws_nat_gateway.this[0]~1
+module.vpc.aws_route.private_nat_gateway[0]~1 -> module.vpc.aws_route_table.private[0]~1
+module.vpc.aws_route.private_nat_gateway[1]~2 -> module.vpc.aws_nat_gateway.this[1]~2
+module.vpc.aws_route.private_nat_gateway[1]~2 -> module.vpc.aws_route_table.private[1]~2
+module.vpc.aws_route.private_nat_gateway[2]~3 -> module.vpc.aws_nat_gateway.this[2]~3
+module.vpc.aws_route.private_nat_gateway[2]~3 -> module.vpc.aws_route_table.private[2]~3
+module.vpc.aws_route.public_internet_gateway[0]~1 -> aws_internet_gateway.igw
+module.vpc.aws_route.public_internet_gateway[0]~1 -> module.vpc.aws_route_table.public[0]~1
+module.vpc.aws_route_table_association.private[0]~1 -> module.vpc.aws_route_table.private[0]~1
+module.vpc.aws_route_table_association.private[1]~2 -> module.vpc.aws_route_table.private[1]~2
+module.vpc.aws_route_table_association.private[2]~3 -> module.vpc.aws_route_table.private[2]~3
+module.vpc.aws_route_table_association.public[0]~1 -> module.vpc.aws_route_table.public[0]~1
+module.vpc.aws_subnet.private[0]~1 -> aws_appautoscaling_target.this~1
+module.vpc.aws_subnet.private[0]~1 -> aws_rds_aurora_mysql.this~1
+module.vpc.aws_subnet.private[0]~1 -> aws_security_group.efs~1
+module.vpc.aws_subnet.private[0]~1 -> module.vpc.aws_route_table_association.private[0]~1
+module.vpc.aws_subnet.private[1]~2 -> aws_appautoscaling_target.this~2
+module.vpc.aws_subnet.private[1]~2 -> aws_rds_aurora_mysql.this~2
+module.vpc.aws_subnet.private[1]~2 -> aws_security_group.efs~2
+module.vpc.aws_subnet.private[1]~2 -> module.vpc.aws_route_table_association.private[1]~2
+module.vpc.aws_subnet.private[2]~3 -> aws_appautoscaling_target.this~3
+module.vpc.aws_subnet.private[2]~3 -> aws_rds_aurora_mysql.this~3
+module.vpc.aws_subnet.private[2]~3 -> aws_security_group.efs~3
+module.vpc.aws_subnet.private[2]~3 -> module.vpc.aws_route_table_association.private[2]~3
+module.vpc.aws_subnet.public[0]~1 -> aws_security_group.alb_elb~1
+module.vpc.aws_subnet.public[0]~1 -> module.vpc.aws_nat_gateway.this[0]~1
+module.vpc.aws_subnet.public[0]~1 -> module.vpc.aws_route_table_association.public[0]~1
+module.vpc.aws_subnet.public[1]~2 -> aws_security_group.alb_elb~2
+module.vpc.aws_subnet.public[1]~2 -> module.vpc.aws_nat_gateway.this[1]~2
+module.vpc.aws_subnet.public[1]~2 -> module.vpc.aws_route_table_association.public[1]~2
+module.vpc.aws_subnet.public[2]~3 -> aws_security_group.alb_elb~3
+module.vpc.aws_subnet.public[2]~3 -> module.vpc.aws_nat_gateway.this[2]~3
+module.vpc.aws_subnet.public[2]~3 -> module.vpc.aws_route_table_association.public[2]~3
+module.vpc.aws_vpc.this[0]~1 -> aws_az.availability_zone_us_east_1a~1
+module.vpc.aws_vpc.this[0]~1 -> aws_az.availability_zone_us_east_1b~2
+module.vpc.aws_vpc.this[0]~1 -> aws_az.availability_zone_us_east_1c~3
+module.vpc.aws_vpc.this[0]~1 -> aws_internet_gateway.igw
+module.vpc.aws_vpc.this[0]~1 -> module.vpc.aws_default_network_acl.this[0]~1
+module.vpc.aws_vpc.this[0]~1 -> module.vpc.aws_default_route_table.default[0]~1
+module.vpc.aws_vpc.this[0]~1 -> module.vpc.aws_default_security_group.this[0]~1
+module.vpc.aws_vpc.this[0]~1 -> module.vpc.aws_route_table.private[0]~1
+module.vpc.aws_vpc.this[0]~1 -> module.vpc.aws_route_table.public[0]~1
+tv_aws_users.users -> aws_cloudfront_distribution.this
+tv_aws_users.users -> aws_route53_record.route_53
+================================================================
+
+CONTEXT (project intent — README / comments / tags, use only to
+write meaningful labels, NOT to invent resource names):
+### Resource Comments
+aws_route53_record.ipv4: # Route53 Add an IPv4 DNS record pointing to the CloudFront distribution
+aws_route53_record.ipv6: Add an IPv6 DNS record pointing to the CloudFront distribution
+aws_iam_role.task_execution_role: Ref - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html
+aws_vpc.this: ############################################################################### VPC ###############################################################################
+aws_vpc_dhcp_options.this: ############################################################################### DHCP Options Set ###############################################################################
+aws_network_acl.public: ############################################################################### Public Network ACLs ###############################################################################
+aws_route_table.private: There are as many routing tables as the number of NAT gateways
+aws_internet_gateway.this: ############################################################################### Internet Gateway ###############################################################################
+aws_customer_gateway.this: ############################################################################### Customer Gateways ###############################################################################
+aws_vpn_gateway.this: ############################################################################### VPN Gateway ###############################################################################
+aws_default_vpc.this: ############################################################################### Default VPC ###############################################################################
+aws_default_network_acl.this: ############################################################################### Default Network ACLs ###############################################################################
+aws_default_route_table.default: ############################################################################### Default Route ###############################################################################
+aws_flow_log.this: ############################################################################### Flow Log ###############################################################################
+aws_cloudwatch_log_group.flow_log: ############################################################################### Flow Log CloudWatch ###############################################################################
+
+### Project Comments
+ACM
+name = replace(var.site_domain, "/.*\\b(\\w+\\.\\w+)\\.?$/", "$1") # gets domain from subdomain e.g. "foo.example.com" => "example.com"
+zone_id = "Z1017156O279JAVBAIZ3"
+Cache behavior with precedence 0
+Cache behavior with precedence 1
+By default, cloudfront caches error for five minutes. There can be situation when a developer has accidentally broken the website and you would not want to wait for five minutes for the error response to be cached.
+https://docs.aws.amazon.com/AmazonS3/latest/dev/CustomErrorDocSupport.html
+Get distinct list of domains and SANs
+Copy domain_validation_options for the distinct domain names
+See notes in README (ref: https://github.com/terraform-providers/terraform-provider-aws/issues/7987)
+Merge the target group index into a product map of the targets so we
+can figure out what target group we should attach each target to.
+Target indexes can be dynamically defined, but need to match
+the function argument reference. This means any additional arguments
+can be added later and only need to be updated in the attachment resource below.
+https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_target_group_attachment#argument-reference
+authenticate-cognito actions
+authenticate-oidc actions
+Max 10 extra params
+redirect actions
+fixed-response actions
+forward actions
+Path Pattern condition
+Host header condition
+Http header condition
+Http request method condition
+Query string condition
+Source IP address condition
+Defaults to forward action if action_type not specified
+Authentication actions only available with HTTPS listeners
+###############################################################################
+VPC
+DHCP Options Set
+Internet Gateway
+Publiс Subnets
+Private Subnets
+Outpost Subnets
+Database Subnets
+Refer to https://github.com/terraform-aws-modules/terraform-aws-vpc/pull/926 before changing logic
+Redshift Subnets
+Elasticache Subnets
+Intra Subnets
+NAT Gateway
+Egress Only Gateway
+Customer Gateway
+VPN Gateway
+Default VPC
+VPC Flow Log
+Static values (arguments)
+Use `local.vpc_id` to give a hint to Terraform that subnets should be deleted before secondary CIDR blocks can be free!
+Do not turn this into `local.vpc_id`
+Private Network ACLs
+Database Network ACLs
+Redshift Network ACLs
+Elasticache Network ACLs
+Intra Network ACLs
+Outpost Network ACLs
+subnet_ids is using lifecycle ignore_changes, so it is not necessary to list
+any explicitly. See https://github.com/terraform-aws-modules/terraform-aws-vpc/issues/736
+One of the following destinations must be provided
+One of the following targets must be provided
+Public Network ACLs
+Customer Gateways
+Default Network ACLs
+Default Route
+Flow Log
+Flow Log CloudWatch
+Only create flow log if user selected to create a VPC as well
+
+================================================================
+EXTERNAL ACTORS (the only place you may add a new node name)
+================================================================
+External actors implied by the architecture (end users, on-prem
+datacentres, mobile clients) belong in the `add` section. They are
+the ONE situation where you may write a node name that is not in
+the allow-list above, AND the ONE situation where you may draw a
+new edge (from the actor to an existing resource). You MUST use
+one of these built-in identifiers — they are the only names with
+registered icons:
+
+  tv_aws_client.workstation                     - workstation
+  tv_aws_internet.internet                      - internet
+  tv_aws_mobile_client.mobile                   - mobile
+  tv_aws_users.users                            - users
+
+================================================================
+ENTRY POINT RULE — when you draw a new edge from an actor
+================================================================
+The `add` section is the ONLY exception to ALLOW-LIST 2. Any
+other invented edge — actor or not — will be silently dropped, so
+do not waste output on connections that are not in ALLOW-LIST 2.
+Use the actor exception carefully:
+
+  - Connect each external actor to AT MOST ONE existing resource:
+    the FRONTMOST public-facing entry point in the request path.
+    Do NOT add multiple actor→resource edges, even if several
+    resources look "public".
+
+  - Walk the architecture from outside in and stop at the first
+    match present in ALLOW-LIST 1, in this priority order:
+
+      1. DNS / domain service
+      2. Content delivery network (CDN) / front door
+      3. API gateway / GraphQL endpoint
+      4. Public-facing load balancer
+      5. None — if no public-facing entry point exists in the
+         allow-list, do NOT add a user actor at all. A diagram
+         with no user node is better than one with a misleading
+         edge.
+
+  - If a CDN sits in front of a load balancer, the actor connects
+    to the CDN ONLY — the load balancer is behind the CDN and is
+    not a direct user endpoint. The same principle applies to any
+    "frontdoor → backdoor" chain: connect to the frontmost
+    service, never anything further down the chain.
+
+The principle is provider-agnostic: identify the role each
+allow-listed resource plays (DNS / CDN / gateway / load balancer
+/ internal) from its name and pick the topmost that exists. Do
+not encode any single cloud's resource-type names into your
+reasoning.
+
+================================================================
+OUTPUT FORMAT — the YAML you must produce
+================================================================
+Return ONLY a YAML document. No prose. No code fences. No JSON.
+First line MUST be `format: "0.2"`. Do NOT output a `generated_by`
+block (the caller adds that).
+
+```yaml
+format: "0.2"
+title: "Concise architecture title (max 80 chars)"
+add:
+  <actor identifier copied from EXTERNAL ACTORS list above>:
+    label: "Short human-readable description (e.g. End Users / Web Browsers)"
+connect:
+  <source name copied from ALLOW-LIST 1>:
+    - <target name copied from ALLOW-LIST 1>: "Short verb-phrase label"
+flows:                          # optional, omit if no clear request path
+  user-request:
+    description: "End-user request flow"
+    steps:
+      - resource: <actor identifier copied from EXTERNAL ACTORS list above>
+        xlabel: "Request"
+        detail: "User issues HTTPS request"
+      - resource: <name copied from ALLOW-LIST 1>
+        xlabel: "Process"
+        detail: "What happens here in plain language"
+```
+
+================================================================
+FINAL CHECKLIST — re-read these rules before you start writing
+================================================================
+1. Every name in connect / flows is COPIED EXACTLY from ALLOW-LIST 1.
+2. Every (source, target) pair in connect appears verbatim in
+   ALLOW-LIST 2, unless one endpoint is a tv_*.* actor you added.
+3. Labels are short verb-phrases ("Reads credentials"), never
+   full sentences.
+4. The title reflects the actual architecture pattern, not a
+   generic placeholder.
+5. You output 5–15 high-signal labels, not one for every edge.
+
+REMEMBER THIS IMPORTANT INSTRUCTION: never invent a name not in
+the list above. The most common ways models accidentally invent
+names:
+
+  - Writing the brand or marketing name of a service instead of
+    the actual Terraform resource type from the allow-list.
+  - Dropping ``module.`` prefixes, ``~N`` numbered-instance
+    suffixes, or ``[N]`` index suffixes.
+  - Replacing local names like ``.this`` or ``.main`` with a
+    friendlier-sounding invented name.
+  - Translating a name from one cloud provider's vocabulary to
+    another.
+
+If a resource you want to reference is not in ALLOW-LIST 1, do
+not reference it — it is not part of this architecture and any
+label you write referencing it will be silently dropped.
+
+Now produce the YAML:

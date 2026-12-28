@@ -1,0 +1,139 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {
+  "/src/modules/net/main.tf": [
+   {
+    "private_id": {
+     "value": "${aws_subnet.private.id}"
+    }
+   },
+   {
+    "vpc_id": {
+     "value": "${aws_vpc.this.id}"
+    }
+   }
+  ]
+ },
+ "node_list": [
+  "module.net.aws_vpc.this",
+  "module.net.aws_subnet.private",
+  "module.web.aws_security_group.web",
+  "module.web.aws_instance.web"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "module.net.aws_vpc.this": [
+   "module.net.aws_subnet.private"
+  ],
+  "module.net.aws_subnet.private": [],
+  "module.web.aws_security_group.web": [],
+  "module.web.aws_instance.web": []
+ },
+ "original_metadata": {
+  "module.net.aws_vpc.this": {
+   "cidr_block": "10.0.0.0/16",
+   "id": "vpc-1",
+   "module": "net"
+  },
+  "module.net.aws_subnet.private": {
+   "cidr_block": "10.0.1.0/24",
+   "availability_zone": "us-east-1a",
+   "region": "us-east-1",
+   "id": "subnet-0001",
+   "vpc_id": "vpc-1",
+   "module": "net"
+  },
+  "module.web.aws_security_group.web": {
+   "name": "web",
+   "vpc_id": "vpc-1",
+   "module": "web"
+  },
+  "module.web.aws_instance.web": {
+   "subnet_id": "subnet-0001",
+   "instance_type": "t3.micro",
+   "module": "web"
+  }
+ },
+ "module_source_dict": {
+  "net": "/src/modules/net",
+  "web": "/src/modules/web"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "net": {
+     "source": "./modules/net"
+    }
+   },
+   {
+    "web": {
+     "source": "./modules/web",
+     "subnet_id": "subnet-0001",
+     "vpc_id": "${module.net.vpc_id}"
+    }
+   }
+  ]
+ },
+ "all_variable": {
+  "/src/modules/web/main.tf": [
+   {
+    "subnet_id": {
+     "type": "string"
+    }
+   },
+   {
+    "vpc_id": {
+     "type": "string"
+    }
+   }
+  ]
+ },
+ "all_data": {},
+ "all_resource": {
+  "/src/modules/net/main.tf": [
+   {
+    "aws_vpc": {
+     "this": {
+      "cidr_block": "10.0.0.0/16"
+     }
+    }
+   },
+   {
+    "aws_subnet": {
+     "private": {
+      "vpc_id": "${aws_vpc.this.id}",
+      "cidr_block": "10.0.1.0/24"
+     }
+    }
+   }
+  ],
+  "/src/modules/web/main.tf": [
+   {
+    "aws_security_group": {
+     "web": {
+      "name": "web",
+      "vpc_id": "${var.vpc_id}"
+     }
+    }
+   },
+   {
+    "aws_instance": {
+     "web": {
+      "subnet_id": "${var.subnet_id}",
+      "vpc_security_group_ids": [
+       "${aws_security_group.web.id}"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

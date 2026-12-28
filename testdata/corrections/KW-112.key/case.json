@@ -1,0 +1,20 @@
+{
+ "title": "Keys of a for_each have a tilde in them. The subnets are taken for numbered ones, and the sandbox that is in both is drawn in neither of its security group boxes",
+ "links": [
+  [
+   "aws_security_group.g_c~1",
+   "aws_bedrockagentcore_code_interpreter.c~1"
+  ],
+  [
+   "aws_subnet.s[\"a~9\"]",
+   "aws_security_group.g_c~1"
+  ],
+  [
+   "aws_subnet.s[\"b~9\"]",
+   "aws_security_group.g_c~2"
+  ]
+ ],
+ "nodes": [
+  "aws_subnet.s[\"a~9\"]"
+ ]
+}

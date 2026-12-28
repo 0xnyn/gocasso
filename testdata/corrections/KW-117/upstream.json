@@ -1,0 +1,44 @@
+{
+    "aws_appautoscaling_target.app~1": [
+        "tv_aws_fargate.ecs~1"
+    ],
+    "aws_appautoscaling_target.app~2": [
+        "tv_aws_fargate.ecs~2"
+    ],
+    "aws_appautoscaling_target.t~1": [
+        "tv_aws_fargate.ecs~1"
+    ],
+    "aws_appautoscaling_target.t~2": [
+        "tv_aws_fargate.ecs~2"
+    ],
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.s[0]~1",
+        "aws_subnet.s[1]~2"
+    ],
+    "aws_dynamodb_table.t": [],
+    "aws_ecr_repository.ecr": [],
+    "aws_ecs_cluster.ecs": [],
+    "aws_group.shared_services": [
+        "aws_ecr_repository.ecr",
+        "aws_iam_group.of_services"
+    ],
+    "aws_subnet.s[0]~1": [
+        "aws_appautoscaling_target.app~1",
+        "aws_appautoscaling_target.t~1"
+    ],
+    "aws_subnet.s[1]~2": [
+        "aws_appautoscaling_target.app~2",
+        "aws_appautoscaling_target.t~2"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1"
+    ],
+    "tv_aws_fargate.ecs~1": [
+        "aws_ecr_repository.ecr",
+        "aws_ecs_cluster.ecs"
+    ],
+    "tv_aws_fargate.ecs~2": [
+        "aws_ecr_repository.ecr",
+        "aws_ecs_cluster.ecs"
+    ]
+}

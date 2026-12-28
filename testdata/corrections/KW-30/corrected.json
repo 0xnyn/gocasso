@@ -1,0 +1,45 @@
+{
+    "google_compute_backend_service.api": [],
+    "google_compute_backend_service.shop": [],
+    "google_compute_global_address.api": [],
+    "google_compute_global_address.peering": [],
+    "google_compute_global_address.shop": [],
+    "google_compute_global_forwarding_rule.api": [
+        "google_compute_global_address.api",
+        "google_compute_target_http_proxy.api"
+    ],
+    "google_compute_global_forwarding_rule.shop": [
+        "google_compute_global_address.shop",
+        "google_compute_target_http_proxy.shop"
+    ],
+    "google_compute_target_http_proxy.api": [
+        "google_compute_url_map.api"
+    ],
+    "google_compute_target_http_proxy.shop": [
+        "google_compute_url_map.shop"
+    ],
+    "google_compute_url_map.api": [
+        "google_compute_backend_service.api"
+    ],
+    "google_compute_url_map.shop": [
+        "google_compute_backend_service.shop"
+    ],
+    "tv_gcp_load_balancer.api": [
+        "google_compute_backend_service.api",
+        "google_compute_global_address.api",
+        "google_compute_global_forwarding_rule.api",
+        "google_compute_target_http_proxy.api",
+        "google_compute_url_map.api"
+    ],
+    "tv_gcp_load_balancer.shop": [
+        "google_compute_backend_service.shop",
+        "google_compute_global_address.shop",
+        "google_compute_global_forwarding_rule.shop",
+        "google_compute_target_http_proxy.shop",
+        "google_compute_url_map.shop"
+    ],
+    "tv_gcp_users_icon.users": [
+        "google_compute_global_forwarding_rule.api",
+        "google_compute_global_forwarding_rule.shop"
+    ]
+}

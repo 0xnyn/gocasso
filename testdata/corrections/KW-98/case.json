@@ -1,0 +1,15 @@
+{
+ "title": "The plan knows the engine of the database and the source does not. The node is drawn as PostgreSQL, but the link still goes to aws_db_instance.db, which is gone",
+ "links": [
+  [
+   "aws_lambda_function.fn",
+   "tv_aws_rds_postgres.db"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_lambda_function.fn",
+   "aws_db_instance.db"
+  ]
+ ]
+}

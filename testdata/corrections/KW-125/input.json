@@ -1,0 +1,120 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_lb.web",
+  "aws_lb.other",
+  "aws_lb_target_group.app",
+  "aws_lb_listener.web",
+  "aws_ecs_service.app"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_lb.web": [
+   "aws_lb_listener.web"
+  ],
+  "aws_lb.other": [],
+  "aws_lb_target_group.app": [
+   "aws_lb_listener.web",
+   "aws_ecs_service.app"
+  ],
+  "aws_lb_listener.web": [],
+  "aws_ecs_service.app": []
+ },
+ "original_metadata": {
+  "aws_lb.web": {
+   "name": "web",
+   "load_balancer_type": "application",
+   "module": "main"
+  },
+  "aws_lb.other": {
+   "name": "other",
+   "load_balancer_type": "application",
+   "module": "main"
+  },
+  "aws_lb_target_group.app": {
+   "name": "app",
+   "arn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/app",
+   "module": "main"
+  },
+  "aws_lb_listener.web": {
+   "port": 443,
+   "module": "main"
+  },
+  "aws_ecs_service.app": {
+   "name": "app",
+   "launch_type": "FARGATE",
+   "load_balancer": [
+    {
+     "target_group_arn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/app"
+    }
+   ],
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_lb": {
+     "web": {
+      "name": "web",
+      "load_balancer_type": "application"
+     }
+    }
+   },
+   {
+    "aws_lb": {
+     "other": {
+      "name": "other",
+      "load_balancer_type": "application"
+     }
+    }
+   },
+   {
+    "aws_lb_target_group": {
+     "app": {
+      "name": "app"
+     }
+    }
+   },
+   {
+    "aws_lb_listener": {
+     "web": {
+      "load_balancer_arn": "${aws_lb.web.arn}",
+      "default_action": [
+       {
+        "type": "forward",
+        "target_group_arn": "${aws_lb_target_group.app.arn}"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "aws_ecs_service": {
+     "app": {
+      "name": "app",
+      "launch_type": "FARGATE",
+      "load_balancer": [
+       {
+        "target_group_arn": "${aws_lb_target_group.app.arn}"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

@@ -1,0 +1,24 @@
+{
+ "title": "The queue of the root module gets the attributes of the queue with the same name in a remote module, and so its link to the dead-letter queue",
+ "links": [
+  [
+   "module.m.aws_sqs_queue.this",
+   "module.m.aws_sqs_queue.dlq"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_sqs_queue.this",
+   "module.m.aws_sqs_queue.dlq"
+  ]
+ ],
+ "upstream_links": [
+  [
+   "aws_sqs_queue.this",
+   "module.m.aws_sqs_queue.dlq"
+  ]
+ ],
+ "without": [
+  "KW-197"
+ ]
+}

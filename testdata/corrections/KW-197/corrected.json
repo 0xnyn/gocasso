@@ -1,0 +1,12 @@
+{
+    "aws_dynamodb_table.a": [],
+    "aws_dynamodb_table.b": [],
+    "aws_lambda_function.first": [
+        "module.q.aws_sqs_queue.this[1]~2"
+    ],
+    "aws_lambda_function.second": [
+        "aws_dynamodb_table.b"
+    ],
+    "module.q.aws_sqs_queue.this[0]~1": [],
+    "module.q.aws_sqs_queue.this[1]~2": []
+}

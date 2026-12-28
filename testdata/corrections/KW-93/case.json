@@ -1,0 +1,18 @@
+{
+ "title": "An image repository refers to a topic. Topics come first in a diagram, but not here, as the automatic annotations mention repositories: they are what others are linked to",
+ "links": [
+  [
+   "aws_sns_topic.m",
+   "aws_ecr_repository.g"
+  ]
+ ],
+ "no_links": [
+  [
+   "aws_ecr_repository.g",
+   "aws_sns_topic.m"
+  ]
+ ],
+ "without": [
+  "KW-03"
+ ]
+}

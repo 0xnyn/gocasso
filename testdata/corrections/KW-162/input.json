@@ -1,0 +1,69 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "module.m.aws_db_instance.db[0]~1",
+  "aws_db_instance.db[0]~1"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "module.m.aws_db_instance.db[0]~1": [],
+  "aws_db_instance.db[0]~1": []
+ },
+ "original_metadata": {
+  "module.m.aws_db_instance.db[0]~1": {
+   "identifier": "m",
+   "module": "m"
+  },
+  "aws_db_instance.db[0]~1": {
+   "identifier": "r",
+   "module": "main"
+  }
+ },
+ "module_source_dict": {
+  "m": "/src/modules/m"
+ },
+ "all_module": {
+  "/src/main.tf": [
+   {
+    "m": {
+     "source": "./modules/m"
+    }
+   }
+  ]
+ },
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/modules/m/main.tf": [
+   {
+    "aws_db_instance": {
+     "db": {
+      "identifier": "m",
+      "engine": "postgres",
+      "count": 1
+     }
+    }
+   }
+  ],
+  "/src/main.tf": [
+   {
+    "aws_db_instance": {
+     "db": {
+      "identifier": "r",
+      "engine": "mysql",
+      "count": 1
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

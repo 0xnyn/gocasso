@@ -1,0 +1,6 @@
+{
+  "tv_aws_users.customers": ["aws_cloudfront_distribution.shop"],
+  "aws_cloudfront_distribution.shop": ["aws_lambda_function.orders"],
+  "aws_lambda_function.orders": ["aws_dynamodb_table.orders"],
+  "aws_dynamodb_table.orders": []
+}

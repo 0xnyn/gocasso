@@ -1,0 +1,16 @@
+{
+    "aws_s3_bucket.copy": [],
+    "aws_s3_bucket.data": [
+        "aws_s3_bucket.copy"
+    ],
+    "aws_s3_bucket_replication_configuration.r": [
+        "aws_s3_bucket.copy",
+        "aws_s3_bucket.data"
+    ],
+    "tv_aws_region.us-east-1": [
+        "aws_s3_bucket.data"
+    ],
+    "tv_aws_region.us-west-2": [
+        "aws_s3_bucket.copy"
+    ]
+}

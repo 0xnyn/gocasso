@@ -1,0 +1,69 @@
+{
+ "format_version": "1.2",
+ "resource_changes": [
+  {
+   "address": "aws_vpc.blue",
+   "mode": "managed",
+   "type": "aws_vpc",
+   "name": "blue",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "after": {
+     "cidr_block": "10.0.0.0/16",
+     "id": "vpc-1"
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "aws_vpc.green",
+   "mode": "managed",
+   "type": "aws_vpc",
+   "name": "green",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "after": {
+     "cidr_block": "10.0.0.0/16",
+     "id": "vpc-2"
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "aws_subnet.blue",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "blue",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "cidr_block": "10.0.1.0/24",
+     "vpc_id": "vpc-1"
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "aws_subnet.green",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "green",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "cidr_block": "10.0.1.0/24",
+     "vpc_id": "vpc-2"
+    },
+    "after_unknown": {}
+   }
+  }
+ ]
+}

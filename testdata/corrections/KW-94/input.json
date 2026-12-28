@@ -1,0 +1,54 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.null_resource_events",
+  "null_resource.wait"
+ ],
+ "hidden": {},
+ "annotations": {},
+ "original_graphdict": {
+  "aws_sqs_queue.null_resource_events": [],
+  "null_resource.wait": []
+ },
+ "original_metadata": {
+  "aws_sqs_queue.null_resource_events": {
+   "name": "e",
+   "id": "https://sqs/e",
+   "module": "main"
+  },
+  "null_resource.wait": {
+   "triggers": {},
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "null_resource_events": {
+      "name": "e"
+     }
+    }
+   },
+   {
+    "null_resource": {
+     "wait": {
+      "triggers": {}
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

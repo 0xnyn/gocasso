@@ -1,0 +1,6 @@
+{
+    "aws_instance.web": [
+        "tv_aws_rds_mysql.main2"
+    ],
+    "tv_aws_rds_mysql.main2": []
+}

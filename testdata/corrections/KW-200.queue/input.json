@@ -1,0 +1,78 @@
+{
+ "codepath": [
+  "/src"
+ ],
+ "plandata": {},
+ "tf_resources_created": [],
+ "tfgraph": {},
+ "all_output": {},
+ "node_list": [
+  "aws_sqs_queue.q",
+  "aws_lambda_function.worker",
+  "aws_lambda_event_source_mapping.m"
+ ],
+ "hidden": {},
+ "annotations": {
+  "format": "0.3",
+  "disconnect": {
+   "aws_lambda_function.worker": [
+    "aws_sqs_queue.q"
+   ]
+  }
+ },
+ "original_graphdict": {
+  "aws_sqs_queue.q": [
+   "aws_lambda_event_source_mapping.m"
+  ],
+  "aws_lambda_function.worker": [
+   "aws_lambda_event_source_mapping.m"
+  ],
+  "aws_lambda_event_source_mapping.m": []
+ },
+ "original_metadata": {
+  "aws_sqs_queue.q": {
+   "name": "q",
+   "module": "main"
+  },
+  "aws_lambda_function.worker": {
+   "function_name": "worker",
+   "module": "main"
+  },
+  "aws_lambda_event_source_mapping.m": {
+   "batch_size": 1,
+   "module": "main"
+  }
+ },
+ "module_source_dict": {},
+ "all_module": {},
+ "all_variable": {},
+ "all_data": {},
+ "all_resource": {
+  "/src/main.tf": [
+   {
+    "aws_sqs_queue": {
+     "q": {
+      "name": "q"
+     }
+    }
+   },
+   {
+    "aws_lambda_function": {
+     "worker": {
+      "function_name": "worker"
+     }
+    }
+   },
+   {
+    "aws_lambda_event_source_mapping": {
+     "m": {
+      "event_source_arn": "${aws_sqs_queue.q.arn}",
+      "function_name": "${aws_lambda_function.worker.arn}"
+     }
+    }
+   }
+  ]
+ },
+ "all_locals": {},
+ "varfile_list": []
+}

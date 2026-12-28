@@ -1,0 +1,24 @@
+{
+    "aws_az.availability_zone_us_east_1a~1": [
+        "aws_subnet.a"
+    ],
+    "aws_az.availability_zone_us_east_1b~2": [
+        "aws_subnet.b"
+    ],
+    "aws_db_instance.db": [
+        "aws_db_subnet_group.main"
+    ],
+    "aws_db_subnet_group.main": [],
+    "aws_subnet.a": [
+        "aws_db_subnet_group.main"
+    ],
+    "aws_subnet.b": [
+        "tv_blank.empty~1"
+    ],
+    "aws_vpc.main": [
+        "aws_az.availability_zone_us_east_1a~1",
+        "aws_az.availability_zone_us_east_1b~2",
+        "aws_db_instance.db"
+    ],
+    "tv_blank.empty~1": []
+}

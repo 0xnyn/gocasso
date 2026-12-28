@@ -1,0 +1,4 @@
+{"terraform":{"required_providers":{"random":{"source":"hashicorp/random"},"null":{"source":"hashicorp/null"}}},
+ "locals":{"a":"${random_pet.x.id}","b":["${local.a}"]},
+ "resource":{"random_pet":{"x":{},"y":{}},
+   "null_resource":{"j":{"triggers":{"v":"${local.b[0]}"},"depends_on":["random_pet.y"]}}}}

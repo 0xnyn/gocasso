@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-...'; script-src 'sha256-...' 'sha256-...'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="generator" content="gocasso test">
+<title>Small &lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 5v3M4 11V8h8v3' fill='none' stroke='%231f6fb2' stroke-width='1.5'/%3E%3Cpath d='M5 1h6v4H5zM1 11h6v4H1zM9 11h6v4H9z' fill='%231f6fb2'/%3E%3C/svg%3E">
+<!--
+The interactive page of gocasso, AGPL-3.0-only, https://github.com/0xnyn/gocasso
+A port of the page of TerraVision 0.60.0, AGPL-3.0-only, https://github.com/patrickchugh/terravision
+It contains D3 7.9.0; its licence is with its code below.
+-->
+<style>...</style>
+</head>
+<body>
+<div id="ui-notice" role="alert">This page shows sensitive values: passwords, keys and scripts are not hidden. Do not share it.</div>
+<main id="ui-graph" aria-label="Architecture diagram">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="655" height="701" viewBox="0 0 1308.46 1401.8" font-family="'Liberation Sans', Arial, Helvetica, sans-serif">
+<!-- gocasso test -->
+<title>Small &lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;</title>
+<defs>
+<symbol id="icon1" viewBox="0 0 512 512"><image width="512" height="512" xlink:href="data:image/png;base64,5d43ad691f14e258"/></symbol>
+<symbol id="icon2" viewBox="0 0 512 512"><image width="512" height="512" xlink:href="data:image/png;base64,5e6718dc6242902e"/></symbol>
+<symbol id="icon3" viewBox="0 0 512 512"><image width="512" height="512" xlink:href="data:image/png;base64,883394d5fb58e563"/></symbol>
+<symbol id="icon4" viewBox="0 0 512 512"><image width="512" height="512" xlink:href="data:image/png;base64,c9308ff137969ab0"/></symbol>
+<symbol id="icon5" viewBox="0 0 512 512"><image width="512" height="512" xlink:href="data:image/png;base64,076268d90fabb001"/></symbol>
+<symbol id="icon6" viewBox="0 0 512 512"><image width="512" height="512" xlink:href="data:image/png;base64,dd47eee335824da7"/></symbol>
+<symbol id="icon7" viewBox="0 0 512 512"><image width="512" height="512" xlink:href="data:image/png;base64,1f4531ebe4f69dab"/></symbol>
+</defs>
+<rect x="0" y="0" width="1308.46" height="1401.8" fill="#FFFFFF"/>
+<g id="cloud" class="cluster"><title>cloud</title><desc>AWS Cloud</desc>
+<rect x="60" y="417.2" width="1188.46" height="760.6" fill="none" stroke="#000000" stroke-width="2"/>
+</g>
+<g id="c4" class="cluster"><title>aws_vpc.main</title><desc>VPC Main (10.0.0.0/16)</desc>
+<rect x="385.97" y="498.9" width="802.49" height="618.9" fill="none" stroke="#8C4FFF" stroke-width="2"/>
+</g>
+<g id="c5" class="cluster"><title>aws_subnet.p[0]~1</title><desc>Subnet P (10.0.0.0/24)</desc>
+<rect x="415.97" y="574.6" width="341.25" height="513.2" fill="none" stroke="#147EBA" stroke-width="2"/>
+</g>
+<g id="c8" class="cluster"><title>aws_subnet.p[1]~2</title><desc>Subnet P (10.0.1.0/24)</desc>
+<rect x="817.21" y="574.6" width="341.25" height="263.6" fill="none" stroke="#147EBA" stroke-width="2"/>
+</g>
+<g id="e1" class="edge"><title>aws_instance.app-&gt;aws_rds_postgres.main~1</title><desc>EC2 App to RDS Postgres Main</desc>
+<polyline points="586.59,808.2 586.59,875.4" fill="none" stroke="#7B8894" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="586.59,888.2 580.09,872.2 593.09,872.2" fill="#7B8894"/>
+</g>
+<g id="e2" class="edge"><title>tv_aws_users.users-&gt;aws_instance.app</title><desc>Users to EC2 App</desc>
+<polyline points="604.59,337.2 604.59,429.2 769.21,429.2 769.21,666.6 663.39,666.6" fill="none" stroke="#7B8894" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="650.59,666.6 666.59,660.1 666.59,673.1" fill="#7B8894"/>
+</g>
+<g id="cloud-title" class="cluster"><title>cloud</title><desc>AWS Cloud</desc>
+<rect x="61" y="418.2" width="218.38" height="52.7" fill="#FFFFFF"/>
+<use xlink:href="#icon2" x="60" y="417.2" width="51.7" height="51.7"/>
+<text x="121.7" y="452.75" font-size="28" fill="#2D3436" textLength="143.68">AWS Cloud</text>
+</g>
+<g id="c4-title" class="cluster"><title>aws_vpc.main</title><desc>VPC Main (10.0.0.0/16)</desc>
+<rect x="386.97" y="499.9" width="367.29" height="52.7" fill="#FFFFFF"/>
+<use xlink:href="#icon4" x="385.97" y="498.9" width="51.7" height="51.7"/>
+<text x="447.67" y="534.45" font-size="28" fill="#2D3436" textLength="292.59">VPC Main (10.0.0.0/16)</text>
+</g>
+<g id="c5-title" class="cluster"><title>aws_subnet.p[0]~1</title><desc>Subnet P (10.0.0.0/24)</desc>
+<rect x="416.97" y="575.6" width="339.25" height="41" fill="#FFFFFF"/>
+<use xlink:href="#icon5" x="415.97" y="574.6" width="40" height="40"/>
+<text x="465.97" y="604.3" font-size="28" fill="#2D3436" textLength="281.25">Subnet P (10.0.0.0/24)</text>
+</g>
+<g id="c8-title" class="cluster"><title>aws_subnet.p[1]~2</title><desc>Subnet P (10.0.1.0/24)</desc>
+<rect x="818.21" y="575.6" width="339.25" height="41" fill="#FFFFFF"/>
+<use xlink:href="#icon5" x="817.21" y="574.6" width="40" height="40"/>
+<text x="867.21" y="604.3" font-size="28" fill="#2D3436" textLength="281.25">Subnet P (10.0.1.0/24)</text>
+</g>
+<g id="n1" class="node"><title>tv_aws_users.users</title><desc>Users</desc>
+<use xlink:href="#icon1" x="522.59" y="167.6" width="128" height="128"/>
+<text x="586.59" y="330.1" font-size="28" fill="#2D3436" text-anchor="middle" textLength="73.12">Users</text>
+</g>
+<g id="n3" class="node"><title>aws_cloudwatch_log_group.cloudwatch</title><desc>CloudWatch Log Group</desc>
+<use xlink:href="#icon3" x="158.98" y="498.9" width="128" height="128"/>
+<text x="222.98" y="661.4" font-size="28" fill="#2D3436" text-anchor="middle" textLength="205.97">CloudWatch Log</text>
+<text x="222.98" y="695" font-size="28" fill="#2D3436" text-anchor="middle" textLength="77.82">Group</text>
+</g>
+<g id="n6" class="node"><title>aws_rds_postgres.main~1</title><desc>RDS Postgres Main</desc>
+<use xlink:href="#icon6" x="522.59" y="888.2" width="128" height="128"/>
+<text x="586.59" y="1050.7" font-size="28" fill="#2D3436" text-anchor="middle" textLength="245.86">RDS Postgres Main</text>
+</g>
+<g id="n7" class="node"><title>aws_instance.app</title><desc>EC2 App</desc>
+<use xlink:href="#icon7" x="522.59" y="638.6" width="128" height="128"/>
+<text x="586.59" y="801.1" font-size="28" fill="#2D3436" text-anchor="middle" textLength="110.52">EC2 App</text>
+</g>
+<g id="n9" class="node"><title>aws_rds_postgres.main~2</title><desc>RDS Postgres Main</desc>
+<use xlink:href="#icon6" x="923.83" y="638.6" width="128" height="128"/>
+<text x="987.83" y="801.1" font-size="28" fill="#2D3436" text-anchor="middle" textLength="245.86">RDS Postgres Main</text>
+</g>
+<g id="title" class="title">
+<text x="242.08" y="105.43" font-size="48" fill="#2D3436" textLength="824.3">Small &lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;</text>
+</g>
+<g id="footer" class="footer">
+<rect x="388.78" y="1237.8" width="530.9" height="104" fill="#FFFFFF" stroke="#2D3436" stroke-width="1.5"/>
+<text x="402.78" y="1296.73" font-size="20" fill="#2D3436" textLength="112.29">gocasso test</text>
+<rect x="529.07" y="1237.8" width="131.72" height="52" fill="none" stroke="#2D3436" stroke-width="1.5"/>
+<rect x="660.79" y="1237.8" width="258.89" height="52" fill="none" stroke="#2D3436" stroke-width="1.5"/>
+<text x="543.07" y="1270.73" font-size="20" fill="#2D3436" textLength="103.72">Timestamp:</text>
+<text x="674.79" y="1270.73" font-size="20" fill="#2D3436" textLength="230.89">2023-11-14 22:13:20 UTC</text>
+<rect x="529.07" y="1289.8" width="131.72" height="52" fill="none" stroke="#2D3436" stroke-width="1.5"/>
+<rect x="660.79" y="1289.8" width="258.89" height="52" fill="none" stroke="#2D3436" stroke-width="1.5"/>
+<text x="543.07" y="1322.73" font-size="20" fill="#2D3436" textLength="68.93">Source:</text>
+<text x="674.79" y="1322.73" font-size="20" fill="#2D3436" textLength="32.24">test</text>
+</g>
+</svg>
+</main>
+<noscript><p class="ui-noscript">Search, zoom and details need JavaScript.</p></noscript>
+
+<div id="ui-controls" role="toolbar" aria-label="Diagram">
+<div id="ui-search">
+<input type="search" id="ui-query" aria-label="Search resources" placeholder="Search resources..." autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ui-results">
+<div id="ui-results" role="listbox" aria-label="Search results" hidden></div>
+</div>
+<button type="button" id="ui-in" title="Zoom in" aria-label="Zoom in">+</button>
+<button type="button" id="ui-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+<button type="button" id="ui-fit" title="Fit the diagram to the window">Fit</button>
+<button type="button" id="ui-flow" title="Animate all arrows" aria-label="Animate all arrows" aria-pressed="false">&#x25B6;</button>
+<span id="ui-overlays"></span>
+</div>
+
+<section id="ui-legend" aria-label="Signs on the diagram" hidden></section>
+
+<aside id="ui-panel" aria-label="Details" inert>
+<header>
+<div>
+<h2 id="ui-title"></h2>
+<p id="ui-address"></p>
+<p id="ui-instance" hidden></p>
+</div>
+<button type="button" id="ui-close" aria-label="Close details">&times;</button>
+</header>
+<div id="ui-tabs" role="tablist"></div>
+<div id="ui-body" role="tabpanel" tabindex="0"></div>
+<div id="ui-related" hidden></div>
+</aside>
+
+<dialog id="ui-expand" aria-labelledby="ui-expand-title">
+<header><h2 id="ui-expand-title"></h2><button type="button" id="ui-expand-close" aria-label="Close">&times;</button></header>
+<pre id="ui-expand-text"></pre>
+<footer><button type="button" id="ui-expand-copy">Copy to clipboard</button></footer>
+</dialog>
+
+<script type="application/json" id="ui-data">{"title":"Small \u003c/script\u003e\u003cscript\u003ealert(1)\u003c/script\u003e","planned":true,"placeholder":"(sensitive)","items":{"c4":{"kind":"container","name":"aws_vpc.main","label":"VPC Main (10.0.0.0/16)","parent":"cloud","children":["c5","c8"],"sources":["aws_vpc.main"],"attrs":{"cidr_block":"var.cidr"}},"c5":{"kind":"container","name":"aws_subnet.p[0]~1","label":"Subnet P (10.0.0.0/24)","parent":"c4","children":["n6","n7"],"sources":["aws_subnet.p[0]"],"attrs":{"count":"2"},"instance":{"number":1,"total":2}},"c8":{"kind":"container","name":"aws_subnet.p[1]~2","label":"Subnet P (10.0.1.0/24)","parent":"c4","children":["n9"],"sources":["aws_subnet.p[1]"],"attrs":{"count":"2"},"instance":{"number":2,"total":2}},"cloud":{"kind":"container","label":"AWS Cloud","children":["n3","c4"]},"e1":{"kind":"edge","from":"n7","to":"n6"},"e2":{"kind":"edge","from":"n1","to":"n7"},"n1":{"kind":"node","name":"tv_aws_users.users","label":"Users","links":["n7"],"edges":["e2"]},"n3":{"kind":"node","name":"aws_cloudwatch_log_group.cloudwatch","label":"CloudWatch Log Group","parent":"cloud","sources":["aws_cloudwatch_log_group.a","aws_cloudwatch_log_group.b"],"attrs":{"name":"/b"}},"n6":{"kind":"node","name":"aws_rds_postgres.main~1","label":"RDS Postgres Main","parent":"c5","links":["n7"],"edges":["e1"],"sources":["aws_db_instance.main"],"attrs":{"engine":"postgres","password":"var.db_password","timeouts":[{"create":"40m"}]},"instance":{"number":1,"total":2,"drawnOnly":true}},"n7":{"kind":"node","name":"aws_instance.app","label":"EC2 App","parent":"c5","links":["n6","n1"],"edges":["e1","e2"],"sources":["aws_instance.app"],"attrs":{"instance_type":"t3.micro","user_data":"base64encode(\"echo hello world\")"}},"n9":{"kind":"node","name":"aws_rds_postgres.main~2","label":"RDS Postgres Main","parent":"c8","sources":["aws_db_instance.main"],"attrs":{"engine":"postgres"},"instance":{"number":2,"total":2,"drawnOnly":true}}},"resources":{"aws_cloudwatch_log_group.a":{"module":"","type":"aws_cloudwatch_log_group","into":"aws_cloudwatch_log_group.cloudwatch","items":["n3"],"attrs":{"module":"main","name":"/a"}},"aws_cloudwatch_log_group.b":{"module":"","type":"aws_cloudwatch_log_group","into":"aws_cloudwatch_log_group.cloudwatch","items":["n3"],"attrs":{"module":"main","name":"/b"}},"aws_db_instance.main":{"module":"","type":"aws_db_instance","items":["n6","n9"],"attrs":{"arn":"Computed (known after apply)","engine":"postgres","module":"main","multi_az":true,"password":"planned-password","tags":{"team":"\u003cb\u003edata\u003c/b\u003e \u0026 \u2028 more"}}},"aws_iam_policy.hidden":{"module":"","type":"aws_iam_policy","attrs":{"module":"main","policy":{"Statement":[],"Version":"2012-10-17"}}},"aws_instance.app":{"module":"","type":"aws_instance","items":["n7"],"attrs":{"instance_type":"t3.micro","module":"main","user_data":"#!/bin/sh\necho hello world\n"}},"aws_subnet.p[0]":{"module":"","type":"aws_subnet","items":["c5"],"attrs":{"cidr_block":"10.0.0.0/24","id":"Computed (known after apply)","module":"main"}},"aws_subnet.p[1]":{"module":"","type":"aws_subnet","items":["c8"],"attrs":{"cidr_block":"10.0.1.0/24","id":"Computed (known after apply)","module":"main"}},"aws_vpc.main":{"module":"","type":"aws_vpc","items":["c4"],"attrs":{"cidr_block":"10.0.0.0/16","module":"main"}}},"overlays":[]}</script>
+<script>...</script>
+<script>...</script>
+</body>
+</html>

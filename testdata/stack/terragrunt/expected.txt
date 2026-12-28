@@ -1,0 +1,14 @@
+app: module.part.null_resource.aws_named -> data-stores: null_resource.aws_db_instance (triggers)
+app: module.part.null_resource.aws_named -> network: random_pet.aws_vpc (triggers)
+app: null_resource.aws_first -> network: random_id.aws_subnet[0] (triggers)
+app: null_resource.aws_included -> data-stores: null_resource.aws_db_instance (triggers)
+app: null_resource.aws_peer -> network: random_id.aws_subnet (count)
+app: null_resource.aws_record -> network: module.zone.random_string.aws_route53_zone (triggers)
+app: null_resource.aws_server -> network: random_id.aws_subnet (triggers)
+app: null_resource.aws_worker -> data-stores: null_resource.aws_db_instance (triggers)
+app: null_resource.aws_constant -> network (triggers) [resource -> unit: output "constant" is made of no resource]
+data-stores: null_resource.aws_db_instance -> network: random_pet.aws_vpc (triggers)
+frontend: null_resource.aws_cdn -> app: null_resource.aws_server (triggers)
+frontend: null_resource.aws_tagged -> data-stores: null_resource.aws_db_instance (triggers) [via app.vpc_name, data-stores.endpoint]
+frontend: null_resource.aws_tagged -> network: random_pet.aws_vpc (triggers) [via app.vpc_name, network.vpc_id]
+nomocks -> network [unit -> unit]

@@ -1,0 +1,27 @@
+aws/waf-alb
+aws_alb.elb~2
+
+aws_alb.elb~2
+  Status: in the graph
+  Stands for: aws_lb.main, aws_lb_listener.http, aws_lb_target_group.main
+  History:
+    00 base graph
+       aws_lb.main is added: the resource aws_lb.main in the plan (create)
+    00 base graph
+       aws_lb_listener.http is added: the resource aws_lb_listener.http in the plan (create)
+    00 base graph
+       aws_lb_target_group.main is added: the resource aws_lb_target_group.main in the plan (create)
+    07 consolidate_nodes
+       aws_lb.main, aws_lb_listener.http, aws_lb_target_group.main merged into aws_lb.elb: types that start with aws_lb are drawn as one node
+    10 handle_special_resources (handler aws_lb, function aws_handle_lb)
+       aws_lb.elb is redrawn as aws_alb.elb: by its attributes, the aws_lb is the variant aws_alb
+    12 create_multiple_resources
+       aws_alb.elb~2 is a copy of aws_alb.elb: one copy for each instance, by count, for_each or the size of a group
+  Inside:
+    aws_security_group.alb_elb~2
+       since 00 base graph: Terraform's graph: aws_lb.main depends on aws_security_group.alb
+  Arrows:
+    aws_lb.elb -> aws_alb.elb~2
+       since 10 handle_special_resources: rule: Handle load balancer type variants and connections
+    aws_wafv2_web_acl.waf -> aws_alb.elb~2
+       since 00 base graph: Terraform's graph: aws_wafv2_web_acl_association.alb depends on aws_lb.main

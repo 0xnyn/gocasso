@@ -1,0 +1,8 @@
+{
+    "aws_sns_topic.sns": [
+        "aws_sqs_queue.x",
+        "aws_sqs_queue.y"
+    ],
+    "aws_sqs_queue.x": [],
+    "aws_sqs_queue.y": []
+}
