@@ -1,0 +1,9 @@
+{
+  "aws_vpc.é": [
+    "aws_subnet.😀",
+    "aws_subnet."
+  ],
+  "aws_s3_bucket.b[\"a\\\"b\"]": [
+    "aws_vpc.é"
+  ]
+}

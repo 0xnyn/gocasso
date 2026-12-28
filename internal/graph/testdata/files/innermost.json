@@ -1,0 +1,20 @@
+{
+  "aws_vpc.v": [
+    "aws_subnet.a",
+    "aws_instance.i",
+    "aws_subnet.b"
+  ],
+  "aws_subnet.a": [
+    "aws_security_group.s",
+    "aws_instance.i"
+  ],
+  "aws_security_group.s": [
+    "aws_instance.i"
+  ],
+  "aws_subnet.b": [
+    "aws_instance.i"
+  ],
+  "aws_instance.i": [
+    "aws_vpc.v"
+  ]
+}

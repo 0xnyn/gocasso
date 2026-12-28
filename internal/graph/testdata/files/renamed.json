@@ -1,0 +1,12 @@
+{
+  "aws_nlb.a": [
+    "tv_aws_fargate.b"
+  ],
+  "tv_aws_nlb.a": [
+    "aws_fargate.b",
+    "aws_fargate.c"
+  ],
+  "module.x.tv_aws_rds_mysql.d~1": [
+    "aws_nlb.a -> aws_fargate.b"
+  ]
+}

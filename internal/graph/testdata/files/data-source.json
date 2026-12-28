@@ -1,0 +1,10 @@
+{
+  "data.aws_vpc.v": [
+    "aws_subnet.a"
+  ],
+  "module.m.data.aws_nlb.v": [],
+  "aws_subnet.a": [
+    "module.m.data.aws_vpc.v"
+  ],
+  "data.aws_nlb.x": []
+}

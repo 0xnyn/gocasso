@@ -1,0 +1,15 @@
+{
+  "aws_route_table.r": [
+    "aws_eip.never_drawn",
+    "aws_eip.also"
+  ],
+  "aws_lambda_function.f": [
+    "aws_sqs_queue.q",
+    "aws_instance.main",
+    "aws_eip.also",
+    "aws_instance.idx",
+    "aws_sqs_queue.q"
+  ],
+  "aws_instance.main~1": [],
+  "aws_instance.idx[0]~2": []
+}
