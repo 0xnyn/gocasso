@@ -1,0 +1,30 @@
+# Installed with: mise run hooks
+# Skip once with: LEFTHOOK=0 git commit ...
+min_version: "2.0.0"
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "*.go"
+      exclude: ["reference/**", "spikes/**"]
+      run: golangci-lint fmt {staged_files}
+      stage_fixed: true
+    - name: tidy
+      glob: "{go.mod,go.sum,*.go}"
+      run: go mod tidy -diff
+    - name: workflows
+      glob: ".github/workflows/*"
+      run: actionlint {staged_files}
+    - name: shell
+      glob: "*.sh"
+      run: shellcheck {staged_files}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: lint
+      run: golangci-lint run
+    - name: test
+      # All tests take long and much memory: CI runs those.
+      run: go test -short -p 2 $(scripts/packages.sh unit)

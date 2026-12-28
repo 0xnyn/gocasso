@@ -1,0 +1,85 @@
+# Every tool this repository needs, pinned. CI installs from this file too, so a
+# contributor and a CI job run the same versions. Renovate keeps the pins current.
+#
+#   mise install      install the tools
+#   mise tasks        list the tasks
+#   mise run test     run one
+
+min_version = "2026.12.0"
+
+[tools]
+go = "1.27.5" # keep equal to the toolchain line in go.mod
+golangci-lint = "2.16.0"
+goreleaser = "2.20.7"
+just = "1.59.0" # runs the Justfile
+lefthook = "2.3.3"
+actionlint = "1.7.12"
+shellcheck = "0.12.0"
+syft = "1.58.0"
+cosign = "3.1.7"
+uv = "0.14.0" # runs the TerraVision reference under tools/
+node = "24.24.0" # runs the Mintlify CLI, which needs 22.20 or later and not 25
+
+[tasks.build]
+description = "Build the binary into bin/"
+run = "go build -trimpath -o bin/ ./cmd/gocasso"
+
+[tasks.test]
+description = "Run all tests, two packages at a time; CI also runs the race detector"
+run = "go tool gotestsum --format pkgname -- -p 2 ./..."
+
+[tasks.parity]
+description = "Compare the enrichment steps with the oracle's states and refresh project/parity.md"
+run = "go run ./tools/parity -doc project/parity.md"
+
+[tasks.corrections]
+description = "Write down again what the corrections change in the golden cases, in project/internals/corrections.md"
+run = "GOCASSO_WRITE_CORRECTED=1 go test -run TestGoldenChanges ./internal/enrich/steps/pipeline"
+
+[tasks."test:e2e"]
+description = "Run end-to-end tests; .github/workflows/e2e.yml shows which engines they need, and where"
+run = "go test -tags e2e -p 1 -parallel 1 -timeout 60m ./cmd/gocasso ./internal/ingest/tfexec ./internal/ingest/terragrunt ./internal/build ./internal/stack ./internal/engine"
+
+[tasks.lint]
+description = "Lint Go code, workflows and shell scripts"
+run = [
+  "golangci-lint run",
+  "actionlint",
+  "shellcheck install.sh docker/*.sh scripts/*.sh",
+]
+
+[tasks.fmt]
+description = "Format Go code"
+run = "golangci-lint fmt"
+
+[tasks.gen]
+description = "Run every code and documentation generator"
+run = "go generate ./..."
+
+[tasks.vuln]
+description = "Check dependencies and the toolchain for known vulnerabilities"
+run = "go tool govulncheck ./..."
+
+[tasks.docs]
+description = "Check the documentation as CI does: MDX hazards, documented controls, the build, links and anchors"
+env = { DO_NOT_TRACK = "1", MINTLIFY_TELEMETRY_DISABLED = "1" }
+run = [
+  "python3 tools/mintlify/convert.py --lint",
+  "python3 tools/mintlify/controls.py",
+  "python3 tools/mintlify/movecheck.py",
+  "cd docs && npx --yes mint@4.3.205 validate",
+  "cd docs && npx --yes mint@4.3.205 broken-links --check-anchors --check-redirects --check-snippets",
+]
+
+[tasks.snapshot]
+description = "Build every release artifact locally; publishes and signs nothing"
+run = ["goreleaser release --snapshot --clean --skip=sign", "scripts/test-release.sh dist"]
+
+[tasks.check]
+description = "What CI checks, minus the platform matrix"
+depends = ["lint", "test", "vuln"]
+run = ["go mod tidy -diff", "goreleaser check"]
+
+[tasks.hooks]
+description = "Install the Git hooks"
+run = "lefthook install"

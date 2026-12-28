@@ -1,0 +1,801 @@
+# golangci-lint v2. The design rules of project/planning/05-monorepo-and-tooling.md,
+# sections 3 and 5.1, are enforced here rather than by review.
+version: "2"
+
+run:
+  # Also lint files that only build with these tags.
+  build-tags: [e2e, pyoracle, visual, hosttest, elk, graphvizwasm]
+
+linters:
+  default: none
+  enable:
+    # Correctness
+    - bodyclose
+    - contextcheck
+    - errcheck
+    - errorlint
+    - govet
+    - ineffassign
+    - nilerr
+    - staticcheck
+    - unused
+    # Design
+    - depguard
+    - exhaustive
+    - forbidigo
+    - gochecknoglobals
+    # Security
+    - gosec
+    # Hygiene
+    - misspell
+    - nolintlint
+    - revive
+    - unconvert
+    - unparam
+
+  settings:
+    exhaustive:
+      # A default case does not excuse a missing one: a new Kind must be
+      # considered everywhere.
+      default-signifies-exhaustive: false
+
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^os\.Exit$
+          msg: return an error; only main and cli decide the exit code
+        - pattern: ^os\.Chdir$
+          msg: pass paths explicitly; the working directory is process-global state
+        - pattern: ^fmt\.Print(f|ln)?$
+          msg: only cli prints; return data or use slog
+        - pattern: ^os\.Std(out|err)$
+          msg: only cli owns the standard streams; take an io.Writer or use slog
+        - pattern: ^(print|println)$
+          msg: left-over debugging
+
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+
+    revive:
+      rules:
+        - name: blank-imports
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: dot-imports
+        - name: error-naming
+        - name: error-return
+        - name: error-strings
+        - name: exported
+        - name: indent-error-flow
+        - name: package-comments
+        - name: range
+        - name: receiver-naming
+        - name: redefines-builtin-id
+        - name: superfluous-else
+        - name: unreachable-code
+        - name: unused-parameter
+        - name: var-declaration
+        - name: var-naming
+          # Internal packages may share a name with a standard library package
+          # (html, version, build); they are never imported together.
+          arguments: [[], [], [{skip-package-name-checks: true}]]
+
+    # Package boundaries. Within one package's rule the most specific entry wins
+    # (that is what "lax" does), so "allow" lists the exceptions to "deny". A trailing $ means exactly this
+    # package, not its subpackages. Each package's doc.go states the same list.
+    depguard:
+      rules:
+        # Third-party libraries that may be used in one place only.
+        terraform-libraries:
+          files: ["!**/internal/ingest/**/*.go"]
+          deny:
+            - pkg: github.com/hashicorp/terraform-exec
+              desc: only internal/ingest talks to Terraform
+            - pkg: github.com/hashicorp/terraform-json
+              desc: only internal/ingest reads plan JSON
+            - pkg: github.com/hashicorp/hcl
+              desc: only internal/ingest parses HCL
+        elk:
+          files: ["!**/internal/layout/elk/*.go"]
+          deny:
+            - pkg: github.com/d2lang/elk-go
+              desc: only internal/layout/elk imports the ELK engine
+            - pkg: oss.terrastruct.com
+              desc: only internal/layout/elk imports the ELK engine
+        graphviz:
+          files: ["!**/internal/layout/graphviz/*.go"]
+          deny:
+            - pkg: github.com/goccy/go-graphviz
+              desc: only internal/layout/graphviz imports the Graphviz engine
+        mcp-sdk:
+          files: ["!**/internal/mcpserver/*.go"]
+          deny:
+            - pkg: github.com/modelcontextprotocol/go-sdk
+              desc: only internal/mcpserver imports the MCP SDK
+        cobra:
+          files: ["!**/internal/cli/*.go", "!**/tools/docgen/*.go"]
+          deny:
+            - pkg: github.com/spf13/cobra
+              desc: only internal/cli defines commands
+
+        # Our own packages: imports point one way.
+        mdx:
+          files: ["**/tools/mdx/*.go", "!$test"]
+          list-mode: strict
+          allow:
+            - $gostd
+        examplesgen:
+          files: ["**/tools/examplesgen/*.go", "!$test"]
+          list-mode: strict
+          allow:
+            - $gostd
+            - github.com/0xnyn/gocasso/tools/mdx$
+        main:
+          files: ["**/cmd/gocasso/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/cli$
+            # For the end-to-end tests.
+            - github.com/0xnyn/gocasso/internal/ingest/tfexec/snapshot$
+            - github.com/0xnyn/gocasso/internal/ingest/tfexec/tfexectest$
+          deny: &own-packages
+            - pkg: github.com/0xnyn/gocasso
+              desc: crosses a package boundary; see the package's doc.go and AGENTS.md
+        ai:
+          files: ["**/internal/ai/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ai$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/annot$
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/icons$
+            - github.com/0xnyn/gocasso/internal/overlay$
+            - github.com/0xnyn/gocasso/internal/overlay/redact$
+            # For the tests.
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+          deny: *own-packages
+        annotate:
+          files: ["**/internal/annotate/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/annotate$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        assets:
+          files: ["**/assets/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/assets$
+          deny: *own-packages
+        assets-skill:
+          files: ["**/assets/skill/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/assets/skill$
+            - github.com/0xnyn/gocasso/testdata$
+          deny: *own-packages
+        bench:
+          files: ["**/internal/bench/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/bench$
+            - github.com/0xnyn/gocasso/internal/build$
+            - github.com/0xnyn/gocasso/internal/engine$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/pipeline$
+            - github.com/0xnyn/gocasso/internal/explain$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        build:
+          files: ["**/internal/build/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/build$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/ingest/plan$
+            - github.com/0xnyn/gocasso/internal/ingest/source$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/relations$
+            - github.com/0xnyn/gocasso/internal/rules$
+            # For the tests.
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+            - github.com/0xnyn/gocasso/internal/ingest/dot$
+            - github.com/0xnyn/gocasso/internal/ingest/tfexec
+          deny: *own-packages
+        cli:
+          files: ["**/internal/cli/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/cli$
+            - github.com/0xnyn/gocasso/internal/engine$
+            - github.com/0xnyn/gocasso/internal/mcpserver$
+            - github.com/0xnyn/gocasso/internal/validate$
+            - github.com/0xnyn/gocasso/internal/icons$
+            - github.com/0xnyn/gocasso/internal/version$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        engine:
+          files: ["**/internal/engine/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/engine$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/engine/enginetest$
+            - github.com/0xnyn/gocasso/internal/overlay$
+            - github.com/0xnyn/gocasso/internal/overlay/redact$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/ingest
+            - github.com/0xnyn/gocasso/internal/build$
+            - github.com/0xnyn/gocasso/internal/enrich
+            - github.com/0xnyn/gocasso/internal/rules
+            - github.com/0xnyn/gocasso/internal/annotate$
+            - github.com/0xnyn/gocasso/internal/validate$
+            - github.com/0xnyn/gocasso/internal/scene
+            - github.com/0xnyn/gocasso/internal/layout
+            - github.com/0xnyn/gocasso/internal/render
+            - github.com/0xnyn/gocasso/internal/style$
+            - github.com/0xnyn/gocasso/internal/icons$
+            - github.com/0xnyn/gocasso/internal/ai$
+            - github.com/0xnyn/gocasso/internal/explain$
+            - github.com/0xnyn/gocasso/internal/stack$
+          deny: *own-packages
+        enrich:
+          files: ["**/internal/enrich/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            - github.com/0xnyn/gocasso/internal/icons$
+            # For external tests; the compiler refuses it elsewhere (a cycle).
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+          deny: *own-packages
+        # Step ports: one package per group of steps, see internal/enrich/README.md.
+        enrich-steps:
+          files: ["**/internal/enrich/steps/**/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/steps
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            - github.com/0xnyn/gocasso/internal/icons$
+          deny: *own-packages
+        enrich-paritytest:
+          files: ["**/internal/enrich/paritytest/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/pipeline$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/rules$
+          deny: *own-packages
+        explain:
+          files: ["**/internal/explain/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/explain$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/pipeline$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+          deny: *own-packages
+        graph:
+          files: ["**/internal/graph/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        icons:
+          files: ["**/internal/icons/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/icons$
+            - github.com/0xnyn/gocasso/assets$
+          deny: *own-packages
+        ingest-plan:
+          files: ["**/internal/ingest/plan/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/plan$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        ingest-source:
+          files: ["**/internal/ingest/source/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/source$
+            - github.com/0xnyn/gocasso/internal/ingest/source/getter$
+            - github.com/0xnyn/gocasso/internal/ingest/source/pyhcl2$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        ingest-source-leaves:
+          files: ["**/internal/ingest/source/getter/*.go", "**/internal/ingest/source/pyhcl2/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        ingest-source-sourcetest:
+          files: ["**/internal/ingest/source/sourcetest/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/source
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/annot$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/interp$
+          deny: *own-packages
+        ingest-dot:
+          files: ["**/internal/ingest/dot/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/dot$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        ingest-terragrunt:
+          files: ["**/internal/ingest/terragrunt/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/terragrunt$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/ingest/dot$
+            - github.com/0xnyn/gocasso/internal/ingest/plan$
+            - github.com/0xnyn/gocasso/internal/ingest/source$
+            - github.com/0xnyn/gocasso/internal/ingest/source/pyhcl2$
+            - github.com/0xnyn/gocasso/internal/ingest/tfexec
+            # For the tests.
+            - github.com/0xnyn/gocasso/internal/build$
+            - github.com/0xnyn/gocasso/internal/enrich$
+          deny: *own-packages
+        ingest-terragrunt-hclexpr:
+          files: ["**/internal/ingest/terragrunt/hclexpr/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/terragrunt/hclexpr$
+            - github.com/0xnyn/gocasso/internal/graph$
+            # For the tests.
+            - github.com/0xnyn/gocasso/internal/ingest/source/pyhcl2$
+          deny: *own-packages
+        ingest-terragrunt-units:
+          files: ["**/internal/ingest/terragrunt/units/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/terragrunt/hclexpr$
+            - github.com/0xnyn/gocasso/internal/ingest/source/pyhcl2$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        ingest-tfexec:
+          files: ["**/internal/ingest/tfexec/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/tfexec
+            - github.com/0xnyn/gocasso/internal/ingest/dot$
+            - github.com/0xnyn/gocasso/internal/ingest/source/pyhcl2$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        # What tests of other packages need to run engines.
+        ingest-tfexec-helpers:
+          files: ["**/internal/ingest/tfexec/*/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/ingest/tfexec
+          deny: *own-packages
+        layout:
+          files: ["**/internal/layout/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/scene$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/layout/
+          deny: *own-packages
+        layout-adjust:
+          files: ["**/internal/layout/adjust/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/layout/adjust$
+            - github.com/0xnyn/gocasso/internal/scene$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/layout/measure$
+          deny: *own-packages
+        layout-layered:
+          files: ["**/internal/layout/layered/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/layout/adjust$
+            - github.com/0xnyn/gocasso/internal/layout/layered$
+            - github.com/0xnyn/gocasso/internal/scene$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/layout/measure$
+          deny: *own-packages
+        layout-elk:
+          files: ["**/internal/layout/elk/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/layout/elk$
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/layout$
+          deny: *own-packages
+        layout-graphviz:
+          files: ["**/internal/layout/graphviz/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/layout/graphviz$
+            - github.com/0xnyn/gocasso/internal/layout/dot$
+            - github.com/0xnyn/gocasso/internal/scene$
+          deny: *own-packages
+        mcpserver:
+          files: ["**/internal/mcpserver/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/mcpserver$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/validate$
+            - github.com/0xnyn/gocasso/internal/engine$
+            - github.com/0xnyn/gocasso/internal/version$
+            - github.com/0xnyn/gocasso/assets/skill$
+            # Flows, labels and attributes come as arguments, not in a file.
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/annot$
+            - github.com/0xnyn/gocasso/internal/rules$
+          deny: *own-packages
+        overlay:
+          files: ["**/internal/overlay/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/overlay$
+            - github.com/0xnyn/gocasso/internal/overlay/redact$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+          deny: *own-packages
+        overlay-overlaytest:
+          files: ["**/internal/overlay/overlaytest/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/overlay/overlaytest$
+            - github.com/0xnyn/gocasso/internal/overlay$
+            - github.com/0xnyn/gocasso/internal/overlay/redact$
+            - github.com/0xnyn/gocasso/internal/build$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/pipeline$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        overlay-redact:
+          files: ["**/internal/overlay/redact/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/overlay/redact$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        render-drawio:
+          files: ["**/internal/render/drawio/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/render/drawio$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/engine$
+            - github.com/0xnyn/gocasso/internal/engine/enginetest$
+            - github.com/0xnyn/gocasso/internal/render$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/style$
+            - github.com/0xnyn/gocasso/internal/icons$
+          deny: *own-packages
+        render-html:
+          files: ["**/internal/render/html/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/render/html$
+            - github.com/0xnyn/gocasso/internal/render$
+            - github.com/0xnyn/gocasso/internal/render/svg$
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/scene/mark$
+            - github.com/0xnyn/gocasso/internal/style$
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/overlay$
+            - github.com/0xnyn/gocasso/internal/overlay/redact$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/engine$
+            - github.com/0xnyn/gocasso/internal/engine/enginetest$
+          deny: *own-packages
+        render-raster:
+          files: ["**/internal/render/raster/*.go", "!$test"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/render/raster$
+            - github.com/0xnyn/gocasso/internal/render$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/style$
+            - github.com/0xnyn/gocasso/internal/icons$
+          deny: *own-packages
+        # The tests draw real diagrams and compare them with SVG.
+        render-raster-tests:
+          files: ["**/internal/render/raster/*_test.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/engine$
+            - github.com/0xnyn/gocasso/internal/engine/enginetest$
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/render$
+            - github.com/0xnyn/gocasso/internal/render/raster$
+            - github.com/0xnyn/gocasso/internal/render/svg$
+            - github.com/0xnyn/gocasso/internal/scene$
+          deny: *own-packages
+        render:
+          files: ["**/internal/render/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/render$
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/layout$
+          deny: *own-packages
+        scene-build:
+          files: ["**/internal/scene/build/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/scene/build$
+            - github.com/0xnyn/gocasso/internal/scene/label$
+            - github.com/0xnyn/gocasso/internal/scene/text$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/annot$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/icons$
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            - github.com/0xnyn/gocasso/internal/style$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/engine/enginetest$
+          deny: *own-packages
+        scene-detail:
+          files: ["**/internal/scene/detail/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/scene/detail$
+            - github.com/0xnyn/gocasso/internal/scene/label$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/shaping$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/rules$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/engine$
+            - github.com/0xnyn/gocasso/internal/engine/enginetest$
+          deny: *own-packages
+        scene-label:
+          files: ["**/internal/scene/label/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/scene/label$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            # For external tests.
+            - github.com/0xnyn/gocasso/internal/engine/enginetest$
+          deny: *own-packages
+        scene-mark:
+          files: ["**/internal/scene/mark/*.go", "!$test"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/scene/text$
+            - github.com/0xnyn/gocasso/internal/style$
+          deny: *own-packages
+        # The tests draw the marks of real overlays in every format.
+        scene-mark-tests:
+          files: ["**/internal/scene/mark/*_test.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/scene
+            - github.com/0xnyn/gocasso/internal/engine
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/layout
+            - github.com/0xnyn/gocasso/internal/overlay
+            - github.com/0xnyn/gocasso/internal/render
+          deny: *own-packages
+        scene-text:
+          files: ["**/internal/scene/text/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/scene/text$
+            - github.com/0xnyn/gocasso/internal/icons$
+          deny: *own-packages
+        layout-dot:
+          files: ["**/internal/layout/dot/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/layout/dot$
+            - github.com/0xnyn/gocasso/internal/scene$
+          deny: *own-packages
+        layout-measure:
+          files: ["**/internal/layout/measure/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/layout/measure$
+            - github.com/0xnyn/gocasso/internal/scene$
+          deny: *own-packages
+        engine-enginetest:
+          files: ["**/internal/engine/enginetest/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/engine$
+            - github.com/0xnyn/gocasso/internal/engine/enginetest$
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+            - github.com/0xnyn/gocasso/internal/graph$
+          deny: *own-packages
+        render-svg:
+          files: ["**/internal/render/svg/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/render/svg$
+            - github.com/0xnyn/gocasso/internal/render$
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/layout$
+            - github.com/0xnyn/gocasso/internal/layout/
+          deny: *own-packages
+        # The rule tables are data: enrich reads them, they know nothing of it.
+        rules:
+          files: ["**/internal/rules/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            - github.com/0xnyn/gocasso/internal/rules/aws$
+            - github.com/0xnyn/gocasso/internal/rules/azure$
+            - github.com/0xnyn/gocasso/internal/rules/gcp$
+            - github.com/0xnyn/gocasso/internal/rules/refjson$
+            - github.com/0xnyn/gocasso/internal/icons$
+          deny: *own-packages
+        rules-model:
+          files: ["**/internal/rules/model/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/rules/model$
+          deny: *own-packages
+        rules-refjson:
+          files: ["**/internal/rules/refjson/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/rules/refjson$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            - github.com/0xnyn/gocasso/internal/icons$
+          deny: *own-packages
+        rules-aws:
+          files: ["**/internal/rules/aws/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/rules/aws$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+          deny: *own-packages
+        rules-azure:
+          files: ["**/internal/rules/azure/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/rules/azure$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+          deny: *own-packages
+        rules-gcp:
+          files: ["**/internal/rules/gcp/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/rules/gcp$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+          deny: *own-packages
+        scene:
+          files: ["**/internal/scene/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/scene$
+          deny: *own-packages
+        stack:
+          files: ["**/internal/stack/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/stack$
+            - github.com/0xnyn/gocasso/internal/build$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/ingest
+            - github.com/0xnyn/gocasso/internal/enrich$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/annot$
+            - github.com/0xnyn/gocasso/internal/enrich/steps/pipeline$
+            - github.com/0xnyn/gocasso/internal/rules$
+            - github.com/0xnyn/gocasso/internal/rules/model$
+            # For the tests.
+            - github.com/0xnyn/gocasso/internal/enrich/paritytest$
+            - github.com/0xnyn/gocasso/internal/overlay$
+          deny: *own-packages
+        style:
+          files: ["**/internal/style/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/style$
+            - github.com/0xnyn/gocasso/internal/scene$
+            - github.com/0xnyn/gocasso/internal/icons$
+          deny: *own-packages
+        validate:
+          files: ["**/internal/validate/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/validate$
+            - github.com/0xnyn/gocasso/internal/graph$
+            - github.com/0xnyn/gocasso/internal/annotate$
+          deny: *own-packages
+        version:
+          files: ["**/internal/version/*.go"]
+          list-mode: lax
+          allow:
+            - github.com/0xnyn/gocasso/internal/version$
+          deny: *own-packages
+
+  exclusions:
+    # Files marked "Code generated ... DO NOT EDIT." are not linted.
+    generated: strict
+    presets: [std-error-handling]
+    paths:
+      - ^reference/
+      - ^spikes/
+      - ^\.tools/
+    rules:
+      # Generated documentation is meant to be readable by everyone.
+      - path: ^tools/docgen/
+        linters: [gosec]
+        text: "G301"
+      # Paths of the user's Terraform code, which is what the package is for.
+      - path: ^internal/ingest/tfexec/
+        linters: [gosec]
+        text: "G703"
+      # main, cli and the development programs in tools/ own their process.
+      - path: ^(cmd/gocasso|internal/cli|tools)/
+        linters: [forbidigo]
+      # Read-only tables, declared as typed literals and checked by Validate.
+      - path: ^internal/rules/[a-z]+/tables[a-z_]*\.go$
+        linters: [gochecknoglobals]
+      # The linker can only set package-level variables.
+      - path: ^internal/version/version\.go$
+        linters: [gochecknoglobals]
+
+formatters:
+  enable: [gofumpt, goimports]
+  settings:
+    goimports:
+      local-prefixes: [github.com/0xnyn/gocasso]
+  exclusions:
+    generated: strict
+    paths:
+      - ^reference/
+      - ^spikes/
+      - ^\.tools/
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  # Two linters may object to one line; show both.
+  uniq-by-line: false

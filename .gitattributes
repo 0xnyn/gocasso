@@ -1,0 +1,32 @@
+# Tests compare bytes, on Windows too.
+* text=auto eol=lf
+
+# Recorded fixtures are kept byte for byte.
+/testdata/** -text
+/internal/**/testdata/** -text
+/tools/**/testdata/** -text
+
+*.gz   binary
+*.png  binary
+*.ttf  binary
+*.zip  binary
+
+# Generated as a whole: folded in reviews. Golden files, and pages that are
+# generated only in part, are not listed, because people have to look at them.
+go.sum                                                   linguist-generated
+*_gen.go                                                 linguist-generated
+/internal/cli/notices_gen.md                             linguist-generated
+/assets/icons/manifest.json                              linguist-generated
+/assets/skill/gocasso-cloud-diagrams/references/node-types.md linguist-generated
+/docs/reference/cli/*                                    linguist-generated
+/docs/reference/icons.md                                 linguist-generated
+/docs/reference/rules.md                                 linguist-generated
+/project/type-coverage.md                         linguist-generated
+/integrations/mcpb/*                                     linguist-generated
+/integrations/plugins/**/*.json                          linguist-generated
+/tools/icongen/sources.json                              linguist-generated
+/tools/oracle/uv.lock                                    linguist-generated
+
+# Copied from other projects
+/internal/render/html/assets/d3.min.js                   linguist-vendored
+/tools/licences/texts/*                                  linguist-vendored

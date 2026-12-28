@@ -1,0 +1,38 @@
+# Local, never shipped
+/reference/
+.tools/
+# Code of the spikes: thrown-away experiments
+/spikes/
+
+# Internal notes: plans, decisions, test reports, status, how a release is made.
+# The rest of project/ is committed: tests and generators read it.
+/project/planning/
+/project/decisions/
+/project/qa/
+/project/spikes/
+/project/releasing.md
+/PROGRESS.md
+
+/bin/
+.DS_Store
+__pycache__/
+
+# Release builds
+/dist/
+/.release/
+
+# Go tests. Patterns without a slash would also hit sources, such as the
+# package tools/coverage.
+*.test
+*.prof
+/*.out
+/coverage.*
+/junit*.xml
+
+# Terraform, but not the fixtures
+.terraform/
+.terragrunt-cache/
+*.tfstate
+*.tfstate.*
+tfplan.bin
+!/testdata/**/*.tfstate
