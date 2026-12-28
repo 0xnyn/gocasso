@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="generator" content="{{GENERATOR}}">
+<title>{{TITLE}}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 5v3M4 11V8h8v3' fill='none' stroke='%231f6fb2' stroke-width='1.5'/%3E%3Cpath d='M5 1h6v4H5zM1 11h6v4H1zM9 11h6v4H9z' fill='%231f6fb2'/%3E%3C/svg%3E">
+<!--
+The interactive page of gocasso, AGPL-3.0-only, https://github.com/0xnyn/gocasso
+A port of the page of TerraVision 0.60.0, AGPL-3.0-only, https://github.com/patrickchugh/terravision
+It contains D3 7.9.0; its licence is with its code below.
+-->
+<style>{{CSS}}</style>
+</head>
+<body>
+{{NOTICE}}<main id="ui-graph" aria-label="Architecture diagram">
+{{SVG}}</main>
+<noscript><p class="ui-noscript">Search, zoom and details need JavaScript.</p></noscript>
+
+<div id="ui-controls" role="toolbar" aria-label="Diagram">
+<div id="ui-search">
+<input type="search" id="ui-query" aria-label="Search resources" placeholder="Search resources..." autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ui-results">
+<div id="ui-results" role="listbox" aria-label="Search results" hidden></div>
+</div>
+<button type="button" id="ui-in" title="Zoom in" aria-label="Zoom in">+</button>
+<button type="button" id="ui-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+<button type="button" id="ui-fit" title="Fit the diagram to the window">Fit</button>
+<button type="button" id="ui-flow" title="Animate all arrows" aria-label="Animate all arrows" aria-pressed="false">&#x25B6;</button>
+<span id="ui-overlays"></span>
+</div>
+
+<section id="ui-legend" aria-label="Signs on the diagram" hidden></section>
+
+<aside id="ui-panel" aria-label="Details" inert>
+<header>
+<div>
+<h2 id="ui-title"></h2>
+<p id="ui-address"></p>
+<p id="ui-instance" hidden></p>
+</div>
+<button type="button" id="ui-close" aria-label="Close details">&times;</button>
+</header>
+<div id="ui-tabs" role="tablist"></div>
+<div id="ui-body" role="tabpanel" tabindex="0"></div>
+<div id="ui-related" hidden></div>
+</aside>
+
+<dialog id="ui-expand" aria-labelledby="ui-expand-title">
+<header><h2 id="ui-expand-title"></h2><button type="button" id="ui-expand-close" aria-label="Close">&times;</button></header>
+<pre id="ui-expand-text"></pre>
+<footer><button type="button" id="ui-expand-copy">Copy to clipboard</button></footer>
+</dialog>
+
+<script type="application/json" id="ui-data">{{DATA}}</script>
+<script>{{D3}}</script>
+<script>{{JS}}</script>
+</body>
+</html>
