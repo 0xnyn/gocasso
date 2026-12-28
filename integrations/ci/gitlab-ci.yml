@@ -1,0 +1,52 @@
+# GitLab CI. Copy into .gitlab-ci.yml and keep one of the two ways.
+#
+# The image has gocasso, Terraform, Git and a shell. The slim image without a
+# suffix has no shell, and GitLab cannot run a job in it.
+variables:
+  GOCASSO_IMAGE: ghcr.io/0xnyn/gocasso:0.1.0-alpha.1-terraform
+
+stages: [plan, diagram]
+
+# Way 1: the plan is made in one job, with credentials, and drawn in another,
+# without.
+plan:
+  stage: plan
+  image:
+    name: $GOCASSO_IMAGE
+    entrypoint: [""]
+  script:
+    - cd infra
+    - terraform init -input=false
+    - terraform plan -input=false -lock=false -out=tfplan
+    - terraform show -json tfplan >plan.json
+    - terraform graph >graph.dot
+  artifacts:
+    # A plan can contain secrets: keep it for a short time, and not public.
+    paths: [infra/plan.json, infra/graph.dot]
+    expire_in: 1 hour
+    access: developer
+
+diagram:
+  stage: diagram
+  needs: [plan]
+  image:
+    name: $GOCASSO_IMAGE
+    entrypoint: [""]
+  script:
+    - gocasso draw --source infra --planfile infra/plan.json --graphfile infra/graph.dot --format svg,png --outfile architecture.svg
+  artifacts:
+    paths: [architecture.svg, architecture.png]
+    expose_as: architecture diagram
+
+# Way 2: gocasso plans by itself, in a copy of the folder.
+diagram-from-source:
+  stage: diagram
+  needs: []
+  image:
+    name: $GOCASSO_IMAGE
+    entrypoint: [""]
+  script:
+    # --mockcreds is for AWS and Google Cloud code, and needs no credentials.
+    - gocasso draw --source infra --mockcreds --format svg,png --outfile architecture.svg
+  artifacts:
+    paths: [architecture.svg, architecture.png]

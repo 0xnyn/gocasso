@@ -1,0 +1,51 @@
+name: Set up gocasso
+description: Installs a pinned, verified release of gocasso on Linux, macOS and Windows.
+author: gocasso
+branding:
+  icon: download
+  color: purple
+
+inputs:
+  version:
+    description: The version to install, such as 0.1.0. There is no "latest", so that a run can be repeated.
+    required: true
+  verify:
+    description: >-
+      auto checks the checksum, and the signature if cosign is installed; signature
+      fails without cosign; checksum leaves the signature out.
+    default: auto
+  cache:
+    description: Keep the downloaded archive in the cache of GitHub Actions. It is verified again each time.
+    default: "true"
+  download-base:
+    description: Where releases are downloaded from, for a mirror. The version is added, as in .../v0.1.0.
+    default: https://github.com/0xnyn/gocasso/releases/download
+
+outputs:
+  version:
+    description: The version that was installed.
+    value: ${{ steps.install.outputs.version }}
+  path:
+    description: The full path of the program.
+    value: ${{ steps.install.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - id: names
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+      run: '"${GITHUB_ACTION_PATH//\\//}/install.sh" names'
+    - if: inputs.cache == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.names.outputs.archive-dir }}
+        key: gocasso-${{ steps.names.outputs.archive }}
+    - id: install
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_VERIFY: ${{ inputs.verify }}
+        INPUT_DOWNLOAD_BASE: ${{ inputs.download-base }}
+      run: '"${GITHUB_ACTION_PATH//\\//}/install.sh" install'

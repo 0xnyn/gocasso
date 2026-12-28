@@ -1,0 +1,39 @@
+{
+  "name": "gocasso-cloud-diagrams",
+  "description": "Draw cloud architecture diagrams (AWS, Azure, Google Cloud) with the providers' icons, from a description of your idea, a JSON graph or Terraform code.",
+  "version": "0.0.0-dev",
+  "author": {
+    "name": "gocasso contributors",
+    "url": "https://github.com/0xnyn"
+  },
+  "homepage": "https://github.com/0xnyn/gocasso",
+  "repository": "https://github.com/0xnyn/gocasso",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "aws",
+    "azure",
+    "gcp",
+    "architecture",
+    "diagram",
+    "terraform",
+    "drawio"
+  ],
+  "interface": {
+    "websiteURL": "https://github.com/0xnyn/gocasso",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "skills": [
+    "./skills/gocasso-cloud-diagrams"
+  ],
+  "mcpServers": {
+    "gocasso": {
+      "command": "gocasso",
+      "args": [
+        "mcp",
+        "--output-dir",
+        "./diagrams"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+digraph G {
+  rankdir = "RL";
+  node [shape = rect, fontname = "sans-serif"];
+  "aws_vpc.main" [label="aws_vpc.main"];
+  "aws_subnet.app" [label="aws_subnet.app"];
+  "aws_instance.web" [label="aws_instance.web"];
+  "aws_s3_bucket.assets" [label="aws_s3_bucket.assets"];
+  "aws_lambda_function.resize" [label="aws_lambda_function.resize"];
+  "aws_subnet.app" -> "aws_vpc.main";
+  "aws_instance.web" -> "aws_subnet.app";
+  "aws_lambda_function.resize" -> "aws_s3_bucket.assets";
+}

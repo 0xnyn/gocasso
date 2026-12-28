@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Stands in for GitHub's command line in the tests of publish.sh.
+
+It keeps blobs, trees, commits, branches and comments in a JSON file, as far as
+publish.sh uses them, and refuses what the real API refuses.
+
+  FAKE_GH       the JSON file
+  FAKE_GH_DENY  permissions the token lacks, such as "contents"
+  FAKE_GH_RACE  number of times another run is faster at moving a branch
+"""
+import base64
+import hashlib
+import json
+import os
+import re
+import sys
+from urllib.parse import unquote
+
+db_path = os.environ["FAKE_GH"]
+try:
+    with open(db_path) as f:
+        db = json.load(f)
+except FileNotFoundError:
+    db = {}
+for table in ("blobs", "trees", "commits", "refs", "races"):
+    db.setdefault(table, {})
+db.setdefault("comments", [])
+db.setdefault("log", [])
+
+
+def done(answer, status=0):
+    with open(db_path, "w") as f:
+        json.dump(db, f)
+    if answer is not None:
+        print(json.dumps(answer))
+    sys.exit(status)
+
+
+def refuse(code, text):
+    print(f"gh: {text} (HTTP {code})", file=sys.stderr)
+    done(None, 1)
+
+
+def digest(value):
+    return hashlib.sha1(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+args = sys.argv[1:]
+assert args.pop(0) == "api", "only gh api is known"
+assert os.environ.get("GH_TOKEN"), "no token"
+method, body, path = "GET", {}, None
+while args:
+    a = args.pop(0)
+    if a == "--method":
+        method = args.pop(0)
+    elif a == "--input":
+        with open(args.pop(0)) as f:
+            body = json.load(f)
+    elif a == "--paginate":
+        pass
+    else:
+        assert path is None and not a.startswith("-"), f"unknown argument {a}"
+        path = a
+found = re.fullmatch(r"repos/([^/]+/[^/]+)/([^?]*)(\?.*)?", path)
+assert found and found[1] == os.environ["GITHUB_REPOSITORY"], path
+path = unquote(found[2])
+db["log"].append(f"{method} {path}")
+denied = os.environ.get("FAKE_GH_DENY", "").split(",")
+if method != "GET" and ("contents" if path.startswith("git/") else "pull-requests") in denied:
+    refuse(403, "Resource not accessible by integration")
+
+if (method, path) == ("POST", "git/blobs"):
+    assert body["encoding"] == "base64"
+    base64.b64decode(body["content"], validate=True)
+    sha = digest(body["content"])
+    db["blobs"][sha] = body["content"]
+    done({"sha": sha})
+if (method, path) == ("POST", "git/trees"):
+    files = dict(db["trees"][body["base_tree"]]) if "base_tree" in body else {}
+    for e in body["tree"]:
+        assert e["mode"] == "100644" and e["type"] == "blob" and e["sha"] in db["blobs"]
+        assert not e["path"].startswith("/") and ".." not in e["path"], e["path"]
+        files[e["path"]] = e["sha"]
+    db["trees"][digest(files)] = files
+    done({"sha": digest(files)})
+if (method, path) == ("POST", "git/commits"):
+    assert body["tree"] in db["trees"] and all(p in db["commits"] for p in body["parents"])
+    db["commits"][digest(body)] = body
+    done({"sha": digest(body)})
+if method == "GET" and path.startswith("git/commits/"):
+    done({"tree": {"sha": db["commits"][path[12:]]["tree"]}})
+if method == "GET" and path.startswith("git/ref/"):
+    sha = db["refs"].get(path[8:])
+    done({"object": {"sha": sha}}) if sha else refuse(404, "Not Found")
+if (method, path) == ("POST", "git/refs"):
+    name = body["ref"].removeprefix("refs/")
+    if name in db["refs"]:
+        refuse(422, "Reference already exists")
+    db["refs"][name] = body["sha"]
+    done({"object": {"sha": body["sha"]}})
+if method == "PATCH" and path.startswith("git/refs/"):
+    name = path[9:]
+    if db["races"].get(name, 0) < int(os.environ.get("FAKE_GH_RACE", 0)):
+        db["races"][name] = db["races"].get(name, 0) + 1
+        old = db["commits"][db["refs"][name]]
+        other = {"message": f"other run {db['races'][name]}", "tree": old["tree"], "parents": [db["refs"][name]]}
+        db["commits"][digest(other)] = other
+        db["refs"][name] = digest(other)
+    if body["force"] is not False or db["refs"][name] not in db["commits"][body["sha"]]["parents"]:
+        refuse(422, "Update is not a fast forward")
+    db["refs"][name] = body["sha"]
+    done({"object": {"sha": body["sha"]}})
+if found := re.fullmatch(r"issues/(\d+)/comments", path):
+    if method == "GET":
+        done([c for c in db["comments"] if c["issue"] == found[1]])
+    c = {"id": len(db["comments"]) + 1, "issue": found[1], "body": body["body"]}
+    c["html_url"] = f"https://github.test/pull/{found[1]}#issuecomment-{c['id']}"
+    db["comments"].append(c)
+    done(c)
+if method == "PATCH" and (found := re.fullmatch(r"issues/comments/(\d+)", path)):
+    c = db["comments"][int(found[1]) - 1]
+    c["body"] = body["body"]
+    done(c)
+refuse(404, f"the stand-in does not know {method} {path}")

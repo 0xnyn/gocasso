@@ -1,0 +1,308 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.17.3",
+ "applyable": true,
+ "complete": true,
+ "errored": false,
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_vpc.main",
+     "mode": "managed",
+     "type": "aws_vpc",
+     "name": "main",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "cidr_block": "10.0.0.0/16"
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "aws_subnet.app",
+     "mode": "managed",
+     "type": "aws_subnet",
+     "name": "app",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "cidr_block": "10.0.1.0/24"
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "aws_instance.web",
+     "mode": "managed",
+     "type": "aws_instance",
+     "name": "web",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "ami": "ami-00000000000000000",
+      "instance_type": "t3.micro"
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "aws_s3_bucket.assets",
+     "mode": "managed",
+     "type": "aws_s3_bucket",
+     "name": "assets",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "bucket": "example-assets"
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "aws_lambda_function.resize",
+     "mode": "managed",
+     "type": "aws_lambda_function",
+     "name": "resize",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "function_name": "resize",
+      "role": "arn:aws:iam::000000000000:role/resize",
+      "s3_key": "resize.zip",
+      "handler": "index.handler",
+      "runtime": "nodejs24.x"
+     },
+     "sensitive_values": {}
+    }
+   ]
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "aws_vpc.main",
+   "mode": "managed",
+   "type": "aws_vpc",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_block": "10.0.0.0/16"
+    },
+    "after_unknown": {
+     "id": true,
+     "arn": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "aws_subnet.app",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_block": "10.0.1.0/24"
+    },
+    "after_unknown": {
+     "id": true,
+     "arn": true,
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "aws_instance.web",
+   "mode": "managed",
+   "type": "aws_instance",
+   "name": "web",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "ami": "ami-00000000000000000",
+     "instance_type": "t3.micro"
+    },
+    "after_unknown": {
+     "id": true,
+     "arn": true,
+     "subnet_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "aws_s3_bucket.assets",
+   "mode": "managed",
+   "type": "aws_s3_bucket",
+   "name": "assets",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "bucket": "example-assets"
+    },
+    "after_unknown": {
+     "id": true,
+     "arn": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "aws_lambda_function.resize",
+   "mode": "managed",
+   "type": "aws_lambda_function",
+   "name": "resize",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "function_name": "resize",
+     "role": "arn:aws:iam::000000000000:role/resize",
+     "s3_key": "resize.zip",
+     "handler": "index.handler",
+     "runtime": "nodejs24.x"
+    },
+    "after_unknown": {
+     "id": true,
+     "arn": true,
+     "s3_bucket": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   }
+  }
+ ],
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "name": "aws",
+    "full_name": "registry.terraform.io/hashicorp/aws"
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_vpc.main",
+     "mode": "managed",
+     "type": "aws_vpc",
+     "name": "main",
+     "provider_config_key": "aws",
+     "expressions": {
+      "cidr_block": {
+       "constant_value": "10.0.0.0/16"
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "aws_subnet.app",
+     "mode": "managed",
+     "type": "aws_subnet",
+     "name": "app",
+     "provider_config_key": "aws",
+     "expressions": {
+      "cidr_block": {
+       "constant_value": "10.0.1.0/24"
+      },
+      "vpc_id": {
+       "references": [
+        "aws_vpc.main.id",
+        "aws_vpc.main"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "aws_instance.web",
+     "mode": "managed",
+     "type": "aws_instance",
+     "name": "web",
+     "provider_config_key": "aws",
+     "expressions": {
+      "ami": {
+       "constant_value": "ami-00000000000000000"
+      },
+      "instance_type": {
+       "constant_value": "t3.micro"
+      },
+      "subnet_id": {
+       "references": [
+        "aws_subnet.app.id",
+        "aws_subnet.app"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "aws_s3_bucket.assets",
+     "mode": "managed",
+     "type": "aws_s3_bucket",
+     "name": "assets",
+     "provider_config_key": "aws",
+     "expressions": {
+      "bucket": {
+       "constant_value": "example-assets"
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "aws_lambda_function.resize",
+     "mode": "managed",
+     "type": "aws_lambda_function",
+     "name": "resize",
+     "provider_config_key": "aws",
+     "expressions": {
+      "function_name": {
+       "constant_value": "resize"
+      },
+      "role": {
+       "constant_value": "arn:aws:iam::000000000000:role/resize"
+      },
+      "s3_key": {
+       "constant_value": "resize.zip"
+      },
+      "s3_bucket": {
+       "references": [
+        "aws_s3_bucket.assets.id",
+        "aws_s3_bucket.assets"
+       ]
+      },
+      "handler": {
+       "constant_value": "index.handler"
+      },
+      "runtime": {
+       "constant_value": "nodejs24.x"
+      }
+     },
+     "schema_version": 0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,167 @@
+name: gocasso diagram
+description: Draws cloud architecture diagrams from Terraform, and shows before and after on pull requests.
+author: gocasso
+branding:
+  icon: share-2
+  color: purple
+
+inputs:
+  version:
+    description: The version of gocasso to install, such as 0.1.0. Not needed with gocasso.
+    default: ""
+  gocasso:
+    description: The path of a gocasso that is installed already. Nothing is downloaded then.
+    default: ""
+  verify:
+    description: How to verify the download, as in setup-action (auto, signature or checksum).
+    default: auto
+  source:
+    description: Folder with Terraform code, or a graph file (.tvg.json), relative to the repository.
+    default: "."
+  planfile:
+    description: A plan as JSON (terraform show -json). With it neither Terraform nor credentials are needed here.
+    default: ""
+  graphfile:
+    description: The graph of that plan (terraform graph). Goes with planfile.
+    default: ""
+  base-planfile:
+    description: The plan of the base branch, for the picture before. Without it, planfile in the base commit is used if it is there.
+    default: ""
+  base-graphfile:
+    description: The graph of base-planfile.
+    default: ""
+  varfile:
+    description: Files with values for variables (.tfvars), one per line.
+    default: ""
+  annotate:
+    description: Annotation file (YAML).
+    default: ""
+  outfile:
+    description: Name of the diagram without extension, relative to the repository.
+    default: architecture
+  format:
+    description: Formats, separated by commas (svg, png, pdf, drawio, html and others). "both" is png,svg.
+    default: svg
+  overwrite-drawio:
+    description: >-
+      Draw a .drawio file that is there already from scratch, and lose what was
+      edited in it. By default it is brought up to date and the edits stay.
+    default: "false"
+  extra-args:
+    description: More arguments for "gocasso draw", one per line.
+    default: ""
+  source-date-epoch:
+    description: >-
+      Time in the footer, in seconds since 1970. By default that of the commit,
+      or 0 with commit, so that only a change of the diagram makes a commit.
+    default: ""
+  compare:
+    description: On pull requests, also draw the base, for the picture before.
+    default: "true"
+  upload:
+    description: Upload the diagrams as an artifact.
+    default: "true"
+  artifact-name:
+    description: Name of the artifact. It also tells several diagrams on one pull request apart.
+    default: architecture-diagram
+  comment:
+    description: Comment on the pull request, or update the comment. Needs pull-requests write.
+    default: "true"
+  images:
+    description: >-
+      How the comment shows the pictures. branch commits them to images-branch and
+      needs contents write; link only links to the artifact.
+    default: branch
+  images-branch:
+    description: The branch for the pictures of comments. It is made if it does not exist.
+    default: gocasso-diagrams
+  commit:
+    description: Commit the diagrams to the branch of the pull request, or the one pushed to. Needs contents write.
+    default: "false"
+  commit-message:
+    description: Message of that commit.
+    default: "docs: update architecture diagram"
+  token:
+    description: Token for comments and commits.
+    default: ${{ github.token }}
+
+outputs:
+  files:
+    description: The diagrams, one path per line.
+    value: ${{ steps.render.outputs.files }}
+  changed:
+    description: true or false; empty if there is nothing to compare with.
+    value: ${{ steps.render.outputs.changed }}
+  artifact-url:
+    description: Where the artifact can be downloaded.
+    value: ${{ steps.upload.outputs.artifact-url }}
+  comment-url:
+    description: The comment on the pull request.
+    value: ${{ steps.publish.outputs.comment-url }}
+  commit:
+    description: The commit with the diagrams, if one was made.
+    value: ${{ steps.publish.outputs.commit }}
+
+runs:
+  using: composite
+  steps:
+    - if: inputs.gocasso == ''
+      id: names
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+      run: '"${GITHUB_ACTION_PATH//\\//}/../setup-action/install.sh" names'
+    - if: inputs.gocasso == ''
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.names.outputs.archive-dir }}
+        key: gocasso-${{ steps.names.outputs.archive }}
+    - if: inputs.gocasso == ''
+      id: install
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_VERIFY: ${{ inputs.verify }}
+      run: '"${GITHUB_ACTION_PATH//\\//}/../setup-action/install.sh" install'
+    - id: render
+      shell: bash
+      env:
+        GOCASSO: ${{ inputs.gocasso || steps.install.outputs.path }}
+        INPUT_SOURCE: ${{ inputs.source }}
+        INPUT_PLANFILE: ${{ inputs.planfile }}
+        INPUT_GRAPHFILE: ${{ inputs.graphfile }}
+        INPUT_BASE_PLANFILE: ${{ inputs.base-planfile }}
+        INPUT_BASE_GRAPHFILE: ${{ inputs.base-graphfile }}
+        INPUT_VARFILE: ${{ inputs.varfile }}
+        INPUT_ANNOTATE: ${{ inputs.annotate }}
+        INPUT_OUTFILE: ${{ inputs.outfile }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OVERWRITE_DRAWIO: ${{ inputs.overwrite-drawio }}
+        INPUT_EXTRA_ARGS: ${{ inputs.extra-args }}
+        INPUT_SOURCE_DATE_EPOCH: ${{ inputs.source-date-epoch }}
+        INPUT_COMPARE: ${{ inputs.compare }}
+        INPUT_COMMIT: ${{ inputs.commit }}
+        FETCH_TOKEN: ${{ inputs.token }}
+      run: '"${GITHUB_ACTION_PATH//\\//}/render.sh"'
+    - if: inputs.upload == 'true'
+      id: upload
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.render.outputs.dir }}
+        overwrite: true
+    - id: publish
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_COMMIT: ${{ inputs.commit }}
+        INPUT_COMMIT_MESSAGE: ${{ inputs.commit-message }}
+        INPUT_IMAGES: ${{ inputs.images }}
+        INPUT_IMAGES_BRANCH: ${{ inputs.images-branch }}
+        INPUT_ID: ${{ inputs.artifact-name }}
+        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        DIR: ${{ steps.render.outputs.dir }}
+        FILES: ${{ steps.render.outputs.files }}
+        CHANGED: ${{ steps.render.outputs.changed }}
+      run: '"${GITHUB_ACTION_PATH//\\//}/publish.sh"'

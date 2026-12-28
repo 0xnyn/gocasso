@@ -1,0 +1,53 @@
+# Hooks for https://pre-commit.com. See integrations/pre-commit/README.md.
+#
+# The first three draw the diagram again when files that it is made from change, and
+# fail if the committed one was out of date. The time in the footer is fixed, so
+# that the same code gives the same file. A .drawio file is brought up to date, and
+# what was edited in it stays; the argument --update-existing=false replaces it.
+#
+# "language: script" is called unsupported_script from pre-commit 4.4 on. The old
+# name works in 3 and 4; the new one would shut out everything before 4.4.
+#
+# The version of the image is written by go generate ./tools/manifestgen.
+
+- id: gocasso
+  name: gocasso diagram
+  description: Keep a committed architecture diagram current, with the gocasso on PATH.
+  language: script
+  entry: integrations/pre-commit/gocasso-diagram.sh
+  args: &args [--source, ., --outfile, architecture.svg, --format, svg]
+  files: &files '(\.(tf|tofu|tfvars|hcl)|\.(tf|tofu|tfvars|hcl|tvg)\.json|\.annotations\.ya?ml|(^|/)(plan\.json|graph\.dot|tfdata\.json|(gocasso|terravision|stack)\.ya?ml))$'
+  pass_filenames: false
+  require_serial: true
+  minimum_pre_commit_version: "3.2.0"
+
+- id: gocasso-golang
+  name: gocasso diagram
+  description: The same, with a gocasso that pre-commit builds from source. Needs Go.
+  language: golang
+  entry: env SOURCE_DATE_EPOCH=0 gocasso draw --update-existing
+  args: *args
+  files: *files
+  pass_filenames: false
+  require_serial: true
+  minimum_pre_commit_version: "3.2.0"
+
+- id: gocasso-docker
+  name: gocasso diagram
+  description: The same, with the container image. It has no Terraform, so give it plan files or a .tvg.json. Needs Docker.
+  language: docker_image
+  entry: -e SOURCE_DATE_EPOCH=0 ghcr.io/0xnyn/gocasso:0.1.0-alpha.1 draw --update-existing
+  args: *args
+  files: *files
+  pass_filenames: false
+  require_serial: true
+  minimum_pre_commit_version: "3.2.0"
+
+- id: gocasso-validate
+  name: gocasso validate
+  description: Check graph files (.tvg.json) and annotation files, with the gocasso on PATH.
+  language: script
+  entry: integrations/pre-commit/gocasso-validate.sh
+  files: '(\.tvg\.json|\.annotations\.ya?ml|(^|/)(gocasso|terravision)\.ya?ml)$'
+  require_serial: true
+  minimum_pre_commit_version: "3.2.0"

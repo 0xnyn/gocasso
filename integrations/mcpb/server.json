@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.0xnyn/gocasso",
+  "title": "gocasso",
+  "description": "Draw AWS, Azure and Google Cloud architecture diagrams from a description or Terraform.",
+  "repository": {
+    "url": "https://github.com/0xnyn/gocasso",
+    "source": "github"
+  },
+  "version": "0.0.0-dev",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/0xnyn/gocasso/releases/download/v0.0.0-dev/gocasso.mcpb",
+      "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "manifest_version": "0.4",
+  "name": "gocasso",
+  "display_name": "gocasso",
+  "version": "0.0.0-dev",
+  "description": "Draw cloud architecture diagrams (AWS, Azure, Google Cloud) with the providers' icons, from a description of your idea, a JSON graph or Terraform code.",
+  "long_description": "Ask Claude for a cloud architecture diagram and gocasso draws it with the AWS, Azure and Google Cloud icons, grouping resources into VPCs, subnets, resource groups and zones the way a cloud architect would.\n\nThe diagram appears in the chat, with zoom and buttons to open the image, edit it in draw.io, show it in its folder, or view and copy its source. Every diagram is saved as a PNG, an SVG, an editable draw.io file and a `.tvg.json` graph that you can change and draw again.\n\nWorks from a plain description with nothing else installed. Drawing from Terraform code also needs Terraform or OpenTofu.",
+  "author": {
+    "name": "gocasso contributors",
+    "url": "https://github.com/0xnyn"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0xnyn/gocasso"
+  },
+  "homepage": "https://github.com/0xnyn/gocasso",
+  "support": "https://github.com/0xnyn/gocasso/issues",
+  "icon": "icon.png",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "aws",
+    "azure",
+    "gcp",
+    "architecture",
+    "diagram",
+    "terraform",
+    "drawio"
+  ],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/gocasso",
+    "mcp_config": {
+      "command": "${__dirname}/server/gocasso",
+      "args": [
+        "mcp",
+        "--output-dir",
+        "${user_config.output_dir}"
+      ],
+      "platform_overrides": {
+        "win32": {
+          "command": "${__dirname}/server/gocasso.exe"
+        }
+      }
+    }
+  },
+  "user_config": {
+    "output_dir": {
+      "type": "directory",
+      "title": "Diagram folder",
+      "description": "Where gocasso saves your diagrams (PNG, SVG, draw.io and the graph). Leave empty for the gocasso folder in your Documents.",
+      "required": false,
+      "default": "${DOCUMENTS}/gocasso"
+    }
+  },
+  "tools": [
+    {
+      "name": "diagram_guide",
+      "description": "The rules, worked examples and node types for writing a diagram graph for AWS, Azure or Google Cloud."
+    },
+    {
+      "name": "render_graph",
+      "description": "Draw a cloud architecture diagram from a JSON graph of services and connections; no Terraform needed."
+    },
+    {
+      "name": "generate_diagram",
+      "description": "Draw a cloud architecture diagram from Terraform code, derived from terraform plan."
+    },
+    {
+      "name": "generate_architecture_graph",
+      "description": "Extract the architecture of Terraform code as structured data."
+    },
+    {
+      "name": "generate_interactive_html",
+      "description": "Create a self-contained interactive HTML diagram to explore in a browser."
+    },
+    {
+      "name": "open_diagram_file",
+      "description": "Open a rendered diagram in its default app, or show it in its folder."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ]
+  }
+}

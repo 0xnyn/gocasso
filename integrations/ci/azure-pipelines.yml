@@ -1,0 +1,56 @@
+# Azure Pipelines. Keep one of the two jobs.
+#
+# The images cannot be the "container:" of a job: Azure needs bash, glibc and an
+# image without an entry point there. So a step runs them with docker.
+trigger:
+  branches:
+    include: [main]
+  paths:
+    include: [infra]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  gocassoImage: ghcr.io/0xnyn/gocasso:0.1.0-alpha.1
+
+jobs:
+  # Way 1: from plan files. Only the first step needs credentials. It plans in the
+  # image that has Terraform, because the agents of Microsoft have none.
+  - job: diagram
+    steps:
+      # Give the container what your providers read, such as
+      #   -e ARM_CLIENT_ID -e ARM_CLIENT_SECRET -e ARM_TENANT_ID -e ARM_SUBSCRIPTION_ID
+      # and name secret variables under "env:" of this step.
+      - script: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/work" -w /work/infra --entrypoint /bin/sh $(gocassoImage)-terraform -ec '
+            terraform init -input=false
+            terraform plan -input=false -lock=false -out=tfplan
+            terraform show -json tfplan >plan.json
+            terraform graph >graph.dot
+          '
+        displayName: Plan
+      - script: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/work" $(gocassoImage) draw --source infra --planfile infra/plan.json --graphfile infra/graph.dot --format svg,png --outfile architecture.svg
+        displayName: Draw
+      - script: |
+          mkdir -p "$(Build.ArtifactStagingDirectory)/diagram"
+          cp architecture.svg architecture.png "$(Build.ArtifactStagingDirectory)/diagram"
+        displayName: Collect
+      - publish: $(Build.ArtifactStagingDirectory)/diagram
+        artifact: architecture-diagram
+
+  # Way 2: gocasso plans by itself, in a copy of the folder, with the image that
+  # has Terraform. --mockcreds is for AWS and Google Cloud code, and needs no
+  # credentials.
+  - job: diagram_from_source
+    steps:
+      - script: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/work" $(gocassoImage)-terraform draw --source infra --mockcreds --format svg,png --outfile architecture.svg
+        displayName: Draw
+      - script: |
+          mkdir -p "$(Build.ArtifactStagingDirectory)/diagram"
+          cp architecture.svg architecture.png "$(Build.ArtifactStagingDirectory)/diagram"
+        displayName: Collect
+      - publish: $(Build.ArtifactStagingDirectory)/diagram
+        artifact: architecture-diagram-from-source

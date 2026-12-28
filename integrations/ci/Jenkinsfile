@@ -1,0 +1,51 @@
+// Jenkins, with the Docker Pipeline plugin. Keep one of the two ways.
+//
+// --entrypoint= is needed: Jenkins starts the container with "cat", which the
+// entry point of the image would take for a command of gocasso. Jenkins also
+// runs it as its own user, who has no home folder in the image.
+pipeline {
+  agent {
+    docker {
+      image 'ghcr.io/0xnyn/gocasso:0.1.0-alpha.1-terraform'
+      args '--entrypoint='
+    }
+  }
+  environment {
+    HOME = "${WORKSPACE_TMP}"
+  }
+  stages {
+    // Way 1: from plan files. Only the first stage needs credentials.
+    stage('Plan') {
+      steps {
+        dir('infra') {
+          sh '''
+            terraform init -input=false
+            terraform plan -input=false -lock=false -out=tfplan
+            terraform show -json tfplan >plan.json
+            terraform graph >graph.dot
+          '''
+        }
+      }
+    }
+    stage('Diagram') {
+      steps {
+        sh 'gocasso draw --source infra --planfile infra/plan.json --graphfile infra/graph.dot --format svg,png --outfile architecture.svg'
+      }
+    }
+    // Way 2: gocasso plans by itself, in a copy of the folder. --mockcreds is
+    // for AWS and Google Cloud code, and needs no credentials.
+    stage('Diagram from source') {
+      steps {
+        sh 'gocasso draw --source infra --mockcreds --format svg,png --outfile architecture.svg'
+      }
+    }
+  }
+  post {
+    success {
+      archiveArtifacts artifacts: 'architecture.svg, architecture.png'
+    }
+    always {
+      sh 'rm -f infra/tfplan infra/plan.json' // a plan can contain secrets
+    }
+  }
+}

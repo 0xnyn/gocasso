@@ -1,0 +1,31 @@
+# Keeps docs/architecture.svg and .drawio current: commits them to the branch of
+# the pull request. A .drawio file that is there is brought up to date, and what
+# people edited in it stays. The commit starts no new run, because it is made with
+# the default token.
+name: Commit the architecture diagram
+
+on:
+  pull_request:
+    paths: ["infra/**"]
+
+permissions:
+  contents: write # commits to the branch of the pull request
+
+jobs:
+  diagram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+      # Replace main by the commit of a release.
+      - uses: 0xnyn/gocasso/integrations/github-action@main
+        with:
+          version: 0.1.0-alpha.1
+          source: infra
+          outfile: docs/architecture
+          format: svg,drawio
+          commit: "true"
+          comment: "false"
+          compare: "false" # nothing here shows before and after; saves a plan of the base

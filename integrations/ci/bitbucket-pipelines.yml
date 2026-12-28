@@ -1,0 +1,39 @@
+# Bitbucket Pipelines. Keep one of the two ways.
+image:
+  name: ghcr.io/0xnyn/gocasso:0.1.0-alpha.1-terraform
+  run-as-user: 0 # the image has a user of its own, who may not write to the clone
+
+pipelines:
+  pull-requests:
+    "**":
+      # Way 1: from plan files. Only the first step needs credentials.
+      - step:
+          name: Plan
+          script:
+            - cd infra
+            - terraform init -input=false
+            - terraform plan -input=false -lock=false -out=tfplan
+            - terraform show -json tfplan >plan.json
+            - terraform graph >graph.dot
+          # A plan can contain secrets. Bitbucket keeps artifacts for 14 days.
+          artifacts:
+            - infra/plan.json
+            - infra/graph.dot
+      - step:
+          name: Diagram
+          script:
+            - gocasso draw --source infra --planfile infra/plan.json --graphfile infra/graph.dot --format svg,png --outfile architecture.svg
+          artifacts:
+            - architecture.svg
+            - architecture.png
+  custom:
+    # Way 2: gocasso plans by itself, in a copy of the folder. --mockcreds is for
+    # AWS and Google Cloud code, and needs no credentials.
+    diagram-from-source:
+      - step:
+          name: Diagram from source
+          script:
+            - gocasso draw --source infra --mockcreds --format svg,png --outfile architecture.svg
+          artifacts:
+            - architecture.svg
+            - architecture.png

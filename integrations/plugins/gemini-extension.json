@@ -1,0 +1,16 @@
+{
+  "name": "gocasso",
+  "version": "0.0.0-dev",
+  "description": "Draw cloud architecture diagrams (AWS, Azure, Google Cloud) with the providers' icons, from a description of your idea, a JSON graph or Terraform code.",
+  "contextFileName": "gemini-extension.md",
+  "mcpServers": {
+    "gocasso": {
+      "command": "gocasso",
+      "args": [
+        "mcp",
+        "--output-dir",
+        "./diagrams"
+      ]
+    }
+  }
+}
